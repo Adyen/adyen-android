@@ -20,6 +20,8 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 
 internal val CheckoutContext.checkoutAttemptId: String
     get() = when (this) {
@@ -34,6 +36,32 @@ val CheckoutContext.publicKey: String?
         is CheckoutContext.Sessions -> publicKey
         is CheckoutContext.Advanced -> publicKey
         is CheckoutContext.ActionOnly -> publicKey
+    }
+
+/**
+ * The regular payment methods of this context, as they appear in the `/paymentMethods` response. Empty when no
+ * regular payment methods are available.
+ */
+@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentMethodResponse>
+    get() = when (this) {
+        is CheckoutContext.Advanced -> paymentMethodsResponse.paymentMethods.orEmpty()
+        is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods?.paymentMethods.orEmpty()
+        is CheckoutContext.ActionOnly -> emptyList()
+    }
+
+/**
+ * The stored payment methods of this context, as they appear in the `/paymentMethods` response. Empty when no
+ * stored payment methods are available.
+ */
+@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
+    get() = when (this) {
+        is CheckoutContext.Advanced -> paymentMethodsResponse.storedPaymentMethods.orEmpty()
+        is CheckoutContext.Sessions ->
+            checkoutSession.sessionSetupResponse.paymentMethods?.storedPaymentMethods.orEmpty()
+
+        is CheckoutContext.ActionOnly -> emptyList()
     }
 
 /**

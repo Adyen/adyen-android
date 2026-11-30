@@ -20,14 +20,14 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.adyen.checkout.core.analytics.internal.AnalyticsManager
 import com.adyen.checkout.core.analytics.internal.AnalyticsManagerFactory
 import com.adyen.checkout.core.common.CheckoutContext
-import com.adyen.checkout.core.common.getPaymentMethods
-import com.adyen.checkout.core.common.getStoredPaymentMethods
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.common.internal.api.DispatcherProvider
 import com.adyen.checkout.core.common.internal.api.HttpClientFactory
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.common.internal.helper.bufferedChannel
+import com.adyen.checkout.core.common.internal.regularPaymentMethodResponses
+import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.sessions.internal.DefaultSessionStateStore
@@ -105,8 +105,8 @@ internal class DropInViewModel(
 
     private fun initializePaymentMethods() {
         paymentMethodRepository = DefaultPaymentMethodRepository(
-            paymentMethods = input.checkoutContext.getPaymentMethods(),
-            storedPaymentMethods = input.checkoutContext.getStoredPaymentMethods(),
+            paymentMethods = input.checkoutContext.regularPaymentMethodResponses,
+            storedPaymentMethods = input.checkoutContext.storedPaymentMethodResponses,
             storedPaymentMethodRemover = storedPaymentMethodRemover,
             // Removals outlive the management screen, so that leaving it can't cancel one halfway through.
             coroutineScope = viewModelScope,

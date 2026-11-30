@@ -14,9 +14,11 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
@@ -86,17 +88,103 @@ internal class CheckoutContextExtTest {
         }
     }
 
+    @Nested
+    inner class PaymentMethodResponsesTest {
+
+        @Test
+        fun `when context is advanced then the responses of the context are returned`() {
+            val context = CheckoutContext.Advanced(
+                paymentMethodsResponse = paymentMethodsWithStored,
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertEquals(paymentMethodsWithStored.paymentMethods, context.regularPaymentMethodResponses)
+            assertEquals(paymentMethodsWithStored.storedPaymentMethods, context.storedPaymentMethodResponses)
+        }
+
+        @Test
+        fun `when context is sessions then the responses of the session are returned`() {
+            val context = CheckoutContext.Sessions(
+                checkoutSession = createCheckoutSession(paymentMethodsWithStored),
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertEquals(paymentMethodsWithStored.paymentMethods, context.regularPaymentMethodResponses)
+            assertEquals(paymentMethodsWithStored.storedPaymentMethods, context.storedPaymentMethodResponses)
+        }
+
+        @Test
+        fun `when session has no payment methods then the responses are empty`() {
+            val context = CheckoutContext.Sessions(
+                checkoutSession = createCheckoutSession(paymentMethods = null),
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertTrue(context.regularPaymentMethodResponses.isEmpty())
+            assertTrue(context.storedPaymentMethodResponses.isEmpty())
+        }
+
+        @Test
+        fun `when advanced context has null payment method lists then the responses are empty`() {
+            val context = CheckoutContext.Advanced(
+                paymentMethodsResponse = PaymentMethodsResponse(),
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertTrue(context.regularPaymentMethodResponses.isEmpty())
+            assertTrue(context.storedPaymentMethodResponses.isEmpty())
+        }
+
+        @Test
+        fun `when context is action only then the responses are empty`() {
+            val context = CheckoutContext.ActionOnly(
+                action = action,
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertTrue(context.regularPaymentMethodResponses.isEmpty())
+            assertTrue(context.storedPaymentMethodResponses.isEmpty())
+        }
+    }
+
     private val paymentMethods = PaymentMethodsResponse(
         paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
     )
 
-    private val checkoutSession = CheckoutSession(
+    private val paymentMethodsWithStored = PaymentMethodsResponse(
+        paymentMethods = listOf(
+            GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
+            GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
+        ),
+        storedPaymentMethods = listOf(
+            StoredUnsupportedPaymentMethodResponse(
+                type = "scheme",
+                name = "Stored card",
+                id = "stored-card",
+                supportedShopperInteractions = emptyList(),
+            ),
+        ),
+    )
+
+    private val checkoutSession = createCheckoutSession(paymentMethods = null)
+
+    private fun createCheckoutSession(paymentMethods: PaymentMethodsResponse?) = CheckoutSession(
         sessionSetupResponse = SessionSetupResponse(
             id = "test_session_id",
             sessionData = "test_session_data",
             amount = null,
             expiresAt = "2026-12-31T23:59:59Z",
-            paymentMethods = null,
+            paymentMethods = paymentMethods,
             returnUrl = null,
             configuration = null,
             shopperLocale = null,
