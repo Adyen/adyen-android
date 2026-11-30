@@ -38,8 +38,8 @@ import com.adyen.checkout.core.components.internal.ui.state.viewState
 import com.adyen.checkout.core.components.paymentmethod.StoredCardDetails
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
-import com.adyen.checkout.cse.Encryptor
-import com.adyen.checkout.cse.internal.CheckoutEncryptor
+import com.adyen.checkout.cse.CheckoutEncryptor
+import com.adyen.checkout.cse.internal.Encryptor
 import com.adyen.threeds2.ThreeDS2Service
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -51,7 +51,7 @@ internal class StoredCardComponent
 constructor(
     private val storedPaymentMethod: StoredCardPaymentMethod,
     private val analyticsManager: AnalyticsManager,
-    private val checkoutEncryptor: CheckoutEncryptor,
+    private val encryptor: Encryptor,
     private val componentStateValidator: StoredCardComponentStateValidator,
     componentStateFactory: StoredCardComponentStateFactory,
     componentStateReducer: StoredCardComponentStateReducer,
@@ -123,7 +123,7 @@ constructor(
     }
 
     private fun encryptSecurityCode(securityCode: String, publicKey: String): String? {
-        return checkoutEncryptor.encrypt(Encryptor.Field.SecurityCode, securityCode, publicKey)
+        return encryptor.encrypt(CheckoutEncryptor.Field.SecurityCode, securityCode, publicKey)
             .onFailure(::onEncryptionError)
             .getOrNull()
     }

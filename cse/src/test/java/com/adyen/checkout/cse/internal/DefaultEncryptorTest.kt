@@ -9,8 +9,8 @@
 package com.adyen.checkout.cse.internal
 
 import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutEncryptor
 import com.adyen.checkout.cse.EncryptedCard
-import com.adyen.checkout.cse.Encryptor
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -31,12 +31,12 @@ import java.util.Calendar
 import java.util.TimeZone
 
 @ExtendWith(MockitoExtension::class)
-internal class DefaultCheckoutEncryptorTest(
+internal class DefaultEncryptorTest(
     @param:Mock private val dateGenerator: DateGenerator,
     @param:Mock private val jsonWebEncryptor: JSONWebEncryptor,
 ) {
 
-    private val checkoutEncryptor = DefaultCheckoutEncryptor(
+    private val encryptor = DefaultEncryptor(
         DefaultGenericEncryptor(dateGenerator, jsonWebEncryptor),
     )
 
@@ -55,7 +55,7 @@ internal class DefaultCheckoutEncryptorTest(
             )
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(card, PUBLIC_KEY)
+            val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
             val expected = EncryptedCard(
@@ -74,7 +74,7 @@ internal class DefaultCheckoutEncryptorTest(
             val card = Card(securityCode = "737")
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(card, PUBLIC_KEY)
+            val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
             val expected = EncryptedCard(
@@ -89,10 +89,14 @@ internal class DefaultCheckoutEncryptorTest(
         @Test
         fun `when no card field is set then failure is returned without encrypting`() {
             // WHEN
-            val result = checkoutEncryptor.encrypt(Card(), PUBLIC_KEY)
+            val result = encryptor.encrypt(Card(), PUBLIC_KEY)
 
             // THEN
-            assertError(Encryptor.Error.Code.INVALID_CARD, "Cannot encrypt a card without any fields set.", result)
+            assertError(
+                CheckoutEncryptor.Error.Code.INVALID_CARD,
+                "Cannot encrypt a card without any fields set.",
+                result,
+            )
             verifyNoInteractions(jsonWebEncryptor)
         }
 
@@ -108,7 +112,7 @@ internal class DefaultCheckoutEncryptorTest(
             )
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(card, PUBLIC_KEY)
+            val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
             val expected = EncryptedCard(
@@ -121,7 +125,7 @@ internal class DefaultCheckoutEncryptorTest(
         }
 
         @ParameterizedTest
-        @MethodSource("com.adyen.checkout.cse.internal.DefaultCheckoutEncryptorTest#incompleteExpiryDateSource")
+        @MethodSource("com.adyen.checkout.cse.internal.DefaultEncryptorTest#incompleteExpiryDateSource")
         fun `when only one of expiry month and expiry year is set then only the set fields are encrypted`(
             card: Card,
             expected: EncryptedCard,
@@ -130,7 +134,7 @@ internal class DefaultCheckoutEncryptorTest(
             givenEncryptionSucceeds()
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(card, PUBLIC_KEY)
+            val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
             assertEquals(expected, result.getOrThrow())
@@ -139,11 +143,11 @@ internal class DefaultCheckoutEncryptorTest(
         @Test
         fun `when public key is invalid then failure is returned without encrypting`() {
             // WHEN
-            val result = checkoutEncryptor.encrypt(Card(securityCode = "737"), "invalid")
+            val result = encryptor.encrypt(Card(securityCode = "737"), "invalid")
 
             // THEN
             assertError(
-                Encryptor.Error.Code.INVALID_PUBLIC_KEY,
+                CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY,
                 "Encryption failed because the public key is invalid.",
                 result,
             )
@@ -151,27 +155,30 @@ internal class DefaultCheckoutEncryptorTest(
         }
 
         @ParameterizedTest
-        @MethodSource("com.adyen.checkout.cse.internal.DefaultCheckoutEncryptorTest#encryptionExceptionSource")
+        @MethodSource("com.adyen.checkout.cse.internal.DefaultEncryptorTest#encryptionExceptionSource")
         fun `when encryption throws then failure wrapping the cause is returned`(exception: Throwable) {
             // GIVEN
             givenEncryptionThrows(exception)
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(Card(securityCode = "737"), PUBLIC_KEY)
+            val result = encryptor.encrypt(Card(securityCode = "737"), PUBLIC_KEY)
 
             // THEN
-            val error = assertError(Encryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", result)
+            val error = assertError(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", result)
             assertSame(exception, error.cause)
         }
 
         @Test
         fun `when encryption throws an encryption error then failure with the same error is returned`() {
             // GIVEN
-            val error = Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "Problem reading public key")
+            val error = CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
+                "Problem reading public key",
+            )
             givenEncryptionThrows(error)
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(Card(securityCode = "737"), PUBLIC_KEY)
+            val result = encryptor.encrypt(Card(securityCode = "737"), PUBLIC_KEY)
 
             // THEN
             assertSame(error, result.exceptionOrNull())
@@ -182,20 +189,23 @@ internal class DefaultCheckoutEncryptorTest(
     inner class EncryptFieldTest {
 
         @ParameterizedTest
-        @MethodSource("com.adyen.checkout.cse.internal.DefaultCheckoutEncryptorTest#fieldKeySource")
-        fun `when field is encrypted then its payload key is used`(field: Encryptor.Field, expectedKey: String) {
+        @MethodSource("com.adyen.checkout.cse.internal.DefaultEncryptorTest#fieldKeySource")
+        fun `when field is encrypted then its payload key is used`(
+            field: CheckoutEncryptor.Field,
+            expectedKey: String,
+        ) {
             // GIVEN
             givenEncryptionSucceeds()
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(field, "1234", PUBLIC_KEY)
+            val result = encryptor.encrypt(field, "1234", PUBLIC_KEY)
 
             // THEN
             assertEquals(expectedEncryptedValue(expectedKey, "1234"), result.getOrThrow())
         }
 
         @ParameterizedTest
-        @MethodSource("com.adyen.checkout.cse.internal.DefaultCheckoutEncryptorTest#unnormalizedValueSource")
+        @MethodSource("com.adyen.checkout.cse.internal.DefaultEncryptorTest#unnormalizedValueSource")
         fun `when value contains whitespace, is empty or is not numeric then it is encrypted as it is`(
             value: String
         ) {
@@ -203,7 +213,7 @@ internal class DefaultCheckoutEncryptorTest(
             givenEncryptionSucceeds()
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(Encryptor.Field.Bin, value, PUBLIC_KEY)
+            val result = encryptor.encrypt(CheckoutEncryptor.Field.Bin, value, PUBLIC_KEY)
 
             // THEN
             assertEquals(expectedEncryptedValue("binValue", value), result.getOrThrow())
@@ -212,11 +222,11 @@ internal class DefaultCheckoutEncryptorTest(
         @Test
         fun `when public key is invalid then failure is returned without encrypting`() {
             // WHEN
-            val result = checkoutEncryptor.encrypt(Encryptor.Field.Bin, "411111", "invalid")
+            val result = encryptor.encrypt(CheckoutEncryptor.Field.Bin, "411111", "invalid")
 
             // THEN
             assertError(
-                Encryptor.Error.Code.INVALID_PUBLIC_KEY,
+                CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY,
                 "Encryption failed because the public key is invalid.",
                 result,
             )
@@ -224,35 +234,38 @@ internal class DefaultCheckoutEncryptorTest(
         }
 
         @ParameterizedTest
-        @MethodSource("com.adyen.checkout.cse.internal.DefaultCheckoutEncryptorTest#encryptionExceptionSource")
+        @MethodSource("com.adyen.checkout.cse.internal.DefaultEncryptorTest#encryptionExceptionSource")
         fun `when encryption throws then failure wrapping the cause is returned`(exception: Throwable) {
             // GIVEN
             givenEncryptionThrows(exception)
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(Encryptor.Field.Bin, "411111", PUBLIC_KEY)
+            val result = encryptor.encrypt(CheckoutEncryptor.Field.Bin, "411111", PUBLIC_KEY)
 
             // THEN
-            val error = assertError(Encryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", result)
+            val error = assertError(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", result)
             assertSame(exception, error.cause)
         }
 
         @Test
         fun `when encryption throws an encryption error then failure with the same error is returned`() {
             // GIVEN
-            val error = Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "Problem reading public key")
+            val error = CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
+                "Problem reading public key",
+            )
             givenEncryptionThrows(error)
 
             // WHEN
-            val result = checkoutEncryptor.encrypt(Encryptor.Field.Bin, "411111", PUBLIC_KEY)
+            val result = encryptor.encrypt(CheckoutEncryptor.Field.Bin, "411111", PUBLIC_KEY)
 
             // THEN
             assertSame(error, result.exceptionOrNull())
         }
     }
 
-    private fun assertError(expectedCode: String, expectedMessage: String, result: Result<*>): Encryptor.Error {
-        val error = assertInstanceOf(Encryptor.Error::class.java, result.exceptionOrNull())
+    private fun assertError(expectedCode: String, expectedMessage: String, result: Result<*>): CheckoutEncryptor.Error {
+        val error = assertInstanceOf(CheckoutEncryptor.Error::class.java, result.exceptionOrNull())
         assertEquals(expectedCode, error.code)
         assertEquals(expectedMessage, error.message)
         return error
@@ -332,14 +345,14 @@ internal class DefaultCheckoutEncryptorTest(
 
         @JvmStatic
         fun fieldKeySource() = listOf(
-            arguments(Encryptor.Field.CardNumber, "number"),
-            arguments(Encryptor.Field.ExpiryMonth, "expiryMonth"),
-            arguments(Encryptor.Field.ExpiryYear, "expiryYear"),
-            arguments(Encryptor.Field.SecurityCode, "cvc"),
-            arguments(Encryptor.Field.Bin, "binValue"),
-            arguments(Encryptor.Field.KcpPassword, "password"),
-            arguments(Encryptor.Field.BankAccountNumber, "bankAccountNumber"),
-            arguments(Encryptor.Field.BankRoutingNumber, "bankLocationId"),
+            arguments(CheckoutEncryptor.Field.CardNumber, "number"),
+            arguments(CheckoutEncryptor.Field.ExpiryMonth, "expiryMonth"),
+            arguments(CheckoutEncryptor.Field.ExpiryYear, "expiryYear"),
+            arguments(CheckoutEncryptor.Field.SecurityCode, "cvc"),
+            arguments(CheckoutEncryptor.Field.Bin, "binValue"),
+            arguments(CheckoutEncryptor.Field.KcpPassword, "password"),
+            arguments(CheckoutEncryptor.Field.BankAccountNumber, "bankAccountNumber"),
+            arguments(CheckoutEncryptor.Field.BankRoutingNumber, "bankLocationId"),
         )
 
         @JvmStatic

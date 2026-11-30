@@ -9,32 +9,39 @@
 package com.adyen.checkout.cse.internal
 
 import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutEncryptor
 import com.adyen.checkout.cse.EncryptedCard
-import com.adyen.checkout.cse.Encryptor
 
-internal class DefaultCheckoutEncryptor(
+internal class DefaultEncryptor(
     private val genericEncryptor: BaseGenericEncryptor,
-) : CheckoutEncryptor {
+) : Encryptor {
 
     @Suppress("ComplexCondition")
     override fun encrypt(card: Card, publicKey: String): Result<EncryptedCard> = runEncryptionCatching {
         if (card.number == null && card.expiryMonth == null && card.expiryYear == null && card.securityCode == null) {
-            throw Encryptor.Error(Encryptor.Error.Code.INVALID_CARD, "Cannot encrypt a card without any fields set.")
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.INVALID_CARD,
+                "Cannot encrypt a card without any fields set.",
+            )
         }
         ensurePublicKeyValid(publicKey)
 
         EncryptedCard(
-            encryptedCardNumber = card.number?.let { encryptValue(Encryptor.Field.CardNumber, it, publicKey) },
-            encryptedExpiryMonth = card.expiryMonth?.let { encryptValue(Encryptor.Field.ExpiryMonth, it, publicKey) },
-            encryptedExpiryYear = card.expiryYear?.let { encryptValue(Encryptor.Field.ExpiryYear, it, publicKey) },
+            encryptedCardNumber = card.number?.let { encryptValue(CheckoutEncryptor.Field.CardNumber, it, publicKey) },
+            encryptedExpiryMonth = card.expiryMonth?.let {
+                encryptValue(CheckoutEncryptor.Field.ExpiryMonth, it, publicKey)
+            },
+            encryptedExpiryYear = card.expiryYear?.let {
+                encryptValue(CheckoutEncryptor.Field.ExpiryYear, it, publicKey)
+            },
             encryptedSecurityCode = card.securityCode?.let {
-                encryptValue(Encryptor.Field.SecurityCode, it, publicKey)
+                encryptValue(CheckoutEncryptor.Field.SecurityCode, it, publicKey)
             },
         )
     }
 
     override fun encrypt(
-        field: Encryptor.Field,
+        field: CheckoutEncryptor.Field,
         value: String,
         publicKey: String
     ): Result<String> = runEncryptionCatching {
@@ -44,14 +51,14 @@ internal class DefaultCheckoutEncryptor(
 
     private fun ensurePublicKeyValid(publicKey: String) {
         if (!ValidationUtils.isPublicKeyValid(publicKey)) {
-            throw Encryptor.Error(
-                Encryptor.Error.Code.INVALID_PUBLIC_KEY,
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY,
                 "Encryption failed because the public key is invalid.",
             )
         }
     }
 
-    private fun encryptValue(field: Encryptor.Field, value: String, publicKey: String): String {
+    private fun encryptValue(field: CheckoutEncryptor.Field, value: String, publicKey: String): String {
         return genericEncryptor.encryptField(field.key, value, publicKey)
     }
 
@@ -59,10 +66,12 @@ internal class DefaultCheckoutEncryptor(
     private inline fun <T> runEncryptionCatching(block: () -> T): Result<T> {
         return try {
             Result.success(block())
-        } catch (e: Encryptor.Error) {
+        } catch (e: CheckoutEncryptor.Error) {
             Result.failure(e)
         } catch (e: Throwable) {
-            Result.failure(Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", e))
+            Result.failure(
+                CheckoutEncryptor.Error(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", e),
+            )
         }
     }
 }

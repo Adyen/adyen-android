@@ -29,7 +29,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPay
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.paymentmethod.StoredCardDetails
-import com.adyen.checkout.cse.internal.TestCheckoutEncryptor
+import com.adyen.checkout.cse.internal.TestEncryptor
 import com.adyen.checkout.test.extensions.test
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -59,12 +59,12 @@ internal class StoredCardComponentTest(
 ) {
 
     private lateinit var analyticsManager: TestAnalyticsManager
-    private lateinit var checkoutEncryptor: TestCheckoutEncryptor
+    private lateinit var encryptor: TestEncryptor
 
     @BeforeEach
     fun beforeEach() {
         analyticsManager = TestAnalyticsManager()
-        checkoutEncryptor = TestCheckoutEncryptor()
+        encryptor = TestEncryptor()
     }
 
     @Test
@@ -213,7 +213,7 @@ internal class StoredCardComponentTest(
         @Test
         fun `and the security code is shown but encryption fails then Error event is emitted`() = runTest {
             // GIVEN
-            checkoutEncryptor.shouldFailFieldEncryption = true
+            encryptor.shouldFailFieldEncryption = true
             val component = createComponent(
                 storedCVCVisibility = StoredCVCVisibility.SHOW,
                 publicKey = "test_public_key",
@@ -233,7 +233,7 @@ internal class StoredCardComponentTest(
         fun `and the security code is shown but encryption fails then ENCRYPTION analytics error is tracked`() =
             runTest {
                 // GIVEN
-                checkoutEncryptor.shouldFailFieldEncryption = true
+                encryptor.shouldFailFieldEncryption = true
                 val component = createComponent(
                     storedCVCVisibility = StoredCVCVisibility.SHOW,
                     publicKey = "test_public_key",
@@ -303,7 +303,7 @@ internal class StoredCardComponentTest(
         return StoredCardComponent(
             storedPaymentMethod = storedPaymentMethod,
             analyticsManager = analyticsManager,
-            checkoutEncryptor = checkoutEncryptor,
+            encryptor = encryptor,
             componentStateValidator = StoredCardComponentStateValidator(CardValidationMapper()),
             componentStateFactory = StoredCardComponentStateFactory(storedPaymentMethod, componentParams),
             componentStateReducer = StoredCardComponentStateReducer(),

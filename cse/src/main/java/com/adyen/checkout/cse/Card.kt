@@ -9,7 +9,7 @@
 package com.adyen.checkout.cse
 
 /**
- * Raw card data to be encrypted with [Encryptor].
+ * Raw card data to be encrypted with [CheckoutEncryptor].
  *
  * Only the properties that are set are encrypted, so a partial card can be used to encrypt individual card fields.
  *

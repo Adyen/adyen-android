@@ -9,13 +9,13 @@
 package com.adyen.checkout.cse.internal
 
 import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutEncryptor
 import com.adyen.checkout.cse.EncryptedCard
-import com.adyen.checkout.cse.Encryptor
 
 /**
  * Echoes the values it encrypts.
  */
-class TestCheckoutEncryptor : CheckoutEncryptor {
+class TestEncryptor : Encryptor {
 
     var shouldFailCardEncryption = false
     var shouldFailFieldEncryption = false
@@ -30,14 +30,16 @@ class TestCheckoutEncryptor : CheckoutEncryptor {
     }
 
     override fun encrypt(
-        field: Encryptor.Field,
+        field: CheckoutEncryptor.Field,
         value: String,
         publicKey: String
     ): Result<String> = result(shouldFailFieldEncryption) { value }
 
     private fun <T> result(shouldFail: Boolean, value: () -> T): Result<T> {
         return if (shouldFail) {
-            Result.failure(Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "Failed for testing purposes"))
+            Result.failure(
+                CheckoutEncryptor.Error(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "Failed for testing purposes"),
+            )
         } else {
             Result.success(value())
         }

@@ -16,11 +16,11 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.MethodSource
 
-internal class EncryptorTest {
+internal class CheckoutEncryptorTest {
 
     @ParameterizedTest
     @MethodSource("fieldKeySource")
-    fun `when field is used then its key matches the payload key`(field: Encryptor.Field, expectedKey: String) {
+    fun `when field is used then its key matches the payload key`(field: CheckoutEncryptor.Field, expectedKey: String) {
         // THEN
         assertEquals(expectedKey, field.key)
     }
@@ -31,10 +31,10 @@ internal class EncryptorTest {
         val cause = IllegalStateException("cause")
 
         // WHEN
-        val error = Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "message", cause)
+        val error = CheckoutEncryptor.Error(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "message", cause)
 
         // THEN
-        assertEquals(Encryptor.Error.Code.ENCRYPTION_FAILED, error.code)
+        assertEquals(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, error.code)
         assertEquals("message", error.message)
         assertSame(cause, error.cause)
     }
@@ -42,33 +42,33 @@ internal class EncryptorTest {
     @Test
     fun `when card is encrypted with an invalid public key then failure is returned`() {
         // WHEN
-        val result = Encryptor.encrypt(Card(securityCode = "737"), "invalid")
+        val result = CheckoutEncryptor.encrypt(Card(securityCode = "737"), "invalid")
 
         // THEN
-        assertInstanceOf(Encryptor.Error::class.java, result.exceptionOrNull())
+        assertInstanceOf(CheckoutEncryptor.Error::class.java, result.exceptionOrNull())
     }
 
     @Test
     fun `when field is encrypted with an invalid public key then failure is returned`() {
         // WHEN
-        val result = Encryptor.encrypt(Encryptor.Field.Bin, "411111", "invalid")
+        val result = CheckoutEncryptor.encrypt(CheckoutEncryptor.Field.Bin, "411111", "invalid")
 
         // THEN
-        assertInstanceOf(Encryptor.Error::class.java, result.exceptionOrNull())
+        assertInstanceOf(CheckoutEncryptor.Error::class.java, result.exceptionOrNull())
     }
 
     companion object {
 
         @JvmStatic
         fun fieldKeySource() = listOf(
-            arguments(Encryptor.Field.CardNumber, "number"),
-            arguments(Encryptor.Field.ExpiryMonth, "expiryMonth"),
-            arguments(Encryptor.Field.ExpiryYear, "expiryYear"),
-            arguments(Encryptor.Field.SecurityCode, "cvc"),
-            arguments(Encryptor.Field.Bin, "binValue"),
-            arguments(Encryptor.Field.KcpPassword, "password"),
-            arguments(Encryptor.Field.BankAccountNumber, "bankAccountNumber"),
-            arguments(Encryptor.Field.BankRoutingNumber, "bankLocationId"),
+            arguments(CheckoutEncryptor.Field.CardNumber, "number"),
+            arguments(CheckoutEncryptor.Field.ExpiryMonth, "expiryMonth"),
+            arguments(CheckoutEncryptor.Field.ExpiryYear, "expiryYear"),
+            arguments(CheckoutEncryptor.Field.SecurityCode, "cvc"),
+            arguments(CheckoutEncryptor.Field.Bin, "binValue"),
+            arguments(CheckoutEncryptor.Field.KcpPassword, "password"),
+            arguments(CheckoutEncryptor.Field.BankAccountNumber, "bankAccountNumber"),
+            arguments(CheckoutEncryptor.Field.BankRoutingNumber, "bankLocationId"),
         )
     }
 }

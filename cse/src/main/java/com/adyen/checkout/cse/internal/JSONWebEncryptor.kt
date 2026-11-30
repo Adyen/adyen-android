@@ -8,7 +8,7 @@
 
 package com.adyen.checkout.cse.internal
 
-import com.adyen.checkout.cse.Encryptor
+import com.adyen.checkout.cse.CheckoutEncryptor
 import org.json.JSONObject
 import java.math.BigInteger
 import java.security.AlgorithmParameters
@@ -34,12 +34,12 @@ internal class JSONWebEncryptor {
     private val keyFactory: KeyFactory = try {
         KeyFactory.getInstance(RSA_ALGORITHM)
     } catch (e: NoSuchAlgorithmException) {
-        throw Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "RSA KeyFactory not found", e)
+        throw CheckoutEncryptor.Error(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "RSA KeyFactory not found", e)
     }
 
     fun encrypt(publicKey: String, payload: String): String {
         if (!ValidationUtils.isPublicKeyValid(publicKey)) {
-            throw Encryptor.Error(Encryptor.Error.Code.INVALID_PUBLIC_KEY, "Invalid public key")
+            throw CheckoutEncryptor.Error(CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY, "Invalid public key")
         }
 
         val pubKey = generatePublicKey(publicKey)
@@ -60,7 +60,11 @@ internal class JSONWebEncryptor {
         return try {
             keyFactory.generatePublic(publicKeySpec)
         } catch (e: InvalidKeySpecException) {
-            throw Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "Problem reading public key", e)
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
+                "Problem reading public key",
+                e,
+            )
         }
     }
 
@@ -77,7 +81,7 @@ internal class JSONWebEncryptor {
         return try {
             cipher.doFinal(contentKey.encoded)
         } catch (e: IllegalBlockSizeException) {
-            throw Encryptor.Error(Encryptor.Error.Code.ENCRYPTION_FAILED, "The RSA key is invalid", e)
+            throw CheckoutEncryptor.Error(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "The RSA key is invalid", e)
         }
     }
 
@@ -95,14 +99,14 @@ internal class JSONWebEncryptor {
         val cipher = try {
             Cipher.getInstance(RSA_OAEP_CIPHER)
         } catch (e: NoSuchAlgorithmException) {
-            throw Encryptor.Error(
-                Encryptor.Error.Code.ENCRYPTION_FAILED,
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
                 "Problem instantiating $RSA_OAEP_CIPHER Algorithm",
                 e,
             )
         } catch (e: NoSuchPaddingException) {
-            throw Encryptor.Error(
-                Encryptor.Error.Code.ENCRYPTION_FAILED,
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
                 "Problem instantiating $RSA_OAEP_CIPHER Padding",
                 e,
             )
@@ -148,14 +152,14 @@ internal class JSONWebEncryptor {
         val cipher = try {
             Cipher.getInstance(AES_GCM_CIPHER)
         } catch (e: NoSuchAlgorithmException) {
-            throw Encryptor.Error(
-                Encryptor.Error.Code.ENCRYPTION_FAILED,
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
                 "Problem instantiating $AES_GCM_CIPHER Algorithm",
                 e,
             )
         } catch (e: NoSuchPaddingException) {
-            throw Encryptor.Error(
-                Encryptor.Error.Code.ENCRYPTION_FAILED,
+            throw CheckoutEncryptor.Error(
+                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
                 "Problem instantiating $AES_GCM_CIPHER Padding",
                 e,
             )

@@ -11,9 +11,9 @@ package com.adyen.checkout.cse.internal
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CheckoutEncryptorFactory {
+object EncryptorFactory {
 
-    fun provide(): CheckoutEncryptor {
-        return DefaultCheckoutEncryptor(GenericEncryptorFactory.provide())
+    fun provide(): Encryptor {
+        return DefaultEncryptor(GenericEncryptorFactory.provide())
     }
 }

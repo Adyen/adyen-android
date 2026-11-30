@@ -8,7 +8,7 @@
 
 package com.adyen.checkout.cse.internal
 
-import com.adyen.checkout.cse.Encryptor
+import com.adyen.checkout.cse.CheckoutEncryptor
 import org.json.JSONException
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -36,12 +36,12 @@ internal class EncryptionPlainTextGeneratorTest {
     @Test
     fun `when an entry cannot be converted to JSON then an encryption failed error is thrown`() {
         // WHEN
-        val error = assertThrows<Encryptor.Error> {
+        val error = assertThrows<CheckoutEncryptor.Error> {
             EncryptionPlainTextGenerator.generate(DATE, mapOf("KEY" to Double.NaN))
         }
 
         // THEN
-        assertEquals(Encryptor.Error.Code.ENCRYPTION_FAILED, error.code)
+        assertEquals(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, error.code)
         assertEquals("Encryption failed.", error.message)
         assertInstanceOf(JSONException::class.java, error.cause)
     }

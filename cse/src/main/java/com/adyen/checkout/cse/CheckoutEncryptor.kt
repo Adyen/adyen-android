@@ -8,14 +8,14 @@
 
 package com.adyen.checkout.cse
 
-import com.adyen.checkout.cse.internal.CheckoutEncryptorFactory
+import com.adyen.checkout.cse.internal.EncryptorFactory
 
 /**
  * Encrypts data to be sent to Adyen's APIs.
  */
-object Encryptor {
+object CheckoutEncryptor {
 
-    private val checkoutEncryptor = CheckoutEncryptorFactory.provide()
+    private val encryptor = EncryptorFactory.provide()
 
     /**
      * Encrypts the fields set in [card] individually.
@@ -28,7 +28,7 @@ object Encryptor {
      * @return An [EncryptedCard] with the encrypted values of the fields set in [card], or a failure with [Error].
      */
     fun encrypt(card: Card, publicKey: String): Result<EncryptedCard> {
-        return checkoutEncryptor.encrypt(card, publicKey)
+        return encryptor.encrypt(card, publicKey)
     }
 
     /**
@@ -42,7 +42,7 @@ object Encryptor {
      * @return The encrypted value, or a failure with [Error].
      */
     fun encrypt(field: Field, value: String, publicKey: String): Result<String> {
-        return checkoutEncryptor.encrypt(field, value, publicKey)
+        return encryptor.encrypt(field, value, publicKey)
     }
 
     /**

@@ -18,12 +18,12 @@ import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.common.internal.helper.runSuspendCatching
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.error.internal.GenericError
-import com.adyen.checkout.cse.Encryptor
-import com.adyen.checkout.cse.internal.CheckoutEncryptor
+import com.adyen.checkout.cse.CheckoutEncryptor
+import com.adyen.checkout.cse.internal.Encryptor
 import java.util.UUID
 
 internal class NetworkCardBrandDetectionService(
-    private val checkoutEncryptor: CheckoutEncryptor,
+    private val encryptor: Encryptor,
     private val binLookupService: BinLookupService,
     private val publicKey: String?,
     private val supportedCardBrands: List<CardBrand>,
@@ -39,7 +39,7 @@ internal class NetworkCardBrandDetectionService(
             return Result.failure(GenericError("Public key is missing."))
         }
         val binLookupResult = runSuspendCatching {
-            val encryptedBin = checkoutEncryptor.encrypt(Encryptor.Field.Bin, bin, publicKey).getOrThrow()
+            val encryptedBin = encryptor.encrypt(CheckoutEncryptor.Field.Bin, bin, publicKey).getOrThrow()
             val stringCardBrands = supportedCardBrands.map { it.txVariant }
             val requestId = UUID.randomUUID().toString()
             val request = BinLookupRequest(encryptedBin, requestId, stringCardBrands, paymentMethodType)

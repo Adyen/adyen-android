@@ -48,7 +48,7 @@ import com.adyen.checkout.core.components.getAdditionalCallback
 import com.adyen.checkout.core.components.internal.PaymentComponentFactory
 import com.adyen.checkout.core.components.internal.StoredPaymentComponentFactory
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
-import com.adyen.checkout.cse.internal.CheckoutEncryptorFactory
+import com.adyen.checkout.cse.internal.EncryptorFactory
 import kotlinx.coroutines.CoroutineScope
 
 internal class CardFactory :
@@ -79,14 +79,14 @@ internal class CardFactory :
         val componentStateValidator = CardComponentStateValidator(cardValidationMapper)
         val viewStateProducer = CardViewStateProducer(params.amount, params.showSubmitButton)
 
-        val checkoutEncryptor = CheckoutEncryptorFactory.provide()
+        val encryptor = EncryptorFactory.provide()
         val httpClient = HttpClientFactory.getHttpClient(params.environment)
         val binLookupService = BinLookupService(httpClient, params.clientKey)
         val binLookupCache = BinLookupCache()
         val localCardBrandDetectionService = LocalCardBrandDetectionService(cardComponentParams.supportedCardBrands)
         val paymentMethodType = paymentMethod.type
         val networkCardBrandDetectionService = NetworkCardBrandDetectionService(
-            checkoutEncryptor = checkoutEncryptor,
+            encryptor = encryptor,
             binLookupService = binLookupService,
             publicKey = params.publicKey,
             supportedCardBrands = cardComponentParams.supportedCardBrands,
@@ -108,7 +108,7 @@ internal class CardFactory :
 
         return CardComponent(
             analyticsManager = analyticsManager,
-            checkoutEncryptor = checkoutEncryptor,
+            encryptor = encryptor,
             componentParams = cardComponentParams,
             detectCardTypeRepository = detectCardTypeRepository,
             componentStateValidator = componentStateValidator,
@@ -166,12 +166,12 @@ internal class CardFactory :
         val componentStateValidator = StoredCardComponentStateValidator(cardValidationMapper)
         val viewStateProducer = StoredCardViewStateProducer(params.amount, params.showSubmitButton)
 
-        val checkoutEncryptor = CheckoutEncryptorFactory.provide()
+        val encryptor = EncryptorFactory.provide()
 
         return StoredCardComponent(
             storedPaymentMethod = storedCardPaymentMethod,
             analyticsManager = analyticsManager,
-            checkoutEncryptor = checkoutEncryptor,
+            encryptor = encryptor,
             componentStateValidator = componentStateValidator,
             componentStateFactory = componentStateFactory,
             componentStateReducer = componentStateReducer,
