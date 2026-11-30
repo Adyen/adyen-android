@@ -34,7 +34,7 @@ Each v6 payment method is a small set of collaborators wired by a factory:
 | View state | `XViewState` + `XViewStateProducer` | Maps component state to what the UI renders. |
 | View | `XContent` (Compose) | Effects and flow collection in `XContent`, pure UI in private composables with previews. |
 | Component | `XComponent` | Owns the state flow and exposes the method to Checkout. |
-| Factory | `XFactory` | Builds the component from a `PaymentMethod`. |
+| Factory | `XFactory` | Builds the component from a `RegularPaymentMethodResponse`, or a `StoredPaymentMethodResponse` for the stored variant. |
 | Registration | `XInitializer` + module `AndroidManifest.xml` | Registers the factory for each supported type. |
 | Public API | `XConfiguration` + `CheckoutConfiguration` DSL | The only public surface; everything else is `internal`. |
 | Stored variant *(optional)* | `StoredX…` | A parallel stack for stored payments, built by the same factory. |
