@@ -24,6 +24,8 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 
 internal val CheckoutContext.checkoutAttemptId: String
@@ -75,6 +77,28 @@ val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentMethodResp
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
     get() = paymentMethodsResponse?.storedPaymentMethods.orEmpty()
+
+/**
+ * Finds the response that [paymentMethod] was created from in this context.
+ *
+ * Returns `null` when [paymentMethod] is not part of this context, or when the response at its position has a
+ * different type, which means [paymentMethod] came from another context.
+ */
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+fun CheckoutContext.findResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
+    val index = paymentMethods.regular.indexOfFirst { it.id == paymentMethod.id }
+    return regularPaymentMethodResponses.getOrNull(index)?.takeIf { it.type == paymentMethod.type }
+}
+
+/**
+ * Finds the response that [paymentMethod] was created from in this context.
+ *
+ * Returns `null` when no stored payment method in this context has the same id and type.
+ */
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+fun CheckoutContext.findResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
+    return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id && it.type == paymentMethod.type }
+}
 
 /**
  * Creates a copy of this context with a different [checkoutConfiguration], keeping the subtype and all of its other

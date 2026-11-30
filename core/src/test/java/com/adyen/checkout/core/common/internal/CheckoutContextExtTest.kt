@@ -135,6 +135,135 @@ internal class CheckoutContextExtTest {
         }
     }
 
+    @Nested
+    inner class FindResponseTest {
+
+        @Test
+        fun `when regular payment method is in advanced context then its response is returned`() {
+            val context = advancedContext(paymentMethodsWithStored)
+            val paymentMethod = context.paymentMethods.regular[1]
+
+            val result = context.findResponse(paymentMethod)
+
+            assertEquals(paymentMethodsWithStored.paymentMethods?.get(1), result)
+        }
+
+        @Test
+        fun `when regular payment method is in sessions context then its response is returned`() {
+            val context = sessionsContext(paymentMethodsWithStored)
+            val paymentMethod = context.paymentMethods.regular[1]
+
+            val result = context.findResponse(paymentMethod)
+
+            assertEquals(paymentMethodsWithStored.paymentMethods?.get(1), result)
+        }
+
+        @Test
+        fun `when regular payment method id is unknown then null is returned`() {
+            val paymentMethod = advancedContext(paymentMethodsWithStored).paymentMethods.regular[1]
+            val context = advancedContext(paymentMethods)
+
+            val result = context.findResponse(paymentMethod)
+
+            assertNull(result)
+        }
+
+        @Test
+        fun `when regular payment method id matches but type differs then null is returned`() {
+            val paymentMethod = advancedContext(
+                PaymentMethodsResponse(
+                    paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
+                ),
+            ).paymentMethods.regular.single()
+            val context = advancedContext(paymentMethods)
+
+            val result = context.findResponse(paymentMethod)
+
+            assertNull(result)
+        }
+
+        @Test
+        fun `when stored payment method is in advanced context then its response is returned`() {
+            val context = advancedContext(paymentMethodsWithStored)
+            val paymentMethod = context.paymentMethods.stored.single()
+
+            val result = context.findResponse(paymentMethod)
+
+            assertEquals(paymentMethodsWithStored.storedPaymentMethods?.single(), result)
+        }
+
+        @Test
+        fun `when stored payment method is in sessions context then its response is returned`() {
+            val context = sessionsContext(paymentMethodsWithStored)
+            val paymentMethod = context.paymentMethods.stored.single()
+
+            val result = context.findResponse(paymentMethod)
+
+            assertEquals(paymentMethodsWithStored.storedPaymentMethods?.single(), result)
+        }
+
+        @Test
+        fun `when stored payment method id is unknown then null is returned`() {
+            val paymentMethod = advancedContext(paymentMethodsWithStored).paymentMethods.stored.single()
+            val context = advancedContext(
+                PaymentMethodsResponse(storedPaymentMethods = listOf(storedResponse(id = "other-id", type = "scheme"))),
+            )
+
+            val result = context.findResponse(paymentMethod)
+
+            assertNull(result)
+        }
+
+        @Test
+        fun `when stored payment method id matches but type differs then null is returned`() {
+            val paymentMethod = advancedContext(paymentMethodsWithStored).paymentMethods.stored.single()
+            val context = advancedContext(
+                PaymentMethodsResponse(
+                    storedPaymentMethods = listOf(storedResponse(id = "stored-card", type = "blik")),
+                ),
+            )
+
+            val result = context.findResponse(paymentMethod)
+
+            assertNull(result)
+        }
+
+        @Test
+        fun `when context is action only then null is returned`() {
+            val source = advancedContext(paymentMethodsWithStored)
+            val context = CheckoutContext.ActionOnly(
+                action = action,
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertNull(context.findResponse(source.paymentMethods.regular.first()))
+            assertNull(context.findResponse(source.paymentMethods.stored.single()))
+        }
+
+        private fun advancedContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Advanced(
+            paymentMethodsResponse = paymentMethods,
+            checkoutConfiguration = createConfiguration(showSubmitButton = null),
+            checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+            publicKey = TEST_PUBLIC_KEY,
+        )
+
+        private fun sessionsContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Sessions(
+            checkoutSession = createCheckoutSession(paymentMethods),
+            checkoutConfiguration = createConfiguration(showSubmitButton = null),
+            checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+            publicKey = TEST_PUBLIC_KEY,
+        )
+
+        private fun storedResponse(id: String, type: String) = StoredUnsupportedPaymentMethodResponse(
+            type = type,
+            name = "Stored",
+            id = id,
+            supportedShopperInteractions = emptyList(),
+        )
+    }
+
     private val paymentMethods = PaymentMethodsResponse(
         paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
     )
