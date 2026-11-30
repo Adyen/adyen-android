@@ -74,6 +74,14 @@ object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
         }
     }
 
+    /**
+     * Returns whether the SDK can create a component for [storedPaymentMethod], which is the case when a stored
+     * factory is registered for its type.
+     */
+    fun isAvailable(storedPaymentMethod: StoredPaymentMethodResponse): Boolean {
+        return storedFactories.containsKey(storedPaymentMethod.type)
+    }
+
     private suspend fun runAvailabilityCheck(
         availabilityCheck: PaymentMethodAvailabilityCheck,
         paymentMethod: RegularPaymentMethodResponse,

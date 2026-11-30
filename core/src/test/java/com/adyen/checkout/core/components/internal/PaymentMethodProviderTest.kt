@@ -326,6 +326,31 @@ internal class PaymentMethodProviderTest {
         }
 
     @Test
+    fun `when isAvailable is called for a stored payment method with a registered stored factory, then true is returned`() {
+        PaymentMethodProvider.register("txVariant", storedFactory)
+
+        val result = PaymentMethodProvider.isAvailable(storedPaymentMethod = storedResponse(type = "txVariant"))
+
+        assertTrue(result)
+    }
+
+    @Test
+    fun `when isAvailable is called for a stored payment method without a registered stored factory, then false is returned`() {
+        val result = PaymentMethodProvider.isAvailable(storedPaymentMethod = storedResponse(type = "txVariant"))
+
+        assertFalse(result)
+    }
+
+    @Test
+    fun `when isAvailable is called for a stored payment method with only a regular factory, then false is returned`() {
+        PaymentMethodProvider.register("txVariant", factory)
+
+        val result = PaymentMethodProvider.isAvailable(storedPaymentMethod = storedResponse(type = "txVariant"))
+
+        assertFalse(result)
+    }
+
+    @Test
     fun `when clear is called, then all factories are removed`() {
         PaymentMethodProvider.register("txVariant_one", factory)
         PaymentMethodProvider.register("txVariant_two", factory)
@@ -384,6 +409,13 @@ internal class PaymentMethodProviderTest {
                 params: CheckoutParams,
             ) = paymentComponent
         }
+
+    private fun storedResponse(type: String) = StoredBLIKPaymentMethodResponse(
+        type = type,
+        name = "name",
+        id = "test_id",
+        supportedShopperInteractions = emptyList(),
+    )
 
     private fun generateSdkDataProvider() = DefaultSdkDataProvider("test-checkout-attempt-id")
 
