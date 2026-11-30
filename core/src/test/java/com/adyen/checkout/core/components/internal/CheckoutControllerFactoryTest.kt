@@ -194,7 +194,7 @@ internal class CheckoutControllerFactoryTest {
     ) = factory.create(
         target = CheckoutTarget.PaymentMethod(TEST_PAYMENT_METHOD_TYPE),
         context = CheckoutContext.Advanced(
-            paymentMethods = PaymentMethods(
+            paymentMethodsResponse = PaymentMethods(
                 paymentMethods = listOf(
                     GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
                 ),

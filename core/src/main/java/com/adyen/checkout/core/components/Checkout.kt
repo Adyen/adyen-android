@@ -96,7 +96,7 @@ object Checkout {
 
         return Result.Success(
             CheckoutContext.Advanced(
-                paymentMethods = paymentMethods,
+                paymentMethodsResponse = paymentMethods,
                 checkoutConfiguration = configuration,
                 checkoutAttemptId = initializationData.checkoutAttemptId,
                 publicKey = initializationData.publicKey,

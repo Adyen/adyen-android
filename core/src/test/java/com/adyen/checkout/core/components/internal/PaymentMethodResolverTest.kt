@@ -265,7 +265,7 @@ internal class PaymentMethodResolverTest {
     }
 
     private fun advancedContext(paymentMethods: PaymentMethods) = CheckoutContext.Advanced(
-        paymentMethods = paymentMethods,
+        paymentMethodsResponse = paymentMethods,
         checkoutConfiguration = CheckoutConfiguration(
             environment = Environment.TEST,
             clientKey = TEST_CLIENT_KEY,

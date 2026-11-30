@@ -28,7 +28,7 @@ internal class CheckoutContextExtTest {
         @Test
         fun `when copying advanced context then configuration is replaced and everything else is kept`() {
             val context = CheckoutContext.Advanced(
-                paymentMethods = paymentMethods,
+                paymentMethodsResponse = paymentMethods,
                 checkoutConfiguration = createConfiguration(showSubmitButton = false),
                 checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
                 publicKey = TEST_PUBLIC_KEY,
@@ -37,7 +37,7 @@ internal class CheckoutContextExtTest {
             val actual = context.withCheckoutConfiguration(createConfiguration(showSubmitButton = true))
 
             val expected = CheckoutContext.Advanced(
-                paymentMethods = paymentMethods,
+                paymentMethodsResponse = paymentMethods,
                 checkoutConfiguration = createConfiguration(showSubmitButton = true),
                 checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
                 publicKey = TEST_PUBLIC_KEY,

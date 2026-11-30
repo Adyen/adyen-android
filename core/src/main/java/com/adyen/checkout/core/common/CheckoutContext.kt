@@ -16,6 +16,8 @@ import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.CheckoutPaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.internal.toCheckoutPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
 import kotlinx.parcelize.Parcelize
 
@@ -33,6 +35,13 @@ sealed interface CheckoutContext : Parcelable {
     val checkoutConfiguration: CheckoutConfiguration
 
     /**
+     * The payment methods available in this checkout.
+     *
+     * Empty for an [ActionOnly] checkout, which only handles an action.
+     */
+    val paymentMethods: CheckoutPaymentMethods
+
+    /**
      * Checkout context for the sessions flow, created from a session response returned by the
      * `/sessions` endpoint.
      */
@@ -43,7 +52,11 @@ sealed interface CheckoutContext : Parcelable {
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,
         internal val publicKey: String?,
-    ) : CheckoutContext
+    ) : CheckoutContext {
+
+        override val paymentMethods: CheckoutPaymentMethods
+            get() = checkoutSession.sessionSetupResponse.paymentMethods.toCheckoutPaymentMethods()
+    }
 
     /**
      * Checkout context for the advanced flow, created from the available payment
@@ -52,11 +65,15 @@ sealed interface CheckoutContext : Parcelable {
     @Parcelize
     @ConsistentCopyVisibility
     data class Advanced internal constructor(
-        internal val paymentMethods: PaymentMethods,
+        internal val paymentMethodsResponse: PaymentMethods,
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,
         internal val publicKey: String?,
-    ) : CheckoutContext
+    ) : CheckoutContext {
+
+        override val paymentMethods: CheckoutPaymentMethods
+            get() = paymentMethodsResponse.toCheckoutPaymentMethods()
+    }
 
     /**
      * Checkout context for the action-only flow, created from a standalone [Action] that needs to
@@ -69,7 +86,11 @@ sealed interface CheckoutContext : Parcelable {
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,
         internal val publicKey: String?,
-    ) : CheckoutContext
+    ) : CheckoutContext {
+
+        override val paymentMethods: CheckoutPaymentMethods
+            get() = CheckoutPaymentMethods(regular = emptyList(), stored = emptyList())
+    }
 }
 
 /**
@@ -78,7 +99,7 @@ sealed interface CheckoutContext : Parcelable {
  * Returns an empty list when no regular payment methods are available.
  */
 fun CheckoutContext.getPaymentMethods(): List<RegularPaymentMethodResponse> = when (this) {
-    is CheckoutContext.Advanced -> paymentMethods.paymentMethods.orEmpty()
+    is CheckoutContext.Advanced -> paymentMethodsResponse.paymentMethods.orEmpty()
     is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods?.paymentMethods.orEmpty()
     is CheckoutContext.ActionOnly -> emptyList()
 }
@@ -89,7 +110,7 @@ fun CheckoutContext.getPaymentMethods(): List<RegularPaymentMethodResponse> = wh
  * Returns an empty list when no stored payment methods are available.
  */
 fun CheckoutContext.getStoredPaymentMethods(): List<StoredPaymentMethodResponse> = when (this) {
-    is CheckoutContext.Advanced -> paymentMethods.storedPaymentMethods.orEmpty()
+    is CheckoutContext.Advanced -> paymentMethodsResponse.storedPaymentMethods.orEmpty()
     is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods?.storedPaymentMethods.orEmpty()
     is CheckoutContext.ActionOnly -> emptyList()
 }

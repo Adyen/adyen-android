@@ -31,7 +31,7 @@ object TestCheckoutContext {
         checkoutAttemptId: String = TEST_CHECKOUT_ATTEMPT_ID,
         publicKey: String? = null,
     ): CheckoutContext.Advanced = CheckoutContext.Advanced(
-        paymentMethods = paymentMethods,
+        paymentMethodsResponse = paymentMethods,
         checkoutConfiguration = checkoutConfiguration,
         checkoutAttemptId = checkoutAttemptId,
         publicKey = publicKey,

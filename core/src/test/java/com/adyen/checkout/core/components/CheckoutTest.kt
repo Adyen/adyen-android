@@ -115,7 +115,7 @@ internal class CheckoutTest {
             GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
         ),
     ) = CheckoutContext.Advanced(
-        paymentMethods = PaymentMethods(
+        paymentMethodsResponse = PaymentMethods(
             paymentMethods = paymentMethods.toList(),
         ),
         checkoutConfiguration = CheckoutConfiguration(
