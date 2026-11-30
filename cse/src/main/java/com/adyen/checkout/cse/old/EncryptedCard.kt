@@ -13,6 +13,10 @@ import kotlinx.parcelize.Parcelize
 /**
  * The encrypted card data to be sent to Adyen's APIs.
  */
+@Deprecated(
+    message = "Deprecated. This will be removed in a future release.",
+    level = DeprecationLevel.WARNING,
+)
 @Parcelize
 data class EncryptedCard(
     val encryptedCardNumber: String?,
