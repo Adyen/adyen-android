@@ -23,7 +23,9 @@ import com.adyen.checkout.core.components.CheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
 import com.adyen.checkout.core.components.internal.data.provider.DefaultSdkDataProvider
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.error.CheckoutException
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
 import com.adyen.checkout.core.error.toCheckoutError
@@ -37,20 +39,74 @@ import kotlinx.coroutines.CoroutineScope
  * analytics setup call. When it is null, every controller creates its own [AnalyticsManager].
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+@Suppress("TooManyFunctions")
 class CheckoutControllerFactory(
     private val analyticsManager: AnalyticsManager? = null,
 ) {
+
+    fun create(
+        paymentMethod: PaymentMethod,
+        context: CheckoutContext.Advanced,
+        callbacks: AdvancedCheckoutCallbacks,
+        coroutineScope: CoroutineScope,
+    ): CheckoutController = createAdvanced(
+        paymentMethod = PaymentMethodResolver.resolve(paymentMethod, context),
+        missingPaymentMethodMessage = paymentMethod.missingPaymentMethodMessage(),
+        context = context,
+        callbacks = callbacks,
+        coroutineScope = coroutineScope,
+    )
 
     fun create(
         target: CheckoutTarget,
         context: CheckoutContext.Advanced,
         callbacks: AdvancedCheckoutCallbacks,
         coroutineScope: CoroutineScope,
+    ): CheckoutController = createAdvanced(
+        paymentMethod = PaymentMethodResolver.resolve(target, context),
+        missingPaymentMethodMessage = target.missingPaymentMethodMessage(),
+        context = context,
+        callbacks = callbacks,
+        coroutineScope = coroutineScope,
+    )
+
+    fun create(
+        paymentMethod: PaymentMethod,
+        context: CheckoutContext.Sessions,
+        callbacks: SessionCheckoutCallbacks,
+        coroutineScope: CoroutineScope,
+    ): CheckoutController = createSessions(
+        paymentMethod = PaymentMethodResolver.resolve(paymentMethod, context),
+        missingPaymentMethodMessage = paymentMethod.missingPaymentMethodMessage(),
+        context = context,
+        callbacks = callbacks,
+        coroutineScope = coroutineScope,
+    )
+
+    fun create(
+        target: CheckoutTarget,
+        context: CheckoutContext.Sessions,
+        callbacks: SessionCheckoutCallbacks,
+        coroutineScope: CoroutineScope,
+    ): CheckoutController = createSessions(
+        paymentMethod = PaymentMethodResolver.resolve(target, context),
+        missingPaymentMethodMessage = target.missingPaymentMethodMessage(),
+        context = context,
+        callbacks = callbacks,
+        coroutineScope = coroutineScope,
+    )
+
+    private fun createAdvanced(
+        paymentMethod: PaymentMethodResponse?,
+        missingPaymentMethodMessage: String,
+        context: CheckoutContext.Advanced,
+        callbacks: AdvancedCheckoutCallbacks,
+        coroutineScope: CoroutineScope,
     ): CheckoutController = runCatchingCreation {
         val componentRequestDispatcher = AdvancedComponentRequestDispatcher(callbacks)
         createFullCheckoutController(
-            target = target,
-            context = context,
+            paymentMethod = paymentMethod,
+            missingPaymentMethodMessage = missingPaymentMethodMessage,
             checkoutParams = CheckoutParamsFactory().create(context),
             callbacks = callbacks,
             componentRequestDispatcher = componentRequestDispatcher,
@@ -58,8 +114,9 @@ class CheckoutControllerFactory(
         )
     }
 
-    fun create(
-        target: CheckoutTarget,
+    private fun createSessions(
+        paymentMethod: PaymentMethodResponse?,
+        missingPaymentMethodMessage: String,
         context: CheckoutContext.Sessions,
         callbacks: SessionCheckoutCallbacks,
         coroutineScope: CoroutineScope,
@@ -71,8 +128,8 @@ class CheckoutControllerFactory(
             callbacks = callbacks,
         )
         createFullCheckoutController(
-            target = target,
-            context = context,
+            paymentMethod = paymentMethod,
+            missingPaymentMethodMessage = missingPaymentMethodMessage,
             checkoutParams = checkoutParams,
             callbacks = callbacks,
             componentRequestDispatcher = componentRequestDispatcher,
@@ -129,18 +186,20 @@ class CheckoutControllerFactory(
 
     @Suppress("LongParameterList")
     private fun createFullCheckoutController(
-        target: CheckoutTarget,
-        context: CheckoutContext,
+        paymentMethod: PaymentMethodResponse?,
+        missingPaymentMethodMessage: String,
         checkoutParams: CheckoutParams,
         callbacks: CheckoutCallbacks,
         componentRequestDispatcher: SubmittableComponentRequestDispatcher,
         coroutineScope: CoroutineScope,
     ): CheckoutController {
-        val paymentMethod = PaymentMethodResolver.resolve(target, context) ?: return createFailedCheckoutController(
-            errorMessage = "Payment method for target '$target' was not found in the payment methods response.",
-            componentRequestDispatcher = componentRequestDispatcher,
-            checkoutParams = checkoutParams,
-        )
+        if (paymentMethod == null) {
+            return createFailedCheckoutController(
+                errorMessage = missingPaymentMethodMessage,
+                componentRequestDispatcher = componentRequestDispatcher,
+                checkoutParams = checkoutParams,
+            )
+        }
 
         val analyticsManager = createAnalyticsManager(
             checkoutParams = checkoutParams,
@@ -247,4 +306,11 @@ class CheckoutControllerFactory(
             shopperLocale = checkoutParams.shopperLocale,
         )
     }
+
+    private fun PaymentMethod.missingPaymentMethodMessage() =
+        "Payment method '$type' with id '$id' was not found in the checkout context. " +
+            "Pass a payment method from the same CheckoutContext."
+
+    private fun CheckoutTarget.missingPaymentMethodMessage() =
+        "Payment method for target '$this' was not found in the payment methods response."
 }

@@ -26,10 +26,13 @@ import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutAdditionalCallback
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutTarget
+import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 import com.adyen.checkout.core.components.SubmitResult
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.TestPaymentComponent
@@ -37,6 +40,8 @@ import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.core.error.CheckoutException
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.error.internal.InvalidConfigurationError
+import com.adyen.checkout.core.sessions.CheckoutSession
+import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.After
@@ -189,6 +194,152 @@ internal class CheckoutControllerFactoryTest {
         }
     }
 
+    @Test
+    fun `when created with a regular payment method from the advanced context, then its response creates the component`() {
+        val receivedPaymentMethods = registerCapturingFactory()
+        val failures = mutableListOf<CheckoutError>()
+        val context = advancedContext()
+
+        CheckoutControllerFactory().create(
+            paymentMethod = context.paymentMethods.regular.single(),
+            context = context,
+            callbacks = advancedCallbacks(onFailure = { failures += it }),
+            coroutineScope = coroutineScope,
+        )
+
+        assertEquals(listOf(TEST_PAYMENT_METHOD_RESPONSE), receivedPaymentMethods)
+        assertEquals(emptyList<CheckoutError>(), failures)
+    }
+
+    @Test
+    fun `when created with a regular payment method from the sessions context, then its response creates the component`() {
+        val receivedPaymentMethods = registerCapturingFactory()
+        val context = sessionsContext()
+
+        CheckoutControllerFactory().create(
+            paymentMethod = context.paymentMethods.regular.single(),
+            context = context,
+            callbacks = SessionCheckoutCallbacks(onAction = {}, onComplete = {}, onFailure = {}),
+            coroutineScope = coroutineScope,
+        )
+
+        assertEquals(listOf(TEST_PAYMENT_METHOD_RESPONSE), receivedPaymentMethods)
+    }
+
+    @Test
+    fun `when created with a stored payment method from the context, then its response creates the component`() {
+        val receivedStoredPaymentMethods = mutableListOf<StoredPaymentMethodResponse>()
+        PaymentMethodProvider.register(
+            TEST_PAYMENT_METHOD_TYPE,
+            object : StoredPaymentComponentFactory<PaymentComponent> {
+                override fun create(
+                    storedPaymentMethod: StoredPaymentMethodResponse,
+                    coroutineScope: CoroutineScope,
+                    analyticsManager: AnalyticsManager,
+                    sdkDataProvider: SdkDataProvider,
+                    params: CheckoutParams,
+                ): PaymentComponent {
+                    receivedStoredPaymentMethods += storedPaymentMethod
+                    return TestPaymentComponent()
+                }
+            },
+        )
+        val context = advancedContext()
+
+        CheckoutControllerFactory().create(
+            paymentMethod = context.paymentMethods.stored.single(),
+            context = context,
+            callbacks = advancedCallbacks(),
+            coroutineScope = coroutineScope,
+        )
+
+        assertEquals(listOf(TEST_STORED_PAYMENT_METHOD_RESPONSE), receivedStoredPaymentMethods)
+    }
+
+    @Test
+    fun `when created with a payment method that is not in the context, then onFailure is called`() {
+        val receivedPaymentMethods = registerCapturingFactory()
+        val failures = mutableListOf<CheckoutError>()
+        val paymentMethod = advancedContext().paymentMethods.regular.single()
+
+        CheckoutControllerFactory().create(
+            paymentMethod = paymentMethod,
+            context = advancedContext(PaymentMethodsResponse()),
+            callbacks = advancedCallbacks(onFailure = { failures += it }),
+            coroutineScope = coroutineScope,
+        )
+
+        assertEquals(emptyList<RegularPaymentMethodResponse>(), receivedPaymentMethods)
+        assertEquals(CheckoutError.ErrorCode.PAYMENT_METHOD_FAILURE, failures.single().code)
+    }
+
+    private fun registerCapturingFactory(): List<RegularPaymentMethodResponse> {
+        val receivedPaymentMethods = mutableListOf<RegularPaymentMethodResponse>()
+        PaymentMethodProvider.register(
+            TEST_PAYMENT_METHOD_TYPE,
+            object : PaymentComponentFactory<PaymentComponent> {
+                override fun create(
+                    paymentMethod: RegularPaymentMethodResponse,
+                    coroutineScope: CoroutineScope,
+                    analyticsManager: AnalyticsManager,
+                    sdkDataProvider: SdkDataProvider,
+                    params: CheckoutParams,
+                    additionalCallbacks: Set<CheckoutAdditionalCallback>,
+                ): PaymentComponent {
+                    receivedPaymentMethods += paymentMethod
+                    return TestPaymentComponent()
+                }
+            },
+        )
+        return receivedPaymentMethods
+    }
+
+    private fun advancedContext(
+        paymentMethods: PaymentMethodsResponse = PaymentMethodsResponse(
+            paymentMethods = listOf(TEST_PAYMENT_METHOD_RESPONSE),
+            storedPaymentMethods = listOf(TEST_STORED_PAYMENT_METHOD_RESPONSE),
+        ),
+    ) = CheckoutContext.Advanced(
+        paymentMethodsResponse = paymentMethods,
+        checkoutConfiguration = createConfiguration(),
+        checkoutAttemptId = "",
+        publicKey = null,
+    )
+
+    private fun sessionsContext() = CheckoutContext.Sessions(
+        checkoutSession = CheckoutSession(
+            sessionSetupResponse = SessionSetupResponse(
+                id = "test_session_id",
+                sessionData = "test_session_data",
+                amount = null,
+                expiresAt = "2026-12-31T23:59:59Z",
+                paymentMethods = PaymentMethodsResponse(paymentMethods = listOf(TEST_PAYMENT_METHOD_RESPONSE)),
+                returnUrl = null,
+                configuration = null,
+                shopperLocale = null,
+            ),
+            order = null,
+            environment = Environment.TEST,
+            clientKey = TEST_CLIENT_KEY,
+        ),
+        checkoutConfiguration = createConfiguration(),
+        checkoutAttemptId = "",
+        publicKey = null,
+    )
+
+    private fun createConfiguration() = CheckoutConfiguration(
+        environment = Environment.TEST,
+        clientKey = TEST_CLIENT_KEY,
+        shopperLocale = Locale.US,
+    )
+
+    private fun advancedCallbacks(onFailure: (CheckoutError) -> Unit = {}) = AdvancedCheckoutCallbacks(
+        onSubmit = { SubmitResult.Completion("Authorised") },
+        onAction = {},
+        onAdditionalDetails = { AdditionalDetailsResult.Completion("Authorised") },
+        onFailure = onFailure,
+    )
+
     private fun createAdvancedController(
         factory: CheckoutControllerFactory = CheckoutControllerFactory(),
     ) = factory.create(
@@ -256,5 +407,15 @@ internal class CheckoutControllerFactoryTest {
         private const val TEST_PAYMENT_METHOD_TYPE = "test_payment_method"
         private const val TEST_ACTION_TYPE = "test_action"
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfghjklzxcvbnmqwerty"
+        private val TEST_PAYMENT_METHOD_RESPONSE = GenericPaymentMethodResponse(
+            type = TEST_PAYMENT_METHOD_TYPE,
+            name = "Test",
+        )
+        private val TEST_STORED_PAYMENT_METHOD_RESPONSE = StoredUnsupportedPaymentMethodResponse(
+            type = TEST_PAYMENT_METHOD_TYPE,
+            name = "Test",
+            id = "test_stored_id",
+            supportedShopperInteractions = emptyList(),
+        )
     }
 }
