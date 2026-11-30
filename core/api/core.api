@@ -2118,6 +2118,12 @@ public final class com/adyen/checkout/core/components/paymentmethod/CardDetails 
 public final class com/adyen/checkout/core/components/paymentmethod/CardDetails$Companion {
 }
 
+public final class com/adyen/checkout/core/components/paymentmethod/CheckoutPaymentMethods {
+	public static final field $stable I
+	public final fun getRegular ()Ljava/util/List;
+	public final fun getStored ()Ljava/util/List;
+}
+
 public final class com/adyen/checkout/core/components/paymentmethod/GenericDetails : com/adyen/checkout/core/components/paymentmethod/PaymentMethodDetails {
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
@@ -2220,6 +2226,13 @@ public abstract interface class com/adyen/checkout/core/components/paymentmethod
 	public abstract fun isValid ()Z
 }
 
+public abstract class com/adyen/checkout/core/components/paymentmethod/PaymentMethod : android/os/Parcelable {
+	public static final field $stable I
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getType ()Ljava/lang/String;
+}
+
 public abstract class com/adyen/checkout/core/components/paymentmethod/PaymentMethodDetails : com/adyen/checkout/core/common/internal/model/ModelObject {
 	public static final field $stable I
 	public static final field Companion Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethodDetails$Companion;
@@ -2318,6 +2331,10 @@ public final class com/adyen/checkout/core/components/paymentmethod/PaymentMetho
 	public final fun getUNSUPPORTED_PAYMENT_METHODS ()Ljava/util/List;
 }
 
+public abstract class com/adyen/checkout/core/components/paymentmethod/RegularPaymentMethod : com/adyen/checkout/core/components/paymentmethod/PaymentMethod {
+	public static final field $stable I
+}
+
 public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDetails : com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethodDetails {
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
@@ -2342,6 +2359,10 @@ public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDe
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDetails$Companion {
+}
+
+public abstract class com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethod : com/adyen/checkout/core/components/paymentmethod/PaymentMethod {
+	public static final field $stable I
 }
 
 public final class com/adyen/checkout/core/error/CheckoutError {
