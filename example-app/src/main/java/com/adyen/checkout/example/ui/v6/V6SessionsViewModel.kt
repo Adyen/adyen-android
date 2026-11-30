@@ -20,8 +20,6 @@ import com.adyen.checkout.card.BinLookupData
 import com.adyen.checkout.card.card
 import com.adyen.checkout.core.action.data.ActionData
 import com.adyen.checkout.core.common.CheckoutContext
-import com.adyen.checkout.core.common.getPaymentMethods
-import com.adyen.checkout.core.common.getStoredPaymentMethods
 import com.adyen.checkout.core.components.BeforeSubmitResult
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutController
@@ -30,8 +28,8 @@ import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 import com.adyen.checkout.core.components.SessionCheckoutResult
 import com.adyen.checkout.core.components.data.BeforeSubmitData
 import com.adyen.checkout.core.components.data.ShopperName
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.example.data.storage.KeyValueStorage
 import com.adyen.checkout.example.data.storage.OnBeforeSubmitMode
@@ -98,8 +96,7 @@ internal class V6SessionsViewModel @Inject constructor(
             is Checkout.Result.Error -> V6UiState.Error(UIText.String(result.error.message.orEmpty()))
             is Checkout.Result.Success -> {
                 checkoutContext = result.checkoutContext
-                val paymentMethods = checkoutContext.getPaymentMethods()
-                    .filterSupportedPaymentMethods()
+                val paymentMethods = checkoutContext.paymentMethods.regular
                     .filterAvailablePaymentMethods(checkoutContext)
                 val checkoutController = createAndSetCheckoutController(
                     paymentMethod = paymentMethods.first(),
@@ -107,7 +104,7 @@ internal class V6SessionsViewModel @Inject constructor(
                 )
                 V6UiState.Component(
                     paymentMethods = paymentMethods,
-                    storedPaymentMethods = checkoutContext.getStoredPaymentMethods(),
+                    storedPaymentMethods = checkoutContext.paymentMethods.stored,
                     selectedPaymentMethod = paymentMethods.first(),
                     checkoutController = checkoutController,
                     showCustomButton = showCustomButton(),
@@ -140,7 +137,7 @@ internal class V6SessionsViewModel @Inject constructor(
         uiState = V6UiState.Final(ResultState.FAILURE)
     }
 
-    fun onPaymentMethodSelected(paymentMethod: PaymentMethodResponse) {
+    fun onPaymentMethodSelected(paymentMethod: PaymentMethod) {
         val checkoutController = createAndSetCheckoutController(
             paymentMethod = paymentMethod,
             checkoutContext = checkoutContext,
@@ -158,10 +155,10 @@ internal class V6SessionsViewModel @Inject constructor(
     }
 
     private fun createAndSetCheckoutController(
-        paymentMethod: PaymentMethodResponse,
+        paymentMethod: PaymentMethod,
         checkoutContext: CheckoutContext.Sessions,
     ): CheckoutController {
-        val target = if (paymentMethod is StoredPaymentMethodResponse) {
+        val target = if (paymentMethod is StoredPaymentMethod) {
             CheckoutTarget.StoredPaymentMethod(paymentMethod.id)
         } else {
             CheckoutTarget.PaymentMethod(paymentMethod.type)
