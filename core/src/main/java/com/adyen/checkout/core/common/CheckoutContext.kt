@@ -14,8 +14,6 @@ import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
@@ -93,26 +91,4 @@ sealed interface CheckoutContext : Parcelable {
         @IgnoredOnParcel
         override val paymentMethods: PaymentMethods = PaymentMethods(regular = emptyList(), stored = emptyList())
     }
-}
-
-/**
- * Returns the regular payment methods available for this checkout context.
- *
- * Returns an empty list when no regular payment methods are available.
- */
-fun CheckoutContext.getPaymentMethods(): List<RegularPaymentMethodResponse> = when (this) {
-    is CheckoutContext.Advanced -> paymentMethodsResponse.paymentMethods.orEmpty()
-    is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods?.paymentMethods.orEmpty()
-    is CheckoutContext.ActionOnly -> emptyList()
-}
-
-/**
- * Returns the stored payment methods available for this checkout context.
- *
- * Returns an empty list when no stored payment methods are available.
- */
-fun CheckoutContext.getStoredPaymentMethods(): List<StoredPaymentMethodResponse> = when (this) {
-    is CheckoutContext.Advanced -> paymentMethodsResponse.storedPaymentMethods.orEmpty()
-    is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods?.storedPaymentMethods.orEmpty()
-    is CheckoutContext.ActionOnly -> emptyList()
 }

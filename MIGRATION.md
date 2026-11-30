@@ -56,15 +56,15 @@ lifecycleScope.launch {
         is Checkout.Result.Error -> showError(result.error.message.orEmpty())
         is Checkout.Result.Success -> {
             val sessionsContext = result.checkoutContext
-            val paymentMethods = sessionsContext.getPaymentMethods()
-            val storedPaymentMethods = sessionsContext.getStoredPaymentMethods()
+            val paymentMethods = sessionsContext.paymentMethods.regular
+            val storedPaymentMethods = sessionsContext.paymentMethods.stored
             // Use sessionsContext with your payment-method-specific integration.
         }
     }
 }
 ```
 
-The v6 accessors expose non-null lists directly from `CheckoutContext`; do not traverse the internal Sessions setup response. Missing payment-method data is represented by an empty list.
+`CheckoutContext.paymentMethods` exposes the regular and stored payment methods as SDK models, independent of the API response. Do not traverse the internal Sessions setup response. Missing payment-method data is represented by an empty list.
 
 For a complete card example, see [docs/v6/card-session-flow.md](docs/v6/card-session-flow.md).
 
@@ -175,7 +175,7 @@ For a complete card example, see [docs/v6/card-advanced-flow.md](docs/v6/card-ad
 - `Checkout.setup(...)` replaces `CheckoutSessionProvider.createSession(...)` and the legacy component-first setup as the main public v6 flow entry point.
 - `CheckoutConfiguration` now refers to the new `com.adyen.checkout.core.components.CheckoutConfiguration` type.
 - `CheckoutContext.Sessions` and `CheckoutContext.Advanced` represent the initialized flow state.
-- `CheckoutContext.getPaymentMethods()` and `getStoredPaymentMethods()` expose non-null method lists across checkout flows.
+- `CheckoutContext.paymentMethods.regular` and `.stored` expose the available payment methods across checkout flows, as `RegularPaymentMethod` and `StoredPaymentMethod`.
 - `CheckoutController(...)` binds a checkout target and callbacks for rendering.
 - `CheckoutPaymentMethod(...)` and `CheckoutAction(...)` become the Compose rendering entry points, switched by the required `onAction` callback.
 - `SessionComponentCallback.onFinished(SessionPaymentResult)` moves to `SessionCheckoutCallbacks(onComplete = { ... })`, which receives a `SessionCheckoutResult`. `SessionCheckoutResult.sessionResult` is nullable because the `/sessions/{sessionId}/payments` and `/sessions/{sessionId}/paymentDetails` responses can omit it. Check it for `null` before passing it to the `/sessions/{sessionId}` endpoint.

@@ -35,8 +35,6 @@ import com.adyen.checkout.card.BillingAddressMode
 import com.adyen.checkout.card.card
 import com.adyen.checkout.authentication.authentication
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.common.getPaymentMethods
-import com.adyen.checkout.core.common.getStoredPaymentMethods
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.common.localization.StringResourceLocalizationProvider
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationProvider
@@ -131,14 +129,14 @@ For a complete card example that wires `AdvancedCheckoutCallbacks(...)` and rend
 
 ## Available payment methods
 
-Use the same accessors to inspect the available regular and stored payment methods in any checkout flow:
+Use `checkoutContext.paymentMethods` to inspect the available regular and stored payment methods in any checkout flow:
 
 ```kotlin
-val paymentMethods = checkoutContext.getPaymentMethods()
-val storedPaymentMethods = checkoutContext.getStoredPaymentMethods()
+val paymentMethods = checkoutContext.paymentMethods.regular // List<RegularPaymentMethod>
+val storedPaymentMethods = checkoutContext.paymentMethods.stored // List<StoredPaymentMethod>
 ```
 
-Both accessors return non-null lists and preserve the response order. They return an empty list when no methods are available, including for an action-only checkout context.
+Both lists preserve the response order. They are empty when no methods are available, including for an action-only checkout context. Each payment method exposes its `id`, `type` and `name`. For a stored payment method, `id` is the stored payment method id. For a regular payment method, `id` is assigned by the SDK, so treat it as an opaque value.
 
 Some payment methods additionally depend on device capabilities, installed apps, or SDK configuration to work. For example, Google Pay requires a passing `isReadyToPay` check. Use `Checkout.isPaymentMethodAvailable(...)` to check whether a payment method can actually be used before offering it in your own UI:
 
