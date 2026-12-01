@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-internal class CheckoutPaymentMethodsMapperTest {
+internal class PaymentMethodsMapperTest {
 
     @Test
     fun `when regular response is mapped then type and name are kept`() {
@@ -23,7 +23,7 @@ internal class CheckoutPaymentMethodsMapperTest {
             paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
         )
 
-        val result = paymentMethods.toCheckoutPaymentMethods()
+        val result = paymentMethods.toPaymentMethods()
 
         val regular = result.regular.single()
         assertEquals("ideal", regular.type)
@@ -43,7 +43,7 @@ internal class CheckoutPaymentMethodsMapperTest {
             ),
         )
 
-        val result = paymentMethods.toCheckoutPaymentMethods()
+        val result = paymentMethods.toPaymentMethods()
 
         val stored = result.stored.single()
         assertEquals("stored-card-id", stored.id)
@@ -60,7 +60,7 @@ internal class CheckoutPaymentMethodsMapperTest {
             ),
         )
 
-        val result = paymentMethods.toCheckoutPaymentMethods()
+        val result = paymentMethods.toPaymentMethods()
 
         val ids = result.regular.map { it.id }
         assertEquals(ids.distinct(), ids)
@@ -79,7 +79,7 @@ internal class CheckoutPaymentMethodsMapperTest {
             ),
         )
 
-        val result = paymentMethods.toCheckoutPaymentMethods()
+        val result = paymentMethods.toPaymentMethods()
 
         assertEquals(listOf("ideal", "scheme"), result.regular.map { it.type })
         assertEquals(listOf("first", "second"), result.stored.map { it.id })
@@ -92,8 +92,8 @@ internal class CheckoutPaymentMethodsMapperTest {
             storedPaymentMethods = listOf(storedResponse(id = "stored-card-id")),
         )
 
-        val first = paymentMethods.toCheckoutPaymentMethods()
-        val second = paymentMethods.toCheckoutPaymentMethods()
+        val first = paymentMethods.toPaymentMethods()
+        val second = paymentMethods.toPaymentMethods()
 
         assertEquals(first.regular, second.regular)
         assertEquals(first.stored, second.stored)
@@ -101,7 +101,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when payment method lists are null then the result is empty`() {
-        val result = PaymentMethodsResponse().toCheckoutPaymentMethods()
+        val result = PaymentMethodsResponse().toPaymentMethods()
 
         assertTrue(result.regular.isEmpty())
         assertTrue(result.stored.isEmpty())
@@ -111,7 +111,7 @@ internal class CheckoutPaymentMethodsMapperTest {
     fun `when payment methods are null then the result is empty`() {
         val paymentMethods: PaymentMethodsResponse? = null
 
-        val result = paymentMethods.toCheckoutPaymentMethods()
+        val result = paymentMethods.toPaymentMethods()
 
         assertTrue(result.regular.isEmpty())
         assertTrue(result.stored.isEmpty())

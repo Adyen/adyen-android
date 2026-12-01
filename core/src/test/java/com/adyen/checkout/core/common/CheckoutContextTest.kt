@@ -11,7 +11,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.internal.toCheckoutPaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -149,7 +149,7 @@ internal class CheckoutContextTest {
 
         val result = context.paymentMethods
 
-        val expected = response.toCheckoutPaymentMethods()
+        val expected = response.toPaymentMethods()
         assertEquals(expected.regular, result.regular)
         assertEquals(expected.stored, result.stored)
     }
@@ -167,7 +167,7 @@ internal class CheckoutContextTest {
 
         val result = context.paymentMethods
 
-        val expected = response.toCheckoutPaymentMethods()
+        val expected = response.toPaymentMethods()
         assertEquals(expected.regular, result.regular)
         assertEquals(expected.stored, result.stored)
     }

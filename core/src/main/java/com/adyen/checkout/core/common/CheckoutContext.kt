@@ -16,8 +16,8 @@ import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.CheckoutPaymentMethods
-import com.adyen.checkout.core.components.paymentmethod.internal.toCheckoutPaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
 import kotlinx.parcelize.Parcelize
 
@@ -39,7 +39,7 @@ sealed interface CheckoutContext : Parcelable {
      *
      * Empty for an [ActionOnly] checkout, which only handles an action.
      */
-    val paymentMethods: CheckoutPaymentMethods
+    val paymentMethods: PaymentMethods
 
     /**
      * Checkout context for the sessions flow, created from a session response returned by the
@@ -54,8 +54,8 @@ sealed interface CheckoutContext : Parcelable {
         internal val publicKey: String?,
     ) : CheckoutContext {
 
-        override val paymentMethods: CheckoutPaymentMethods
-            get() = checkoutSession.sessionSetupResponse.paymentMethods.toCheckoutPaymentMethods()
+        override val paymentMethods: PaymentMethods
+            get() = checkoutSession.sessionSetupResponse.paymentMethods.toPaymentMethods()
     }
 
     /**
@@ -71,8 +71,8 @@ sealed interface CheckoutContext : Parcelable {
         internal val publicKey: String?,
     ) : CheckoutContext {
 
-        override val paymentMethods: CheckoutPaymentMethods
-            get() = paymentMethodsResponse.toCheckoutPaymentMethods()
+        override val paymentMethods: PaymentMethods
+            get() = paymentMethodsResponse.toPaymentMethods()
     }
 
     /**
@@ -88,8 +88,8 @@ sealed interface CheckoutContext : Parcelable {
         internal val publicKey: String?,
     ) : CheckoutContext {
 
-        override val paymentMethods: CheckoutPaymentMethods
-            get() = CheckoutPaymentMethods(regular = emptyList(), stored = emptyList())
+        override val paymentMethods: PaymentMethods
+            get() = PaymentMethods(regular = emptyList(), stored = emptyList())
     }
 }
 
