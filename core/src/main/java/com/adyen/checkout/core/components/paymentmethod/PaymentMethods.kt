@@ -14,7 +14,7 @@ package com.adyen.checkout.core.components.paymentmethod
  * Both lists keep the order of the `/paymentMethods` response, and are empty when no payment methods of that kind
  * are available.
  *
- * @property regular The payment methods the shopper can pay with by entering new payment details.
+ * @property regular The payment methods that are not stored for the shopper.
  * @property stored The payment methods the shopper has stored before.
  */
 @ConsistentCopyVisibility
