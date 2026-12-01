@@ -16,10 +16,10 @@ import org.json.JSONObject
 
 /**
  * Object that parses and holds the response data from the /paymentMethods endpoint.
- * Use [PaymentMethods.SERIALIZER] to deserialize this class from your JSON response.
+ * Use [PaymentMethodsResponse.SERIALIZER] to deserialize this class from your JSON response.
  */
 @Parcelize
-data class PaymentMethods(
+data class PaymentMethodsResponse(
     val storedPaymentMethods: List<StoredPaymentMethodResponse>? = null,
     val paymentMethods: List<RegularPaymentMethodResponse>? = null,
 ) : ModelObject() {
@@ -29,8 +29,8 @@ data class PaymentMethods(
         private const val PAYMENT_METHODS = "paymentMethods"
 
         @JvmField
-        val SERIALIZER: Serializer<PaymentMethods> = object : Serializer<PaymentMethods> {
-            override fun serialize(modelObject: PaymentMethods): JSONObject {
+        val SERIALIZER: Serializer<PaymentMethodsResponse> = object : Serializer<PaymentMethodsResponse> {
+            override fun serialize(modelObject: PaymentMethodsResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(
                         STORED_PAYMENT_METHODS,
@@ -46,8 +46,8 @@ data class PaymentMethods(
                 }
             }
 
-            override fun deserialize(jsonObject: JSONObject): PaymentMethods {
-                return PaymentMethods(
+            override fun deserialize(jsonObject: JSONObject): PaymentMethodsResponse {
+                return PaymentMethodsResponse(
                     storedPaymentMethods = deserializeOptList(
                         jsonObject.optJSONArray(STORED_PAYMENT_METHODS),
                         StoredPaymentMethodResponse.SERIALIZER,

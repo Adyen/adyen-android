@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -86,7 +86,7 @@ internal class CheckoutContextExtTest {
         }
     }
 
-    private val paymentMethods = PaymentMethods(
+    private val paymentMethods = PaymentMethodsResponse(
         paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
     )
 

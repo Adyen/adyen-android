@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.components.CheckoutConfiguration
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
@@ -92,7 +92,7 @@ internal class DefaultStoredPaymentMethodRemoverTest(
     )
 
     private fun advancedContext() = TestCheckoutContext.advanced(
-        paymentMethods = PaymentMethods(),
+        paymentMethods = PaymentMethodsResponse(),
         checkoutConfiguration = CHECKOUT_CONFIGURATION,
     )
 

@@ -9,7 +9,7 @@ package com.adyen.checkout.core.common
 import com.adyen.checkout.core.action.data.RedirectAction
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.internal.toCheckoutPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
@@ -24,7 +24,7 @@ internal class CheckoutContextTest {
     @Test
     fun `when advanced context has payment methods then returns them`() {
         val expected = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards"))
-        val context = advancedContext(PaymentMethods(paymentMethods = expected))
+        val context = advancedContext(PaymentMethodsResponse(paymentMethods = expected))
 
         val result = context.getPaymentMethods()
 
@@ -41,7 +41,7 @@ internal class CheckoutContextTest {
                 supportedShopperInteractions = emptyList(),
             ),
         )
-        val context = advancedContext(PaymentMethods(storedPaymentMethods = expected))
+        val context = advancedContext(PaymentMethodsResponse(storedPaymentMethods = expected))
 
         val result = context.getStoredPaymentMethods()
 
@@ -54,7 +54,7 @@ internal class CheckoutContextTest {
             GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
             GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
         )
-        val context = sessionsContext(PaymentMethods(paymentMethods = expected))
+        val context = sessionsContext(PaymentMethodsResponse(paymentMethods = expected))
 
         val result = context.getPaymentMethods()
 
@@ -71,7 +71,7 @@ internal class CheckoutContextTest {
                 supportedShopperInteractions = emptyList(),
             ),
         )
-        val context = sessionsContext(PaymentMethods(storedPaymentMethods = expected))
+        val context = sessionsContext(PaymentMethodsResponse(storedPaymentMethods = expected))
 
         val result = context.getStoredPaymentMethods()
 
@@ -92,7 +92,7 @@ internal class CheckoutContextTest {
     @Test
     fun `when sessions context has empty payment method lists then returns empty lists`() {
         val context = sessionsContext(
-            PaymentMethods(
+            PaymentMethodsResponse(
                 paymentMethods = emptyList(),
                 storedPaymentMethods = emptyList(),
             ),
@@ -107,7 +107,7 @@ internal class CheckoutContextTest {
 
     @Test
     fun `when advanced context has null payment method lists then returns empty lists`() {
-        val context = advancedContext(PaymentMethods())
+        val context = advancedContext(PaymentMethodsResponse())
 
         val paymentMethods = context.getPaymentMethods()
         val storedPaymentMethods = context.getStoredPaymentMethods()
@@ -141,7 +141,7 @@ internal class CheckoutContextTest {
 
     @Test
     fun `when advanced context has payment methods then paymentMethods contains them`() {
-        val response = PaymentMethods(
+        val response = PaymentMethodsResponse(
             paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
             storedPaymentMethods = listOf(storedResponse()),
         )
@@ -156,7 +156,7 @@ internal class CheckoutContextTest {
 
     @Test
     fun `when sessions context has payment methods then paymentMethods contains them`() {
-        val response = PaymentMethods(
+        val response = PaymentMethodsResponse(
             paymentMethods = listOf(
                 GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
                 GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
@@ -211,14 +211,14 @@ internal class CheckoutContextTest {
         supportedShopperInteractions = emptyList(),
     )
 
-    private fun advancedContext(paymentMethods: PaymentMethods) = CheckoutContext.Advanced(
+    private fun advancedContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Advanced(
         paymentMethodsResponse = paymentMethods,
         checkoutConfiguration = checkoutConfiguration(),
         checkoutAttemptId = "",
         publicKey = null,
     )
 
-    private fun sessionsContext(paymentMethods: PaymentMethods?) = CheckoutContext.Sessions(
+    private fun sessionsContext(paymentMethods: PaymentMethodsResponse?) = CheckoutContext.Sessions(
         checkoutSession = CheckoutSession(
             sessionSetupResponse = SessionSetupResponse(
                 id = "session-id",

@@ -23,7 +23,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutConfigurationScope
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
@@ -278,7 +278,7 @@ internal class DropInViewModelTest {
 
     private fun createInput() = DropInResultContract.Input(
         checkoutContext = TestCheckoutContext.advanced(
-            paymentMethods = PaymentMethods(
+            paymentMethods = PaymentMethodsResponse(
                 paymentMethods = listOf(GenericPaymentMethodResponse(type = PaymentMethodTypes.SCHEME, name = "Cards")),
             ),
             checkoutConfiguration = CheckoutConfiguration(
@@ -301,7 +301,7 @@ internal class DropInViewModelTest {
         configureCheckoutConfiguration: CheckoutConfigurationScope.() -> Unit = {},
     ): DropInViewModel {
         val checkoutContext = TestCheckoutContext.advanced(
-            paymentMethods = PaymentMethods(
+            paymentMethods = PaymentMethodsResponse(
                 storedPaymentMethods = storedPaymentMethods,
                 paymentMethods = paymentMethods,
             ),

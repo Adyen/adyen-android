@@ -9,7 +9,7 @@
 package com.adyen.checkout.core.components.paymentmethod.internal
 
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -19,7 +19,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when regular response is mapped then type and name are kept`() {
-        val paymentMethods = PaymentMethods(
+        val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
         )
 
@@ -32,7 +32,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when stored response is mapped then id, type and name are kept`() {
-        val paymentMethods = PaymentMethods(
+        val paymentMethods = PaymentMethodsResponse(
             storedPaymentMethods = listOf(
                 StoredUnsupportedPaymentMethodResponse(
                     type = "scheme",
@@ -53,7 +53,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when regular responses share a type then each gets a distinct id`() {
-        val paymentMethods = PaymentMethods(
+        val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(
                 GenericPaymentMethodResponse(type = "giftcard", name = "Givex"),
                 GenericPaymentMethodResponse(type = "giftcard", name = "SVS"),
@@ -68,7 +68,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when responses are mapped then their order is kept`() {
-        val paymentMethods = PaymentMethods(
+        val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(
                 GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
                 GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
@@ -87,7 +87,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when the same responses are mapped twice then the results are equal`() {
-        val paymentMethods = PaymentMethods(
+        val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
             storedPaymentMethods = listOf(storedResponse(id = "stored-card-id")),
         )
@@ -101,7 +101,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when payment method lists are null then the result is empty`() {
-        val result = PaymentMethods().toCheckoutPaymentMethods()
+        val result = PaymentMethodsResponse().toCheckoutPaymentMethods()
 
         assertTrue(result.regular.isEmpty())
         assertTrue(result.stored.isEmpty())
@@ -109,7 +109,7 @@ internal class CheckoutPaymentMethodsMapperTest {
 
     @Test
     fun `when payment methods are null then the result is empty`() {
-        val paymentMethods: PaymentMethods? = null
+        val paymentMethods: PaymentMethodsResponse? = null
 
         val result = paymentMethods.toCheckoutPaymentMethods()
 

@@ -13,7 +13,7 @@ import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.CheckoutPaymentMethods
@@ -65,7 +65,7 @@ sealed interface CheckoutContext : Parcelable {
     @Parcelize
     @ConsistentCopyVisibility
     data class Advanced internal constructor(
-        internal val paymentMethodsResponse: PaymentMethods,
+        internal val paymentMethodsResponse: PaymentMethodsResponse,
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,
         internal val publicKey: String?,

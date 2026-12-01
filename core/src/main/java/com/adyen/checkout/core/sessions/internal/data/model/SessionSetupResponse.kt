@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.internal.model.ModelObject
 import com.adyen.checkout.core.common.internal.model.ModelUtils
 import com.adyen.checkout.core.common.internal.model.getStringOrNull
 import com.adyen.checkout.core.components.data.model.Amount
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.sessions.SessionSetupConfiguration
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
@@ -25,7 +25,7 @@ data class SessionSetupResponse(
     val sessionData: String,
     val amount: Amount?,
     val expiresAt: String,
-    val paymentMethods: PaymentMethods?,
+    val paymentMethods: PaymentMethodsResponse?,
     val returnUrl: String?,
     val configuration: SessionSetupConfiguration?,
     val shopperLocale: String?,
@@ -53,7 +53,7 @@ data class SessionSetupResponse(
                         PAYMENT_METHODS,
                         ModelUtils.serializeOpt(
                             modelObject.paymentMethods,
-                            PaymentMethods.SERIALIZER,
+                            PaymentMethodsResponse.SERIALIZER,
                         ),
                     )
                     putOpt(RETURN_URL, modelObject.returnUrl)
@@ -73,7 +73,7 @@ data class SessionSetupResponse(
                     expiresAt = jsonObject.getStringOrNull(EXPIRES_AT).orEmpty(),
                     paymentMethods = ModelUtils.deserializeOpt(
                         jsonObject.optJSONObject(PAYMENT_METHODS),
-                        PaymentMethods.SERIALIZER,
+                        PaymentMethodsResponse.SERIALIZER,
                     ),
                     returnUrl = jsonObject.getStringOrNull(RETURN_URL),
                     configuration = ModelUtils.deserializeOpt(

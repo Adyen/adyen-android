@@ -28,7 +28,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.SubmitResult
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
@@ -194,7 +194,7 @@ internal class CheckoutControllerFactoryTest {
     ) = factory.create(
         target = CheckoutTarget.PaymentMethod(TEST_PAYMENT_METHOD_TYPE),
         context = CheckoutContext.Advanced(
-            paymentMethodsResponse = PaymentMethods(
+            paymentMethodsResponse = PaymentMethodsResponse(
                 paymentMethods = listOf(
                     GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
                 ),
