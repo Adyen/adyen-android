@@ -94,48 +94,28 @@ internal class CheckoutContextExtTest {
 
         @Test
         fun `when context is advanced then its payment methods response is returned`() {
-            val context = CheckoutContext.Advanced(
-                paymentMethodsResponse = paymentMethodsWithStored,
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
+            val context = advancedContext(paymentMethodsWithStored)
 
             assertEquals(paymentMethodsWithStored, context.paymentMethodsResponse)
         }
 
         @Test
         fun `when context is sessions then the payment methods response of the session is returned`() {
-            val context = CheckoutContext.Sessions(
-                checkoutSession = createCheckoutSession(paymentMethodsWithStored),
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
+            val context = sessionsContext(paymentMethodsWithStored)
 
             assertEquals(paymentMethodsWithStored, context.paymentMethodsResponse)
         }
 
         @Test
         fun `when context is action only then there is no payment methods response`() {
-            val context = CheckoutContext.ActionOnly(
-                action = action,
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
+            val context = actionOnlyContext()
 
             assertNull(context.paymentMethodsResponse)
         }
 
         @Test
         fun `when the payment methods response has payment methods then they are returned`() {
-            val context = CheckoutContext.Advanced(
-                paymentMethodsResponse = paymentMethodsWithStored,
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
+            val context = advancedContext(paymentMethodsWithStored)
 
             assertEquals(paymentMethodsWithStored.paymentMethods, context.regularPaymentMethodResponses)
             assertEquals(paymentMethodsWithStored.storedPaymentMethods, context.storedPaymentMethodResponses)
@@ -144,18 +124,8 @@ internal class CheckoutContextExtTest {
         @Test
         fun `when there is no payment methods response or it has no lists then the responses are empty`() {
             val contexts = listOf(
-                CheckoutContext.Sessions(
-                    checkoutSession = createCheckoutSession(paymentMethods = null),
-                    checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                    checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                    publicKey = TEST_PUBLIC_KEY,
-                ),
-                CheckoutContext.Advanced(
-                    paymentMethodsResponse = PaymentMethodsResponse(),
-                    checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                    checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                    publicKey = TEST_PUBLIC_KEY,
-                ),
+                sessionsContext(paymentMethods = null),
+                advancedContext(PaymentMethodsResponse()),
             )
 
             contexts.forEach { context ->
@@ -209,6 +179,27 @@ internal class CheckoutContextExtTest {
         method = null,
         url = null,
         nativeRedirectData = null,
+    )
+
+    private fun advancedContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Advanced(
+        paymentMethodsResponse = paymentMethods,
+        checkoutConfiguration = createConfiguration(showSubmitButton = null),
+        checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+        publicKey = TEST_PUBLIC_KEY,
+    )
+
+    private fun sessionsContext(paymentMethods: PaymentMethodsResponse?) = CheckoutContext.Sessions(
+        checkoutSession = createCheckoutSession(paymentMethods),
+        checkoutConfiguration = createConfiguration(showSubmitButton = null),
+        checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+        publicKey = TEST_PUBLIC_KEY,
+    )
+
+    private fun actionOnlyContext() = CheckoutContext.ActionOnly(
+        action = action,
+        checkoutConfiguration = createConfiguration(showSubmitButton = null),
+        checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+        publicKey = TEST_PUBLIC_KEY,
     )
 
     private fun createConfiguration(showSubmitButton: Boolean?) = CheckoutConfiguration(
