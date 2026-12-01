@@ -98,17 +98,21 @@ internal class V6SessionsViewModel @Inject constructor(
                 checkoutContext = result.checkoutContext
                 val paymentMethods = checkoutContext.paymentMethods.regular
                     .filterAvailablePaymentMethods(checkoutContext)
-                val checkoutController = createAndSetCheckoutController(
-                    paymentMethod = paymentMethods.first(),
-                    checkoutContext = checkoutContext,
-                )
-                V6UiState.Component(
-                    paymentMethods = paymentMethods,
-                    storedPaymentMethods = checkoutContext.paymentMethods.stored,
-                    selectedPaymentMethod = paymentMethods.first(),
-                    checkoutController = checkoutController,
-                    showCustomButton = showCustomButton(),
-                )
+                val selectedPaymentMethod = paymentMethods.firstOrNull()
+                if (selectedPaymentMethod == null) {
+                    V6UiState.Error(UIText.String(NO_PAYMENT_METHODS_MESSAGE))
+                } else {
+                    V6UiState.Component(
+                        paymentMethods = paymentMethods,
+                        storedPaymentMethods = checkoutContext.paymentMethods.stored,
+                        selectedPaymentMethod = selectedPaymentMethod,
+                        checkoutController = createAndSetCheckoutController(
+                            paymentMethod = selectedPaymentMethod,
+                            checkoutContext = checkoutContext,
+                        ),
+                        showCustomButton = showCustomButton(),
+                    )
+                }
             }
         }
     }
@@ -240,5 +244,6 @@ internal class V6SessionsViewModel @Inject constructor(
 
     companion object {
         private val TAG = getLogTag()
+        private const val NO_PAYMENT_METHODS_MESSAGE = "No available payment methods."
     }
 }
