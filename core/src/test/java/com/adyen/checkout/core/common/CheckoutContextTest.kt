@@ -15,6 +15,7 @@ import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethod
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.util.Locale
@@ -149,9 +150,18 @@ internal class CheckoutContextTest {
 
         val result = context.paymentMethods
 
-        val expected = response.toPaymentMethods()
-        assertEquals(expected.regular, result.regular)
-        assertEquals(expected.stored, result.stored)
+        assertEquals(response.toPaymentMethods(), result)
+    }
+
+    @Test
+    fun `when paymentMethods is accessed repeatedly then the same instance is returned`() {
+        val context = advancedContext(
+            PaymentMethodsResponse(
+                paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
+            ),
+        )
+
+        assertSame(context.paymentMethods, context.paymentMethods)
     }
 
     @Test
@@ -167,9 +177,7 @@ internal class CheckoutContextTest {
 
         val result = context.paymentMethods
 
-        val expected = response.toPaymentMethods()
-        assertEquals(expected.regular, result.regular)
-        assertEquals(expected.stored, result.stored)
+        assertEquals(response.toPaymentMethods(), result)
     }
 
     @Test

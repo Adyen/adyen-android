@@ -19,6 +19,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayment
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
+import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 
 /**
@@ -54,8 +55,9 @@ sealed interface CheckoutContext : Parcelable {
         internal val publicKey: String?,
     ) : CheckoutContext {
 
-        override val paymentMethods: PaymentMethods
-            get() = checkoutSession.sessionSetupResponse.paymentMethods.toPaymentMethods()
+        @IgnoredOnParcel
+        override val paymentMethods: PaymentMethods =
+            checkoutSession.sessionSetupResponse.paymentMethods.toPaymentMethods()
     }
 
     /**
@@ -71,8 +73,8 @@ sealed interface CheckoutContext : Parcelable {
         internal val publicKey: String?,
     ) : CheckoutContext {
 
-        override val paymentMethods: PaymentMethods
-            get() = paymentMethodsResponse.toPaymentMethods()
+        @IgnoredOnParcel
+        override val paymentMethods: PaymentMethods = paymentMethodsResponse.toPaymentMethods()
     }
 
     /**
@@ -88,8 +90,8 @@ sealed interface CheckoutContext : Parcelable {
         internal val publicKey: String?,
     ) : CheckoutContext {
 
-        override val paymentMethods: PaymentMethods
-            get() = PaymentMethods(regular = emptyList(), stored = emptyList())
+        @IgnoredOnParcel
+        override val paymentMethods: PaymentMethods = PaymentMethods(regular = emptyList(), stored = emptyList())
     }
 }
 

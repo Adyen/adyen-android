@@ -17,7 +17,8 @@ package com.adyen.checkout.core.components.paymentmethod
  * @property regular The payment methods the shopper can pay with by entering new payment details.
  * @property stored The payment methods the shopper has stored before.
  */
-class PaymentMethods internal constructor(
+@ConsistentCopyVisibility
+data class PaymentMethods internal constructor(
     val regular: List<RegularPaymentMethod>,
     val stored: List<StoredPaymentMethod>,
 )

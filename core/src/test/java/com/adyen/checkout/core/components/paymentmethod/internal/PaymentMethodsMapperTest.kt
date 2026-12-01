@@ -95,8 +95,8 @@ internal class PaymentMethodsMapperTest {
         val first = paymentMethods.toPaymentMethods()
         val second = paymentMethods.toPaymentMethods()
 
-        assertEquals(first.regular, second.regular)
-        assertEquals(first.stored, second.stored)
+        assertEquals(first, second)
+        assertEquals(first.hashCode(), second.hashCode())
     }
 
     @Test
