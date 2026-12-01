@@ -18,13 +18,13 @@ import com.adyen.checkout.core.components.data.model.format
 internal fun InstallmentModel.toDisplayText(): String {
     return when (this) {
         InstallmentModel.OneTime ->
-            resolveString(CheckoutLocalizationKey.CARD_INSTALLMENTS_ONE_TIME)
+            resolveString(CheckoutLocalizationKey.CARD_INSTALLMENTS_ONE_TIME_LABEL)
 
         InstallmentModel.Revolving ->
-            resolveString(CheckoutLocalizationKey.CARD_INSTALLMENTS_REVOLVING)
+            resolveString(CheckoutLocalizationKey.CARD_INSTALLMENTS_REVOLVING_LABEL)
 
         is InstallmentModel.Regular ->
-            resolveString(CheckoutLocalizationKey.CARD_INSTALLMENTS_REGULAR, numberOfInstallments)
+            resolveString(CheckoutLocalizationKey.CARD_INSTALLMENTS_REGULAR_LABEL, numberOfInstallments)
     }
 }
 

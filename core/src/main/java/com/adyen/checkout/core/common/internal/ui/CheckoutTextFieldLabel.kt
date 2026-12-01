@@ -14,7 +14,7 @@ import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.common.localization.internal.helper.resolveString
 
 /**
- * Resolves the label of a text field, with [CheckoutLocalizationKey.GENERAL_OPTIONAL] appended when the field is
+ * Resolves the label of a text field, with [CheckoutLocalizationKey.GENERAL_OPTIONAL_LABEL] appended when the field is
  * optional.
  *
  * @param label The label of the field.
@@ -26,5 +26,5 @@ import com.adyen.checkout.core.common.localization.internal.helper.resolveString
 fun resolveTextFieldLabel(label: CheckoutLocalizationKey, isOptional: Boolean): String {
     val resolvedLabel = resolveString(label)
     if (!isOptional) return resolvedLabel
-    return "$resolvedLabel ${resolveString(CheckoutLocalizationKey.GENERAL_OPTIONAL)}"
+    return "$resolvedLabel ${resolveString(CheckoutLocalizationKey.GENERAL_OPTIONAL_LABEL)}"
 }

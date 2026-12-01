@@ -79,7 +79,7 @@ internal fun SecurityCodeField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveTextFieldLabel(CheckoutLocalizationKey.CARD_SECURITY_CODE, securityCodeState.isOptional),
+        label = resolveTextFieldLabel(CheckoutLocalizationKey.CARD_SECURITY_CODE_LABEL, securityCodeState.isOptional),
         state = rememberTextFieldStateWithCurrentValue(securityCodeState.text),
         contentType = ContentType.CreditCardSecurityCode,
         isError = securityCodeState.isError,

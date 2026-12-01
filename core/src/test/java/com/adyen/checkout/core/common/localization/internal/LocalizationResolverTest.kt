@@ -41,7 +41,7 @@ internal class LocalizationResolverTest(
 
     @Test
     fun `when the provider returns null, then the default localization is used`() {
-        whenever(context.getString(R.string.checkout_general_close)) doReturn DEFAULT_CLOSE
+        whenever(context.getString(R.string.adyen_checkout_general_close_label)) doReturn DEFAULT_CLOSE
 
         val result = getLocalizedString(FakeLocalizationProvider(null))
 
@@ -50,7 +50,7 @@ internal class LocalizationResolverTest(
 
     @Test
     fun `when there is no provider, then the default localization is used`() {
-        whenever(context.getString(R.string.checkout_general_close)) doReturn DEFAULT_CLOSE
+        whenever(context.getString(R.string.adyen_checkout_general_close_label)) doReturn DEFAULT_CLOSE
 
         val result = getLocalizedString(localizationProvider = null)
 
@@ -61,11 +61,11 @@ internal class LocalizationResolverTest(
     fun `when the provider is called, then the context locale and key are forwarded`() {
         val provider = FakeLocalizationProvider("Custom cancel")
 
-        getLocalizedString(provider, key = CheckoutLocalizationKey.GENERAL_CANCEL, locale = Locale.FRANCE)
+        getLocalizedString(provider, key = CheckoutLocalizationKey.GENERAL_CANCEL_LABEL, locale = Locale.FRANCE)
 
         assertSame(context, provider.lastContext)
         assertEquals(Locale.FRANCE, provider.lastLocale)
-        assertEquals(CheckoutLocalizationKey.GENERAL_CANCEL, provider.lastKey)
+        assertEquals(CheckoutLocalizationKey.GENERAL_CANCEL_LABEL, provider.lastKey)
     }
 
     // Asserting the same format string across two locales keeps this hermetic: formatting with the device
@@ -78,7 +78,7 @@ internal class LocalizationResolverTest(
     ) {
         val result = getLocalizedString(
             localizationProvider = FakeLocalizationProvider("Pay %.2f"),
-            key = CheckoutLocalizationKey.PAY_BUTTON_WITH_AMOUNT,
+            key = CheckoutLocalizationKey.PAY_BUTTON_LABEL_WITH_AMOUNT,
             locale = locale,
             formatArgs = arrayOf(10.0),
         )
@@ -90,11 +90,11 @@ internal class LocalizationResolverTest(
     // is looked up and then formatted with the pre-formatted amount.
     @Test
     fun `when there is no provider and format args are passed, then the default localization is formatted`() {
-        whenever(context.getString(R.string.checkout_pay_button_with_amount)) doReturn "Pay %s"
+        whenever(context.getString(R.string.adyen_checkout_pay_button_label_with_amount)) doReturn "Pay %s"
 
         val result = getLocalizedString(
             localizationProvider = null,
-            key = CheckoutLocalizationKey.PAY_BUTTON_WITH_AMOUNT,
+            key = CheckoutLocalizationKey.PAY_BUTTON_LABEL_WITH_AMOUNT,
             formatArgs = arrayOf("EUR 10.00"),
         )
 
@@ -111,7 +111,7 @@ internal class LocalizationResolverTest(
 
     private fun getLocalizedString(
         localizationProvider: CheckoutLocalizationProvider?,
-        key: CheckoutLocalizationKey = CheckoutLocalizationKey.GENERAL_CLOSE,
+        key: CheckoutLocalizationKey = CheckoutLocalizationKey.GENERAL_CLOSE_LABEL,
         locale: Locale = Locale.US,
         formatArgs: Array<out Any> = emptyArray(),
     ) = LocalizationResolver(localizationProvider).getLocalizedStringFor(context, locale, key, formatArgs)

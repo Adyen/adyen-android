@@ -117,7 +117,7 @@ internal class MBWayComponentStatePostProcessorTest {
         postProcessor.process(state, state, intent)
 
     private fun invalidField(isErrorVisible: Boolean = false) = TextInputComponentState(
-        error = TextInputComponentState.InputError(CheckoutLocalizationKey.GENERAL_CLOSE, isErrorVisible),
+        error = TextInputComponentState.InputError(CheckoutLocalizationKey.GENERAL_CLOSE_LABEL, isErrorVisible),
     )
 
     private fun createInitialState() = MBWayComponentState(

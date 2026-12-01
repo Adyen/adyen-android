@@ -45,7 +45,7 @@ internal class BlikComponentStateValidatorTest {
 
             val actual = validator.validate(state)
 
-            assertEquals(CheckoutLocalizationKey.BLIK_CODE_INVALID, actual.blikCode.error?.message)
+            assertEquals(CheckoutLocalizationKey.BLIK_CODE_ERROR, actual.blikCode.error?.message)
         }
 
         @Test
@@ -54,7 +54,7 @@ internal class BlikComponentStateValidatorTest {
 
             val actual = validator.validate(state)
 
-            assertEquals(CheckoutLocalizationKey.BLIK_CODE_INVALID, actual.blikCode.error?.message)
+            assertEquals(CheckoutLocalizationKey.BLIK_CODE_ERROR, actual.blikCode.error?.message)
         }
 
         @Test
@@ -63,7 +63,7 @@ internal class BlikComponentStateValidatorTest {
 
             val actual = validator.validate(state)
 
-            assertEquals(CheckoutLocalizationKey.BLIK_CODE_INVALID, actual.blikCode.error?.message)
+            assertEquals(CheckoutLocalizationKey.BLIK_CODE_ERROR, actual.blikCode.error?.message)
         }
 
         @Test
@@ -72,7 +72,7 @@ internal class BlikComponentStateValidatorTest {
 
             val actual = validator.validate(state)
 
-            assertEquals(CheckoutLocalizationKey.BLIK_CODE_INVALID, actual.blikCode.error?.message)
+            assertEquals(CheckoutLocalizationKey.BLIK_CODE_ERROR, actual.blikCode.error?.message)
         }
     }
 
@@ -92,7 +92,7 @@ internal class BlikComponentStateValidatorTest {
         fun `when blik code has an error, then isValid should return false`() {
             val state = createState(
                 blikCode = "123",
-                errorKey = CheckoutLocalizationKey.BLIK_CODE_INVALID,
+                errorKey = CheckoutLocalizationKey.BLIK_CODE_ERROR,
             )
 
             val actual = validator.isValid(state)

@@ -32,24 +32,24 @@
     <string name="adyen_checkout_address_invalid_characters_error" translatable="false">Some special characters are not allowed, enter a valid %s</string>
     <string name="adyen_checkout_address_country_picker_title" translatable="false">Country or region</string>
     <string name="adyen_checkout_address_country_picker_description" translatable="false">Search and select your country/region.</string>
-    <string name="checkout_authentication_title" translatable="false">Security check</string>
-    <string name="checkout_authentication_description" translatable="false">You will be guided to a secure environment to perform a security challenge</string>
-    <string name="checkout_authentication_status" translatable="false">Launching challenge..</string>
-    <string name="checkout_await_title" translatable="false">Awaiting</string>
-    <string name="checkout_await_description" translatable="false">Complete the payment in the provider\'s application or website.</string>
-    <string name="checkout_await_status" translatable="false">Awaiting completion..</string>
-    <string name="checkout_mbway_phone_number" translatable="false">Phone number</string>
-    <string name="checkout_mbway_invalid_phone_number" translatable="false">Invalid phone number</string>
-    <string name="checkout_mbway_country_code" translatable="false">Prefix</string>
-    <string name="checkout_mbway_country_code_picker_title" translatable="false">Prefix</string>
-    <string name="checkout_mbway_country_code_picker_description" translatable="false">Select your country/region prefix.</string>
-    <string name="checkout_card_number" translatable="false">Card Number</string>
-    <string name="checkout_card_number_invalid" translatable="false">Enter a valid card number</string>
-    <string name="checkout_card_number_invalid_unsupported_brand" translatable="false">The entered card brand isn\'t supported</string>
-    <string name="checkout_card_expiry_date" translatable="false">Expiry Date</string>
-    <string name="checkout_card_expiry_date_invalid" translatable="false">Enter a valid expiry date. Front of card in MM/YY format</string>
-    <string name="checkout_card_expiry_date_invalid_too_old" translatable="false">Card too old</string>
-    <string name="checkout_card_expiry_date_invalid_too_far_in_the_future" translatable="false">Expiry date too far in the future</string>
+    <string name="adyen_checkout_authentication_title" translatable="false">Security check</string>
+    <string name="adyen_checkout_authentication_description" translatable="false">You will be guided to a secure environment to perform a security challenge</string>
+    <string name="adyen_checkout_authentication_status" translatable="false">Launching challenge..</string>
+    <string name="adyen_checkout_await_title" translatable="false">Awaiting</string>
+    <string name="adyen_checkout_await_description" translatable="false">Complete the payment in the provider\'s application or website.</string>
+    <string name="adyen_checkout_await_status" translatable="false">Awaiting completion..</string>
+    <string name="adyen_checkout_mbway_phone_number_label" translatable="false">Phone number</string>
+    <string name="adyen_checkout_mbway_phone_number_error" translatable="false">Invalid phone number</string>
+    <string name="adyen_checkout_mbway_country_code_label" translatable="false">Prefix</string>
+    <string name="adyen_checkout_mbway_country_code_picker_title" translatable="false">Prefix</string>
+    <string name="adyen_checkout_mbway_country_code_picker_description" translatable="false">Select your country/region prefix.</string>
+    <string name="adyen_checkout_card_number_label" translatable="false">Card Number</string>
+    <string name="adyen_checkout_card_number_error" translatable="false">Enter a valid card number</string>
+    <string name="adyen_checkout_card_number_error_unsupported_brand" translatable="false">The entered card brand isn\'t supported</string>
+    <string name="adyen_checkout_card_expiry_date_label" translatable="false">Expiry Date</string>
+    <string name="adyen_checkout_card_expiry_date_error" translatable="false">Enter a valid expiry date. Front of card in MM/YY format</string>
+    <string name="adyen_checkout_card_expiry_date_error_too_old" translatable="false">Card too old</string>
+    <string name="adyen_checkout_card_expiry_date_error_too_far_in_future" translatable="false">Expiry date too far in the future</string>
     <string name="adyen_checkout_card_expiry_date_hint" translatable="false">Front of card in MM/YY format</string>
     <string name="adyen_checkout_card_security_code_label" translatable="false">Security code</string>
     <string name="adyen_checkout_card_security_code_hint_three_digits" translatable="false">3 digits on back of card</string>
@@ -58,74 +58,74 @@
     <string name="adyen_checkout_card_security_code_error_empty_four_digits" translatable="false">Enter the security code. 4 digits on front of card</string>
     <string name="adyen_checkout_card_security_code_error_incomplete_three_digits" translatable="false">Enter a valid security code. 3 digits on back of card</string>
     <string name="adyen_checkout_card_security_code_error_incomplete_four_digits" translatable="false">Enter a valid security code. 4 digits on front of card</string>
-    <string name="checkout_card_holder_name" translatable="false">Name on Card</string>
-    <string name="checkout_card_holder_name_invalid" translatable="false">Holder name invalid</string>
+    <string name="adyen_checkout_card_holder_name_label" translatable="false">Name on Card</string>
+    <string name="adyen_checkout_card_holder_name_error" translatable="false">Holder name invalid</string>
     <string name="adyen_checkout_card_store_details_label" translatable="false">Remember my card details for future payments</string>
-    <string name="checkout_card_dual_brand_selector_title" translatable="false">Card Brand</string>
-    <string name="checkout_card_dual_brand_selector_description" translatable="false">You can select the card brand you prefer to pay with. This is optional.</string>
-    <string name="checkout_card_social_security_number" translatable="false">CPF/CNPJ</string>
-    <string name="checkout_card_social_security_number_invalid" translatable="false">Invalid input</string>
-    <string name="checkout_card_kcp_birth_date_or_tax_number" translatable="false">Cardholder birthdate (YYMMDD) or Corporate registration number (10 digits)</string>
-    <string name="checkout_card_kcp_tax_number" translatable="false">Corporate registration number (10 digits)</string>
-    <string name="checkout_card_kcp_birth_date_or_tax_number_invalid" translatable="false">Invalid Cardholder birthdate or Corporate registration number</string>
-    <string name="checkout_card_kcp_password" translatable="false">First 2 digits of card password</string>
-    <string name="checkout_card_kcp_password_invalid" translatable="false">Invalid password</string>
-    <string name="checkout_card_postal_code" translatable="false">Postal code</string>
-    <string name="checkout_card_postal_code_invalid" translatable="false">Invalid postal code</string>
+    <string name="adyen_checkout_card_dual_brand_selector_title" translatable="false">Card Brand</string>
+    <string name="adyen_checkout_card_dual_brand_selector_description" translatable="false">You can select the card brand you prefer to pay with. This is optional.</string>
+    <string name="adyen_checkout_card_social_security_number_label" translatable="false">CPF/CNPJ</string>
+    <string name="adyen_checkout_card_social_security_number_error" translatable="false">Invalid input</string>
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_label" translatable="false">Cardholder birthdate (YYMMDD) or Corporate registration number (10 digits)</string>
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_label_tax_number" translatable="false">Corporate registration number (10 digits)</string>
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_error" translatable="false">Invalid Cardholder birthdate or Corporate registration number</string>
+    <string name="adyen_checkout_card_kcp_password_label" translatable="false">First 2 digits of card password</string>
+    <string name="adyen_checkout_card_kcp_password_error" translatable="false">Invalid password</string>
+    <string name="adyen_checkout_card_postal_code_label" translatable="false">Postal code</string>
+    <string name="adyen_checkout_card_postal_code_error" translatable="false">Invalid postal code</string>
     <string name="adyen_checkout_card_billing_address_title" translatable="false">Billing address</string>
     <string name="adyen_checkout_card_billing_address_error" translatable="false">Enter a valid address</string>
-    <string name="checkout_card_installments_title" translatable="false">Payment plan</string>
-    <string name="checkout_card_installments_option_one_time" translatable="false">One time payment</string>
-    <string name="checkout_card_installments_option_revolving" translatable="false">Revolving payment</string>
-    <string name="checkout_card_installments_option_regular" translatable="false">%s Installments</string>
-    <string name="checkout_card_installments_picker_title" translatable="false">Installments</string>
-    <string name="checkout_card_installments_picker_description" translatable="false">Split the total cost into monthly payments instead of paying the full amount today.</string>
-    <string name="checkout_card_installments_option_one_time_description" translatable="false">Pay the full amount today</string>
-    <string name="checkout_card_installments_option_revolving_description" translatable="false">Predetermined amount each month</string>
-    <string name="checkout_card_installments_option_regular_description" translatable="false">%s monthly payments</string>
-    <string name="checkout_card_installments_option_regular_description_with_price" translatable="false">%s monthly payments of %s</string>
-    <string name="checkout_dropin_generic_payment_method_description" translatable="false">You will be guided to the next step of the process.</string>
-    <string name="checkout_dropin_generic_payment_method_progress_title" translatable="false">Processing..</string>
-    <string name="checkout_drop_in_stored_payment_method_management_title" translatable="false">Manage</string>
-    <string name="checkout_drop_in_stored_payment_method_management_description" translatable="false">Manage your favorite payment methods</string>
-    <string name="checkout_drop_in_stored_payment_method_management_cards_section_title" translatable="false">Cards</string>
-    <string name="checkout_drop_in_stored_payment_method_management_others_section_title" translatable="false">Other</string>
-    <string name="checkout_drop_in_stored_payment_method_management_remove" translatable="false">Remove</string>
-    <string name="checkout_drop_in_stored_payment_method_management_remove_confirmation" translatable="false">Remove %s</string>
+    <string name="adyen_checkout_card_installments_title" translatable="false">Payment plan</string>
+    <string name="adyen_checkout_card_installments_one_time_label" translatable="false">One time payment</string>
+    <string name="adyen_checkout_card_installments_revolving_label" translatable="false">Revolving payment</string>
+    <string name="adyen_checkout_card_installments_regular_label" translatable="false">%s Installments</string>
+    <string name="adyen_checkout_card_installments_picker_title" translatable="false">Installments</string>
+    <string name="adyen_checkout_card_installments_picker_description" translatable="false">Split the total cost into monthly payments instead of paying the full amount today.</string>
+    <string name="adyen_checkout_card_installments_one_time_description" translatable="false">Pay the full amount today</string>
+    <string name="adyen_checkout_card_installments_revolving_description" translatable="false">Predetermined amount each month</string>
+    <string name="adyen_checkout_card_installments_regular_description" translatable="false">%s monthly payments</string>
+    <string name="adyen_checkout_card_installments_regular_description_with_price" translatable="false">%s monthly payments of %s</string>
+    <string name="adyen_checkout_dropin_generic_payment_method_description" translatable="false">You will be guided to the next step of the process.</string>
+    <string name="adyen_checkout_dropin_generic_payment_method_progress_status" translatable="false">Processing..</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_title" translatable="false">Manage</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_description" translatable="false">Manage your favorite payment methods</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_cards_section_title" translatable="false">Cards</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_others_section_title" translatable="false">Other</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_remove_label" translatable="false">Remove</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_remove_confirmation_label" translatable="false">Remove %s</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_removal_error" translatable="false">We were unable to remove your payment method, try again later.</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_title" translatable="false">Nothing here!</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_description" translatable="false">You have no saved payment methods.</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label" translatable="false">Payment options</string>
-    <string name="checkout_drop_in_other_payment_methods" translatable="false">Other payment methods</string>
+    <string name="adyen_checkout_dropin_preselected_payment_method_button_label_other_payment_methods" translatable="false">Other payment methods</string>
     <string name="adyen_checkout_dropin_payment_method_list_title_payment_options" translatable="false">Payment options</string>
     <string name="adyen_checkout_dropin_payment_method_list_title_save_details" translatable="false">Save details</string>
     <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment" translatable="false">Select your preferred payment option and complete the payment</string>
     <string name="adyen_checkout_dropin_payment_method_list_description_save_details" translatable="false">Select your preferred payment option and save your details for future transactions</string>
-    <string name="checkout_drop_in_payment_method_list_favorites_section_action" translatable="false">Manage</string>
-    <string name="checkout_drop_in_payment_method_list_favorites_section_title" translatable="false">Favorites</string>
-    <string name="checkout_drop_in_payment_method_list_payment_options_title" translatable="false">Payment options</string>
-    <string name="checkout_drop_in_payment_method_list_payment_options_title_with_favorites" translatable="false">Others</string>
-    <string name="checkout_drop_in_payment_method_screen_card_description" translatable="false">Use your credit or debit card to complete the payment of %s.</string>
+    <string name="adyen_checkout_dropin_payment_method_list_favorites_section_action_label" translatable="false">Manage</string>
+    <string name="adyen_checkout_dropin_payment_method_list_favorites_section_title" translatable="false">Favorites</string>
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title" translatable="false">Payment options</string>
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title_with_favorites" translatable="false">Others</string>
+    <string name="adyen_checkout_dropin_payment_method_card_description" translatable="false">Use your credit or debit card to complete the payment of %s.</string>
     <string name="adyen_checkout_dropin_preselected_payment_method_button_label" translatable="false">Use %s</string>
     <string name="adyen_checkout_dropin_stored_payment_method_description" translatable="false">Use %s to pay</string>
     <string name="adyen_checkout_dropin_stored_payment_method_description_save_details" translatable="false">Use %s to save details</string>
     <string name="adyen_checkout_dropin_stored_payment_method_description_with_amount" translatable="false">Use %1$s to pay %2$s</string>
     <string name="adyen_checkout_dropin_stored_payment_method_status_expired" translatable="false">Expired</string>
-    <string name="checkout_general_back" translatable="false">Back</string>
-    <string name="checkout_general_cancel" translatable="false">Cancel</string>
-    <string name="checkout_general_close" translatable="false">Close</string>
-    <string name="adyen_checkout_general_field_error_invalid" translatable="false">Enter a valid %s</string>
-    <string name="checkout_general_optional" translatable="false">(Optional)</string>
-    <string name="checkout_general_search_hint" translatable="false">Search...</string>
-    <string name="checkout_blik_code" translatable="false">Code</string>
-    <string name="checkout_blik_code_hint" translatable="false">6-digit code</string>
-    <string name="checkout_blik_code_not_valid" translatable="false">Enter 6 numbers</string>
-    <string name="checkout_blik_helper_text" translatable="false">Get the code from your banking app.</string>
-    <string name="checkout_pay_button_no_amount" translatable="false">Pay</string>
-    <string name="checkout_pay_button_zero_amount" translatable="false">Save details</string>
-    <string name="checkout_pay_button_with_amount" translatable="false">Pay %s</string>
-    <string name="checkout_redirect_title" translatable="false">Redirection</string>
-    <string name="checkout_redirect_description" translatable="false">You are guided to the next step of the process.</string>
-    <string name="checkout_redirect_status" translatable="false">Processing..</string>
+    <string name="adyen_checkout_general_back_label" translatable="false">Back</string>
+    <string name="adyen_checkout_general_cancel_label" translatable="false">Cancel</string>
+    <string name="adyen_checkout_general_close_label" translatable="false">Close</string>
+    <string name="adyen_checkout_general_field_error" translatable="false">Enter a valid %s</string>
+    <string name="adyen_checkout_general_optional_label" translatable="false">(Optional)</string>
+    <string name="adyen_checkout_general_search_placeholder" translatable="false">Search...</string>
+    <string name="adyen_checkout_blik_code_label" translatable="false">Code</string>
+    <string name="adyen_checkout_blik_code_hint" translatable="false">6-digit code</string>
+    <string name="adyen_checkout_blik_code_error" translatable="false">Enter 6 numbers</string>
+    <string name="adyen_checkout_blik_description" translatable="false">Get the code from your banking app.</string>
+    <string name="adyen_checkout_pay_button_label" translatable="false">Pay</string>
+    <string name="adyen_checkout_pay_button_label_zero_amount" translatable="false">Save details</string>
+    <string name="adyen_checkout_pay_button_label_with_amount" translatable="false">Pay %s</string>
+    <string name="adyen_checkout_redirect_title" translatable="false">Redirection</string>
+    <string name="adyen_checkout_redirect_description" translatable="false">You are guided to the next step of the process.</string>
+    <string name="adyen_checkout_redirect_status" translatable="false">Processing..</string>
     <string name="adyen_checkout_store_details_label" translatable="false">Remember for next time</string>
 </resources>

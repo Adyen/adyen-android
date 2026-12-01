@@ -59,7 +59,7 @@ internal class PreselectedPaymentMethodViewModel(
 
     private fun createPayButtonText(storedPaymentMethod: StoredPaymentMethodResponse): UiText {
         return if (checkoutParams.amount?.value == 0L) {
-            UiText.Localized(CheckoutLocalizationKey.PAY_BUTTON_ZERO_AMOUNT)
+            UiText.Localized(CheckoutLocalizationKey.PAY_BUTTON_LABEL_ZERO_AMOUNT)
         } else {
             UiText.Localized(
                 CheckoutLocalizationKey.DROPIN_PRESELECTED_PAYMENT_METHOD_BUTTON_LABEL,

@@ -184,7 +184,7 @@ internal class CardFormStateFactoryTest {
                 kcpCardPassword = required(),
                 postalCode = required(),
             )
-            return state.updateTextInput(id) { field -> field.updateError(CheckoutLocalizationKey.CARD_NUMBER_INVALID) }
+            return state.updateTextInput(id) { field -> field.updateError(CheckoutLocalizationKey.CARD_NUMBER_ERROR) }
         }
     }
 

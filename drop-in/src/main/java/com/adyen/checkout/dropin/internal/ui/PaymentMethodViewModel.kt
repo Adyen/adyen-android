@@ -134,7 +134,7 @@ internal class PaymentMethodViewModel(
     //  Verify the localization for stored payment methods.
     private fun PaymentMethodResponse.getDescription(): CheckoutLocalizationKey? {
         return when (type) {
-            PaymentMethodTypes.SCHEME -> CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_CARD_DESCRIPTION
+            PaymentMethodTypes.SCHEME -> CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION
             else -> null
         }
     }

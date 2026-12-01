@@ -65,7 +65,7 @@ private fun BlikContent(
             verticalArrangement = Arrangement.spacedBy(Dimensions.Spacing.Large),
         ) {
             // Static screen copy rather than a form field, so it is not one of the elements below.
-            Body(text = resolveString(CheckoutLocalizationKey.BLIK_HELPER_TEXT))
+            Body(text = resolveString(CheckoutLocalizationKey.BLIK_DESCRIPTION))
 
             viewState.elements.forEach { element ->
                 key(element.id) {

@@ -40,9 +40,9 @@ internal fun KCPBirthDateOrTaxNumberField(
     val textLength = kcpBirthDateOrTaxNumberState.text.length
 
     val label = if (textLength > KCP_BIRTH_DATE_VALID_LENGTH) {
-        resolveString(CheckoutLocalizationKey.CARD_KCP_TAX_NUMBER)
+        resolveString(CheckoutLocalizationKey.CARD_KCP_BIRTH_DATE_OR_TAX_NUMBER_LABEL_TAX_NUMBER)
     } else {
-        resolveString(CheckoutLocalizationKey.CARD_KCP_BIRTH_DATE_OR_TAX_NUMBER)
+        resolveString(CheckoutLocalizationKey.CARD_KCP_BIRTH_DATE_OR_TAX_NUMBER_LABEL)
     }
 
     val supportingText = kcpBirthDateOrTaxNumberState.supportingText?.let { resolveString(it) }

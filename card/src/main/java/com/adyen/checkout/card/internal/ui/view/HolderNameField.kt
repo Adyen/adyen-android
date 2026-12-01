@@ -45,7 +45,7 @@ internal fun HolderNameField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.CARD_HOLDER_NAME),
+        label = resolveString(CheckoutLocalizationKey.CARD_HOLDER_NAME_LABEL),
         state = rememberTextFieldStateWithCurrentValue(holderNameState.text),
         contentType = ContentType.PersonFullName,
         isError = holderNameState.isError,

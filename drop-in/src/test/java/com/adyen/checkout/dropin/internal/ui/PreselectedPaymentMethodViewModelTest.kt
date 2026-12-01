@@ -180,7 +180,7 @@ internal class PreselectedPaymentMethodViewModelTest {
             ),
             viewState?.subtitle,
         )
-        assertEquals(UiText.Localized(CheckoutLocalizationKey.PAY_BUTTON_ZERO_AMOUNT), viewState?.payButtonText)
+        assertEquals(UiText.Localized(CheckoutLocalizationKey.PAY_BUTTON_LABEL_ZERO_AMOUNT), viewState?.payButtonText)
     }
 
     @Test

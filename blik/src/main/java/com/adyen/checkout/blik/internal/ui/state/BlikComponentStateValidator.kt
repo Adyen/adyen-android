@@ -15,7 +15,7 @@ internal class BlikComponentStateValidator : ComponentStateValidator<BlikCompone
 
     override fun validate(state: BlikComponentState): BlikComponentState {
         val blikCodeError = if (!isBlikCodeValid(state.blikCode.text)) {
-            CheckoutLocalizationKey.BLIK_CODE_INVALID
+            CheckoutLocalizationKey.BLIK_CODE_ERROR
         } else {
             null
         }

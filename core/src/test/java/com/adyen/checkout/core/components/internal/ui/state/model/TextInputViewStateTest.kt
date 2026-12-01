@@ -129,7 +129,7 @@ internal class TextInputViewStateTest {
 
         // THEN
         assertEquals(true, viewState.isError)
-        assertEquals(CheckoutLocalizationKey.CARD_NUMBER_INVALID, viewState.supportingText)
+        assertEquals(CheckoutLocalizationKey.CARD_NUMBER_ERROR, viewState.supportingText)
     }
 
     @Test
@@ -137,7 +137,7 @@ internal class TextInputViewStateTest {
         // GIVEN
         val componentState = TextInputComponentState(
             text = "invalid",
-            description = CheckoutLocalizationKey.CARD_NUMBER,
+            description = CheckoutLocalizationKey.CARD_NUMBER_LABEL,
             error = hiddenError(),
         )
 
@@ -146,7 +146,7 @@ internal class TextInputViewStateTest {
 
         // THEN
         assertEquals(false, viewState.isError)
-        assertEquals(CheckoutLocalizationKey.CARD_NUMBER, viewState.supportingText)
+        assertEquals(CheckoutLocalizationKey.CARD_NUMBER_LABEL, viewState.supportingText)
     }
 
     @Test
@@ -154,7 +154,7 @@ internal class TextInputViewStateTest {
         // GIVEN
         val componentState = TextInputComponentState(
             text = "text",
-            description = CheckoutLocalizationKey.CARD_NUMBER,
+            description = CheckoutLocalizationKey.CARD_NUMBER_LABEL,
             error = null,
         )
 
@@ -163,7 +163,7 @@ internal class TextInputViewStateTest {
 
         // THEN
         assertEquals(false, viewState.isError)
-        assertEquals(CheckoutLocalizationKey.CARD_NUMBER, viewState.supportingText)
+        assertEquals(CheckoutLocalizationKey.CARD_NUMBER_LABEL, viewState.supportingText)
     }
 
     @Test
@@ -171,7 +171,7 @@ internal class TextInputViewStateTest {
         // GIVEN
         val componentState = TextInputComponentState(
             text = "invalid",
-            description = CheckoutLocalizationKey.CARD_NUMBER,
+            description = CheckoutLocalizationKey.CARD_NUMBER_LABEL,
             error = visibleError(),
         )
 
@@ -180,7 +180,7 @@ internal class TextInputViewStateTest {
 
         // THEN
         assertEquals(true, viewState.isError)
-        assertEquals(CheckoutLocalizationKey.CARD_NUMBER_INVALID, viewState.supportingText)
+        assertEquals(CheckoutLocalizationKey.CARD_NUMBER_ERROR, viewState.supportingText)
     }
 
     // A hidden field never reaches this mapping at all: it is not one of its form's elements, so nothing is built.
@@ -249,12 +249,12 @@ internal class TextInputViewStateTest {
     }
 
     private fun hiddenError() = TextInputComponentState.InputError(
-        message = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+        message = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
         isVisible = false,
     )
 
     private fun visibleError() = TextInputComponentState.InputError(
-        message = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+        message = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
         isVisible = true,
     )
 

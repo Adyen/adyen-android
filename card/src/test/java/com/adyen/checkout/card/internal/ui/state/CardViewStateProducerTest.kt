@@ -318,7 +318,7 @@ internal class CardViewStateProducerTest {
             cardNumber = TextInputComponentState(
                 text = "4111",
                 error = TextInputComponentState.InputError(
-                    message = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+                    message = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
                     isVisible = true
                 )
             ),
@@ -343,7 +343,7 @@ internal class CardViewStateProducerTest {
         val componentState = createComponentState(
             cardNumber = TextInputComponentState(
                 text = "4111",
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_INVALID),
+                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_ERROR),
             ),
             cardBrandState = CardBrandState.SingleReliableBrand(getCardBrandData()),
         )
@@ -363,7 +363,7 @@ internal class CardViewStateProducerTest {
         val componentState = createComponentState(
             cardNumber = TextInputComponentState(
                 text = "123",
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_INVALID),
+                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_ERROR),
             ),
             cardBrandState = CardBrandState.NoBrandsDetected,
         )
@@ -407,7 +407,7 @@ internal class CardViewStateProducerTest {
         val componentStateWithHiddenError = createComponentState(
             cardNumber = TextInputComponentState(
                 text = "4111",
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_INVALID),
+                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_ERROR),
             ),
             cardBrandState = CardBrandState.SingleReliableBrand(getCardBrandData()),
         )
@@ -524,7 +524,7 @@ internal class CardViewStateProducerTest {
             cardNumber = TextInputComponentState(
                 text = "",
                 error = TextInputComponentState.InputError(
-                    message = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+                    message = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
                     isVisible = true
                 )
             ),
@@ -573,7 +573,7 @@ internal class CardViewStateProducerTest {
         val componentState = createComponentState(
             expiryDate = TextInputComponentState(
                 text = "12",
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_EXPIRY_DATE_INVALID)
+                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_EXPIRY_DATE_ERROR)
             ),
         )
 
@@ -608,7 +608,7 @@ internal class CardViewStateProducerTest {
             expiryDate = TextInputComponentState(
                 text = "6415",
                 error = TextInputComponentState.InputError(
-                    CheckoutLocalizationKey.CARD_EXPIRY_DATE_INVALID,
+                    CheckoutLocalizationKey.CARD_EXPIRY_DATE_ERROR,
                     isVisible = true
                 )
             ),

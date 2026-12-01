@@ -54,7 +54,7 @@ internal class MBWayComponentStateValidatorTest {
 
             val actual = validator.validate(viewState)
 
-            assertEquals(CheckoutLocalizationKey.MBWAY_INVALID_PHONE_NUMBER, actual.phoneNumber.error?.message)
+            assertEquals(CheckoutLocalizationKey.MBWAY_PHONE_NUMBER_ERROR, actual.phoneNumber.error?.message)
         }
     }
 
@@ -86,7 +86,7 @@ internal class MBWayComponentStateValidatorTest {
                 selectedCountryCode = CountryModel(isoCode = "PT", countryName = "Portugal", callingCode = "+351"),
                 phoneNumber = TextInputComponentState(
                     text = INVALID_PHONE_NUMBER,
-                    error = TextInputComponentState.InputError(CheckoutLocalizationKey.MBWAY_INVALID_PHONE_NUMBER),
+                    error = TextInputComponentState.InputError(CheckoutLocalizationKey.MBWAY_PHONE_NUMBER_ERROR),
                 ),
                 isLoading = false,
             )

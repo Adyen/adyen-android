@@ -140,8 +140,8 @@ internal class PaymentMethodListViewModel(
             ?.map { it.toPaymentMethodItem() }
             ?.let { paymentMethods ->
                 PaymentMethodListSection(
-                    title = CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_TITLE,
-                    action = CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION
+                    title = CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_TITLE,
+                    action = CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION_LABEL
                         .takeIf { dropInParams.isRemovingStoredPaymentMethodsEnabled },
                     options = paymentMethods,
                 )
@@ -158,9 +158,9 @@ internal class PaymentMethodListViewModel(
             ?.let { paymentMethods ->
                 PaymentMethodListSection(
                     title = if (storedPaymentMethodSection == null) {
-                        CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE
+                        CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE
                     } else {
-                        CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE_WITH_FAVORITES
+                        CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE_WITH_FAVORITES
                     },
                     action = null,
                     options = paymentMethods,

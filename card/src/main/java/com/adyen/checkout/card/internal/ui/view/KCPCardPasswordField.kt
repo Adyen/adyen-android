@@ -50,7 +50,7 @@ internal fun KCPCardPasswordField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.CARD_KCP_CARD_PASSWORD),
+        label = resolveString(CheckoutLocalizationKey.CARD_KCP_PASSWORD_LABEL),
         state = rememberTextFieldStateWithCurrentValue(kcpCardPasswordState.text),
         contentType = null,
         isError = kcpCardPasswordState.isError,

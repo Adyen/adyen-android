@@ -247,7 +247,7 @@ internal class PaymentMethodListViewModelTest {
 
         viewModel.viewState.test {
             assertEquals(
-                CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE,
+                CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE,
                 expectMostRecentItem().paymentOptionsSection?.title,
             )
         }
@@ -263,7 +263,7 @@ internal class PaymentMethodListViewModelTest {
 
         viewModel.viewState.test {
             assertEquals(
-                CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION,
+                CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION_LABEL,
                 expectMostRecentItem().storedPaymentMethodSection?.action,
             )
         }

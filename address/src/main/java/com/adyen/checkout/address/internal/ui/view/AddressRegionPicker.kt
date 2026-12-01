@@ -51,7 +51,7 @@ internal fun AddressRegionPicker(
         )
 
         SearchableValuePicker(
-            searchHint = resolveString(CheckoutLocalizationKey.GENERAL_SEARCH_HINT),
+            searchHint = resolveString(CheckoutLocalizationKey.GENERAL_SEARCH_PLACEHOLDER),
             items = items,
             onItemClick = { onItemClick(it.id) },
         )

@@ -37,10 +37,10 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.street.error?.message)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.houseNumberOrName.error?.message)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.postalCode.error?.message)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.city.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.street.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.houseNumberOrName.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.city.error?.message)
     }
 
     @Test
@@ -168,7 +168,7 @@ internal class AddressComponentStateValidatorTest {
     @Test
     fun `when an error is already visible then revalidating keeps it visible`() {
         // GIVEN
-        val visibleError = InputError(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, isVisible = true)
+        val visibleError = InputError(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, isVisible = true)
         val state = createState(US_ADDRESS).copy(
             street = TextInputComponentState(error = visibleError),
             states = STATES,
@@ -225,7 +225,7 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
     }
 
     @Test
@@ -249,7 +249,7 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
     }
 
     @ParameterizedTest
@@ -276,7 +276,7 @@ internal class AddressComponentStateValidatorTest {
 
         // THEN
         assertNull(state.postalCode.error)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
     }
 
     @Test
