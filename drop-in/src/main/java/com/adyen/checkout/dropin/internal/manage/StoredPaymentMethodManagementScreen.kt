@@ -80,7 +80,7 @@ private fun StoredPaymentMethodManagementContent(
         navigationIcon = {
             NavigationBackButton(onClick = { navigator.back() })
         },
-        title = resolveString(CheckoutLocalizationKey.DROP_IN_STORED_PAYMENT_METHOD_MANAGEMENT_TITLE),
+        title = resolveString(CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_TITLE),
     ) { innerPadding ->
         var selectedItemId by rememberSaveable { mutableStateOf<String?>(null) }
         val contentModifier = Modifier
@@ -102,14 +102,14 @@ private fun StoredPaymentMethodManagementContent(
         selectedItem?.let { item ->
             ConfirmationDialog(
                 confirmationText = resolveString(
-                    CheckoutLocalizationKey.DROP_IN_STORED_PAYMENT_METHOD_MANAGEMENT_REMOVE_CONFIRMATION,
+                    CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_REMOVE_CONFIRMATION_LABEL,
                     item.removalTitle,
                 ),
                 onConfirmationClick = {
                     onRemoveItem(item)
                     selectedItemId = null
                 },
-                cancellationText = resolveString(CheckoutLocalizationKey.GENERAL_CANCEL),
+                cancellationText = resolveString(CheckoutLocalizationKey.GENERAL_CANCEL_LABEL),
                 onDismissRequest = { selectedItemId = null },
             )
         }
@@ -138,13 +138,13 @@ private fun StoredPaymentMethodList(
         if (viewState.showRemovalError) removalError()
 
         section(
-            title = CheckoutLocalizationKey.DROP_IN_STORED_PAYMENT_METHOD_MANAGEMENT_CARDS_SECTION_TITLE,
+            title = CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_CARDS_SECTION_TITLE,
             storedPaymentMethods = viewState.cards,
             onItemClick = onItemClick,
         )
 
         section(
-            title = CheckoutLocalizationKey.DROP_IN_STORED_PAYMENT_METHOD_MANAGEMENT_OTHERS_SECTION_TITLE
+            title = CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_OTHERS_SECTION_TITLE
                 .takeIf { viewState.showOthersSectionTitle },
             storedPaymentMethods = viewState.others,
             onItemClick = onItemClick,
@@ -191,7 +191,7 @@ private fun EmptyState(
 @Composable
 private fun Description(modifier: Modifier = Modifier) {
     Body(
-        text = resolveString(CheckoutLocalizationKey.DROP_IN_STORED_PAYMENT_METHOD_MANAGEMENT_DESCRIPTION),
+        text = resolveString(CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_DESCRIPTION),
         color = CheckoutThemeProvider.colors.textSecondary,
         modifier = modifier.padding(
             start = Dimensions.Spacing.Large,
@@ -289,7 +289,7 @@ private fun StoredPaymentMethodListItem(
         trailingContent = {
             val colors = CheckoutThemeProvider.colors
             Body(
-                text = resolveString(CheckoutLocalizationKey.DROP_IN_STORED_PAYMENT_METHOD_MANAGEMENT_REMOVE),
+                text = resolveString(CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_REMOVE_LABEL),
                 color = if (item.isRemoving) colors.textOnDisabled else colors.destructive,
             )
         },

@@ -18,7 +18,7 @@ internal class MBWayComponentStateValidator : ComponentStateValidator<MBWayCompo
         // TODO - Should we strip the leading zeros? Depends on validation
         val telephoneNumber = state.selectedCountryCode.callingCode + state.phoneNumber.text
         val phoneNumberError = if (!ValidationUtils.isPhoneNumberValid(telephoneNumber)) {
-            CheckoutLocalizationKey.MBWAY_INVALID_PHONE_NUMBER
+            CheckoutLocalizationKey.MBWAY_PHONE_NUMBER_ERROR
         } else {
             null
         }

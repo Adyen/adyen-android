@@ -198,8 +198,8 @@ Use `StringResourceLocalizationProvider` when you want targeted string overrides
 ```kotlin
 val localizationProvider = StringResourceLocalizationProvider(
     mapOf(
-        CheckoutLocalizationKey.CARD_NUMBER to R.string.checkout_card_number_custom,
-        CheckoutLocalizationKey.CARD_SECURITY_CODE to R.string.checkout_card_security_code_custom,
+        CheckoutLocalizationKey.CARD_NUMBER_LABEL to R.string.checkout_card_number_custom,
+        CheckoutLocalizationKey.CARD_SECURITY_CODE_LABEL to R.string.checkout_card_security_code_custom,
     ),
 )
 

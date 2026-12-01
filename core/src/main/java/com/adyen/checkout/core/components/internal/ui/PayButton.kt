@@ -35,9 +35,9 @@ fun PayButton(
 ) {
     val amount = payButtonViewState.amount
     val text = when {
-        amount == null -> resolveString(CheckoutLocalizationKey.PAY_BUTTON_NO_AMOUNT)
-        amount.value == 0L -> resolveString(CheckoutLocalizationKey.PAY_BUTTON_ZERO_AMOUNT)
-        else -> resolveString(CheckoutLocalizationKey.PAY_BUTTON_WITH_AMOUNT, amount.format(LocalLocale.current))
+        amount == null -> resolveString(CheckoutLocalizationKey.PAY_BUTTON_LABEL)
+        amount.value == 0L -> resolveString(CheckoutLocalizationKey.PAY_BUTTON_LABEL_ZERO_AMOUNT)
+        else -> resolveString(CheckoutLocalizationKey.PAY_BUTTON_LABEL_WITH_AMOUNT, amount.format(LocalLocale.current))
     }
     val buttonState = if (payButtonViewState.isLoading) CheckoutButtonState.LOADING else CheckoutButtonState.ENABLED
 

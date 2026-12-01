@@ -33,7 +33,7 @@ internal class AddressViewStateProducer(
         return AddressViewState(
             elements = state.form.elements.map { state.toElement(it.id, selectedCountry, selectedState) },
             countryPickerViewState = PickerViewState(
-                title = state.getLabel(AddressFormElementId.COUNTRY),
+                title = CheckoutLocalizationKey.COUNTRY_PICKER_TITLE,
                 description = CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION,
                 regions = state.countries,
                 selected = selectedCountry,

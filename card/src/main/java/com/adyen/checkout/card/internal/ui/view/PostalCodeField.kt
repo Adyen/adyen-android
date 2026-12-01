@@ -40,7 +40,7 @@ internal fun PostalCodeField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.CARD_POSTAL_CODE),
+        label = resolveString(CheckoutLocalizationKey.CARD_POSTAL_CODE_LABEL),
         state = rememberTextFieldStateWithCurrentValue(postalCodeState.text),
         contentType = ContentType.PostalCode,
         inputTransformation = InputTransformation.maxLength(PostalCodeProperties.POSTAL_CODE_MAX_LENGTH),

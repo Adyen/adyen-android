@@ -279,7 +279,7 @@ private fun AddressFormContentErrorPreview(
                 AddressFormElement.Street(
                     label = CheckoutLocalizationKey.ADDRESS_STREET_LABEL,
                     textInputViewState = TextInputViewState(
-                        supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID,
+                        supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR,
                         isError = true,
                     ),
                 ),
@@ -296,14 +296,14 @@ private fun AddressFormContentErrorPreview(
                     maxLength = PREVIEW_POSTAL_CODE_MAX_LENGTH,
                     textInputViewState = TextInputViewState(
                         text = "1234",
-                        supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID,
+                        supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR,
                         isError = true,
                     ),
                 ),
                 AddressFormElement.City(
                     label = CheckoutLocalizationKey.ADDRESS_CITY_LABEL,
                     textInputViewState = TextInputViewState(
-                        supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR_INVALID,
+                        supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR,
                         isError = true,
                     ),
                 ),
@@ -319,7 +319,7 @@ private fun AddressFormContentErrorPreview(
 private fun previewViewState(vararg elements: AddressFormElement) = AddressViewState(
     elements = elements.toList(),
     countryPickerViewState = PickerViewState(
-        title = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
+        title = CheckoutLocalizationKey.COUNTRY_PICKER_TITLE,
         description = CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION,
         regions = emptyList(),
         selected = null,

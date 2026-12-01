@@ -68,7 +68,7 @@ internal fun ExpiryDateField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveTextFieldLabel(CheckoutLocalizationKey.CARD_EXPIRY_DATE, expiryDateState.isOptional),
+        label = resolveTextFieldLabel(CheckoutLocalizationKey.CARD_EXPIRY_DATE_LABEL, expiryDateState.isOptional),
         state = rememberTextFieldStateWithCurrentValue(expiryDateState.text),
         contentType = ContentType.CreditCardExpirationDate,
         isError = expiryDateState.isError,

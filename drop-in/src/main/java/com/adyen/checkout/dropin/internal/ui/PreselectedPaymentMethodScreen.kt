@@ -109,7 +109,7 @@ private fun PreselectedPaymentMethodBottomSheet(
 
     Box(Modifier.fillMaxSize()) {
         Scrim(
-            contentDescription = resolveString(CheckoutLocalizationKey.GENERAL_CLOSE),
+            contentDescription = resolveString(CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY),
             onClick = dismiss,
             alpha = { scrimAlpha },
         )
@@ -164,7 +164,9 @@ private fun PreselectedPaymentMethodContent(
 
             SecondaryButton(
                 onClick = onOtherPaymentMethodClicked,
-                text = resolveString(CheckoutLocalizationKey.DROP_IN_OTHER_PAYMENT_METHODS),
+                text = resolveString(
+                    CheckoutLocalizationKey.DROPIN_PRESELECTED_PAYMENT_METHOD_OTHER_PAYMENT_METHODS_BUTTON_LABEL,
+                ),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -200,7 +202,7 @@ private fun PreselectedPaymentMethodScreenZeroAmountPreview(
             CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_DESCRIPTION_SAVE_DETAILS,
             listOf("Visa"),
         ),
-        payButtonText = UiText.Localized(CheckoutLocalizationKey.PAY_BUTTON_ZERO_AMOUNT),
+        payButtonText = UiText.Localized(CheckoutLocalizationKey.PAY_BUTTON_LABEL_ZERO_AMOUNT),
     )
 }
 

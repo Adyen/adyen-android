@@ -28,7 +28,7 @@ internal class FormStateExtTest {
         fun `when a text input is visible, then its validity is represented in the form`() {
             // GIVEN
             val field = TextInputComponentState(
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_INVALID),
+                error = TextInputComponentState.InputError(CheckoutLocalizationKey.CARD_NUMBER_ERROR),
             )
 
             // WHEN

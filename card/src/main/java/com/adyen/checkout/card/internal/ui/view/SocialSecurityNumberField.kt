@@ -53,7 +53,7 @@ internal fun SocialSecurityNumberField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.CARD_SOCIAL_SECURITY_NUMBER),
+        label = resolveString(CheckoutLocalizationKey.CARD_SOCIAL_SECURITY_NUMBER_LABEL),
         state = rememberTextFieldStateWithCurrentValue(socialSecurityNumberState.text),
         contentType = null,
         isError = socialSecurityNumberState.isError,

@@ -35,7 +35,7 @@ internal class BlikViewStateProducerTest {
         val componentState = BlikComponentState(
             blikCode = TextInputComponentState(
                 text = "123456",
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.BLIK_CODE_INVALID, isVisible = true)
+                error = TextInputComponentState.InputError(CheckoutLocalizationKey.BLIK_CODE_ERROR, isVisible = true)
             ),
             isLoading = true,
         )
@@ -47,7 +47,7 @@ internal class BlikViewStateProducerTest {
                 BlikFormElement.BlikCode(
                     TextInputViewState(
                         text = "123456",
-                        supportingText = CheckoutLocalizationKey.BLIK_CODE_INVALID,
+                        supportingText = CheckoutLocalizationKey.BLIK_CODE_ERROR,
                         isError = true,
                         // The only text input of the form, so it closes the keyboard rather than moving on.
                         keyboardAction = KeyboardAction.DONE,

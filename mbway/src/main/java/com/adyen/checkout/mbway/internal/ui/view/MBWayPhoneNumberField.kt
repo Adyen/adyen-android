@@ -47,7 +47,7 @@ internal fun MBWayPhoneNumberField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.MBWAY_PHONE_NUMBER),
+        label = resolveString(CheckoutLocalizationKey.MBWAY_PHONE_NUMBER_LABEL),
         state = rememberTextFieldStateWithCurrentValue(mbWayPhoneNumberFieldState.text),
         contentType = ContentType.PhoneNumberNational,
         isError = mbWayPhoneNumberFieldState.isError,

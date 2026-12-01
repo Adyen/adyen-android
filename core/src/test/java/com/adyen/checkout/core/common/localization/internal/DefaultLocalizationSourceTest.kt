@@ -111,7 +111,7 @@ internal class DefaultLocalizationSourceTest(
         fun securityCodeKeySource() = listOf(
             // key, expectedResId
             arguments(
-                CheckoutLocalizationKey.CARD_SECURITY_CODE,
+                CheckoutLocalizationKey.CARD_SECURITY_CODE_LABEL,
                 R.string.adyen_checkout_card_security_code_label,
             ),
             arguments(

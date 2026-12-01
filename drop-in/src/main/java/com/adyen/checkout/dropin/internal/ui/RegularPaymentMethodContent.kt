@@ -81,7 +81,7 @@ private fun RegularPaymentMethodContentPreview(
             navigator = DropInNavigator(SavedStateBackStackPersister(SavedStateHandle())),
             viewState = PaymentMethodViewState.Regular(
                 paymentMethodName = "Cards",
-                description = CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_CARD_DESCRIPTION,
+                description = CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION,
                 formattedAmount = "$140.98",
             ),
             // Stands in for the payment method component, which cannot be built without a controller.

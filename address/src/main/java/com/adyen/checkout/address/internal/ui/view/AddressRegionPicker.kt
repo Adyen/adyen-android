@@ -51,7 +51,7 @@ internal fun AddressRegionPicker(
         )
 
         SearchableValuePicker(
-            searchHint = resolveString(CheckoutLocalizationKey.GENERAL_SEARCH_HINT),
+            searchHint = resolveString(CheckoutLocalizationKey.GENERAL_SEARCH_PLACEHOLDER),
             items = items,
             onItemClick = { onItemClick(it.id) },
         )
@@ -83,7 +83,7 @@ private fun AddressRegionPickerCountryPreview(
         )
         AddressRegionPicker(
             viewState = PickerViewState(
-                title = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
+                title = CheckoutLocalizationKey.COUNTRY_PICKER_TITLE,
                 description = CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION,
                 regions = countries,
                 selected = countries.first(),

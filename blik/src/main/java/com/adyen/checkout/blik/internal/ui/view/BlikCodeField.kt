@@ -57,7 +57,7 @@ internal fun BlikCodeField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.BLIK_CODE),
+        label = resolveString(CheckoutLocalizationKey.BLIK_CODE_LABEL),
         state = rememberTextFieldStateWithCurrentValue(blikCodeState.text),
         contentType = null,
         isError = blikCodeState.isError,

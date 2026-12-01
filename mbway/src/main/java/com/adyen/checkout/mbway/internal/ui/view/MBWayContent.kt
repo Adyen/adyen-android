@@ -94,7 +94,7 @@ private fun MBWayFormElementContent(
     when (element) {
         is MBWayFormElement.CountryCode -> ValuePickerField(
             value = "${element.selectedCountry.callingCode} • ${element.selectedCountry.countryName}",
-            label = resolveString(CheckoutLocalizationKey.MBWAY_COUNTRY_CODE),
+            label = resolveString(CheckoutLocalizationKey.MBWAY_COUNTRY_CODE_LABEL),
             onClick = onCountryCodePickerClick,
             modifier = Modifier.fillMaxWidth(),
         )

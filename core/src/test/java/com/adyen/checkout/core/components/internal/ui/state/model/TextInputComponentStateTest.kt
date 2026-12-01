@@ -86,10 +86,10 @@ internal class TextInputComponentStateTest {
             val state = TextInputComponentState(error = null)
 
             // WHEN
-            val updatedState = state.updateError(CheckoutLocalizationKey.CARD_NUMBER_INVALID)
+            val updatedState = state.updateError(CheckoutLocalizationKey.CARD_NUMBER_ERROR)
 
             // THEN
-            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_INVALID, updatedState.error?.message)
+            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_ERROR, updatedState.error?.message)
             assertFalse(updatedState.isErrorVisible)
         }
 
@@ -99,10 +99,10 @@ internal class TextInputComponentStateTest {
             val state = TextInputComponentState(error = visibleError())
 
             // WHEN
-            val updatedState = state.updateError(CheckoutLocalizationKey.CARD_NUMBER_INVALID_UNSUPPORTED_BRAND)
+            val updatedState = state.updateError(CheckoutLocalizationKey.CARD_NUMBER_ERROR_UNSUPPORTED_BRAND)
 
             // THEN
-            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_INVALID_UNSUPPORTED_BRAND, updatedState.error?.message)
+            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_ERROR_UNSUPPORTED_BRAND, updatedState.error?.message)
             assertTrue(updatedState.isErrorVisible)
         }
 
@@ -112,10 +112,10 @@ internal class TextInputComponentStateTest {
             val state = TextInputComponentState(error = hiddenError())
 
             // WHEN
-            val updatedState = state.updateError(CheckoutLocalizationKey.CARD_NUMBER_INVALID_UNSUPPORTED_BRAND)
+            val updatedState = state.updateError(CheckoutLocalizationKey.CARD_NUMBER_ERROR_UNSUPPORTED_BRAND)
 
             // THEN
-            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_INVALID_UNSUPPORTED_BRAND, updatedState.error?.message)
+            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_ERROR_UNSUPPORTED_BRAND, updatedState.error?.message)
             assertFalse(updatedState.isErrorVisible)
         }
 
@@ -191,7 +191,7 @@ internal class TextInputComponentStateTest {
 
             // THEN
             assertFalse(updatedState.isErrorVisible)
-            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_INVALID, updatedState.error?.message)
+            assertEquals(CheckoutLocalizationKey.CARD_NUMBER_ERROR, updatedState.error?.message)
         }
 
         @Test
@@ -265,12 +265,12 @@ internal class TextInputComponentStateTest {
     }
 
     private fun hiddenError() = TextInputComponentState.InputError(
-        message = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+        message = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
         isVisible = false,
     )
 
     private fun visibleError() = TextInputComponentState.InputError(
-        message = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+        message = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
         isVisible = true,
     )
 

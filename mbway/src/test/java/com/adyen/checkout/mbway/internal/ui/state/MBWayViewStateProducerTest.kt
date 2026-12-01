@@ -31,7 +31,10 @@ internal class MBWayViewStateProducerTest {
             selectedCountryCode = CountryModel("PT", "351", "Portugal"),
             phoneNumber = TextInputComponentState(
                 text = "123456789",
-                error = TextInputComponentState.InputError(CheckoutLocalizationKey.GENERAL_CLOSE, isVisible = true)
+                error = TextInputComponentState.InputError(
+                    CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY,
+                    isVisible = true,
+                ),
             ),
             isLoading = true,
         )
@@ -44,7 +47,7 @@ internal class MBWayViewStateProducerTest {
                 MBWayFormElement.PhoneNumber(
                     textInputViewState = TextInputViewState(
                         text = "123456789",
-                        supportingText = CheckoutLocalizationKey.GENERAL_CLOSE,
+                        supportingText = CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY,
                         isError = true,
                         // The only text input of the form, so it closes the keyboard rather than moving on.
                         keyboardAction = KeyboardAction.DONE,

@@ -116,7 +116,7 @@ internal class BlikComponentStatePostProcessorTest {
         postProcessor.process(state, state, intent)
 
     private fun invalidField(isErrorVisible: Boolean = false) = TextInputComponentState(
-        error = TextInputComponentState.InputError(CheckoutLocalizationKey.BLIK_CODE_INVALID, isErrorVisible),
+        error = TextInputComponentState.InputError(CheckoutLocalizationKey.BLIK_CODE_ERROR, isErrorVisible),
     )
 
     private fun createInitialState() = BlikComponentState(

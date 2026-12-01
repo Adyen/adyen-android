@@ -107,7 +107,7 @@ private fun CardNumberInputField(
             .onFocusChanged { focusState ->
                 onFocusChange(focusState.isFocused)
             },
-        label = resolveString(CheckoutLocalizationKey.CARD_NUMBER),
+        label = resolveString(CheckoutLocalizationKey.CARD_NUMBER_LABEL),
         state = rememberTextFieldStateWithCurrentValue(cardNumberState.text),
         contentType = ContentType.CreditCardNumber,
         isError = cardNumberState.isError,
@@ -265,7 +265,7 @@ private fun CardNumberFieldPreview(
             cardNumberState = TextInputViewState(
                 text = "1234",
                 isError = true,
-                supportingText = CheckoutLocalizationKey.CARD_NUMBER_INVALID,
+                supportingText = CheckoutLocalizationKey.CARD_NUMBER_ERROR,
             ),
             supportedCardBrandsViewState = SupportedCardBrandsViewState(
                 supportedCardBrands = emptyList(),

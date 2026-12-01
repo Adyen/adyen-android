@@ -42,8 +42,8 @@ internal val AddressLineKeyboardOptions = KeyboardOptions(
 
 /**
  * A text field of the address form. The label is the selected country's, and an optional field appends
- * [CheckoutLocalizationKey.GENERAL_OPTIONAL] to it, as card's fields do. The error is formatted with the label in lower
- * case, as on Web ("Enter a valid zip code").
+ * [CheckoutLocalizationKey.GENERAL_OPTIONAL_LABEL] to it, as card's fields do. The error is formatted with the label in
+ * lower case, as on Web ("Enter a valid zip code").
  *
  * @param maxLength The most characters the field takes. Every field also turns line breaks into spaces.
  */

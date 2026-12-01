@@ -360,7 +360,7 @@ private fun PaymentMethodListContentPreview(
         )
 
         val paymentOptionsTitle =
-            CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE_WITH_FAVORITES
+            CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_PAYMENT_OPTIONS_SECTION_TITLE_WITH_FAVORITES
         PaymentMethodListContent(
             navigator = navigator,
             // A CheckoutController cannot be built in a preview.
@@ -369,8 +369,8 @@ private fun PaymentMethodListContentPreview(
                 title = title,
                 description = description,
                 storedPaymentMethodSection = PaymentMethodListViewState.PaymentMethodListSection(
-                    title = CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_TITLE,
-                    action = CheckoutLocalizationKey.DROP_IN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION,
+                    title = CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_TITLE,
+                    action = CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION_LABEL,
                     options = storedPaymentMethods,
                 ),
                 paymentOptionsSection = PaymentMethodListViewState.PaymentMethodListSection(
