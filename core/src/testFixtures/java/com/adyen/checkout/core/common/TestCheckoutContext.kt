@@ -10,7 +10,7 @@ package com.adyen.checkout.core.common
 
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.components.CheckoutConfiguration
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.sessions.CheckoutSession
 
 /**
@@ -26,12 +26,12 @@ object TestCheckoutContext {
     const val TEST_CHECKOUT_ATTEMPT_ID = "test_checkout_attempt_id"
 
     fun advanced(
-        paymentMethods: PaymentMethods,
+        paymentMethods: PaymentMethodsResponse,
         checkoutConfiguration: CheckoutConfiguration,
         checkoutAttemptId: String = TEST_CHECKOUT_ATTEMPT_ID,
         publicKey: String? = null,
     ): CheckoutContext.Advanced = CheckoutContext.Advanced(
-        paymentMethods = paymentMethods,
+        paymentMethodsResponse = paymentMethods,
         checkoutConfiguration = checkoutConfiguration,
         checkoutAttemptId = checkoutAttemptId,
         publicKey = publicKey,

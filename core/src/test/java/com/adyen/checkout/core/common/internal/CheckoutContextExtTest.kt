@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -28,7 +28,7 @@ internal class CheckoutContextExtTest {
         @Test
         fun `when copying advanced context then configuration is replaced and everything else is kept`() {
             val context = CheckoutContext.Advanced(
-                paymentMethods = paymentMethods,
+                paymentMethodsResponse = paymentMethods,
                 checkoutConfiguration = createConfiguration(showSubmitButton = false),
                 checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
                 publicKey = TEST_PUBLIC_KEY,
@@ -37,7 +37,7 @@ internal class CheckoutContextExtTest {
             val actual = context.withCheckoutConfiguration(createConfiguration(showSubmitButton = true))
 
             val expected = CheckoutContext.Advanced(
-                paymentMethods = paymentMethods,
+                paymentMethodsResponse = paymentMethods,
                 checkoutConfiguration = createConfiguration(showSubmitButton = true),
                 checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
                 publicKey = TEST_PUBLIC_KEY,
@@ -86,7 +86,7 @@ internal class CheckoutContextExtTest {
         }
     }
 
-    private val paymentMethods = PaymentMethods(
+    private val paymentMethods = PaymentMethodsResponse(
         paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
     )
 

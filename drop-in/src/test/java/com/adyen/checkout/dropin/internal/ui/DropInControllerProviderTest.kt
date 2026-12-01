@@ -17,7 +17,7 @@ import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.core.sessions.CheckoutSession
@@ -161,7 +161,7 @@ internal class DropInControllerProviderTest {
 
     // Creates every value again on each call, so equality can't rely on shared instances.
     private fun createCheckoutContext(showSubmitButton: Boolean?) = TestCheckoutContext.advanced(
-        paymentMethods = PaymentMethods(),
+        paymentMethods = PaymentMethodsResponse(),
         checkoutConfiguration = CheckoutConfiguration(
             environment = Environment.TEST,
             clientKey = TEST_CLIENT_KEY,

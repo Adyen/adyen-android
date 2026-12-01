@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.common.internal.helper.AdyenLogDispatcher
 import com.adyen.checkout.core.components.Checkout.setup
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.internal.CheckoutInitializer
 import com.adyen.checkout.core.components.internal.PaymentMethodProvider
 import com.adyen.checkout.core.components.internal.PaymentMethodResolver
@@ -82,7 +82,7 @@ object Checkout {
      * @return A [Result.Success] with a [CheckoutContext.Advanced] on success, or a [Result.Error] on failure.
      */
     suspend fun setup(
-        paymentMethods: PaymentMethods,
+        paymentMethods: PaymentMethodsResponse,
         configuration: CheckoutConfiguration,
     ): Result<CheckoutContext.Advanced> {
         configuration.validate()?.let { error ->
@@ -96,7 +96,7 @@ object Checkout {
 
         return Result.Success(
             CheckoutContext.Advanced(
-                paymentMethods = paymentMethods,
+                paymentMethodsResponse = paymentMethods,
                 checkoutConfiguration = configuration,
                 checkoutAttemptId = initializationData.checkoutAttemptId,
                 publicKey = initializationData.publicKey,

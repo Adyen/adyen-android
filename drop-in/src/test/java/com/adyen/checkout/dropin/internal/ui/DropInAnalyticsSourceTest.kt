@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -52,7 +52,7 @@ internal class DropInAnalyticsSourceTest {
         paymentMethods: List<GenericPaymentMethodResponse>,
         storedPaymentMethods: List<StoredCardPaymentMethodResponse>,
     ) = TestCheckoutContext.advanced(
-        paymentMethods = PaymentMethods(
+        paymentMethods = PaymentMethodsResponse(
             paymentMethods = paymentMethods,
             storedPaymentMethods = storedPaymentMethods,
         ),

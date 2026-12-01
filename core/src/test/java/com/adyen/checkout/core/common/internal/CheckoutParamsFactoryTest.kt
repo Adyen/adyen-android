@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.Amount
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
 import com.adyen.checkout.core.sessions.CheckoutSession
@@ -379,7 +379,7 @@ internal class CheckoutParamsFactoryTest {
         fun `when context is advanced, then no session and the public key of the context are used`() {
             val configuration = createConfiguration()
             val context = CheckoutContext.Advanced(
-                paymentMethods = PaymentMethods(),
+                paymentMethodsResponse = PaymentMethodsResponse(),
                 checkoutConfiguration = configuration,
                 checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
                 publicKey = TEST_PUBLIC_KEY,

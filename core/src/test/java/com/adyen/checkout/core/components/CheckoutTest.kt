@@ -11,7 +11,7 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.UnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.ApplicationContextHolder
@@ -115,7 +115,7 @@ internal class CheckoutTest {
             GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
         ),
     ) = CheckoutContext.Advanced(
-        paymentMethods = PaymentMethods(
+        paymentMethodsResponse = PaymentMethodsResponse(
             paymentMethods = paymentMethods.toList(),
         ),
         checkoutConfiguration = CheckoutConfiguration(

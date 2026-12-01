@@ -14,7 +14,7 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
@@ -33,7 +33,7 @@ internal class PaymentMethodResolverTest {
         fun `when payment method is found, then it is returned`() {
             val expected = GenericPaymentMethodResponse(type = "scheme", name = "Card")
             val context = advancedContext(
-                PaymentMethods(paymentMethods = listOf(expected)),
+                PaymentMethodsResponse(paymentMethods = listOf(expected)),
             )
 
             val result = PaymentMethodResolver.resolve(
@@ -47,7 +47,7 @@ internal class PaymentMethodResolverTest {
         @Test
         fun `when payment method is not found, then null is returned`() {
             val context = advancedContext(
-                PaymentMethods(
+                PaymentMethodsResponse(
                     paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
                 ),
             )
@@ -63,7 +63,7 @@ internal class PaymentMethodResolverTest {
         @Test
         fun `when payment methods list is null, then null is returned`() {
             val context = advancedContext(
-                PaymentMethods(paymentMethods = null),
+                PaymentMethodsResponse(paymentMethods = null),
             )
 
             val result = PaymentMethodResolver.resolve(
@@ -78,7 +78,7 @@ internal class PaymentMethodResolverTest {
         fun `when multiple payment methods exist, then the matching one is returned`() {
             val expected = GenericPaymentMethodResponse(type = "scheme", name = "Card")
             val context = advancedContext(
-                PaymentMethods(
+                PaymentMethodsResponse(
                     paymentMethods = listOf(
                         GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
                         expected,
@@ -108,7 +108,7 @@ internal class PaymentMethodResolverTest {
                 supportedShopperInteractions = emptyList(),
             )
             val context = advancedContext(
-                PaymentMethods(storedPaymentMethods = listOf(expected)),
+                PaymentMethodsResponse(storedPaymentMethods = listOf(expected)),
             )
 
             val result = PaymentMethodResolver.resolve(
@@ -122,7 +122,7 @@ internal class PaymentMethodResolverTest {
         @Test
         fun `when stored payment method is not found, then null is returned`() {
             val context = advancedContext(
-                PaymentMethods(
+                PaymentMethodsResponse(
                     storedPaymentMethods = listOf(
                         StoredUnsupportedPaymentMethodResponse(
                             type = "scheme",
@@ -145,7 +145,7 @@ internal class PaymentMethodResolverTest {
         @Test
         fun `when stored payment methods list is null, then null is returned`() {
             val context = advancedContext(
-                PaymentMethods(storedPaymentMethods = null),
+                PaymentMethodsResponse(storedPaymentMethods = null),
             )
 
             val result = PaymentMethodResolver.resolve(
@@ -165,7 +165,7 @@ internal class PaymentMethodResolverTest {
                 supportedShopperInteractions = emptyList(),
             )
             val context = advancedContext(
-                PaymentMethods(
+                PaymentMethodsResponse(
                     storedPaymentMethods = listOf(
                         StoredUnsupportedPaymentMethodResponse(
                             type = "blik",
@@ -192,7 +192,7 @@ internal class PaymentMethodResolverTest {
 
         @Test
         fun `when target is unknown, then null is returned`() {
-            val context = advancedContext(PaymentMethods())
+            val context = advancedContext(PaymentMethodsResponse())
 
             val result = PaymentMethodResolver.resolve(
                 target = object : CheckoutTarget {},
@@ -220,7 +220,7 @@ internal class PaymentMethodResolverTest {
         fun `when context is Sessions, then payment method is resolved from session setup response`() {
             val expected = GenericPaymentMethodResponse(type = "scheme", name = "Card")
             val context = sessionsContext(
-                PaymentMethods(paymentMethods = listOf(expected)),
+                PaymentMethodsResponse(paymentMethods = listOf(expected)),
             )
 
             val result = PaymentMethodResolver.resolve(
@@ -240,7 +240,7 @@ internal class PaymentMethodResolverTest {
                 supportedShopperInteractions = emptyList(),
             )
             val context = sessionsContext(
-                PaymentMethods(storedPaymentMethods = listOf(expected)),
+                PaymentMethodsResponse(storedPaymentMethods = listOf(expected)),
             )
 
             val result = PaymentMethodResolver.resolve(
@@ -264,8 +264,8 @@ internal class PaymentMethodResolverTest {
         }
     }
 
-    private fun advancedContext(paymentMethods: PaymentMethods) = CheckoutContext.Advanced(
-        paymentMethods = paymentMethods,
+    private fun advancedContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Advanced(
+        paymentMethodsResponse = paymentMethods,
         checkoutConfiguration = CheckoutConfiguration(
             environment = Environment.TEST,
             clientKey = TEST_CLIENT_KEY,
@@ -293,7 +293,7 @@ internal class PaymentMethodResolverTest {
         publicKey = null,
     )
 
-    private fun sessionsContext(paymentMethods: PaymentMethods?) = CheckoutContext.Sessions(
+    private fun sessionsContext(paymentMethods: PaymentMethodsResponse?) = CheckoutContext.Sessions(
         checkoutSession = CheckoutSession(
             sessionSetupResponse = SessionSetupResponse(
                 id = "test_session_id",
