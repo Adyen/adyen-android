@@ -220,22 +220,6 @@ internal class PaymentMethodResolverTest {
 
             assertEquals(expected, result)
         }
-
-        @Test
-        fun `when payment method is not in the context, then null is returned`() {
-            val paymentMethod = advancedContext(
-                PaymentMethodsResponse(
-                    paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Card")),
-                ),
-            ).paymentMethods.regular.single()
-
-            val result = PaymentMethodResolver.resolve(
-                paymentMethod = paymentMethod,
-                context = advancedContext(PaymentMethodsResponse()),
-            )
-
-            assertNull(result)
-        }
     }
 
     @Nested

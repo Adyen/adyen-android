@@ -231,30 +231,11 @@ internal class CheckoutContextExtTest {
         @Test
         fun `when context is action only then null is returned`() {
             val source = advancedContext(paymentMethodsWithStored)
-            val context = CheckoutContext.ActionOnly(
-                action = action,
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
+            val context = actionOnlyContext()
 
             assertNull(context.findResponse(source.paymentMethods.regular.first()))
             assertNull(context.findResponse(source.paymentMethods.stored.single()))
         }
-
-        private fun advancedContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Advanced(
-            paymentMethodsResponse = paymentMethods,
-            checkoutConfiguration = createConfiguration(showSubmitButton = null),
-            checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-            publicKey = TEST_PUBLIC_KEY,
-        )
-
-        private fun sessionsContext(paymentMethods: PaymentMethodsResponse) = CheckoutContext.Sessions(
-            checkoutSession = createCheckoutSession(paymentMethods),
-            checkoutConfiguration = createConfiguration(showSubmitButton = null),
-            checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-            publicKey = TEST_PUBLIC_KEY,
-        )
 
         private fun storedResponse(id: String, type: String) = StoredUnsupportedPaymentMethodResponse(
             type = type,
