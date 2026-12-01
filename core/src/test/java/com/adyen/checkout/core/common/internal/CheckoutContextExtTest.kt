@@ -136,14 +136,14 @@ internal class CheckoutContextExtTest {
     }
 
     @Nested
-    inner class FindResponseTest {
+    inner class FindPaymentMethodResponseTest {
 
         @Test
         fun `when regular payment method is in advanced context then its response is returned`() {
             val context = advancedContext(paymentMethodsWithStored)
             val paymentMethod = context.paymentMethods.regular[1]
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(paymentMethodsWithStored.paymentMethods?.get(1), result)
         }
@@ -153,7 +153,7 @@ internal class CheckoutContextExtTest {
             val context = sessionsContext(paymentMethodsWithStored)
             val paymentMethod = context.paymentMethods.regular[1]
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(paymentMethodsWithStored.paymentMethods?.get(1), result)
         }
@@ -163,7 +163,7 @@ internal class CheckoutContextExtTest {
             val paymentMethod = advancedContext(paymentMethodsWithStored).paymentMethods.regular[1]
             val context = advancedContext(paymentMethods)
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertNull(result)
         }
@@ -175,7 +175,7 @@ internal class CheckoutContextExtTest {
             val context = advancedContext(PaymentMethodsResponse(paymentMethods = listOf(givex, svs)))
             val paymentMethod = context.paymentMethods.regular[1]
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(svs, result)
         }
@@ -185,7 +185,7 @@ internal class CheckoutContextExtTest {
             val context = advancedContext(paymentMethodsWithStored)
             val paymentMethod = context.paymentMethods.stored.single()
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(paymentMethodsWithStored.storedPaymentMethods?.single(), result)
         }
@@ -195,7 +195,7 @@ internal class CheckoutContextExtTest {
             val context = sessionsContext(paymentMethodsWithStored)
             val paymentMethod = context.paymentMethods.stored.single()
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(paymentMethodsWithStored.storedPaymentMethods?.single(), result)
         }
@@ -207,7 +207,7 @@ internal class CheckoutContextExtTest {
                 PaymentMethodsResponse(storedPaymentMethods = listOf(storedResponse(id = "other-id", type = "scheme"))),
             )
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertNull(result)
         }
@@ -218,7 +218,7 @@ internal class CheckoutContextExtTest {
             val expected = storedResponse(id = "stored-card", type = "scheme")
             val context = advancedContext(PaymentMethodsResponse(storedPaymentMethods = listOf(expected)))
 
-            val result = context.findResponse(paymentMethod)
+            val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(expected, result)
         }
@@ -228,8 +228,8 @@ internal class CheckoutContextExtTest {
             val source = advancedContext(paymentMethodsWithStored)
             val context = actionOnlyContext()
 
-            assertNull(context.findResponse(source.paymentMethods.regular.first()))
-            assertNull(context.findResponse(source.paymentMethods.stored.single()))
+            assertNull(context.findPaymentMethodResponse(source.paymentMethods.regular.first()))
+            assertNull(context.findPaymentMethodResponse(source.paymentMethods.stored.single()))
         }
 
         private fun storedResponse(id: String, type: String) = StoredUnsupportedPaymentMethodResponse(

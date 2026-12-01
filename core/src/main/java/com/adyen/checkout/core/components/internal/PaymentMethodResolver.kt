@@ -9,7 +9,7 @@
 package com.adyen.checkout.core.components.internal
 
 import com.adyen.checkout.core.common.CheckoutContext
-import com.adyen.checkout.core.common.internal.findResponse
+import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.common.internal.regularPaymentMethodResponses
 import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
@@ -50,8 +50,8 @@ internal object PaymentMethodResolver {
         context: CheckoutContext,
     ): PaymentMethodResponse? {
         return when (paymentMethod) {
-            is RegularPaymentMethod -> context.findResponse(paymentMethod)
-            is StoredPaymentMethod -> context.findResponse(paymentMethod)
+            is RegularPaymentMethod -> context.findPaymentMethodResponse(paymentMethod)
+            is StoredPaymentMethod -> context.findPaymentMethodResponse(paymentMethod)
             else -> {
                 adyenLog(CheckoutLogLevel.WARN) { "Unknown payment method: $paymentMethod" }
                 null

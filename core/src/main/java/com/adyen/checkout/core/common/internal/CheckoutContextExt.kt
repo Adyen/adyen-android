@@ -84,7 +84,7 @@ val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodRespon
  * Returns `null` when no regular payment method in this context has that id.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutContext.findResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
+fun CheckoutContext.findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
     val index = paymentMethods.regular.indexOfFirst { it.id == paymentMethod.id }
     return regularPaymentMethodResponses.getOrNull(index)
 }
@@ -95,7 +95,7 @@ fun CheckoutContext.findResponse(paymentMethod: RegularPaymentMethod): RegularPa
  * Returns `null` when no stored payment method in this context has that id.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutContext.findResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
+fun CheckoutContext.findPaymentMethodResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
     return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
 }
 
