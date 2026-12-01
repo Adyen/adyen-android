@@ -18,6 +18,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsuppo
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -92,7 +93,43 @@ internal class CheckoutContextExtTest {
     inner class PaymentMethodResponsesTest {
 
         @Test
-        fun `when context is advanced then the responses of the context are returned`() {
+        fun `when context is advanced then its payment methods response is returned`() {
+            val context = CheckoutContext.Advanced(
+                paymentMethodsResponse = paymentMethodsWithStored,
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertEquals(paymentMethodsWithStored, context.paymentMethodsResponse)
+        }
+
+        @Test
+        fun `when context is sessions then the payment methods response of the session is returned`() {
+            val context = CheckoutContext.Sessions(
+                checkoutSession = createCheckoutSession(paymentMethodsWithStored),
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertEquals(paymentMethodsWithStored, context.paymentMethodsResponse)
+        }
+
+        @Test
+        fun `when context is action only then there is no payment methods response`() {
+            val context = CheckoutContext.ActionOnly(
+                action = action,
+                checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                publicKey = TEST_PUBLIC_KEY,
+            )
+
+            assertNull(context.paymentMethodsResponse)
+        }
+
+        @Test
+        fun `when the payment methods response has payment methods then they are returned`() {
             val context = CheckoutContext.Advanced(
                 paymentMethodsResponse = paymentMethodsWithStored,
                 checkoutConfiguration = createConfiguration(showSubmitButton = null),
@@ -105,55 +142,26 @@ internal class CheckoutContextExtTest {
         }
 
         @Test
-        fun `when context is sessions then the responses of the session are returned`() {
-            val context = CheckoutContext.Sessions(
-                checkoutSession = createCheckoutSession(paymentMethodsWithStored),
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
+        fun `when there is no payment methods response or it has no lists then the responses are empty`() {
+            val contexts = listOf(
+                CheckoutContext.Sessions(
+                    checkoutSession = createCheckoutSession(paymentMethods = null),
+                    checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                    checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                    publicKey = TEST_PUBLIC_KEY,
+                ),
+                CheckoutContext.Advanced(
+                    paymentMethodsResponse = PaymentMethodsResponse(),
+                    checkoutConfiguration = createConfiguration(showSubmitButton = null),
+                    checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
+                    publicKey = TEST_PUBLIC_KEY,
+                ),
             )
 
-            assertEquals(paymentMethodsWithStored.paymentMethods, context.regularPaymentMethodResponses)
-            assertEquals(paymentMethodsWithStored.storedPaymentMethods, context.storedPaymentMethodResponses)
-        }
-
-        @Test
-        fun `when session has no payment methods then the responses are empty`() {
-            val context = CheckoutContext.Sessions(
-                checkoutSession = createCheckoutSession(paymentMethods = null),
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
-
-            assertTrue(context.regularPaymentMethodResponses.isEmpty())
-            assertTrue(context.storedPaymentMethodResponses.isEmpty())
-        }
-
-        @Test
-        fun `when advanced context has null payment method lists then the responses are empty`() {
-            val context = CheckoutContext.Advanced(
-                paymentMethodsResponse = PaymentMethodsResponse(),
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
-
-            assertTrue(context.regularPaymentMethodResponses.isEmpty())
-            assertTrue(context.storedPaymentMethodResponses.isEmpty())
-        }
-
-        @Test
-        fun `when context is action only then the responses are empty`() {
-            val context = CheckoutContext.ActionOnly(
-                action = action,
-                checkoutConfiguration = createConfiguration(showSubmitButton = null),
-                checkoutAttemptId = TEST_CHECKOUT_ATTEMPT_ID,
-                publicKey = TEST_PUBLIC_KEY,
-            )
-
-            assertTrue(context.regularPaymentMethodResponses.isEmpty())
-            assertTrue(context.storedPaymentMethodResponses.isEmpty())
+            contexts.forEach { context ->
+                assertTrue(context.regularPaymentMethodResponses.isEmpty())
+                assertTrue(context.storedPaymentMethodResponses.isEmpty())
+            }
         }
     }
 

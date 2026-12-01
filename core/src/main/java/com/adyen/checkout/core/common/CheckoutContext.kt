@@ -10,12 +10,12 @@ package com.adyen.checkout.core.common
 
 import android.os.Parcelable
 import com.adyen.checkout.core.action.data.Action
+import com.adyen.checkout.core.common.internal.createPaymentMethods
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
-import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
@@ -54,8 +54,7 @@ sealed interface CheckoutContext : Parcelable {
     ) : CheckoutContext {
 
         @IgnoredOnParcel
-        override val paymentMethods: PaymentMethods =
-            checkoutSession.sessionSetupResponse.paymentMethods.toPaymentMethods()
+        override val paymentMethods: PaymentMethods = createPaymentMethods()
     }
 
     /**
@@ -72,7 +71,7 @@ sealed interface CheckoutContext : Parcelable {
     ) : CheckoutContext {
 
         @IgnoredOnParcel
-        override val paymentMethods: PaymentMethods = paymentMethodsResponse.toPaymentMethods()
+        override val paymentMethods: PaymentMethods = createPaymentMethods()
     }
 
     /**
@@ -89,6 +88,6 @@ sealed interface CheckoutContext : Parcelable {
     ) : CheckoutContext {
 
         @IgnoredOnParcel
-        override val paymentMethods: PaymentMethods = PaymentMethods(regular = emptyList(), stored = emptyList())
+        override val paymentMethods: PaymentMethods = createPaymentMethods()
     }
 }
