@@ -60,6 +60,10 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.ADDRESS_INVALID_CHARACTERS_ERROR ->
                 R.string.adyen_checkout_address_invalid_characters_error
 
+            CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_TITLE -> R.string.adyen_checkout_address_country_picker_title
+            CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_DESCRIPTION ->
+                R.string.adyen_checkout_address_country_picker_description
+
             // Authentication
             CheckoutLocalizationKey.AUTHENTICATION_TITLE -> R.string.checkout_authentication_title
             CheckoutLocalizationKey.AUTHENTICATION_DESCRIPTION -> R.string.checkout_authentication_description
@@ -159,9 +163,6 @@ internal class DefaultLocalizationSource {
 
             CheckoutLocalizationKey.CARD_INSTALLMENTS_REGULAR_DESCRIPTION_WITH_PRICE ->
                 R.string.checkout_card_installments_option_regular_description_with_price
-
-            // Country picker
-            CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION -> R.string.adyen_checkout_country_picker_description
 
             // Drop-in
             CheckoutLocalizationKey.DROPIN_GENERIC_PAYMENT_METHOD_DESCRIPTION ->

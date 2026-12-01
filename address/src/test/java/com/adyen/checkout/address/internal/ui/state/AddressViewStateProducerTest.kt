@@ -172,8 +172,8 @@ internal class AddressViewStateProducerTest {
 
         // THEN
         val expected = PickerViewState(
-            title = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
-            description = CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION,
+            title = CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_TITLE,
+            description = CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_DESCRIPTION,
             regions = COUNTRIES,
             selected = AddressRegion(code = "US", name = "United States"),
         )
