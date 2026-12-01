@@ -140,16 +140,18 @@ internal class CheckoutTest {
     }
 
     @Test
-    fun `when the payment method comes from a context with another type at its position, then false is returned`() =
-        runTest {
-            PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
-            val paymentMethod = advancedContext().paymentMethods.regular.single()
-            val context = advancedContext(GenericPaymentMethodResponse(type = "other_type", name = "Other"))
+    fun `when the payment method is not in the context, then false is returned`() = runTest {
+        PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
+        val paymentMethod = advancedContext(
+            GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
+            GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Second test"),
+        ).paymentMethods.regular[1]
+        val context = advancedContext()
 
-            val result = Checkout.isPaymentMethodAvailable(paymentMethod, context)
+        val result = Checkout.isPaymentMethodAvailable(paymentMethod, context)
 
-            assertFalse(result)
-        }
+        assertFalse(result)
+    }
 
     @Test
     fun `when the stored payment method has a registered stored factory, then true is returned`() = runTest {
