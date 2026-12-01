@@ -83,8 +83,8 @@ private fun AddressRegionPickerCountryPreview(
         )
         AddressRegionPicker(
             viewState = PickerViewState(
-                title = CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_TITLE,
-                description = CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_DESCRIPTION,
+                title = CheckoutLocalizationKey.COUNTRY_PICKER_TITLE,
+                description = CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION,
                 regions = countries,
                 selected = countries.first(),
             ),

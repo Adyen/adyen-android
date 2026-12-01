@@ -463,8 +463,6 @@ public final class com/adyen/checkout/core/common/localization/CheckoutLocalizat
 	public static final field ADDRESS_CITY_LABEL_CITY_TOWN Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field ADDRESS_COUNTRY_ERROR Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field ADDRESS_COUNTRY_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public static final field ADDRESS_COUNTRY_PICKER_DESCRIPTION Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public static final field ADDRESS_COUNTRY_PICKER_TITLE Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field ADDRESS_DESCRIPTION Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field ADDRESS_HOUSE_NUMBER_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
@@ -534,6 +532,8 @@ public final class com/adyen/checkout/core/common/localization/CheckoutLocalizat
 	public static final field CARD_SOCIAL_SECURITY_NUMBER_ERROR Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field CARD_SOCIAL_SECURITY_NUMBER_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field CARD_STORE_DETAILS_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
+	public static final field COUNTRY_PICKER_DESCRIPTION Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
+	public static final field COUNTRY_PICKER_TITLE Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_GENERIC_PAYMENT_METHOD_DESCRIPTION Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_GENERIC_PAYMENT_METHOD_PROGRESS_STATUS Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
@@ -546,7 +546,7 @@ public final class com/adyen/checkout/core/common/localization/CheckoutLocalizat
 	public static final field DROPIN_PAYMENT_METHOD_LIST_TITLE_PAYMENT_OPTIONS Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_PAYMENT_METHOD_LIST_TITLE_SAVE_DETAILS Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_PRESELECTED_PAYMENT_METHOD_BUTTON_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public static final field DROPIN_PRESELECTED_PAYMENT_METHOD_BUTTON_LABEL_OTHER_PAYMENT_METHODS Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
+	public static final field DROPIN_PRESELECTED_PAYMENT_METHOD_OTHER_PAYMENT_METHODS_BUTTON_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_STORED_PAYMENT_METHOD_DESCRIPTION Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_STORED_PAYMENT_METHOD_DESCRIPTION_SAVE_DETAILS Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_STORED_PAYMENT_METHOD_DESCRIPTION_WITH_AMOUNT Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;

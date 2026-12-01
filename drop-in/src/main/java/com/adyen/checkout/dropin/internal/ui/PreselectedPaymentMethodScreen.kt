@@ -165,7 +165,7 @@ private fun PreselectedPaymentMethodContent(
             SecondaryButton(
                 onClick = onOtherPaymentMethodClicked,
                 text = resolveString(
-                    CheckoutLocalizationKey.DROPIN_PRESELECTED_PAYMENT_METHOD_BUTTON_LABEL_OTHER_PAYMENT_METHODS,
+                    CheckoutLocalizationKey.DROPIN_PRESELECTED_PAYMENT_METHOD_OTHER_PAYMENT_METHODS_BUTTON_LABEL,
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )

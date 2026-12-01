@@ -60,10 +60,6 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.ADDRESS_INVALID_CHARACTERS_ERROR ->
                 R.string.adyen_checkout_address_invalid_characters_error
 
-            CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_TITLE -> R.string.adyen_checkout_address_country_picker_title
-            CheckoutLocalizationKey.ADDRESS_COUNTRY_PICKER_DESCRIPTION ->
-                R.string.adyen_checkout_address_country_picker_description
-
             // Authentication
             CheckoutLocalizationKey.AUTHENTICATION_TITLE -> R.string.adyen_checkout_authentication_title
             CheckoutLocalizationKey.AUTHENTICATION_DESCRIPTION -> R.string.adyen_checkout_authentication_description
@@ -168,6 +164,10 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.CARD_INSTALLMENTS_REGULAR_DESCRIPTION_WITH_PRICE ->
                 R.string.adyen_checkout_card_installments_regular_description_with_price
 
+            // Country picker
+            CheckoutLocalizationKey.COUNTRY_PICKER_TITLE -> R.string.adyen_checkout_country_picker_title
+            CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION -> R.string.adyen_checkout_country_picker_description
+
             // Drop-in
             CheckoutLocalizationKey.DROPIN_GENERIC_PAYMENT_METHOD_DESCRIPTION ->
                 R.string.adyen_checkout_dropin_generic_payment_method_description
@@ -205,8 +205,8 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_PAYMENT_OPTIONS_LABEL ->
                 R.string.adyen_checkout_dropin_stored_payment_method_management_payment_options_label
 
-            CheckoutLocalizationKey.DROPIN_PRESELECTED_PAYMENT_METHOD_BUTTON_LABEL_OTHER_PAYMENT_METHODS ->
-                R.string.adyen_checkout_dropin_preselected_payment_method_button_label_other_payment_methods
+            CheckoutLocalizationKey.DROPIN_PRESELECTED_PAYMENT_METHOD_OTHER_PAYMENT_METHODS_BUTTON_LABEL ->
+                R.string.adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label
 
             CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_LIST_TITLE_PAYMENT_OPTIONS ->
                 R.string.adyen_checkout_dropin_payment_method_list_title_payment_options

@@ -30,8 +30,6 @@
     <string name="adyen_checkout_address_state_or_province_label_prefecture" translatable="false">Prefecture</string>
     <string name="adyen_checkout_address_state_or_province_error" translatable="false">Select a state or province</string>
     <string name="adyen_checkout_address_invalid_characters_error" translatable="false">Some special characters are not allowed, enter a valid %s</string>
-    <string name="adyen_checkout_address_country_picker_title" translatable="false">Country or region</string>
-    <string name="adyen_checkout_address_country_picker_description" translatable="false">Search and select your country/region.</string>
     <string name="adyen_checkout_authentication_title" translatable="false">Security check</string>
     <string name="adyen_checkout_authentication_description" translatable="false">You will be guided to a secure environment to perform a security challenge</string>
     <string name="adyen_checkout_authentication_status" translatable="false">Launching challenge..</string>
@@ -84,6 +82,8 @@
     <string name="adyen_checkout_card_installments_revolving_description" translatable="false">Predetermined amount each month</string>
     <string name="adyen_checkout_card_installments_regular_description" translatable="false">%s monthly payments</string>
     <string name="adyen_checkout_card_installments_regular_description_with_price" translatable="false">%s monthly payments of %s</string>
+    <string name="adyen_checkout_country_picker_title" translatable="false">Country or region</string>
+    <string name="adyen_checkout_country_picker_description" translatable="false">Search and select your country/region.</string>
     <string name="adyen_checkout_dropin_generic_payment_method_description" translatable="false">You will be guided to the next step of the process.</string>
     <string name="adyen_checkout_dropin_generic_payment_method_progress_status" translatable="false">Processing..</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_title" translatable="false">Manage</string>
@@ -96,7 +96,7 @@
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_title" translatable="false">Nothing here!</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_description" translatable="false">You have no saved payment methods.</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label" translatable="false">Payment options</string>
-    <string name="adyen_checkout_dropin_preselected_payment_method_button_label_other_payment_methods" translatable="false">Other payment methods</string>
+    <string name="adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label" translatable="false">Other payment methods</string>
     <string name="adyen_checkout_dropin_payment_method_list_title_payment_options" translatable="false">Payment options</string>
     <string name="adyen_checkout_dropin_payment_method_list_title_save_details" translatable="false">Save details</string>
     <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment" translatable="false">Select your preferred payment option and complete the payment</string>
