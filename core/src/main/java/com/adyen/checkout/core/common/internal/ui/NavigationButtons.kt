@@ -28,7 +28,7 @@ fun NavigationBackButton(
 ) {
     NavigationButton(
         icon = R.drawable.ic_navigation_back,
-        localizationKey = CheckoutLocalizationKey.GENERAL_BACK_LABEL,
+        localizationKey = CheckoutLocalizationKey.GENERAL_BACK_ACCESSIBILITY,
         onClick = onClick,
         modifier = modifier,
     )
@@ -42,7 +42,7 @@ fun NavigationCloseButton(
 ) {
     NavigationButton(
         icon = R.drawable.ic_navigation_close,
-        localizationKey = CheckoutLocalizationKey.GENERAL_CLOSE_LABEL,
+        localizationKey = CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY,
         onClick = onClick,
         modifier = modifier,
     )

@@ -509,7 +509,7 @@ internal class CardComponentStatePostProcessorTest {
 
     private fun invalidField(text: String = "", isErrorVisible: Boolean = false) = TextInputComponentState(
         text = text,
-        error = TextInputComponentState.InputError(CheckoutLocalizationKey.GENERAL_CLOSE_LABEL, isErrorVisible),
+        error = TextInputComponentState.InputError(CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY, isErrorVisible),
     )
 
     private fun hiddenField() = TextInputComponentState(requirementPolicy = RequirementPolicy.Hidden)

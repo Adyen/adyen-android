@@ -41,7 +41,7 @@ internal class LocalizationResolverTest(
 
     @Test
     fun `when the provider returns null, then the default localization is used`() {
-        whenever(context.getString(R.string.adyen_checkout_general_close_label)) doReturn DEFAULT_CLOSE
+        whenever(context.getString(R.string.adyen_checkout_general_close_accessibility)) doReturn DEFAULT_CLOSE
 
         val result = getLocalizedString(FakeLocalizationProvider(null))
 
@@ -50,7 +50,7 @@ internal class LocalizationResolverTest(
 
     @Test
     fun `when there is no provider, then the default localization is used`() {
-        whenever(context.getString(R.string.adyen_checkout_general_close_label)) doReturn DEFAULT_CLOSE
+        whenever(context.getString(R.string.adyen_checkout_general_close_accessibility)) doReturn DEFAULT_CLOSE
 
         val result = getLocalizedString(localizationProvider = null)
 
@@ -111,7 +111,7 @@ internal class LocalizationResolverTest(
 
     private fun getLocalizedString(
         localizationProvider: CheckoutLocalizationProvider?,
-        key: CheckoutLocalizationKey = CheckoutLocalizationKey.GENERAL_CLOSE_LABEL,
+        key: CheckoutLocalizationKey = CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY,
         locale: Locale = Locale.US,
         formatArgs: Array<out Any> = emptyArray(),
     ) = LocalizationResolver(localizationProvider).getLocalizedStringFor(context, locale, key, formatArgs)

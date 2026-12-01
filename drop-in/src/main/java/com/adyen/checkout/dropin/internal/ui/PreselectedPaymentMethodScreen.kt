@@ -109,7 +109,7 @@ private fun PreselectedPaymentMethodBottomSheet(
 
     Box(Modifier.fillMaxSize()) {
         Scrim(
-            contentDescription = resolveString(CheckoutLocalizationKey.GENERAL_CLOSE_LABEL),
+            contentDescription = resolveString(CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY),
             onClick = dismiss,
             alpha = { scrimAlpha },
         )

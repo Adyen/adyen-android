@@ -561,9 +561,9 @@ public final class com/adyen/checkout/core/common/localization/CheckoutLocalizat
 	public static final field DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_REMOVE_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_TITLE Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field DROPIN_STORED_PAYMENT_METHOD_STATUS_EXPIRED Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public static final field GENERAL_BACK_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
+	public static final field GENERAL_BACK_ACCESSIBILITY Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_CANCEL_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public static final field GENERAL_CLOSE_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
+	public static final field GENERAL_CLOSE_ACCESSIBILITY Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_FIELD_ERROR Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_OPTIONAL_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_SEARCH_PLACEHOLDER Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
