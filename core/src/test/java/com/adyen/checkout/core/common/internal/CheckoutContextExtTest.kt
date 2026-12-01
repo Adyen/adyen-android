@@ -169,17 +169,15 @@ internal class CheckoutContextExtTest {
         }
 
         @Test
-        fun `when regular payment method id matches but type differs then null is returned`() {
-            val paymentMethod = advancedContext(
-                PaymentMethodsResponse(
-                    paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
-                ),
-            ).paymentMethods.regular.single()
-            val context = advancedContext(paymentMethods)
+        fun `when regular payment methods share a type then the response with the same id is returned`() {
+            val givex = GenericPaymentMethodResponse(type = "giftcard", name = "Givex")
+            val svs = GenericPaymentMethodResponse(type = "giftcard", name = "SVS")
+            val context = advancedContext(PaymentMethodsResponse(paymentMethods = listOf(givex, svs)))
+            val paymentMethod = context.paymentMethods.regular[1]
 
             val result = context.findResponse(paymentMethod)
 
-            assertNull(result)
+            assertEquals(svs, result)
         }
 
         @Test
@@ -215,17 +213,14 @@ internal class CheckoutContextExtTest {
         }
 
         @Test
-        fun `when stored payment method id matches but type differs then null is returned`() {
+        fun `when stored payment method comes from another context then the response with its id is returned`() {
             val paymentMethod = advancedContext(paymentMethodsWithStored).paymentMethods.stored.single()
-            val context = advancedContext(
-                PaymentMethodsResponse(
-                    storedPaymentMethods = listOf(storedResponse(id = "stored-card", type = "blik")),
-                ),
-            )
+            val expected = storedResponse(id = "stored-card", type = "scheme")
+            val context = advancedContext(PaymentMethodsResponse(storedPaymentMethods = listOf(expected)))
 
             val result = context.findResponse(paymentMethod)
 
-            assertNull(result)
+            assertEquals(expected, result)
         }
 
         @Test

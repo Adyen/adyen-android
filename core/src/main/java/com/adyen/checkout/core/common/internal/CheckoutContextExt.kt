@@ -79,25 +79,24 @@ val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodRespon
     get() = paymentMethodsResponse?.storedPaymentMethods.orEmpty()
 
 /**
- * Finds the response that [paymentMethod] was created from in this context.
+ * Finds the response of the regular payment method in this context that has the same id as [paymentMethod].
  *
- * Returns `null` when [paymentMethod] is not part of this context, or when the response at its position has a
- * different type, which means [paymentMethod] came from another context.
+ * Returns `null` when no regular payment method in this context has that id.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 fun CheckoutContext.findResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
     val index = paymentMethods.regular.indexOfFirst { it.id == paymentMethod.id }
-    return regularPaymentMethodResponses.getOrNull(index)?.takeIf { it.type == paymentMethod.type }
+    return regularPaymentMethodResponses.getOrNull(index)
 }
 
 /**
- * Finds the response that [paymentMethod] was created from in this context.
+ * Finds the response of the stored payment method in this context that has the same id as [paymentMethod].
  *
- * Returns `null` when no stored payment method in this context has the same id and type.
+ * Returns `null` when no stored payment method in this context has that id.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 fun CheckoutContext.findResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
-    return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id && it.type == paymentMethod.type }
+    return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
 }
 
 /**
