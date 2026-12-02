@@ -672,6 +672,7 @@ public final class com/adyen/checkout/core/components/BeforeSubmitResult$Proceed
 public final class com/adyen/checkout/core/components/Checkout {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/adyen/checkout/core/components/Checkout;
+	public final fun isPaymentMethodAvailable (Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethod;Lcom/adyen/checkout/core/common/CheckoutContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun isPaymentMethodAvailable (Ljava/lang/String;Lcom/adyen/checkout/core/common/CheckoutContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static final fun setLogLevel (Lcom/adyen/checkout/core/components/CheckoutLogLevel;)V
 	public final fun setup (Lcom/adyen/checkout/core/action/data/Action;Lcom/adyen/checkout/core/components/CheckoutConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -755,6 +756,8 @@ public final class com/adyen/checkout/core/components/CheckoutControllerKt {
 	public static final fun CheckoutController (Lcom/adyen/checkout/core/common/CheckoutContext$ActionOnly;Lcom/adyen/checkout/core/components/ActionOnlyCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
 	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/CheckoutTarget;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Lcom/adyen/checkout/core/components/AdvancedCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
 	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/CheckoutTarget;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Lcom/adyen/checkout/core/components/SessionCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
+	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethod;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Lcom/adyen/checkout/core/components/AdvancedCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
+	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethod;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Lcom/adyen/checkout/core/components/SessionCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
 }
 
 public final class com/adyen/checkout/core/components/CheckoutLogLevel : java/lang/Enum {

@@ -15,8 +15,63 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.components.internal.CheckoutFlow
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import kotlinx.coroutines.CoroutineScope
 import java.util.Locale
+
+/**
+ * Creates a [CheckoutController] for the advanced flow.
+ *
+ * When [paymentMethod] is not part of [context], the controller reports the error through
+ * [AdvancedCheckoutCallbacks.onFailure].
+ *
+ * @param paymentMethod The [PaymentMethod] to pay with, taken from the [CheckoutContext.paymentMethods] of
+ * [context].
+ * @param context The [CheckoutContext.Advanced] obtained from [Checkout.setup].
+ * @param callbacks The [AdvancedCheckoutCallbacks] used to handle the payment flow.
+ * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
+ * @return A [CheckoutController] instance.
+ */
+fun CheckoutController(
+    paymentMethod: PaymentMethod,
+    context: CheckoutContext.Advanced,
+    callbacks: AdvancedCheckoutCallbacks,
+    coroutineScope: CoroutineScope,
+): CheckoutController {
+    return CheckoutControllerFactory().create(
+        paymentMethod = paymentMethod,
+        context = context,
+        callbacks = callbacks,
+        coroutineScope = coroutineScope,
+    )
+}
+
+/**
+ * Creates a [CheckoutController] for the sessions flow.
+ *
+ * When [paymentMethod] is not part of [context], the controller reports the error through
+ * [SessionCheckoutCallbacks.onFailure].
+ *
+ * @param paymentMethod The [PaymentMethod] to pay with, taken from the [CheckoutContext.paymentMethods] of
+ * [context].
+ * @param context The [CheckoutContext.Sessions] obtained from [Checkout.setup].
+ * @param callbacks The [SessionCheckoutCallbacks] used to observe the payment flow.
+ * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
+ * @return A [CheckoutController] instance.
+ */
+fun CheckoutController(
+    paymentMethod: PaymentMethod,
+    context: CheckoutContext.Sessions,
+    callbacks: SessionCheckoutCallbacks,
+    coroutineScope: CoroutineScope,
+): CheckoutController {
+    return CheckoutControllerFactory().create(
+        paymentMethod = paymentMethod,
+        context = context,
+        callbacks = callbacks,
+        coroutineScope = coroutineScope,
+    )
+}
 
 /**
  * Creates a [CheckoutController] for the advanced flow.
