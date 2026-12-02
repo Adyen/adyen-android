@@ -172,7 +172,7 @@ internal class DefaultEncryptorTest(
         fun `when encryption throws an encryption error then failure with the same error is returned`() {
             // GIVEN
             val error = CheckoutEncryptor.Error(
-                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
+                CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY,
                 "Problem reading public key",
             )
             givenEncryptionThrows(error)
@@ -251,7 +251,7 @@ internal class DefaultEncryptorTest(
         fun `when encryption throws an encryption error then failure with the same error is returned`() {
             // GIVEN
             val error = CheckoutEncryptor.Error(
-                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
+                CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY,
                 "Problem reading public key",
             )
             givenEncryptionThrows(error)

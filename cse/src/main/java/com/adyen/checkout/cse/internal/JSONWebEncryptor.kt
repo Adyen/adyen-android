@@ -61,7 +61,7 @@ internal class JSONWebEncryptor {
             keyFactory.generatePublic(publicKeySpec)
         } catch (e: InvalidKeySpecException) {
             throw CheckoutEncryptor.Error(
-                CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED,
+                CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY,
                 "Problem reading public key",
                 e,
             )
