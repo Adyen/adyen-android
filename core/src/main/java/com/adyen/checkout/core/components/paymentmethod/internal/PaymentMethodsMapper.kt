@@ -11,12 +11,10 @@ package com.adyen.checkout.core.components.paymentmethod.internal
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 
-private const val REGULAR_PAYMENT_METHOD_ID_PREFIX = "regular-"
-
 internal fun PaymentMethodsResponse?.toPaymentMethods() = PaymentMethods(
-    regular = this?.paymentMethods.orEmpty().mapIndexed { index, response ->
+    regular = this?.paymentMethods.orEmpty().map { response ->
         DefaultRegularPaymentMethod(
-            id = REGULAR_PAYMENT_METHOD_ID_PREFIX + index,
+            id = response.id,
             type = response.type,
             name = response.name,
         )

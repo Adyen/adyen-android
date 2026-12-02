@@ -18,6 +18,8 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsuppo
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
+import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -47,6 +49,15 @@ internal class CheckoutContextExtTest {
                 publicKey = TEST_PUBLIC_KEY,
             )
             assertEquals(expected, actual)
+        }
+
+        @Test
+        fun `when copying a context then its payment method ids are kept`() {
+            val context = advancedContext(deserializedPaymentMethods())
+
+            val actual = context.withCheckoutConfiguration(createConfiguration(showSubmitButton = true))
+
+            assertEquals(context.paymentMethods, actual.paymentMethods)
         }
 
         @Test
@@ -170,6 +181,27 @@ internal class CheckoutContextExtTest {
         }
 
         @Test
+        fun `when regular payment method comes from another context at the same position then null is returned`() {
+            val paymentMethod = advancedContext(paymentMethods).paymentMethods.regular.single()
+            val cards = GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")
+            val context = advancedContext(PaymentMethodsResponse(paymentMethods = listOf(cards)))
+
+            val result = context.findPaymentMethodResponse(paymentMethod)
+
+            assertNull(result)
+        }
+
+        @Test
+        fun `when regular payment method comes from another context built from the same json then null is returned`() {
+            val paymentMethod = advancedContext(deserializedPaymentMethods()).paymentMethods.regular.single()
+            val context = advancedContext(deserializedPaymentMethods())
+
+            val result = context.findPaymentMethodResponse(paymentMethod)
+
+            assertNull(result)
+        }
+
+        @Test
         fun `when regular payment methods share a type then the response with the same id is returned`() {
             val givex = GenericPaymentMethodResponse(id = "givex-id", type = "giftcard", name = "Givex")
             val svs = GenericPaymentMethodResponse(id = "svs-id", type = "giftcard", name = "SVS")
@@ -277,6 +309,14 @@ internal class CheckoutContextExtTest {
                 id = "stored-card",
                 supportedShopperInteractions = emptyList(),
             ),
+        ),
+    )
+
+    // Deserialized like a response from the backend, so every call assigns new ids.
+    private fun deserializedPaymentMethods() = PaymentMethodsResponse.SERIALIZER.deserialize(
+        JSONObject().put(
+            "paymentMethods",
+            JSONArray().put(JSONObject().put("type", "scheme").put("name", "Cards")),
         ),
     )
 

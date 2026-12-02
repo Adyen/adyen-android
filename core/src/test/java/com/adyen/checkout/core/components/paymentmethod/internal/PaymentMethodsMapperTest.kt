@@ -52,7 +52,7 @@ internal class PaymentMethodsMapperTest {
     }
 
     @Test
-    fun `when regular responses share a type then each gets a distinct id`() {
+    fun `when regular responses share a type then each keeps the id of its response`() {
         val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(
                 GenericPaymentMethodResponse(id = "givex-id", type = "giftcard", name = "Givex"),
@@ -62,8 +62,7 @@ internal class PaymentMethodsMapperTest {
 
         val result = paymentMethods.toPaymentMethods()
 
-        val ids = result.regular.map { it.id }
-        assertEquals(ids.distinct(), ids)
+        assertEquals(listOf("givex-id", "svs-id"), result.regular.map { it.id })
     }
 
     @Test

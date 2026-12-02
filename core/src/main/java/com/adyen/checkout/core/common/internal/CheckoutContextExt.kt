@@ -90,8 +90,7 @@ val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodRespon
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 fun CheckoutContext.findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
-    val index = paymentMethods.regular.indexOfFirst { it.id == paymentMethod.id }
-    return regularPaymentMethodResponses.getOrNull(index)
+    return regularPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
 }
 
 /**
