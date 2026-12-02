@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.cse
 
+import androidx.annotation.RestrictTo
 import com.adyen.checkout.cse.internal.EncryptorFactory
 
 /**
@@ -74,6 +75,7 @@ object CheckoutEncryptor {
         /**
          * The BIN of the card.
          */
+        @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
         object Bin : Field("binValue")
 
         /**

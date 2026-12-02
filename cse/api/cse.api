@@ -64,10 +64,6 @@ public final class com/adyen/checkout/cse/CheckoutEncryptor$Field$BankRoutingNum
 	public static final field INSTANCE Lcom/adyen/checkout/cse/CheckoutEncryptor$Field$BankRoutingNumber;
 }
 
-public final class com/adyen/checkout/cse/CheckoutEncryptor$Field$Bin : com/adyen/checkout/cse/CheckoutEncryptor$Field {
-	public static final field INSTANCE Lcom/adyen/checkout/cse/CheckoutEncryptor$Field$Bin;
-}
-
 public final class com/adyen/checkout/cse/CheckoutEncryptor$Field$CardNumber : com/adyen/checkout/cse/CheckoutEncryptor$Field {
 	public static final field INSTANCE Lcom/adyen/checkout/cse/CheckoutEncryptor$Field$CardNumber;
 }
