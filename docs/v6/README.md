@@ -19,7 +19,7 @@ The public integration surface is centered around four concepts:
 
 - `Checkout.setup(...)` initializes the checkout flow.
 - `CheckoutConfiguration` is the shared configuration container.
-- `CheckoutController(...)` binds a checkout target to callbacks for either sessions or advanced flow.
+- `CheckoutController(...)` binds a payment method from `CheckoutContext.paymentMethods` to callbacks for either sessions or advanced flow.
 - `CheckoutPaymentMethod(...)` and `CheckoutAction(...)` render the Compose UI for the active checkout controller.
 
 Depending on the flow, `Checkout.setup(...)` returns either `CheckoutContext.Sessions` or `CheckoutContext.Advanced`.
