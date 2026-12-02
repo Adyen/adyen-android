@@ -17,6 +17,7 @@ import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.GooglePayPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
@@ -77,6 +78,8 @@ internal class PaymentMethodListViewModelTest {
         mockCheckoutController().also { createdControllers += it }
     }
 
+    private lateinit var paymentMethodRepository: TestPaymentMethodRepository
+
     private val checkedParams = mutableListOf<CheckoutParams>()
     private var isAvailable: suspend (RegularPaymentMethodResponse) -> Boolean = { true }
 
@@ -91,7 +94,7 @@ internal class PaymentMethodListViewModelTest {
     fun `when an instant payment method is offered, then it is not a list item too`() {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY))
 
-        assertEquals(listOf(PaymentMethodTypes.SCHEME), viewModel.listedPaymentMethodIds())
+        assertEquals(listOf(idOf(PaymentMethodTypes.SCHEME)), viewModel.listedPaymentMethodIds())
     }
 
     @Test
@@ -99,14 +102,14 @@ internal class PaymentMethodListViewModelTest {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY, GOOGLE_PAY_LEGACY))
 
         // Only one of the two drives the button, so filtering by that one type alone would leave the other listed.
-        assertEquals(listOf(PaymentMethodTypes.SCHEME), viewModel.listedPaymentMethodIds())
+        assertEquals(listOf(idOf(PaymentMethodTypes.SCHEME)), viewModel.listedPaymentMethodIds())
     }
 
     @Test
     fun `when both Google Pay types are offered, then one controller is created for the first of them`() {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY, GOOGLE_PAY_LEGACY))
 
-        assertEquals(listOf(GOOGLE_PAY_FLOW), requestedPaymentFlowTypes)
+        assertEquals(listOf(flowFor(PaymentMethodTypes.GOOGLE_PAY)), requestedPaymentFlowTypes)
         assertSame(createdControllers.single(), viewModel.instantPaymentMethod.value?.controller)
     }
 
@@ -114,7 +117,10 @@ internal class PaymentMethodListViewModelTest {
     fun `when only the legacy Google Pay type is offered, then that type drives the instant payment method`() {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY_LEGACY))
 
-        assertEquals(GOOGLE_PAY_LEGACY_FLOW, viewModel.instantPaymentMethod.value?.paymentFlowType)
+        assertEquals(
+            flowFor(PaymentMethodTypes.GOOGLE_PAY_LEGACY),
+            viewModel.instantPaymentMethod.value?.paymentFlowType,
+        )
     }
 
     @Test
@@ -147,7 +153,7 @@ internal class PaymentMethodListViewModelTest {
     fun `when no instant payment method is offered, then the list is not filtered`() {
         val viewModel = createViewModel(listOf(CARD))
 
-        assertEquals(listOf(PaymentMethodTypes.SCHEME), viewModel.listedPaymentMethodIds())
+        assertEquals(listOf(idOf(PaymentMethodTypes.SCHEME)), viewModel.listedPaymentMethodIds())
     }
 
     @Test
@@ -168,6 +174,25 @@ internal class PaymentMethodListViewModelTest {
             assertEquals(emptyList<String>(), expectMostRecentItem().listedPaymentMethodIds())
         }
     }
+
+    @Test
+    fun `when payment methods share a type, then each is listed with its own id`() {
+        val viewModel = createViewModel(listOf(GIVEX, SVS))
+
+        assertEquals(paymentMethodRepository.paymentMethods.map { it.id }, viewModel.listedPaymentMethodIds())
+    }
+
+    @Test
+    fun `when one of two payment methods with the same type is unavailable, then only that one is filtered out`() =
+        runTest {
+            isAvailable = { it.name != SVS.name }
+            val viewModel = createViewModel(listOf(GIVEX, SVS))
+
+            viewModel.viewState.test {
+                val givexId = paymentMethodRepository.paymentMethods.first { it.name == GIVEX.name }.id
+                assertEquals(listOf(givexId), expectMostRecentItem().listedPaymentMethodIds())
+            }
+        }
 
     @Test
     fun `when payment methods are checked, then the checkout params are passed along`() {
@@ -200,7 +225,10 @@ internal class PaymentMethodListViewModelTest {
 
         // The owner is what points the action screen back at this view model's controller.
         assertEquals(
-            listOf(EmptyNavKey, ActionNavKey(GOOGLE_PAY_FLOW, ActionFlowOwner.PAYMENT_METHOD_LIST)),
+            listOf(
+                EmptyNavKey,
+                ActionNavKey(flowFor(PaymentMethodTypes.GOOGLE_PAY), ActionFlowOwner.PAYMENT_METHOD_LIST),
+            ),
             navigator.backStack,
         )
     }
@@ -343,6 +371,10 @@ internal class PaymentMethodListViewModelTest {
     private fun PaymentMethodListViewState.listedPaymentMethodIds(): List<String> =
         paymentOptionsSection?.options.orEmpty().map { it.id }
 
+    private fun idOf(type: String): String = paymentMethodRepository.paymentMethods.first { it.type == type }.id
+
+    private fun flowFor(type: String) = DropInPaymentFlowType.RegularPaymentMethod(idOf(type))
+
     private fun createViewModel(
         paymentMethods: List<RegularPaymentMethodResponse>,
         storedPaymentMethods: List<StoredPaymentMethodResponse> = emptyList(),
@@ -354,7 +386,7 @@ internal class PaymentMethodListViewModelTest {
         paymentMethodRepository = TestPaymentMethodRepository(
             storedMethods = storedPaymentMethods,
             paymentMethodResponses = paymentMethods,
-        ),
+        ).also { paymentMethodRepository = it },
         paymentMethodSupportCheck = PaymentMethodSupportCheck(),
         expiryCheck = StoredPaymentMethodExpiryCheck { GregorianCalendar(2026, Calendar.OCTOBER, 22) },
         availabilityCheck = availabilityCheck,
@@ -413,8 +445,7 @@ internal class PaymentMethodListViewModelTest {
             configuration = null,
         )
 
-        private val GOOGLE_PAY_FLOW = DropInPaymentFlowType.RegularPaymentMethod(PaymentMethodTypes.GOOGLE_PAY)
-        private val GOOGLE_PAY_LEGACY_FLOW =
-            DropInPaymentFlowType.RegularPaymentMethod(PaymentMethodTypes.GOOGLE_PAY_LEGACY)
+        private val GIVEX = GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "Givex")
+        private val SVS = GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "SVS")
     }
 }

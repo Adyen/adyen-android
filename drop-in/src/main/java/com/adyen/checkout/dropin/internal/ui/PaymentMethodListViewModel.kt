@@ -53,14 +53,14 @@ internal class PaymentMethodListViewModel(
     controllerProvider: DropInControllerProvider,
 ) : ViewModel() {
 
-    private val unavailableTypes = MutableStateFlow<Set<String>>(emptySet())
+    private val unavailableIds = MutableStateFlow<Set<String>>(emptySet())
 
     private val _instantPaymentMethod = MutableStateFlow<InstantPaymentMethod?>(null)
     val instantPaymentMethod: StateFlow<InstantPaymentMethod?> = _instantPaymentMethod.asStateFlow()
 
     val viewState: StateFlow<PaymentMethodListViewState> = combine(
         paymentMethodRepository.storedPaymentMethods,
-        unavailableTypes,
+        unavailableIds,
     ) { storedPaymentMethods, unavailable -> createInitialViewState(storedPaymentMethods, unavailable) }
         .stateIn(
             viewModelScope,
@@ -91,14 +91,14 @@ internal class PaymentMethodListViewModel(
                     if (availabilityCheck.isAvailable(instantPaymentMethod.response(), checkoutParams)) {
                         _instantPaymentMethod.value = createInstantPaymentMethod(
                             controllerProvider,
-                            instantPaymentMethod.type,
+                            instantPaymentMethod,
                         )
                     }
                 }
             }
 
-            unavailableTypes.value = candidates
-                .map { async { it.type to availabilityCheck.isAvailable(it.response(), checkoutParams) } }
+            unavailableIds.value = candidates
+                .map { async { it.id to availabilityCheck.isAvailable(it.response(), checkoutParams) } }
                 .awaitAll()
                 .filterNot { it.second }
                 .mapTo(mutableSetOf()) { it.first }
@@ -110,9 +110,9 @@ internal class PaymentMethodListViewModel(
 
     private fun createInstantPaymentMethod(
         controllerProvider: DropInControllerProvider,
-        type: String,
+        paymentMethod: RegularPaymentMethod,
     ): InstantPaymentMethod {
-        val paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(type)
+        val paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(paymentMethod.id)
 
         return InstantPaymentMethod(
             paymentFlowType = paymentFlowType,
@@ -130,7 +130,7 @@ internal class PaymentMethodListViewModel(
 
     private fun createInitialViewState(
         storedPaymentMethods: List<StoredPaymentMethodResponse>,
-        unavailableTypes: Set<String>,
+        unavailableIds: Set<String>,
     ): PaymentMethodListViewState {
         val visibleStoredPaymentMethods = if (dropInParams.hideStoredPaymentMethods) {
             emptyList()
@@ -156,7 +156,7 @@ internal class PaymentMethodListViewModel(
             // other as a list item. After personalize integration, we will get a different flag to use for filtering.
             .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
             .filter { paymentMethodSupportCheck.isSupported(it.response()) }
-            .filterNot { it.type in unavailableTypes }
+            .filterNot { it.id in unavailableIds }
             .takeIf { it.isNotEmpty() }
             ?.map { it.toPaymentMethodItem() }
             ?.let { paymentMethods ->
@@ -227,7 +227,7 @@ internal class PaymentMethodListViewModel(
         }
 
         return PaymentMethodItem(
-            id = type,
+            id = id,
             icon = PaymentMethodFormatter.getIcon(response),
             title = name,
             brands = brands,
