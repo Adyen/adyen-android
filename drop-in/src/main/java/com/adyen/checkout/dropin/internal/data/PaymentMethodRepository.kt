@@ -34,6 +34,8 @@ internal interface PaymentMethodRepository {
 
     val paymentMethods: List<RegularPaymentMethod>
 
+    // TODO - Hold StoredPaymentMethod models instead of responses, once typed subclasses carry the details that
+    //  removal and formatting read from the responses, like the brand, last four digits and expiry date.
     val storedPaymentMethods: StateFlow<List<StoredPaymentMethodResponse>>
 
     /**

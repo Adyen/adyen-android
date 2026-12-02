@@ -34,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.any
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.eq
@@ -41,6 +42,7 @@ import org.mockito.kotlin.inOrder
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
+import org.mockito.kotlin.verifyNoInteractions
 
 internal class DropInControllerProviderTest {
 
@@ -109,6 +111,22 @@ internal class DropInControllerProviderTest {
         )
 
         verifyAdvancedControllerCreated(controllerFactory, paymentMethod)
+    }
+
+    @Test
+    fun `when no payment method has the id of the flow, then an error is thrown`() {
+        val controllerFactory = advancedControllerFactory(mock())
+        val checkoutContext = createCheckoutContext(showSubmitButton = null, paymentMethods = CARD_RESPONSE)
+        val provider = createProvider(checkoutContext, controllerFactory)
+
+        assertThrows<IllegalStateException> {
+            provider.provide(
+                paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod("unknown-id"),
+                coroutineScope = CoroutineScope(Dispatchers.Unconfined),
+                onAction = {},
+            )
+        }
+        verifyNoInteractions(controllerFactory)
     }
 
     @Test

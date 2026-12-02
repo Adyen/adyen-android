@@ -115,6 +115,8 @@ internal class DefaultDropInControllerProvider(
             }
         }
 
+        // Flows are only started for payment methods of this same context, so a miss here is a programming error
+        // rather than a failure to report through the callbacks.
         return checkNotNull(paymentMethod) { "No payment method found for $paymentFlowType" }
     }
 
