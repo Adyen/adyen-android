@@ -9,7 +9,11 @@
 package com.adyen.checkout.dropin.internal.data
 
 import app.cash.turbine.test
+import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.common.TestCheckoutContext
+import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import kotlinx.coroutines.CompletableDeferred
@@ -31,17 +35,39 @@ internal class DefaultPaymentMethodRepositoryTest {
 
     @Test
     fun `when initialized with payment methods, then regulars are set`() {
-        val paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards"))
-        val repository = createRepository(paymentMethods = paymentMethods)
+        val repository = createRepository(
+            paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
+        )
 
-        assertEquals(paymentMethods, repository.paymentMethods)
+        assertEquals(listOf("scheme" to "Cards"), repository.paymentMethods.map { it.type to it.name })
     }
 
     @Test
     fun `when initialized with empty payment methods, then regulars are empty`() {
         val repository = createRepository()
 
-        assertEquals(emptyList<GenericPaymentMethodResponse>(), repository.paymentMethods)
+        assertTrue(repository.paymentMethods.isEmpty())
+    }
+
+    @Test
+    fun `when the response of a regular payment method is requested, then it is returned`() {
+        val card = GenericPaymentMethodResponse(type = "scheme", name = "Cards")
+        val repository = createRepository(paymentMethods = listOf(card))
+
+        val result = repository.findPaymentMethodResponse(repository.paymentMethods.single())
+
+        assertEquals(card, result)
+    }
+
+    @Test
+    fun `when regular payment methods share a type, then each one finds its own response`() {
+        val givex = GenericPaymentMethodResponse(type = "giftcard", name = "Givex")
+        val svs = GenericPaymentMethodResponse(type = "giftcard", name = "SVS")
+        val repository = createRepository(paymentMethods = listOf(givex, svs))
+
+        val result = repository.paymentMethods.map { repository.findPaymentMethodResponse(it) }
+
+        assertEquals(listOf(givex, svs), result)
     }
 
     @Test
@@ -292,8 +318,13 @@ internal class DefaultPaymentMethodRepositoryTest {
         remover: StoredPaymentMethodRemover = StoredPaymentMethodRemover { Result.success(Unit) },
         coroutineScope: CoroutineScope = TestScope(),
     ) = DefaultPaymentMethodRepository(
-        paymentMethods = paymentMethods,
-        storedPaymentMethods = storedPaymentMethods,
+        checkoutContext = TestCheckoutContext.advanced(
+            paymentMethods = PaymentMethodsResponse(
+                paymentMethods = paymentMethods,
+                storedPaymentMethods = storedPaymentMethods,
+            ),
+            checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
+        ),
         storedPaymentMethodRemover = remover,
         coroutineScope = coroutineScope,
     )
@@ -310,4 +341,8 @@ internal class DefaultPaymentMethodRepositoryTest {
         holderName = null,
         fundingSource = null,
     )
+
+    private companion object {
+        private const val CLIENT_KEY = "test_qwertyuiopasdfgh"
+    }
 }

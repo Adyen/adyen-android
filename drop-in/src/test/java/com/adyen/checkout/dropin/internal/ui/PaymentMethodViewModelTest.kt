@@ -16,6 +16,7 @@ import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
@@ -85,7 +86,7 @@ internal class PaymentMethodViewModelTest {
                 fundingSource = null,
             ),
         ),
-        paymentMethods = listOf(
+        paymentMethodResponses = listOf(
             CardPaymentMethodResponse(
                 type = PaymentMethodTypes.SCHEME,
                 name = "Cards",
@@ -95,11 +96,31 @@ internal class PaymentMethodViewModelTest {
         ),
     )
 
+    private val regularType =
+        DropInPaymentFlowType.RegularPaymentMethod(paymentMethodRepository.paymentMethods.single().id)
+
+    @Test
+    fun `when payment methods share a type, then the one with the id of the flow is shown`() {
+        requiresUserInteraction = true
+        val repository = TestPaymentMethodRepository(
+            paymentMethodResponses = listOf(
+                GenericPaymentMethodResponse(type = GIFT_CARD_TYPE, name = "Givex"),
+                GenericPaymentMethodResponse(type = GIFT_CARD_TYPE, name = "SVS"),
+            ),
+        )
+        val paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(repository.paymentMethods[1].id)
+
+        val viewModel = createViewModel(paymentFlowType, paymentMethodRepository = repository)
+
+        val input = assertInstanceOf<PaymentMethodViewState.Regular>(viewModel.paymentMethodViewState)
+        assertEquals("SVS", input.paymentMethodName)
+    }
+
     @Test
     fun `when the component takes input, then the component renders it`() {
         requiresUserInteraction = true
 
-        val viewModel = createViewModel(REGULAR_TYPE)
+        val viewModel = createViewModel(regularType)
 
         val input = assertInstanceOf<PaymentMethodViewState.Regular>(viewModel.paymentMethodViewState)
         assertEquals("Cards", input.paymentMethodName)
@@ -158,7 +179,7 @@ internal class PaymentMethodViewModelTest {
     fun `when a payment method takes no input, then progress is reported`() {
         requiresUserInteraction = false
 
-        val viewModel = createViewModel(REGULAR_TYPE)
+        val viewModel = createViewModel(regularType)
 
         val progress = assertInstanceOf<PaymentMethodViewState.Progress>(viewModel.paymentMethodViewState)
         assertEquals("card", progress.logoTxVariant)
@@ -169,7 +190,7 @@ internal class PaymentMethodViewModelTest {
     fun `when a payment method takes no input, then it is submitted once`() {
         requiresUserInteraction = false
 
-        val viewModel = createViewModel(REGULAR_TYPE)
+        val viewModel = createViewModel(regularType)
 
         verify(viewModel.controller, times(1)).submit()
     }
@@ -178,16 +199,16 @@ internal class PaymentMethodViewModelTest {
     fun `when the component takes input, then nothing is submitted`() {
         requiresUserInteraction = true
 
-        val viewModel = createViewModel(REGULAR_TYPE)
+        val viewModel = createViewModel(regularType)
 
         verify(viewModel.controller, never()).submit()
     }
 
     @Test
     fun `when created, then a single controller is created for the payment flow type`() {
-        val viewModel = createViewModel(REGULAR_TYPE)
+        val viewModel = createViewModel(regularType)
 
-        assertEquals(listOf(REGULAR_TYPE), requestedPaymentFlowTypes)
+        assertEquals(listOf(regularType), requestedPaymentFlowTypes)
         assertSame(createdControllers.single(), viewModel.controller)
     }
 
@@ -201,7 +222,7 @@ internal class PaymentMethodViewModelTest {
 
     @Test
     fun `when created, then the controller is scoped to the view model`() {
-        val viewModel = createViewModel(REGULAR_TYPE)
+        val viewModel = createViewModel(regularType)
 
         // The scope the controller runs on is the one cancelled when nav3 clears the store of the flow.
         assertSame(viewModel.viewModelScope, createdFlowScopes.single())
@@ -209,13 +230,13 @@ internal class PaymentMethodViewModelTest {
 
     @Test
     fun `when the controller reports an action, then the action replaces the back stack`() {
-        createViewModel(REGULAR_TYPE)
+        createViewModel(regularType)
 
         capturedOnActions.single().invoke(ActionData(ACTION_TYPE))
 
         // Replacing the back stack is what makes going back from the action cancel Drop-in.
         assertEquals(
-            listOf(EmptyNavKey, ActionNavKey(REGULAR_TYPE, ActionFlowOwner.PAYMENT_METHOD)),
+            listOf(EmptyNavKey, ActionNavKey(regularType, ActionFlowOwner.PAYMENT_METHOD)),
             navigator.backStack,
         )
     }
@@ -234,7 +255,7 @@ internal class PaymentMethodViewModelTest {
 
     @Test
     fun `when the controller reports no action, then the back stack is untouched`() {
-        createViewModel(REGULAR_TYPE)
+        createViewModel(regularType)
 
         assertEquals(listOf(EmptyNavKey), navigator.backStack)
     }
@@ -242,12 +263,12 @@ internal class PaymentMethodViewModelTest {
     @Test
     fun `when a payment method takes no input, then the back stack is kept`() {
         requiresUserInteraction = false
-        navigateToPaymentMethod(REGULAR_TYPE)
+        navigateToPaymentMethod(regularType)
 
-        createViewModel(REGULAR_TYPE)
+        createViewModel(regularType)
 
         assertEquals(
-            listOf(EmptyNavKey, StoredPaymentMethodsNavKey, PaymentMethodNavKey(REGULAR_TYPE)),
+            listOf(EmptyNavKey, StoredPaymentMethodsNavKey, PaymentMethodNavKey(regularType)),
             navigator.backStack,
         )
     }
@@ -268,12 +289,12 @@ internal class PaymentMethodViewModelTest {
     @Test
     fun `when the component takes input, then the back stack is kept`() {
         requiresUserInteraction = true
-        navigateToPaymentMethod(REGULAR_TYPE)
+        navigateToPaymentMethod(regularType)
 
-        createViewModel(REGULAR_TYPE)
+        createViewModel(regularType)
 
         assertEquals(
-            listOf(EmptyNavKey, StoredPaymentMethodsNavKey, PaymentMethodNavKey(REGULAR_TYPE)),
+            listOf(EmptyNavKey, StoredPaymentMethodsNavKey, PaymentMethodNavKey(regularType)),
             navigator.backStack,
         )
     }
@@ -312,6 +333,7 @@ internal class PaymentMethodViewModelTest {
     private fun createViewModel(
         paymentFlowType: DropInPaymentFlowType,
         amount: Amount? = checkoutParams.amount,
+        paymentMethodRepository: TestPaymentMethodRepository = this.paymentMethodRepository,
     ) = PaymentMethodViewModel(
         paymentFlowType = paymentFlowType,
         checkoutParams = checkoutParams.copy(amount = amount),
@@ -329,7 +351,7 @@ internal class PaymentMethodViewModelTest {
         private const val STORED_ID = "stored-id-1"
         private const val CLIENT_KEY = "test_client_key"
         private const val ACTION_TYPE = "redirect"
-        private val REGULAR_TYPE = DropInPaymentFlowType.RegularPaymentMethod(PaymentMethodTypes.SCHEME)
+        private const val GIFT_CARD_TYPE = "giftcard"
         private val STORED_TYPE = DropInPaymentFlowType.StoredPaymentMethod(STORED_ID)
     }
 }

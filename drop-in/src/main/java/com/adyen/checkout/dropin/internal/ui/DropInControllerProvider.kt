@@ -18,7 +18,6 @@ import com.adyen.checkout.core.components.AdditionalDetailsResult
 import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.BeforeSubmitResult
 import com.adyen.checkout.core.components.CheckoutController
-import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 import com.adyen.checkout.core.components.SessionCheckoutResult
 import com.adyen.checkout.core.components.SubmitResult
@@ -26,6 +25,7 @@ import com.adyen.checkout.core.components.data.BeforeSubmitData
 import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.components.internal.withShowSubmitButton
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.dropin.internal.helper.RedirectConfigurationChecker
 import com.adyen.checkout.dropin.internal.service.DropInServiceManager
@@ -68,13 +68,13 @@ internal class DefaultDropInControllerProvider(
         coroutineScope: CoroutineScope,
         onAction: (ActionData) -> Unit,
     ): CheckoutController {
-        val target = createTarget(paymentFlowType)
+        val paymentMethod = findPaymentMethod(paymentFlowType)
         val onFlowAction = withRedirectConfigurationCheck(redirectConfigurationChecker, onAction)
 
         return when (checkoutContext) {
             is CheckoutContext.Advanced -> {
                 controllerFactory.create(
-                    target = target,
+                    paymentMethod = paymentMethod,
                     context = checkoutContext,
                     callbacks = AdvancedCheckoutCallbacks(
                         onSubmit = ::onSubmit,
@@ -88,7 +88,7 @@ internal class DefaultDropInControllerProvider(
 
             is CheckoutContext.Sessions -> {
                 controllerFactory.create(
-                    target = target,
+                    paymentMethod = paymentMethod,
                     context = checkoutContext,
                     callbacks = SessionCheckoutCallbacks(
                         onAction = onFlowAction,
@@ -104,16 +104,20 @@ internal class DefaultDropInControllerProvider(
         }
     }
 
-    private fun createTarget(paymentFlowType: DropInPaymentFlowType): CheckoutTarget {
-        return when (paymentFlowType) {
+    private fun findPaymentMethod(paymentFlowType: DropInPaymentFlowType): PaymentMethod {
+        val paymentMethod = when (paymentFlowType) {
             is DropInPaymentFlowType.RegularPaymentMethod -> {
-                CheckoutTarget.PaymentMethod(type = paymentFlowType.txVariant)
+                checkoutContext.paymentMethods.regular.firstOrNull { it.id == paymentFlowType.id }
             }
 
             is DropInPaymentFlowType.StoredPaymentMethod -> {
-                CheckoutTarget.StoredPaymentMethod(id = paymentFlowType.id)
+                checkoutContext.paymentMethods.stored.firstOrNull { it.id == paymentFlowType.id }
             }
         }
+
+        // Flows are only started for payment methods of this same context, so a miss here is a programming error
+        // rather than a failure to report through the callbacks.
+        return checkNotNull(paymentMethod) { "No payment method found for $paymentFlowType" }
     }
 
     private suspend fun onBeforeSubmit(data: BeforeSubmitData): BeforeSubmitResult {

@@ -17,8 +17,11 @@ import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
+import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
@@ -31,12 +34,15 @@ import kotlinx.coroutines.Dispatchers
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.any
 import org.mockito.kotlin.doReturn
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.inOrder
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
+import org.mockito.kotlin.verifyNoInteractions
 
 internal class DropInControllerProviderTest {
 
@@ -70,30 +76,57 @@ internal class DropInControllerProviderTest {
     @Test
     fun `when a controller is provided, then it is created by the injected controller factory`() {
         val controller = mock<CheckoutController>()
-        val controllerFactory = mock<CheckoutControllerFactory> {
-            on {
-                create(
-                    target = any(),
-                    context = any<CheckoutContext.Advanced>(),
-                    callbacks = any<AdvancedCheckoutCallbacks>(),
-                    coroutineScope = any(),
-                )
-            } doReturn controller
-        }
-        val provider = DefaultDropInControllerProvider(
-            checkoutContext = createCheckoutContext(showSubmitButton = null),
-            dropInServiceManager = DropInServiceManager(DropInService::class.java),
-            controllerFactory = controllerFactory,
-            redirectConfigurationChecker = mock(),
-        )
+        val controllerFactory = advancedControllerFactory(controller)
+        val checkoutContext = createCheckoutContext(showSubmitButton = null, paymentMethods = CARD_RESPONSE)
+        val paymentMethod = checkoutContext.paymentMethods.regular.single()
 
-        val result = provider.provide(
-            paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(PaymentMethodTypes.SCHEME),
+        val result = createProvider(checkoutContext, controllerFactory).provide(
+            paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(paymentMethod.id),
             coroutineScope = CoroutineScope(Dispatchers.Unconfined),
             onAction = {},
         )
 
         assertSame(controller, result)
+        verifyAdvancedControllerCreated(controllerFactory, paymentMethod)
+    }
+
+    @Test
+    fun `when payment methods share a type, then the controller is created for the one with the id of the flow`() {
+        val controllerFactory = advancedControllerFactory(mock())
+        val checkoutContext = createCheckoutContext(
+            showSubmitButton = null,
+            paymentMethods = PaymentMethodsResponse(
+                paymentMethods = listOf(
+                    GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "Givex"),
+                    GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "SVS"),
+                ),
+            ),
+        )
+        val paymentMethod = checkoutContext.paymentMethods.regular[1]
+
+        createProvider(checkoutContext, controllerFactory).provide(
+            paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(paymentMethod.id),
+            coroutineScope = CoroutineScope(Dispatchers.Unconfined),
+            onAction = {},
+        )
+
+        verifyAdvancedControllerCreated(controllerFactory, paymentMethod)
+    }
+
+    @Test
+    fun `when no payment method has the id of the flow, then an error is thrown`() {
+        val controllerFactory = advancedControllerFactory(mock())
+        val checkoutContext = createCheckoutContext(showSubmitButton = null, paymentMethods = CARD_RESPONSE)
+        val provider = createProvider(checkoutContext, controllerFactory)
+
+        assertThrows<IllegalStateException> {
+            provider.provide(
+                paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod("unknown-id"),
+                coroutineScope = CoroutineScope(Dispatchers.Unconfined),
+                onAction = {},
+            )
+        }
+        verifyNoInteractions(controllerFactory)
     }
 
     @Test
@@ -102,33 +135,35 @@ internal class DropInControllerProviderTest {
         val controllerFactory = mock<CheckoutControllerFactory> {
             on {
                 create(
-                    target = any(),
+                    paymentMethod = any(),
                     context = any<CheckoutContext.Sessions>(),
                     callbacks = any<SessionCheckoutCallbacks>(),
                     coroutineScope = any(),
                 )
             } doReturn controller
         }
-        val provider = DefaultDropInControllerProvider(
-            checkoutContext = TestCheckoutContext.sessions(
-                checkoutSession = CHECKOUT_SESSION,
-                checkoutConfiguration = CheckoutConfiguration(
-                    environment = Environment.TEST,
-                    clientKey = TEST_CLIENT_KEY,
-                ),
+        val checkoutContext = TestCheckoutContext.sessions(
+            checkoutSession = CHECKOUT_SESSION,
+            checkoutConfiguration = CheckoutConfiguration(
+                environment = Environment.TEST,
+                clientKey = TEST_CLIENT_KEY,
             ),
-            dropInServiceManager = DropInServiceManager(DropInService::class.java),
-            controllerFactory = controllerFactory,
-            redirectConfigurationChecker = mock(),
         )
+        val paymentMethod = checkoutContext.paymentMethods.stored.single()
 
-        val result = provider.provide(
+        val result = createProvider(checkoutContext, controllerFactory).provide(
             paymentFlowType = DropInPaymentFlowType.StoredPaymentMethod(STORED_ID),
             coroutineScope = CoroutineScope(Dispatchers.Unconfined),
             onAction = {},
         )
 
         assertSame(controller, result)
+        verify(controllerFactory).create(
+            paymentMethod = eq(paymentMethod),
+            context = any<CheckoutContext.Sessions>(),
+            callbacks = any<SessionCheckoutCallbacks>(),
+            coroutineScope = any(),
+        )
     }
 
     @Test
@@ -159,9 +194,45 @@ internal class DropInControllerProviderTest {
         verify(onAction).invoke(actionData)
     }
 
+    private fun advancedControllerFactory(controller: CheckoutController) = mock<CheckoutControllerFactory> {
+        on {
+            create(
+                paymentMethod = any(),
+                context = any<CheckoutContext.Advanced>(),
+                callbacks = any<AdvancedCheckoutCallbacks>(),
+                coroutineScope = any(),
+            )
+        } doReturn controller
+    }
+
+    private fun verifyAdvancedControllerCreated(
+        controllerFactory: CheckoutControllerFactory,
+        paymentMethod: PaymentMethod,
+    ) {
+        verify(controllerFactory).create(
+            paymentMethod = eq(paymentMethod),
+            context = any<CheckoutContext.Advanced>(),
+            callbacks = any<AdvancedCheckoutCallbacks>(),
+            coroutineScope = any(),
+        )
+    }
+
+    private fun createProvider(
+        checkoutContext: CheckoutContext,
+        controllerFactory: CheckoutControllerFactory,
+    ) = DefaultDropInControllerProvider(
+        checkoutContext = checkoutContext,
+        dropInServiceManager = DropInServiceManager(DropInService::class.java),
+        controllerFactory = controllerFactory,
+        redirectConfigurationChecker = mock(),
+    )
+
     // Creates every value again on each call, so equality can't rely on shared instances.
-    private fun createCheckoutContext(showSubmitButton: Boolean?) = TestCheckoutContext.advanced(
-        paymentMethods = PaymentMethodsResponse(),
+    private fun createCheckoutContext(
+        showSubmitButton: Boolean?,
+        paymentMethods: PaymentMethodsResponse = PaymentMethodsResponse(),
+    ) = TestCheckoutContext.advanced(
+        paymentMethods = paymentMethods,
         checkoutConfiguration = CheckoutConfiguration(
             environment = Environment.TEST,
             clientKey = TEST_CLIENT_KEY,
@@ -175,13 +246,26 @@ internal class DropInControllerProviderTest {
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfgh"
         private const val STORED_ID = "stored-id-1"
 
+        private val CARD_RESPONSE = PaymentMethodsResponse(
+            paymentMethods = listOf(GenericPaymentMethodResponse(type = PaymentMethodTypes.SCHEME, name = "Cards")),
+        )
+
         private val CHECKOUT_SESSION = CheckoutSession(
             sessionSetupResponse = SessionSetupResponse(
                 id = "session-id",
                 sessionData = "session-data",
                 amount = null,
                 expiresAt = "2026-10-16T12:00:00Z",
-                paymentMethods = null,
+                paymentMethods = PaymentMethodsResponse(
+                    storedPaymentMethods = listOf(
+                        StoredUnsupportedPaymentMethodResponse(
+                            type = PaymentMethodTypes.SCHEME,
+                            name = "Stored card",
+                            id = STORED_ID,
+                            supportedShopperInteractions = emptyList(),
+                        ),
+                    ),
+                ),
                 returnUrl = null,
                 configuration = null,
                 shopperLocale = null,

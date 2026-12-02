@@ -345,7 +345,7 @@ internal class DropInViewModelTest {
     private companion object {
         private const val STORED_ID = "stored-id-1"
         private val ACTION_NAV_KEY = ActionNavKey(
-            paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(PaymentMethodTypes.SCHEME),
+            paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(id = "regular-payment-method-id"),
             owner = ActionFlowOwner.PAYMENT_METHOD,
         )
         private const val CLIENT_KEY = "test_client_key"
