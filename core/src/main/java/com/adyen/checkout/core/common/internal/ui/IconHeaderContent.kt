@@ -144,7 +144,7 @@ private fun IconHeaderContentPreview(
             title = "Redirection",
             description = "You are guided to the next step of the process.",
         ) {
-            PaymentProgressStatus(title = "Processing..")
+            PaymentProgressStatus(title = "Processing...")
         }
     }
 }
