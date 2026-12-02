@@ -60,6 +60,6 @@ private fun PaymentProgressStatusPreview(
     @PreviewParameter(ThemePreviewParameterProvider::class) theme: CheckoutTheme,
 ) {
     CheckoutThemePreviewWrapper(theme) {
-        PaymentProgressStatus(title = "Processing...")
+        PaymentProgressStatus(title = "Processing…")
     }
 }
