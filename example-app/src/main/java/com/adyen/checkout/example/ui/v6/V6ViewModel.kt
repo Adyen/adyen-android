@@ -27,11 +27,9 @@ import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.AdvancedCheckoutResult
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutController
-import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.SubmitResult
 import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
-import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.example.data.storage.KeyValueStorage
 import com.adyen.checkout.example.extensions.getLogTag
@@ -214,14 +212,8 @@ internal class V6ViewModel @Inject constructor(
         paymentMethod: PaymentMethod,
         checkoutContext: CheckoutContext.Advanced,
     ): CheckoutController {
-        val target = if (paymentMethod is StoredPaymentMethod) {
-            CheckoutTarget.StoredPaymentMethod(paymentMethod.id)
-        } else {
-            CheckoutTarget.PaymentMethod(paymentMethod.type)
-        }
-
         return CheckoutController(
-            target = target,
+            paymentMethod = paymentMethod,
             context = checkoutContext,
             callbacks = AdvancedCheckoutCallbacks(
                 onSubmit = ::onSubmit,
