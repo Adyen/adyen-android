@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components.internal
 
 import com.adyen.checkout.core.common.CheckoutContext
+import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.common.internal.regularPaymentMethodResponses
 import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
@@ -16,6 +17,9 @@ import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 
 internal object PaymentMethodResolver {
 
@@ -36,6 +40,20 @@ internal object PaymentMethodResolver {
 
             else -> {
                 adyenLog(CheckoutLogLevel.WARN) { "Invalid target: $target" }
+                null
+            }
+        }
+    }
+
+    fun resolve(
+        paymentMethod: PaymentMethod,
+        context: CheckoutContext,
+    ): PaymentMethodResponse? {
+        return when (paymentMethod) {
+            is RegularPaymentMethod -> context.findPaymentMethodResponse(paymentMethod)
+            is StoredPaymentMethod -> context.findPaymentMethodResponse(paymentMethod)
+            else -> {
+                adyenLog(CheckoutLogLevel.WARN) { "Unknown payment method: $paymentMethod" }
                 null
             }
         }

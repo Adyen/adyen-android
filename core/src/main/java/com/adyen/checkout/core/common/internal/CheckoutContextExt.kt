@@ -24,6 +24,8 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 
 internal val CheckoutContext.checkoutAttemptId: String
@@ -75,6 +77,27 @@ val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentMethodResp
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
     get() = paymentMethodsResponse?.storedPaymentMethods.orEmpty()
+
+/**
+ * Finds the response of the regular payment method in this context that has the same id as [paymentMethod].
+ *
+ * Returns `null` when no regular payment method in this context has that id.
+ */
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+fun CheckoutContext.findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
+    val index = paymentMethods.regular.indexOfFirst { it.id == paymentMethod.id }
+    return regularPaymentMethodResponses.getOrNull(index)
+}
+
+/**
+ * Finds the response of the stored payment method in this context that has the same id as [paymentMethod].
+ *
+ * Returns `null` when no stored payment method in this context has that id.
+ */
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+fun CheckoutContext.findPaymentMethodResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
+    return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
+}
 
 /**
  * Creates a copy of this context with a different [checkoutConfiguration], keeping the subtype and all of its other

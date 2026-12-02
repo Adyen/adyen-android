@@ -188,6 +188,41 @@ internal class PaymentMethodResolverTest {
     }
 
     @Nested
+    inner class PaymentMethodModelTest {
+
+        @Test
+        fun `when regular payment method is in the context, then its response is returned`() {
+            val expected = GenericPaymentMethodResponse(type = "scheme", name = "Card")
+            val context = advancedContext(PaymentMethodsResponse(paymentMethods = listOf(expected)))
+
+            val result = PaymentMethodResolver.resolve(
+                paymentMethod = context.paymentMethods.regular.single(),
+                context = context,
+            )
+
+            assertEquals(expected, result)
+        }
+
+        @Test
+        fun `when stored payment method is in the context, then its response is returned`() {
+            val expected = StoredUnsupportedPaymentMethodResponse(
+                type = "scheme",
+                name = "Card",
+                id = "test_id",
+                supportedShopperInteractions = emptyList(),
+            )
+            val context = sessionsContext(PaymentMethodsResponse(storedPaymentMethods = listOf(expected)))
+
+            val result = PaymentMethodResolver.resolve(
+                paymentMethod = context.paymentMethods.stored.single(),
+                context = context,
+            )
+
+            assertEquals(expected, result)
+        }
+    }
+
+    @Nested
     inner class UnknownTargetTest {
 
         @Test
