@@ -23,7 +23,6 @@ import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
 import com.adyen.checkout.core.components.internal.data.provider.DefaultSdkDataProvider
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.error.CheckoutException
@@ -51,8 +50,8 @@ class CheckoutControllerFactory(
     ): CheckoutController = runCatchingCreation {
         val componentRequestDispatcher = AdvancedComponentRequestDispatcher(callbacks)
         createFullCheckoutController(
-            paymentMethod = context.findPaymentMethodResponse(paymentMethod),
-            missingPaymentMethodMessage = paymentMethod.missingPaymentMethodMessage(),
+            paymentMethod = paymentMethod,
+            context = context,
             checkoutParams = CheckoutParamsFactory().create(context),
             callbacks = callbacks,
             componentRequestDispatcher = componentRequestDispatcher,
@@ -73,8 +72,8 @@ class CheckoutControllerFactory(
             callbacks = callbacks,
         )
         createFullCheckoutController(
-            paymentMethod = context.findPaymentMethodResponse(paymentMethod),
-            missingPaymentMethodMessage = paymentMethod.missingPaymentMethodMessage(),
+            paymentMethod = paymentMethod,
+            context = context,
             checkoutParams = checkoutParams,
             callbacks = callbacks,
             componentRequestDispatcher = componentRequestDispatcher,
@@ -131,20 +130,19 @@ class CheckoutControllerFactory(
 
     @Suppress("LongParameterList")
     private fun createFullCheckoutController(
-        paymentMethod: PaymentMethodResponse?,
-        missingPaymentMethodMessage: String,
+        paymentMethod: PaymentMethod,
+        context: CheckoutContext,
         checkoutParams: CheckoutParams,
         callbacks: CheckoutCallbacks,
         componentRequestDispatcher: SubmittableComponentRequestDispatcher,
         coroutineScope: CoroutineScope,
     ): CheckoutController {
-        if (paymentMethod == null) {
-            return createFailedCheckoutController(
-                errorMessage = missingPaymentMethodMessage,
+        val paymentMethodResponse = context.findPaymentMethodResponse(paymentMethod)
+            ?: return createFailedCheckoutController(
+                errorMessage = paymentMethod.missingPaymentMethodMessage(),
                 componentRequestDispatcher = componentRequestDispatcher,
                 checkoutParams = checkoutParams,
             )
-        }
 
         val analyticsManager = createAnalyticsManager(
             checkoutParams = checkoutParams,
@@ -160,7 +158,7 @@ class CheckoutControllerFactory(
         )
         val sdkDataProvider = DefaultSdkDataProvider(checkoutParams.checkoutAttemptId)
         val paymentComponentResult = PaymentComponentResolver.resolve(
-            paymentMethod = paymentMethod,
+            paymentMethod = paymentMethodResponse,
             callbacks = callbacks,
             coroutineScope = coroutineScope,
             analyticsManager = analyticsManager,
