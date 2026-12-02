@@ -17,6 +17,7 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.common.internal.api.HttpClientFactory
+import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.components.ActionOnlyCheckoutCallbacks
 import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutCallbacks
@@ -50,7 +51,7 @@ class CheckoutControllerFactory(
     ): CheckoutController = runCatchingCreation {
         val componentRequestDispatcher = AdvancedComponentRequestDispatcher(callbacks)
         createFullCheckoutController(
-            paymentMethod = PaymentMethodResolver.resolve(paymentMethod, context),
+            paymentMethod = context.findPaymentMethodResponse(paymentMethod),
             missingPaymentMethodMessage = paymentMethod.missingPaymentMethodMessage(),
             checkoutParams = CheckoutParamsFactory().create(context),
             callbacks = callbacks,
@@ -72,7 +73,7 @@ class CheckoutControllerFactory(
             callbacks = callbacks,
         )
         createFullCheckoutController(
-            paymentMethod = PaymentMethodResolver.resolve(paymentMethod, context),
+            paymentMethod = context.findPaymentMethodResponse(paymentMethod),
             missingPaymentMethodMessage = paymentMethod.missingPaymentMethodMessage(),
             checkoutParams = checkoutParams,
             callbacks = callbacks,

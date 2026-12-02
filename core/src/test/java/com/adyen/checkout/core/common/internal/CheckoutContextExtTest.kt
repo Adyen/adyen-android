@@ -15,6 +15,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -221,6 +222,26 @@ internal class CheckoutContextExtTest {
             val result = context.findPaymentMethodResponse(paymentMethod)
 
             assertEquals(expected, result)
+        }
+
+        @Test
+        fun `when a payment method is a regular payment method then the response with its id is returned`() {
+            val context = advancedContext(paymentMethodsWithStored)
+            val paymentMethod: PaymentMethod = context.paymentMethods.regular[1]
+
+            val result = context.findPaymentMethodResponse(paymentMethod)
+
+            assertEquals(paymentMethodsWithStored.paymentMethods?.get(1), result)
+        }
+
+        @Test
+        fun `when a payment method is a stored payment method then the response with its id is returned`() {
+            val context = sessionsContext(paymentMethodsWithStored)
+            val paymentMethod: PaymentMethod = context.paymentMethods.stored.single()
+
+            val result = context.findPaymentMethodResponse(paymentMethod)
+
+            assertEquals(paymentMethodsWithStored.storedPaymentMethods?.single(), result)
         }
 
         @Test

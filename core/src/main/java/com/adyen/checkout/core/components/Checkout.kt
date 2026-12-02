@@ -11,6 +11,7 @@ package com.adyen.checkout.core.components
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
+import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.AdyenLogDispatcher
 import com.adyen.checkout.core.components.Checkout.setup
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
@@ -18,7 +19,6 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.CheckoutInitializer
 import com.adyen.checkout.core.components.internal.PaymentMethodProvider
-import com.adyen.checkout.core.components.internal.PaymentMethodResolver
 import com.adyen.checkout.core.components.internal.validate
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
@@ -158,7 +158,7 @@ object Checkout {
         paymentMethod: PaymentMethod,
         context: CheckoutContext,
     ): Boolean {
-        return when (val response = PaymentMethodResolver.resolve(paymentMethod, context)) {
+        return when (val response = context.findPaymentMethodResponse(paymentMethod)) {
             is RegularPaymentMethodResponse -> {
                 PaymentMethodProvider.isAvailable(response, CheckoutParamsFactory().create(context))
             }

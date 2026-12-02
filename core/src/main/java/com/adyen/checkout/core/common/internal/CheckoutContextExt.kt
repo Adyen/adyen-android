@@ -18,11 +18,15 @@ package com.adyen.checkout.core.common.internal
 
 import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.CheckoutContext
+import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.CheckoutLogLevel
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
@@ -97,6 +101,22 @@ fun CheckoutContext.findPaymentMethodResponse(paymentMethod: RegularPaymentMetho
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 fun CheckoutContext.findPaymentMethodResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
     return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
+}
+
+/**
+ * Finds the response of the payment method in this context that has the same id as [paymentMethod].
+ *
+ * Returns `null` when no payment method of the same kind in this context has that id.
+ */
+internal fun CheckoutContext.findPaymentMethodResponse(paymentMethod: PaymentMethod): PaymentMethodResponse? {
+    return when (paymentMethod) {
+        is RegularPaymentMethod -> findPaymentMethodResponse(paymentMethod)
+        is StoredPaymentMethod -> findPaymentMethodResponse(paymentMethod)
+        else -> {
+            adyenLog(CheckoutLogLevel.WARN) { "Unknown payment method: $paymentMethod" }
+            null
+        }
+    }
 }
 
 /**
