@@ -33,9 +33,16 @@ viewModelScope.launch {
             showError(result.error.message.orEmpty())
         }
         is Checkout.Result.Success -> {
+            val checkoutContext = result.checkoutContext
+            val card = checkoutContext.paymentMethods.regular.firstOrNull { it.type == PaymentMethodTypes.SCHEME }
+            if (card == null) {
+                showError("Card payments are not available.")
+                return@launch
+            }
+
             val controller = CheckoutController(
-                target = CheckoutTarget.PaymentMethod(PaymentMethodTypes.SCHEME),
-                context = result.checkoutContext,
+                paymentMethod = card,
+                context = checkoutContext,
                 callbacks = AdvancedCheckoutCallbacks(
                     onSubmit = { data ->
                         callPayments(data)
@@ -67,6 +74,8 @@ viewModelScope.launch {
 ```
 
 `callPayments(...)` should return `SubmitResult`, and `callDetails(...)` should return `AdditionalDetailsResult`.
+
+Pass a payment method from the same `CheckoutContext` you create the controller with. See [README.md](README.md#available-payment-methods).
 
 Once you have the controller, render it from your `@Composable` UI. Start with `CheckoutPaymentMethod(...)` so the shopper can enter their card details. When the SDK calls `onAction`, the payment needs an additional step, such as 3D Secure authentication, and you must switch to `CheckoutAction(...)`.
 

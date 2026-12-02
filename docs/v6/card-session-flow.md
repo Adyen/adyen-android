@@ -31,9 +31,16 @@ viewModelScope.launch {
             showError(result.error.message.orEmpty())
         }
         is Checkout.Result.Success -> {
+            val checkoutContext = result.checkoutContext
+            val card = checkoutContext.paymentMethods.regular.firstOrNull { it.type == PaymentMethodTypes.SCHEME }
+            if (card == null) {
+                showError("Card payments are not available.")
+                return@launch
+            }
+
             val controller = CheckoutController(
-                target = CheckoutTarget.PaymentMethod(PaymentMethodTypes.SCHEME),
-                context = result.checkoutContext,
+                paymentMethod = card,
+                context = checkoutContext,
                 callbacks = SessionCheckoutCallbacks(
                     onAction = {
                         showActionScreen()
