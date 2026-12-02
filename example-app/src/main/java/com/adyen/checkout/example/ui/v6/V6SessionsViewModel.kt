@@ -23,13 +23,11 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.components.BeforeSubmitResult
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutController
-import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 import com.adyen.checkout.core.components.SessionCheckoutResult
 import com.adyen.checkout.core.components.data.BeforeSubmitData
 import com.adyen.checkout.core.components.data.ShopperName
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
-import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.example.data.storage.KeyValueStorage
 import com.adyen.checkout.example.data.storage.OnBeforeSubmitMode
@@ -162,14 +160,8 @@ internal class V6SessionsViewModel @Inject constructor(
         paymentMethod: PaymentMethod,
         checkoutContext: CheckoutContext.Sessions,
     ): CheckoutController {
-        val target = if (paymentMethod is StoredPaymentMethod) {
-            CheckoutTarget.StoredPaymentMethod(paymentMethod.id)
-        } else {
-            CheckoutTarget.PaymentMethod(paymentMethod.type)
-        }
-
         return CheckoutController(
-            target = target,
+            paymentMethod = paymentMethod,
             context = checkoutContext,
             callbacks = SessionCheckoutCallbacks(
                 onAction = ::onAction,
