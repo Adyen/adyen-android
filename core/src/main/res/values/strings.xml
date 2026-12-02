@@ -32,10 +32,10 @@
     <string name="adyen_checkout_address_invalid_characters_error" translatable="false">Some special characters are not allowed, enter a valid %s</string>
     <string name="adyen_checkout_authentication_title" translatable="false">Security check</string>
     <string name="adyen_checkout_authentication_description" translatable="false">You will be guided to a secure environment to perform a security challenge</string>
-    <string name="adyen_checkout_authentication_status" translatable="false">Launching challenge..</string>
+    <string name="adyen_checkout_authentication_status" translatable="false">Launching challenge...</string>
     <string name="adyen_checkout_await_title" translatable="false">Awaiting</string>
     <string name="adyen_checkout_await_description" translatable="false">Complete the payment in the provider\'s application or website.</string>
-    <string name="adyen_checkout_await_status" translatable="false">Awaiting completion..</string>
+    <string name="adyen_checkout_await_status" translatable="false">Awaiting completion...</string>
     <string name="adyen_checkout_mbway_phone_number_label" translatable="false">Phone number</string>
     <string name="adyen_checkout_mbway_phone_number_error" translatable="false">Invalid phone number</string>
     <string name="adyen_checkout_mbway_country_code_label" translatable="false">Prefix</string>
@@ -85,7 +85,7 @@
     <string name="adyen_checkout_country_picker_title" translatable="false">Country or region</string>
     <string name="adyen_checkout_country_picker_description" translatable="false">Search and select your country/region.</string>
     <string name="adyen_checkout_dropin_generic_payment_method_description" translatable="false">You will be guided to the next step of the process.</string>
-    <string name="adyen_checkout_dropin_generic_payment_method_progress_status" translatable="false">Processing..</string>
+    <string name="adyen_checkout_dropin_generic_payment_method_progress_status" translatable="false">Processing...</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_title" translatable="false">Manage</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_description" translatable="false">Manage your favorite payment methods</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_cards_section_title" translatable="false">Cards</string>
@@ -96,7 +96,7 @@
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_title" translatable="false">Nothing here!</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_description" translatable="false">You have no saved payment methods.</string>
     <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label" translatable="false">Payment options</string>
-    <string name="adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label" translatable="false">Other payment methods</string>
+    <string name="adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label" translatable="false">Other payment solutions</string>
     <string name="adyen_checkout_dropin_payment_method_list_title_payment_options" translatable="false">Payment options</string>
     <string name="adyen_checkout_dropin_payment_method_list_title_save_details" translatable="false">Save details</string>
     <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment" translatable="false">Select your preferred payment option and complete the payment</string>
@@ -126,6 +126,6 @@
     <string name="adyen_checkout_pay_button_label_with_amount" translatable="false">Pay %s</string>
     <string name="adyen_checkout_redirect_title" translatable="false">Redirection</string>
     <string name="adyen_checkout_redirect_description" translatable="false">You are guided to the next step of the process.</string>
-    <string name="adyen_checkout_redirect_status" translatable="false">Processing..</string>
+    <string name="adyen_checkout_redirect_status" translatable="false">Processing...</string>
     <string name="adyen_checkout_store_details_label" translatable="false">Remember for next time</string>
 </resources>
