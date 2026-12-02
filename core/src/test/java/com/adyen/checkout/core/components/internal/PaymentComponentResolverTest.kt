@@ -44,6 +44,7 @@ internal class PaymentComponentResolverTest {
     @Test
     fun `when payment method is not supported, then Failure is returned`() = runTest {
         val paymentMethod = CardPaymentMethodResponse(
+            id = "card-id",
             type = "scheme",
             name = "Card",
             brands = emptyList(),
@@ -86,6 +87,7 @@ internal class PaymentComponentResolverTest {
             object : PaymentMethodResponse() {
                 override val type: String = "unknown"
                 override val name: String = "Unknown"
+                override val id: String = "unknown_id"
                 override fun writeToParcel(dest: Parcel, flags: Int) = Unit
             },
         )
@@ -101,7 +103,7 @@ internal class PaymentComponentResolverTest {
         val component = TestPaymentComponent()
         registerFactory(type = "scheme", component = component)
 
-        val result = resolve(GenericPaymentMethodResponse(type = "scheme", name = "Card"))
+        val result = resolve(GenericPaymentMethodResponse(id = "card-id", type = "scheme", name = "Card"))
 
         assertEquals(PaymentComponentResult.Success(component), result)
     }

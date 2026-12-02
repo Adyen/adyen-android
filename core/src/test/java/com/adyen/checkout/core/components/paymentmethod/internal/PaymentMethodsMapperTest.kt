@@ -20,7 +20,7 @@ internal class PaymentMethodsMapperTest {
     @Test
     fun `when regular response is mapped then type and name are kept`() {
         val paymentMethods = PaymentMethodsResponse(
-            paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
+            paymentMethods = listOf(GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL")),
         )
 
         val result = paymentMethods.toPaymentMethods()
@@ -55,8 +55,8 @@ internal class PaymentMethodsMapperTest {
     fun `when regular responses share a type then each gets a distinct id`() {
         val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(
-                GenericPaymentMethodResponse(type = "giftcard", name = "Givex"),
-                GenericPaymentMethodResponse(type = "giftcard", name = "SVS"),
+                GenericPaymentMethodResponse(id = "givex-id", type = "giftcard", name = "Givex"),
+                GenericPaymentMethodResponse(id = "svs-id", type = "giftcard", name = "SVS"),
             ),
         )
 
@@ -70,8 +70,8 @@ internal class PaymentMethodsMapperTest {
     fun `when responses are mapped then their order is kept`() {
         val paymentMethods = PaymentMethodsResponse(
             paymentMethods = listOf(
-                GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
-                GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
+                GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL"),
+                GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards"),
             ),
             storedPaymentMethods = listOf(
                 storedResponse(id = "first"),
@@ -88,7 +88,7 @@ internal class PaymentMethodsMapperTest {
     @Test
     fun `when the same responses are mapped twice then the results are equal`() {
         val paymentMethods = PaymentMethodsResponse(
-            paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
+            paymentMethods = listOf(GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL")),
             storedPaymentMethods = listOf(storedResponse(id = "stored-card-id")),
         )
 

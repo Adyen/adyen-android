@@ -1177,12 +1177,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/A
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1198,12 +1200,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/B
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BACSDirectDebitPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1219,16 +1223,18 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/B
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/util/List;
-	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BCMCPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBrands ()Ljava/util/List;
 	public final fun getFundingSource ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1244,12 +1250,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/B
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BLIKPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1265,12 +1273,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/B
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/BoletoPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1286,16 +1296,18 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/C
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/util/List;
-	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CardPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBrands ()Ljava/util/List;
 	public final fun getFundingSource ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1311,15 +1323,17 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/C
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/CashAppPayPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getClientId ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public final fun getScopeId ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
@@ -1336,12 +1350,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/E
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/EContextPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1357,12 +1373,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/G
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GenericPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1378,14 +1396,16 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/G
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GiftCardPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBrand ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1401,16 +1421,18 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/G
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/adyen/checkout/core/components/data/model/Configuration;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/adyen/checkout/core/components/data/model/Configuration;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/util/List;
-	public final fun component4 ()Lcom/adyen/checkout/core/components/data/model/Configuration;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/adyen/checkout/core/components/data/model/Configuration;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/adyen/checkout/core/components/data/model/Configuration;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lcom/adyen/checkout/core/components/data/model/Configuration;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/adyen/checkout/core/components/data/model/Configuration;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/adyen/checkout/core/components/data/model/Configuration;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/GooglePayPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBrands ()Ljava/util/List;
 	public final fun getConfiguration ()Lcom/adyen/checkout/core/components/data/model/Configuration;
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1426,13 +1448,15 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/IssuerListPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public final fun getIssuers ()Ljava/util/List;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
@@ -1449,12 +1473,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/M
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MBWayPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1470,12 +1496,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/M
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/MealVoucherPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1491,13 +1519,15 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/O
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/OnlineBankingPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public final fun getIssuers ()Ljava/util/List;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
@@ -1514,12 +1544,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/P
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1535,12 +1567,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/P
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayByBankUSPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1556,12 +1590,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/P
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/PayToPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1575,8 +1611,10 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/P
 public abstract class com/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodResponse : com/adyen/checkout/core/common/internal/model/ModelObject {
 	public static final field $stable I
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodResponse$Companion;
+	public static final field ID Ljava/lang/String;
 	public static final field NAME Ljava/lang/String;
 	public static final field TYPE Ljava/lang/String;
+	public abstract fun getId ()Ljava/lang/String;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getType ()Ljava/lang/String;
 }
@@ -1621,12 +1659,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/S
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/SEPADirectDebitPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1845,10 +1885,8 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/S
 public abstract class com/adyen/checkout/core/components/data/model/paymentmethod/StoredPaymentMethodResponse : com/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodResponse {
 	public static final field $stable I
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/StoredPaymentMethodResponse$Companion;
-	public static final field ID Ljava/lang/String;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
 	public static final field SUPPORTED_SHOPPER_INTERACTIONS Ljava/lang/String;
-	public abstract fun getId ()Ljava/lang/String;
 	public abstract fun getSupportedShopperInteractions ()Ljava/util/List;
 }
 
@@ -1910,12 +1948,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/T
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/TwintPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1931,14 +1971,16 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/U
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UPIPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getApps ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1954,12 +1996,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/U
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/UnsupportedPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1975,12 +2019,14 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/W
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/paymentmethod/WeChatPayPaymentMethodResponse;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
 	public fun getName ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
 	public fun hashCode ()I

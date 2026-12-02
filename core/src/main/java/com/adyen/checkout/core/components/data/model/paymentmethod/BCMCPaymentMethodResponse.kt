@@ -19,6 +19,7 @@ import org.json.JSONObject
  */
 @Parcelize
 data class BCMCPaymentMethodResponse(
+    override val id: String,
     override val type: String,
     override val name: String,
     val brands: List<String>,
@@ -42,6 +43,7 @@ data class BCMCPaymentMethodResponse(
 
             override fun deserialize(jsonObject: JSONObject): BCMCPaymentMethodResponse {
                 return BCMCPaymentMethodResponse(
+                    id = newPaymentMethodResponseId(),
                     type = jsonObject.getString(TYPE),
                     name = jsonObject.getString(NAME),
                     brands = parseOptStringList(jsonObject.optJSONArray(BRANDS)) ?: emptyList(),

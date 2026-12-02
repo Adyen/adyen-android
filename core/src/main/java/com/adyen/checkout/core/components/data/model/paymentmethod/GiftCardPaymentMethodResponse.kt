@@ -16,6 +16,7 @@ import org.json.JSONObject
  */
 @Parcelize
 data class GiftCardPaymentMethodResponse(
+    override val id: String,
     override val type: String,
     override val name: String,
     val brand: String,
@@ -36,6 +37,7 @@ data class GiftCardPaymentMethodResponse(
 
             override fun deserialize(jsonObject: JSONObject): GiftCardPaymentMethodResponse {
                 return GiftCardPaymentMethodResponse(
+                    id = newPaymentMethodResponseId(),
                     type = jsonObject.getString(TYPE),
                     name = jsonObject.getString(NAME),
                     brand = jsonObject.getString(BRAND),

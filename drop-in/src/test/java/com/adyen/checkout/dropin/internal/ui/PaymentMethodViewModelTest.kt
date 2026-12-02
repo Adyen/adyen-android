@@ -88,6 +88,7 @@ internal class PaymentMethodViewModelTest {
         ),
         paymentMethodResponses = listOf(
             CardPaymentMethodResponse(
+                id = "cards-id",
                 type = PaymentMethodTypes.SCHEME,
                 name = "Cards",
                 brands = listOf("visa"),
@@ -104,8 +105,8 @@ internal class PaymentMethodViewModelTest {
         requiresUserInteraction = true
         val repository = TestPaymentMethodRepository(
             paymentMethodResponses = listOf(
-                GenericPaymentMethodResponse(type = GIFT_CARD_TYPE, name = "Givex"),
-                GenericPaymentMethodResponse(type = GIFT_CARD_TYPE, name = "SVS"),
+                GenericPaymentMethodResponse(id = "givex-id", type = GIFT_CARD_TYPE, name = "Givex"),
+                GenericPaymentMethodResponse(id = "svs-id", type = GIFT_CARD_TYPE, name = "SVS"),
             ),
         )
         val paymentFlowType = DropInPaymentFlowType.RegularPaymentMethod(repository.paymentMethods[1].id)

@@ -25,7 +25,7 @@ internal class CheckoutContextTest {
     @Test
     fun `when advanced context has payment methods then paymentMethods contains them`() {
         val response = PaymentMethodsResponse(
-            paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
+            paymentMethods = listOf(GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")),
             storedPaymentMethods = listOf(storedResponse()),
         )
         val context = advancedContext(response)
@@ -39,7 +39,7 @@ internal class CheckoutContextTest {
     fun `when paymentMethods is accessed repeatedly then the same instance is returned`() {
         val context = advancedContext(
             PaymentMethodsResponse(
-                paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
+                paymentMethods = listOf(GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")),
             ),
         )
 
@@ -50,8 +50,8 @@ internal class CheckoutContextTest {
     fun `when sessions context has payment methods then paymentMethods contains them`() {
         val response = PaymentMethodsResponse(
             paymentMethods = listOf(
-                GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
-                GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
+                GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL"),
+                GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards"),
             ),
             storedPaymentMethods = listOf(storedResponse()),
         )

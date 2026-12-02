@@ -171,8 +171,8 @@ internal class CheckoutContextExtTest {
 
         @Test
         fun `when regular payment methods share a type then the response with the same id is returned`() {
-            val givex = GenericPaymentMethodResponse(type = "giftcard", name = "Givex")
-            val svs = GenericPaymentMethodResponse(type = "giftcard", name = "SVS")
+            val givex = GenericPaymentMethodResponse(id = "givex-id", type = "giftcard", name = "Givex")
+            val svs = GenericPaymentMethodResponse(id = "svs-id", type = "giftcard", name = "SVS")
             val context = advancedContext(PaymentMethodsResponse(paymentMethods = listOf(givex, svs)))
             val paymentMethod = context.paymentMethods.regular[1]
 
@@ -262,13 +262,13 @@ internal class CheckoutContextExtTest {
     }
 
     private val paymentMethods = PaymentMethodsResponse(
-        paymentMethods = listOf(GenericPaymentMethodResponse(type = "ideal", name = "iDEAL")),
+        paymentMethods = listOf(GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL")),
     )
 
     private val paymentMethodsWithStored = PaymentMethodsResponse(
         paymentMethods = listOf(
-            GenericPaymentMethodResponse(type = "ideal", name = "iDEAL"),
-            GenericPaymentMethodResponse(type = "scheme", name = "Cards"),
+            GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL"),
+            GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards"),
         ),
         storedPaymentMethods = listOf(
             StoredUnsupportedPaymentMethodResponse(

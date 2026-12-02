@@ -543,6 +543,7 @@ internal class GooglePayComponentParamsMapperTest {
         brands: List<String> = emptyList(),
         configuration: Configuration? = null,
     ) = GooglePayPaymentMethodResponse(
+        id = "google-pay-id",
         type = PaymentMethodTypes.GOOGLE_PAY,
         name = "Google Pay",
         brands = brands,

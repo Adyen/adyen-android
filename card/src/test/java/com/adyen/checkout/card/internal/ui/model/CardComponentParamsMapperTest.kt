@@ -662,6 +662,7 @@ internal class CardComponentParamsMapperTest {
         brands: List<String> = emptyList(),
         fundingSource: String? = null,
     ) = CardPaymentMethodResponse(
+        id = "card-id",
         type = "scheme",
         name = "Card",
         brands = brands,

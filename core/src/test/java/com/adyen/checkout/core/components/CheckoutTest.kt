@@ -67,7 +67,11 @@ internal class CheckoutTest {
     @Test
     fun `when the payment method is unsupported, then false is returned`() = runTest {
         val context = advancedContext(
-            UnsupportedPaymentMethodResponse(type = UNSUPPORTED_PAYMENT_METHOD_TYPE, name = "Unsupported"),
+            UnsupportedPaymentMethodResponse(
+                id = "unsupported-id",
+                type = UNSUPPORTED_PAYMENT_METHOD_TYPE,
+                name = "Unsupported",
+            ),
         )
 
         val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.regular.single(), context)
@@ -115,8 +119,8 @@ internal class CheckoutTest {
     fun `when the payment method is not in the context, then false is returned`() = runTest {
         PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
         val paymentMethod = advancedContext(
-            GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
-            GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Second test"),
+            GenericPaymentMethodResponse(id = "test-id", type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
+            GenericPaymentMethodResponse(id = "second-test-id", type = TEST_PAYMENT_METHOD_TYPE, name = "Second test"),
         ).paymentMethods.regular[1]
         val context = advancedContext()
 
@@ -177,7 +181,7 @@ internal class CheckoutTest {
 
     private fun advancedContext(
         vararg paymentMethods: RegularPaymentMethodResponse = arrayOf(
-            GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
+            GenericPaymentMethodResponse(id = "test-id", type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
         ),
     ) = CheckoutContext.Advanced(
         paymentMethodsResponse = PaymentMethodsResponse(

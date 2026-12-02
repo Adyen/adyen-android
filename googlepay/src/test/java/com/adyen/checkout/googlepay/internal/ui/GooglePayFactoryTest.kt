@@ -62,7 +62,7 @@ internal class GooglePayFactoryTest {
 
         assertThrows<IllegalArgumentException> {
             factory.isAvailable(
-                GenericPaymentMethodResponse(type = "not_google_pay", name = "Other"),
+                GenericPaymentMethodResponse(id = "other-id", type = "not_google_pay", name = "Other"),
                 createCheckoutParams(),
             )
         }
@@ -75,6 +75,7 @@ internal class GooglePayFactoryTest {
     }
 
     private fun createPaymentMethod() = GooglePayPaymentMethodResponse(
+        id = "google-pay-id",
         type = PaymentMethodTypes.GOOGLE_PAY,
         name = "Google Pay",
         brands = emptyList(),

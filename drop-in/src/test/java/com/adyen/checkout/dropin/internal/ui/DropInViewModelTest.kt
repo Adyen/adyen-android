@@ -279,7 +279,9 @@ internal class DropInViewModelTest {
     private fun createInput() = DropInResultContract.Input(
         checkoutContext = TestCheckoutContext.advanced(
             paymentMethods = PaymentMethodsResponse(
-                paymentMethods = listOf(GenericPaymentMethodResponse(type = PaymentMethodTypes.SCHEME, name = "Cards")),
+                paymentMethods = listOf(
+                    GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
+                ),
             ),
             checkoutConfiguration = CheckoutConfiguration(
                 environment = Environment.TEST,
@@ -294,7 +296,7 @@ internal class DropInViewModelTest {
     private fun createViewModel(
         storedPaymentMethods: List<StoredPaymentMethodResponse> = emptyList(),
         paymentMethods: List<RegularPaymentMethodResponse> = listOf(
-            GenericPaymentMethodResponse(type = PaymentMethodTypes.SCHEME, name = "Cards"),
+            GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
         ),
         persister: BackStackPersister = InMemoryBackStackPersister(),
         dropInServiceManager: DropInServiceManager = DropInServiceManager(DropInService::class.java),

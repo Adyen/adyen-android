@@ -16,6 +16,7 @@ import org.json.JSONObject
  */
 @Parcelize
 data class CashAppPayPaymentMethodResponse(
+    override val id: String,
     override val type: String,
     override val name: String,
     val clientId: String,
@@ -45,6 +46,7 @@ data class CashAppPayPaymentMethodResponse(
                 override fun deserialize(jsonObject: JSONObject): CashAppPayPaymentMethodResponse {
                     val configuration = jsonObject.getJSONObject(CONFIGURATION)
                     return CashAppPayPaymentMethodResponse(
+                        id = newPaymentMethodResponseId(),
                         type = jsonObject.getString(TYPE),
                         name = jsonObject.getString(NAME),
                         clientId = configuration.getString(CLIENT_ID),
