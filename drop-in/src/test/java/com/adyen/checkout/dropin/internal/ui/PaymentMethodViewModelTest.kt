@@ -85,7 +85,7 @@ internal class PaymentMethodViewModelTest {
                 fundingSource = null,
             ),
         ),
-        paymentMethods = listOf(
+        paymentMethodResponses = listOf(
             CardPaymentMethodResponse(
                 type = PaymentMethodTypes.SCHEME,
                 name = "Cards",

@@ -72,7 +72,9 @@ internal class PaymentMethodViewModel(
     private fun resolvePaymentMethod(): PaymentMethodResponse {
         val paymentMethod = when (paymentFlowType) {
             is DropInPaymentFlowType.RegularPaymentMethod -> {
-                paymentMethodRepository.paymentMethods.firstOrNull { it.type == paymentFlowType.txVariant }
+                paymentMethodRepository.paymentMethods
+                    .firstOrNull { it.type == paymentFlowType.txVariant }
+                    ?.let(paymentMethodRepository::findPaymentMethodResponse)
             }
 
             is DropInPaymentFlowType.StoredPaymentMethod -> {

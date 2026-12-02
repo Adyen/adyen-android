@@ -353,7 +353,7 @@ internal class PaymentMethodListViewModelTest {
         dropInParams = dropInParams,
         paymentMethodRepository = TestPaymentMethodRepository(
             storedMethods = storedPaymentMethods,
-            paymentMethods = paymentMethods,
+            paymentMethodResponses = paymentMethods,
         ),
         paymentMethodSupportCheck = PaymentMethodSupportCheck(),
         expiryCheck = StoredPaymentMethodExpiryCheck { GregorianCalendar(2026, Calendar.OCTOBER, 22) },

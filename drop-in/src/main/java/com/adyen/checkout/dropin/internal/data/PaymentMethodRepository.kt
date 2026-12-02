@@ -8,11 +8,15 @@
 
 package com.adyen.checkout.dropin.internal.data
 
+import com.adyen.checkout.core.common.CheckoutContext
+import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.common.internal.helper.runSuspendCatching
+import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -28,7 +32,7 @@ import kotlinx.coroutines.flow.update
 
 internal interface PaymentMethodRepository {
 
-    val paymentMethods: List<RegularPaymentMethodResponse>
+    val paymentMethods: List<RegularPaymentMethod>
 
     val storedPaymentMethods: StateFlow<List<StoredPaymentMethodResponse>>
 
@@ -44,17 +48,24 @@ internal interface PaymentMethodRepository {
      */
     val storedPaymentMethodRemovalFailures: SharedFlow<String>
 
+    /**
+     * Returns the response that [paymentMethod] was created from, for the details only the response carries, such as
+     * card brands.
+     */
+    fun findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse?
+
     suspend fun removeStoredPaymentMethod(id: String): Result<Unit>
 }
 
 internal class DefaultPaymentMethodRepository(
-    override val paymentMethods: List<RegularPaymentMethodResponse>,
-    storedPaymentMethods: List<StoredPaymentMethodResponse>,
+    private val checkoutContext: CheckoutContext,
     private val storedPaymentMethodRemover: StoredPaymentMethodRemover,
     private val coroutineScope: CoroutineScope,
 ) : PaymentMethodRepository {
 
-    private val _storedPaymentMethods = MutableStateFlow(storedPaymentMethods)
+    override val paymentMethods: List<RegularPaymentMethod> = checkoutContext.paymentMethods.regular
+
+    private val _storedPaymentMethods = MutableStateFlow(checkoutContext.storedPaymentMethodResponses)
     override val storedPaymentMethods: StateFlow<List<StoredPaymentMethodResponse>> =
         _storedPaymentMethods.asStateFlow()
 
@@ -70,6 +81,9 @@ internal class DefaultPaymentMethodRepository(
     )
     override val storedPaymentMethodRemovalFailures: SharedFlow<String> =
         _storedPaymentMethodRemovalFailures.asSharedFlow()
+
+    override fun findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? =
+        checkoutContext.findPaymentMethodResponse(paymentMethod)
 
     /**
      * Cancelling the caller only stops the waiting: the removal itself keeps running, so the list and the session

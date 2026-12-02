@@ -26,8 +26,6 @@ import com.adyen.checkout.core.common.internal.api.DispatcherProvider
 import com.adyen.checkout.core.common.internal.api.HttpClientFactory
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.common.internal.helper.bufferedChannel
-import com.adyen.checkout.core.common.internal.regularPaymentMethodResponses
-import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.sessions.internal.DefaultSessionStateStore
@@ -105,8 +103,7 @@ internal class DropInViewModel(
 
     private fun initializePaymentMethods() {
         paymentMethodRepository = DefaultPaymentMethodRepository(
-            paymentMethods = input.checkoutContext.regularPaymentMethodResponses,
-            storedPaymentMethods = input.checkoutContext.storedPaymentMethodResponses,
+            checkoutContext = input.checkoutContext,
             storedPaymentMethodRemover = storedPaymentMethodRemover,
             // Removals outlive the management screen, so that leaving it can't cancel one halfway through.
             coroutineScope = viewModelScope,

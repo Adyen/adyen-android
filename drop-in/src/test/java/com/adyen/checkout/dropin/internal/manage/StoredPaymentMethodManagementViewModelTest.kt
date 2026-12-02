@@ -12,6 +12,10 @@ import androidx.lifecycle.viewModelScope
 import app.cash.turbine.test
 import com.adyen.checkout.core.analytics.internal.AnalyticsManager
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
+import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.common.TestCheckoutContext
+import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBLIKPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
@@ -314,8 +318,10 @@ internal class StoredPaymentMethodManagementViewModelTest {
         storedPaymentMethods: List<StoredPaymentMethodResponse> = listOf(storedCard(FIRST_ID), storedCard(SECOND_ID)),
         coroutineScope: CoroutineScope,
     ) = DefaultPaymentMethodRepository(
-        paymentMethods = emptyList(),
-        storedPaymentMethods = storedPaymentMethods,
+        checkoutContext = TestCheckoutContext.advanced(
+            paymentMethods = PaymentMethodsResponse(storedPaymentMethods = storedPaymentMethods),
+            checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
+        ),
         storedPaymentMethodRemover = remover,
         coroutineScope = coroutineScope,
     )
@@ -347,5 +353,6 @@ internal class StoredPaymentMethodManagementViewModelTest {
     private companion object {
         private const val FIRST_ID = "stored-id-1"
         private const val SECOND_ID = "stored-id-2"
+        private const val CLIENT_KEY = "test_qwertyuiopasdfgh"
     }
 }

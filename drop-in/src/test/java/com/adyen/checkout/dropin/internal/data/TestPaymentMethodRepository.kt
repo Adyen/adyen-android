@@ -8,17 +8,34 @@
 
 package com.adyen.checkout.dropin.internal.data
 
+import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.common.TestCheckoutContext
+import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
+import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
+/**
+ * The payment method models can only be created by core, so they are taken from a [TestCheckoutContext] built from
+ * [paymentMethodResponses].
+ */
 internal class TestPaymentMethodRepository(
     storedMethods: List<StoredPaymentMethodResponse> = emptyList(),
-    override val paymentMethods: List<RegularPaymentMethodResponse> = emptyList(),
+    paymentMethodResponses: List<RegularPaymentMethodResponse> = emptyList(),
 ) : PaymentMethodRepository {
+
+    private val checkoutContext = TestCheckoutContext.advanced(
+        paymentMethods = PaymentMethodsResponse(paymentMethods = paymentMethodResponses),
+        checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
+    )
+
+    override val paymentMethods: List<RegularPaymentMethod> = checkoutContext.paymentMethods.regular
 
     private val _storedPaymentMethods = MutableStateFlow(storedMethods)
     override val storedPaymentMethods: StateFlow<List<StoredPaymentMethodResponse>> = _storedPaymentMethods
@@ -27,6 +44,9 @@ internal class TestPaymentMethodRepository(
 
     override val storedPaymentMethodRemovalFailures: SharedFlow<String> = MutableSharedFlow()
 
+    override fun findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? =
+        checkoutContext.findPaymentMethodResponse(paymentMethod)
+
     override suspend fun removeStoredPaymentMethod(id: String): Result<Unit> {
         val current = _storedPaymentMethods.value
         if (current.none { it.id == id }) {
@@ -34,5 +54,9 @@ internal class TestPaymentMethodRepository(
         }
         _storedPaymentMethods.value = current.filterNot { it.id == id }
         return Result.success(Unit)
+    }
+
+    private companion object {
+        private const val CLIENT_KEY = "test_qwertyuiopasdfgh"
     }
 }

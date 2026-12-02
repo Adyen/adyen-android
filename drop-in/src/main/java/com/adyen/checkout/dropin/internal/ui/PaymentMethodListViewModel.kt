@@ -22,6 +22,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayment
 import com.adyen.checkout.core.components.internal.PaymentMethodAvailabilityCheck
 import com.adyen.checkout.core.components.internal.PaymentMethodProvider
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodFormatter
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
@@ -82,12 +83,12 @@ internal class PaymentMethodListViewModel(
             .firstOrNull { it.type in INSTANT_PAYMENT_METHOD_TYPES }
         val candidates = paymentMethodRepository.paymentMethods
             .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
-            .filter { paymentMethodSupportCheck.isSupported(it) }
+            .filter { paymentMethodSupportCheck.isSupported(it.response()) }
 
         viewModelScope.launch {
             if (instantPaymentMethod != null) {
                 launch {
-                    if (availabilityCheck.isAvailable(instantPaymentMethod, checkoutParams)) {
+                    if (availabilityCheck.isAvailable(instantPaymentMethod.response(), checkoutParams)) {
                         _instantPaymentMethod.value = createInstantPaymentMethod(
                             controllerProvider,
                             instantPaymentMethod.type,
@@ -97,12 +98,15 @@ internal class PaymentMethodListViewModel(
             }
 
             unavailableTypes.value = candidates
-                .map { async { it.type to availabilityCheck.isAvailable(it, checkoutParams) } }
+                .map { async { it.type to availabilityCheck.isAvailable(it.response(), checkoutParams) } }
                 .awaitAll()
                 .filterNot { it.second }
                 .mapTo(mutableSetOf()) { it.first }
         }
     }
+
+    private fun RegularPaymentMethod.response(): RegularPaymentMethodResponse =
+        checkNotNull(paymentMethodRepository.findPaymentMethodResponse(this)) { "No response found for $this" }
 
     private fun createInstantPaymentMethod(
         controllerProvider: DropInControllerProvider,
@@ -151,7 +155,7 @@ internal class PaymentMethodListViewModel(
             // Every instant type is filtered, otherwise both Google Pay types would render one as a button and the
             // other as a list item. After personalize integration, we will get a different flag to use for filtering.
             .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
-            .filter { paymentMethodSupportCheck.isSupported(it) }
+            .filter { paymentMethodSupportCheck.isSupported(it.response()) }
             .filterNot { it.type in unavailableTypes }
             .takeIf { it.isNotEmpty() }
             ?.map { it.toPaymentMethodItem() }
@@ -213,18 +217,18 @@ internal class PaymentMethodListViewModel(
         )
     }
 
-    private fun RegularPaymentMethodResponse.toPaymentMethodItem(): PaymentMethodItem {
-        val icon = PaymentMethodFormatter.getIcon(this)
+    private fun RegularPaymentMethod.toPaymentMethodItem(): PaymentMethodItem {
+        val response = response()
 
-        val brands = when (this) {
-            is CardPaymentMethodResponse -> brands
+        val brands = when (response) {
+            is CardPaymentMethodResponse -> response.brands
             is PayByBankUSPaymentMethodResponse -> PayByBankUSBrandLogo.entries.map { it.path }
             else -> null
         }
 
         return PaymentMethodItem(
             id = type,
-            icon = icon,
+            icon = PaymentMethodFormatter.getIcon(response),
             title = name,
             brands = brands,
         )
