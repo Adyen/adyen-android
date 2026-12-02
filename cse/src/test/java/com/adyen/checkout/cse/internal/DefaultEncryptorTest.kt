@@ -8,9 +8,9 @@
 
 package com.adyen.checkout.cse.internal
 
-import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.checkout.cse.CheckoutEncryptor
-import com.adyen.checkout.cse.EncryptedCard
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -47,7 +47,7 @@ internal class DefaultEncryptorTest(
         fun `when all card fields are set then all fields are encrypted with their payload keys`() {
             // GIVEN
             givenEncryptionSucceeds()
-            val card = Card(
+            val card = CheckoutCard(
                 number = "4111111111111111",
                 expiryMonth = "03",
                 expiryYear = "2030",
@@ -58,7 +58,7 @@ internal class DefaultEncryptorTest(
             val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
-            val expected = EncryptedCard(
+            val expected = CheckoutEncryptedCard(
                 encryptedCardNumber = expectedEncryptedValue("number", "4111111111111111"),
                 encryptedExpiryMonth = expectedEncryptedValue("expiryMonth", "03"),
                 encryptedExpiryYear = expectedEncryptedValue("expiryYear", "2030"),
@@ -71,13 +71,13 @@ internal class DefaultEncryptorTest(
         fun `when only security code is set then only security code is encrypted`() {
             // GIVEN
             givenEncryptionSucceeds()
-            val card = Card(securityCode = "737")
+            val card = CheckoutCard(securityCode = "737")
 
             // WHEN
             val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
-            val expected = EncryptedCard(
+            val expected = CheckoutEncryptedCard(
                 encryptedCardNumber = null,
                 encryptedExpiryMonth = null,
                 encryptedExpiryYear = null,
@@ -89,7 +89,7 @@ internal class DefaultEncryptorTest(
         @Test
         fun `when no card field is set then failure is returned without encrypting`() {
             // WHEN
-            val result = encryptor.encrypt(Card(), PUBLIC_KEY)
+            val result = encryptor.encrypt(CheckoutCard(), PUBLIC_KEY)
 
             // THEN
             assertError(
@@ -104,7 +104,7 @@ internal class DefaultEncryptorTest(
         fun `when card values contain whitespace, are empty or are not numeric then they are encrypted as they are`() {
             // GIVEN
             givenEncryptionSucceeds()
-            val card = Card(
+            val card = CheckoutCard(
                 number = " 4111 1111 1111 1111 ",
                 expiryMonth = "",
                 expiryYear = " ",
@@ -115,7 +115,7 @@ internal class DefaultEncryptorTest(
             val result = encryptor.encrypt(card, PUBLIC_KEY)
 
             // THEN
-            val expected = EncryptedCard(
+            val expected = CheckoutEncryptedCard(
                 encryptedCardNumber = expectedEncryptedValue("number", " 4111 1111 1111 1111 "),
                 encryptedExpiryMonth = expectedEncryptedValue("expiryMonth", ""),
                 encryptedExpiryYear = expectedEncryptedValue("expiryYear", " "),
@@ -127,8 +127,8 @@ internal class DefaultEncryptorTest(
         @ParameterizedTest
         @MethodSource("com.adyen.checkout.cse.internal.DefaultEncryptorTest#incompleteExpiryDateSource")
         fun `when only one of expiry month and expiry year is set then only the set fields are encrypted`(
-            card: Card,
-            expected: EncryptedCard,
+            card: CheckoutCard,
+            expected: CheckoutEncryptedCard,
         ) {
             // GIVEN
             givenEncryptionSucceeds()
@@ -143,7 +143,7 @@ internal class DefaultEncryptorTest(
         @Test
         fun `when public key is invalid then failure is returned without encrypting`() {
             // WHEN
-            val result = encryptor.encrypt(Card(securityCode = "737"), "invalid")
+            val result = encryptor.encrypt(CheckoutCard(securityCode = "737"), "invalid")
 
             // THEN
             assertError(
@@ -161,7 +161,7 @@ internal class DefaultEncryptorTest(
             givenEncryptionThrows(exception)
 
             // WHEN
-            val result = encryptor.encrypt(Card(securityCode = "737"), PUBLIC_KEY)
+            val result = encryptor.encrypt(CheckoutCard(securityCode = "737"), PUBLIC_KEY)
 
             // THEN
             val error = assertError(CheckoutEncryptor.Error.Code.ENCRYPTION_FAILED, "Encryption failed.", result)
@@ -178,7 +178,7 @@ internal class DefaultEncryptorTest(
             givenEncryptionThrows(error)
 
             // WHEN
-            val result = encryptor.encrypt(Card(securityCode = "737"), PUBLIC_KEY)
+            val result = encryptor.encrypt(CheckoutCard(securityCode = "737"), PUBLIC_KEY)
 
             // THEN
             assertSame(error, result.exceptionOrNull())
@@ -309,8 +309,8 @@ internal class DefaultEncryptorTest(
         @JvmStatic
         fun incompleteExpiryDateSource() = listOf(
             arguments(
-                Card(expiryMonth = "03"),
-                EncryptedCard(
+                CheckoutCard(expiryMonth = "03"),
+                CheckoutEncryptedCard(
                     encryptedCardNumber = null,
                     encryptedExpiryMonth = expectedEncryptedValue("expiryMonth", "03"),
                     encryptedExpiryYear = null,
@@ -318,8 +318,8 @@ internal class DefaultEncryptorTest(
                 ),
             ),
             arguments(
-                Card(expiryYear = "2030"),
-                EncryptedCard(
+                CheckoutCard(expiryYear = "2030"),
+                CheckoutEncryptedCard(
                     encryptedCardNumber = null,
                     encryptedExpiryMonth = null,
                     encryptedExpiryYear = expectedEncryptedValue("expiryYear", "2030"),
@@ -327,8 +327,8 @@ internal class DefaultEncryptorTest(
                 ),
             ),
             arguments(
-                Card(number = "4111111111111111", expiryMonth = "03", securityCode = "737"),
-                EncryptedCard(
+                CheckoutCard(number = "4111111111111111", expiryMonth = "03", securityCode = "737"),
+                CheckoutEncryptedCard(
                     encryptedCardNumber = expectedEncryptedValue("number", "4111111111111111"),
                     encryptedExpiryMonth = expectedEncryptedValue("expiryMonth", "03"),
                     encryptedExpiryYear = null,

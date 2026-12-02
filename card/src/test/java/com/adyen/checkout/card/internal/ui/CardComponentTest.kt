@@ -44,7 +44,7 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.ui.SecondaryNavigationEvent
-import com.adyen.checkout.cse.EncryptedCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.checkout.cse.internal.TestEncryptor
 import com.adyen.checkout.test.extensions.test
 import kotlinx.coroutines.CoroutineScope
@@ -472,7 +472,7 @@ internal class CardComponentTest(
         /**
          * [TestEncryptor] echoes the values it encrypts, so the expected result mirrors the filled in card.
          */
-        private fun createExpectedEncryptedCard(securityCode: String?) = EncryptedCard(
+        private fun createExpectedEncryptedCard(securityCode: String?) = CheckoutEncryptedCard(
             encryptedCardNumber = TEST_CARD_NUMBER,
             encryptedExpiryMonth = "12",
             encryptedExpiryYear = "2030",

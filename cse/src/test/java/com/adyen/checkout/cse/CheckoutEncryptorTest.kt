@@ -42,7 +42,7 @@ internal class CheckoutEncryptorTest {
     @Test
     fun `when card is encrypted with an invalid public key then failure is returned`() {
         // WHEN
-        val result = CheckoutEncryptor.encrypt(Card(securityCode = "737"), "invalid")
+        val result = CheckoutEncryptor.encrypt(CheckoutCard(securityCode = "737"), "invalid")
 
         // THEN
         assertInstanceOf(CheckoutEncryptor.Error::class.java, result.exceptionOrNull())

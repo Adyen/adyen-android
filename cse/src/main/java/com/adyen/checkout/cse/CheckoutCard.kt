@@ -18,7 +18,7 @@ package com.adyen.checkout.cse
  * @param expiryYear The expiry year, e.g. "2030".
  * @param securityCode The card security code.
  */
-class Card(
+class CheckoutCard(
     val number: String? = null,
     val expiryMonth: String? = null,
     val expiryYear: String? = null,

@@ -14,7 +14,7 @@ import kotlinx.parcelize.Parcelize
  * The encrypted card data to be sent to Adyen's APIs.
  */
 @Parcelize
-data class EncryptedCard(
+data class CheckoutEncryptedCard(
     val encryptedCardNumber: String?,
     val encryptedExpiryMonth: String?,
     val encryptedExpiryYear: String?,

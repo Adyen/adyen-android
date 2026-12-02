@@ -9,14 +9,14 @@
 package com.adyen.checkout.cse.internal
 
 import androidx.annotation.RestrictTo
-import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.checkout.cse.CheckoutEncryptor
-import com.adyen.checkout.cse.EncryptedCard
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 interface Encryptor {
 
-    fun encrypt(card: Card, publicKey: String): Result<EncryptedCard>
+    fun encrypt(card: CheckoutCard, publicKey: String): Result<CheckoutEncryptedCard>
 
     fun encrypt(field: CheckoutEncryptor.Field, value: String, publicKey: String): Result<String>
 }

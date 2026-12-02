@@ -57,9 +57,9 @@ import com.adyen.checkout.core.components.internal.ui.state.model.getPaymentData
 import com.adyen.checkout.core.components.internal.ui.state.viewState
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
-import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.checkout.cse.CheckoutEncryptor
-import com.adyen.checkout.cse.EncryptedCard
 import com.adyen.checkout.cse.internal.Encryptor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -193,11 +193,11 @@ constructor(
         }
     }
 
-    private fun CardComponentState.encryptCard(publicKey: String): EncryptedCard? {
+    private fun CardComponentState.encryptCard(publicKey: String): CheckoutEncryptedCard? {
         val expiryDate = expiryDate.getPaymentDataValue()?.let {
             ExpiryDateParser.parseToMonthAndYear(it, returnFullYear = true)
         }
-        val card = Card(
+        val card = CheckoutCard(
             number = cardNumber.getPaymentDataValue(),
             expiryMonth = expiryDate?.first,
             expiryYear = expiryDate?.second,

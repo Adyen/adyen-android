@@ -6,7 +6,7 @@ public final class com/adyen/checkout/cse/BuildConfig {
 	public fun <init> ()V
 }
 
-public final class com/adyen/checkout/cse/Card {
+public final class com/adyen/checkout/cse/CheckoutCard {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -16,10 +16,30 @@ public final class com/adyen/checkout/cse/Card {
 	public final fun getSecurityCode ()Ljava/lang/String;
 }
 
+public final class com/adyen/checkout/cse/CheckoutEncryptedCard : android/os/Parcelable {
+	public static final field CREATOR Landroid/os/Parcelable$Creator;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/cse/CheckoutEncryptedCard;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/cse/CheckoutEncryptedCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/cse/CheckoutEncryptedCard;
+	public final fun describeContents ()I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEncryptedCardNumber ()Ljava/lang/String;
+	public final fun getEncryptedExpiryMonth ()Ljava/lang/String;
+	public final fun getEncryptedExpiryYear ()Ljava/lang/String;
+	public final fun getEncryptedSecurityCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun writeToParcel (Landroid/os/Parcel;I)V
+}
+
 public final class com/adyen/checkout/cse/CheckoutEncryptor {
 	public static final field INSTANCE Lcom/adyen/checkout/cse/CheckoutEncryptor;
 	public final fun encrypt-0E7RQCE (Lcom/adyen/checkout/cse/CheckoutEncryptor$Field;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
-	public final fun encrypt-gIAlu-s (Lcom/adyen/checkout/cse/Card;Ljava/lang/String;)Ljava/lang/Object;
+	public final fun encrypt-gIAlu-s (Lcom/adyen/checkout/cse/CheckoutCard;Ljava/lang/String;)Ljava/lang/Object;
 }
 
 public final class com/adyen/checkout/cse/CheckoutEncryptor$Error : java/lang/RuntimeException {
@@ -66,26 +86,6 @@ public final class com/adyen/checkout/cse/CheckoutEncryptor$Field$KcpPassword : 
 
 public final class com/adyen/checkout/cse/CheckoutEncryptor$Field$SecurityCode : com/adyen/checkout/cse/CheckoutEncryptor$Field {
 	public static final field INSTANCE Lcom/adyen/checkout/cse/CheckoutEncryptor$Field$SecurityCode;
-}
-
-public final class com/adyen/checkout/cse/EncryptedCard : android/os/Parcelable {
-	public static final field CREATOR Landroid/os/Parcelable$Creator;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/lang/String;
-	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/cse/EncryptedCard;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/cse/EncryptedCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/cse/EncryptedCard;
-	public final fun describeContents ()I
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getEncryptedCardNumber ()Ljava/lang/String;
-	public final fun getEncryptedExpiryMonth ()Ljava/lang/String;
-	public final fun getEncryptedExpiryYear ()Ljava/lang/String;
-	public final fun getEncryptedSecurityCode ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
 public final class com/adyen/checkout/cse/old/CardEncrypter {

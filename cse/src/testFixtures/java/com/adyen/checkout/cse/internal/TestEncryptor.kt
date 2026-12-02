@@ -8,9 +8,9 @@
 
 package com.adyen.checkout.cse.internal
 
-import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.checkout.cse.CheckoutEncryptor
-import com.adyen.checkout.cse.EncryptedCard
 
 /**
  * Echoes the values it encrypts.
@@ -20,8 +20,11 @@ class TestEncryptor : Encryptor {
     var shouldFailCardEncryption = false
     var shouldFailFieldEncryption = false
 
-    override fun encrypt(card: Card, publicKey: String): Result<EncryptedCard> = result(shouldFailCardEncryption) {
-        EncryptedCard(
+    override fun encrypt(
+        card: CheckoutCard,
+        publicKey: String
+    ): Result<CheckoutEncryptedCard> = result(shouldFailCardEncryption) {
+        CheckoutEncryptedCard(
             encryptedCardNumber = card.number,
             encryptedExpiryMonth = card.expiryMonth,
             encryptedExpiryYear = card.expiryYear,

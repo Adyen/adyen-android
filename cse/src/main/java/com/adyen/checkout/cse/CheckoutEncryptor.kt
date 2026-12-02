@@ -25,9 +25,10 @@ object CheckoutEncryptor {
      *
      * @param card The card data to be encrypted.
      * @param publicKey The key to be used for encryption.
-     * @return An [EncryptedCard] with the encrypted values of the fields set in [card], or a failure with [Error].
+     * @return A [CheckoutEncryptedCard] with the encrypted values of the fields set in [card], or a failure with
+     * [Error].
      */
-    fun encrypt(card: Card, publicKey: String): Result<EncryptedCard> {
+    fun encrypt(card: CheckoutCard, publicKey: String): Result<CheckoutEncryptedCard> {
         return encryptor.encrypt(card, publicKey)
     }
 

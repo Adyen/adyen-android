@@ -19,7 +19,7 @@ import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.state.model.getPaymentDataValue
 import com.adyen.checkout.core.components.paymentmethod.CardDetails
-import com.adyen.checkout.cse.EncryptedCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.threeds2.ThreeDS2Service
 
 internal class CardPaymentComponentStateFactory(
@@ -31,7 +31,7 @@ internal class CardPaymentComponentStateFactory(
 
     fun createPaymentComponentState(
         cardComponentState: CardComponentState,
-        encryptedCard: EncryptedCard,
+        encryptedCard: CheckoutEncryptedCard,
         encryptedKcpCardPassword: String?,
     ): CardPaymentComponentState {
         with(cardComponentState) {
@@ -56,7 +56,7 @@ internal class CardPaymentComponentStateFactory(
     }
 
     private fun createCardDetails(
-        encryptedCard: EncryptedCard,
+        encryptedCard: CheckoutEncryptedCard,
         holderName: String?,
         cardBrand: CardBrand?,
         encryptedKcpCardPassword: String?,

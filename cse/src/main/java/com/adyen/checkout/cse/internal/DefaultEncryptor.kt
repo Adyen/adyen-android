@@ -8,16 +8,16 @@
 
 package com.adyen.checkout.cse.internal
 
-import com.adyen.checkout.cse.Card
+import com.adyen.checkout.cse.CheckoutCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import com.adyen.checkout.cse.CheckoutEncryptor
-import com.adyen.checkout.cse.EncryptedCard
 
 internal class DefaultEncryptor(
     private val genericEncryptor: BaseGenericEncryptor,
 ) : Encryptor {
 
     @Suppress("ComplexCondition")
-    override fun encrypt(card: Card, publicKey: String): Result<EncryptedCard> = runEncryptionCatching {
+    override fun encrypt(card: CheckoutCard, publicKey: String): Result<CheckoutEncryptedCard> = runEncryptionCatching {
         if (card.number == null && card.expiryMonth == null && card.expiryYear == null && card.securityCode == null) {
             throw CheckoutEncryptor.Error(
                 CheckoutEncryptor.Error.Code.INVALID_CARD,
@@ -26,7 +26,7 @@ internal class DefaultEncryptor(
         }
         ensurePublicKeyValid(publicKey)
 
-        EncryptedCard(
+        CheckoutEncryptedCard(
             encryptedCardNumber = card.number?.let { encryptValue(CheckoutEncryptor.Field.CardNumber, it, publicKey) },
             encryptedExpiryMonth = card.expiryMonth?.let {
                 encryptValue(CheckoutEncryptor.Field.ExpiryMonth, it, publicKey)
