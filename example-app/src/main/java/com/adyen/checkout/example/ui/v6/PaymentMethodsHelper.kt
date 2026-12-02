@@ -19,7 +19,7 @@ internal suspend fun List<RegularPaymentMethod>.filterAvailablePaymentMethods(
     context: CheckoutContext,
 ): List<RegularPaymentMethod> = coroutineScope {
     map { paymentMethod ->
-        async { paymentMethod to Checkout.isPaymentMethodAvailable(paymentMethod.type, context) }
+        async { paymentMethod to Checkout.isPaymentMethodAvailable(paymentMethod, context) }
     }
         .awaitAll()
         .filter { it.second }
