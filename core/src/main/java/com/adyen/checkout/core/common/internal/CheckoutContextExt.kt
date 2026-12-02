@@ -17,6 +17,7 @@
 package com.adyen.checkout.core.common.internal
 
 import androidx.annotation.RestrictTo
+import androidx.annotation.VisibleForTesting
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.components.Checkout
@@ -53,8 +54,8 @@ val CheckoutContext.publicKey: String?
  *
  * Everything this context exposes about its payment methods derives from this, so it all stays in sync.
  */
-@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-val CheckoutContext.paymentMethodsResponse: PaymentMethodsResponse?
+@VisibleForTesting
+internal val CheckoutContext.paymentMethodsResponse: PaymentMethodsResponse?
     get() = when (this) {
         is CheckoutContext.Advanced -> paymentMethodsResponse
         is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods
@@ -70,8 +71,8 @@ internal fun CheckoutContext.createPaymentMethods(): PaymentMethods = paymentMet
  * The regular payment methods of this context, as they appear in the `/paymentMethods` response. Empty when no
  * regular payment methods are available.
  */
-@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentMethodResponse>
+@VisibleForTesting
+internal val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentMethodResponse>
     get() = paymentMethodsResponse?.paymentMethods.orEmpty()
 
 /**
@@ -98,8 +99,10 @@ fun CheckoutContext.findPaymentMethodResponse(paymentMethod: RegularPaymentMetho
  *
  * Returns `null` when no stored payment method in this context has that id.
  */
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutContext.findPaymentMethodResponse(paymentMethod: StoredPaymentMethod): StoredPaymentMethodResponse? {
+@VisibleForTesting
+internal fun CheckoutContext.findPaymentMethodResponse(
+    paymentMethod: StoredPaymentMethod,
+): StoredPaymentMethodResponse? {
     return storedPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
 }
 
