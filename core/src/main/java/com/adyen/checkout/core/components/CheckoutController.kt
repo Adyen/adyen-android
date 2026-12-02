@@ -74,52 +74,6 @@ fun CheckoutController(
 }
 
 /**
- * Creates a [CheckoutController] for the advanced flow.
- *
- * @param target The [CheckoutTarget] indicating which payment method (or stored payment method) to use.
- * @param context The [CheckoutContext.Advanced] obtained from [Checkout.setup].
- * @param callbacks The [AdvancedCheckoutCallbacks] used to handle the payment flow.
- * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
- * @return A [CheckoutController] instance.
- */
-fun CheckoutController(
-    target: CheckoutTarget,
-    context: CheckoutContext.Advanced,
-    callbacks: AdvancedCheckoutCallbacks,
-    coroutineScope: CoroutineScope,
-): CheckoutController {
-    return CheckoutControllerFactory().create(
-        target = target,
-        context = context,
-        callbacks = callbacks,
-        coroutineScope = coroutineScope,
-    )
-}
-
-/**
- * Creates a [CheckoutController] for the sessions flow.
- *
- * @param target The [CheckoutTarget] indicating which payment method (or stored payment method) to use.
- * @param context The [CheckoutContext.Sessions] obtained from [Checkout.setup].
- * @param callbacks The [SessionCheckoutCallbacks] used to observe the payment flow.
- * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
- * @return A [CheckoutController] instance.
- */
-fun CheckoutController(
-    target: CheckoutTarget,
-    context: CheckoutContext.Sessions,
-    callbacks: SessionCheckoutCallbacks,
-    coroutineScope: CoroutineScope,
-): CheckoutController {
-    return CheckoutControllerFactory().create(
-        target = target,
-        context = context,
-        callbacks = callbacks,
-        coroutineScope = coroutineScope,
-    )
-}
-
-/**
  * Creates a [CheckoutController] for the action-only flow.
  *
  * @param context The [CheckoutContext.ActionOnly] obtained from [Checkout.setup].

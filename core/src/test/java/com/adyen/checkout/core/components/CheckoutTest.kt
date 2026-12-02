@@ -52,54 +52,25 @@ internal class CheckoutTest {
     }
 
     @Test
-    fun `when the payment method type is in the context and the check passes, then true is returned`() = runTest {
-        PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
-            generateFactoryWithAvailabilityCheck(isAvailable = true),
-        )
-
-        val result = Checkout.isPaymentMethodAvailable(TEST_PAYMENT_METHOD_TYPE, advancedContext())
-
-        assertTrue(result)
-    }
-
-    @Test
-    fun `when the payment method type is in the context and the check fails, then false is returned`() = runTest {
-        PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
-            generateFactoryWithAvailabilityCheck(isAvailable = false),
-        )
-
-        val result = Checkout.isPaymentMethodAvailable(TEST_PAYMENT_METHOD_TYPE, advancedContext())
-
-        assertFalse(result)
-    }
-
-    @Test
-    fun `when the payment method type is in the context and the check throws, then false is returned`() = runTest {
+    fun `when the payment method is in the context and the check throws, then false is returned`() = runTest {
         PaymentMethodProvider.register(
             TEST_PAYMENT_METHOD_TYPE,
             generateFactoryWithAvailabilityCheck(error = RuntimeException("check failed")),
         )
+        val context = advancedContext()
 
-        val result = Checkout.isPaymentMethodAvailable(TEST_PAYMENT_METHOD_TYPE, advancedContext())
-
-        assertFalse(result)
-    }
-
-    @Test
-    fun `when the payment method type is not in the context, then false is returned`() = runTest {
-        val result = Checkout.isPaymentMethodAvailable("not_a_payment_method", advancedContext())
+        val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.regular.single(), context)
 
         assertFalse(result)
     }
 
     @Test
-    fun `when the payment method type is unsupported, then false is returned`() = runTest {
+    fun `when the payment method is unsupported, then false is returned`() = runTest {
         val context = advancedContext(
             UnsupportedPaymentMethodResponse(type = UNSUPPORTED_PAYMENT_METHOD_TYPE, name = "Unsupported"),
         )
-        val result = Checkout.isPaymentMethodAvailable(UNSUPPORTED_PAYMENT_METHOD_TYPE, context)
+
+        val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.regular.single(), context)
 
         assertFalse(result)
     }
@@ -107,8 +78,9 @@ internal class CheckoutTest {
     @Test
     fun `when the registered factory has no availability check, then true is returned`() = runTest {
         PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
+        val context = advancedContext()
 
-        val result = Checkout.isPaymentMethodAvailable(TEST_PAYMENT_METHOD_TYPE, advancedContext())
+        val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.regular.single(), context)
 
         assertTrue(result)
     }

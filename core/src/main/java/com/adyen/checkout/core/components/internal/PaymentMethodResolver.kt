@@ -11,39 +11,13 @@ package com.adyen.checkout.core.components.internal
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.adyenLog
-import com.adyen.checkout.core.common.internal.regularPaymentMethodResponses
-import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
 import com.adyen.checkout.core.components.CheckoutLogLevel
-import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 
 internal object PaymentMethodResolver {
-
-    fun resolve(
-        target: CheckoutTarget,
-        context: CheckoutContext,
-    ): PaymentMethodResponse? {
-        return when (target) {
-            is CheckoutTarget.PaymentMethod -> resolve(
-                target = target,
-                context = context,
-            )
-
-            is CheckoutTarget.StoredPaymentMethod -> resolveStoredPaymentMethod(
-                target = target,
-                context = context,
-            )
-
-            else -> {
-                adyenLog(CheckoutLogLevel.WARN) { "Invalid target: $target" }
-                null
-            }
-        }
-    }
 
     fun resolve(
         paymentMethod: PaymentMethod,
@@ -58,14 +32,4 @@ internal object PaymentMethodResolver {
             }
         }
     }
-
-    fun resolve(
-        target: CheckoutTarget.PaymentMethod,
-        context: CheckoutContext,
-    ): RegularPaymentMethodResponse? = context.regularPaymentMethodResponses.find { it.type == target.type }
-
-    private fun resolveStoredPaymentMethod(
-        target: CheckoutTarget.StoredPaymentMethod,
-        context: CheckoutContext,
-    ): PaymentMethodResponse? = context.storedPaymentMethodResponses.find { it.id == target.id }
 }

@@ -25,7 +25,7 @@ import com.adyen.checkout.core.components.AdditionalDetailsResult
 import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutAdditionalCallback
 import com.adyen.checkout.core.components.CheckoutConfiguration
-import com.adyen.checkout.core.components.CheckoutTarget
+import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 import com.adyen.checkout.core.components.SubmitResult
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
@@ -342,9 +342,8 @@ internal class CheckoutControllerFactoryTest {
 
     private fun createAdvancedController(
         factory: CheckoutControllerFactory = CheckoutControllerFactory(),
-    ) = factory.create(
-        target = CheckoutTarget.PaymentMethod(TEST_PAYMENT_METHOD_TYPE),
-        context = CheckoutContext.Advanced(
+    ): CheckoutController {
+        val context = CheckoutContext.Advanced(
             paymentMethodsResponse = PaymentMethodsResponse(
                 paymentMethods = listOf(
                     GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
@@ -357,15 +356,19 @@ internal class CheckoutControllerFactoryTest {
             ),
             checkoutAttemptId = "",
             publicKey = null,
-        ),
-        callbacks = AdvancedCheckoutCallbacks(
-            onSubmit = { SubmitResult.Completion("Authorised") },
-            onAction = {},
-            onAdditionalDetails = { AdditionalDetailsResult.Completion("Authorised") },
-            onFailure = {},
-        ),
-        coroutineScope = coroutineScope,
-    )
+        )
+        return factory.create(
+            paymentMethod = context.paymentMethods.regular.single(),
+            context = context,
+            callbacks = AdvancedCheckoutCallbacks(
+                onSubmit = { SubmitResult.Completion("Authorised") },
+                onAction = {},
+                onAdditionalDetails = { AdditionalDetailsResult.Completion("Authorised") },
+                onFailure = {},
+            ),
+            coroutineScope = coroutineScope,
+        )
+    }
 
     private fun createActionOnlyController(
         factory: CheckoutControllerFactory = CheckoutControllerFactory(),

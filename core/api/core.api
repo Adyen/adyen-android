@@ -673,7 +673,6 @@ public final class com/adyen/checkout/core/components/Checkout {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/adyen/checkout/core/components/Checkout;
 	public final fun isPaymentMethodAvailable (Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethod;Lcom/adyen/checkout/core/common/CheckoutContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public final fun isPaymentMethodAvailable (Ljava/lang/String;Lcom/adyen/checkout/core/common/CheckoutContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static final fun setLogLevel (Lcom/adyen/checkout/core/components/CheckoutLogLevel;)V
 	public final fun setup (Lcom/adyen/checkout/core/action/data/Action;Lcom/adyen/checkout/core/components/CheckoutConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun setup (Lcom/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodsResponse;Lcom/adyen/checkout/core/components/CheckoutConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -754,8 +753,6 @@ public final class com/adyen/checkout/core/components/CheckoutController {
 
 public final class com/adyen/checkout/core/components/CheckoutControllerKt {
 	public static final fun CheckoutController (Lcom/adyen/checkout/core/common/CheckoutContext$ActionOnly;Lcom/adyen/checkout/core/components/ActionOnlyCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
-	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/CheckoutTarget;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Lcom/adyen/checkout/core/components/AdvancedCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
-	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/CheckoutTarget;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Lcom/adyen/checkout/core/components/SessionCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
 	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethod;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Lcom/adyen/checkout/core/components/AdvancedCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
 	public static final fun CheckoutController (Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethod;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Lcom/adyen/checkout/core/components/SessionCheckoutCallbacks;Lkotlinx/coroutines/CoroutineScope;)Lcom/adyen/checkout/core/components/CheckoutController;
 }
@@ -775,33 +772,6 @@ public final class com/adyen/checkout/core/components/CheckoutLogLevel : java/la
 
 public final class com/adyen/checkout/core/components/CheckoutPaymentMethodKt {
 	public static final fun CheckoutPaymentMethod (Lcom/adyen/checkout/core/components/CheckoutController;Landroidx/compose/ui/Modifier;Lcom/adyen/checkout/ui/theme/CheckoutTheme;Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationProvider;Landroidx/compose/runtime/Composer;II)V
-}
-
-public abstract interface class com/adyen/checkout/core/components/CheckoutTarget {
-}
-
-public final class com/adyen/checkout/core/components/CheckoutTarget$PaymentMethod : com/adyen/checkout/core/components/CheckoutTarget {
-	public static final field $stable I
-	public fun <init> (Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lcom/adyen/checkout/core/components/CheckoutTarget$PaymentMethod;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/CheckoutTarget$PaymentMethod;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/CheckoutTarget$PaymentMethod;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getType ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/adyen/checkout/core/components/CheckoutTarget$StoredPaymentMethod : com/adyen/checkout/core/components/CheckoutTarget {
-	public static final field $stable I
-	public fun <init> (Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lcom/adyen/checkout/core/components/CheckoutTarget$StoredPaymentMethod;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/CheckoutTarget$StoredPaymentMethod;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/CheckoutTarget$StoredPaymentMethod;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getId ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/adyen/checkout/core/components/SessionCheckoutCallbacks : com/adyen/checkout/core/components/CheckoutCallbacks {
