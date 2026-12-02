@@ -142,11 +142,14 @@ Some payment methods additionally depend on device capabilities, installed apps,
 
 ```kotlin
 lifecycleScope.launch {
-    val isGooglePayAvailable = Checkout.isPaymentMethodAvailable("googlepay", checkoutContext)
+    val availablePaymentMethods = checkoutContext.paymentMethods.regular
+        .filter { Checkout.isPaymentMethodAvailable(it, checkoutContext) }
 }
 ```
 
-The method never throws. It returns `false` when the payment method is not part of the checkout context, when its module is not included in the integration, or when its availability check fails. Payment methods without environment requirements are always available. Drop-in applies the same checks automatically and removes unavailable methods from the list.
+The method never throws. It returns `false` when the payment method is not part of the checkout context, when its module is not included in the integration, or when its availability check fails. Payment methods without environment requirements are always available. A stored payment method is available when its module is included in the integration.
+
+Pass payment methods from the same `CheckoutContext` you use them with, both here and when you create a `CheckoutController(...)`. Drop-in applies the same checks automatically and removes unavailable methods from the list.
 
 ## Rendering the Compose flow
 

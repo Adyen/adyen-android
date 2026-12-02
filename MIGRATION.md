@@ -138,9 +138,17 @@ class CardActivity : AppCompatActivity() {
             when (val result = Checkout.setup(paymentMethods = paymentMethods, configuration = configuration)) {
                 is Checkout.Result.Error -> showError(result.error.message.orEmpty())
                 is Checkout.Result.Success -> {
+                    val checkoutContext = result.checkoutContext
+                    val card = checkoutContext.paymentMethods.regular
+                        .firstOrNull { it.type == PaymentMethodTypes.SCHEME }
+                    if (card == null) {
+                        showError("Card payments are not available.")
+                        return@launch
+                    }
+
                     checkoutController = CheckoutController(
-                        target = CheckoutTarget.PaymentMethod(PaymentMethodTypes.SCHEME),
-                        context = result.checkoutContext,
+                        paymentMethod = card,
+                        context = checkoutContext,
                         callbacks = AdvancedCheckoutCallbacks(
                             onSubmit = { data ->
                                 callPayments(data)
@@ -176,7 +184,7 @@ For a complete card example, see [docs/v6/card-advanced-flow.md](docs/v6/card-ad
 - `CheckoutConfiguration` now refers to the new `com.adyen.checkout.core.components.CheckoutConfiguration` type.
 - `CheckoutContext.Sessions` and `CheckoutContext.Advanced` represent the initialized flow state.
 - `CheckoutContext.paymentMethods.regular` and `.stored` expose the available payment methods across checkout flows, as `RegularPaymentMethod` and `StoredPaymentMethod`.
-- `CheckoutController(...)` binds a checkout target and callbacks for rendering.
+- `CheckoutController(...)` binds a payment method from `CheckoutContext.paymentMethods` and callbacks for rendering.
 - `CheckoutPaymentMethod(...)` and `CheckoutAction(...)` become the Compose rendering entry points, switched by the required `onAction` callback.
 - `SessionComponentCallback.onFinished(SessionPaymentResult)` moves to `SessionCheckoutCallbacks(onComplete = { ... })`, which receives a `SessionCheckoutResult`. `SessionCheckoutResult.sessionResult` is nullable because the `/sessions/{sessionId}/payments` and `/sessions/{sessionId}/paymentDetails` responses can omit it. Check it for `null` before passing it to the `/sessions/{sessionId}` endpoint.
 
@@ -351,9 +359,17 @@ lifecycleScope.launch {
     when (val result = Checkout.setup(paymentMethods = paymentMethods, configuration = configuration)) {
         is Checkout.Result.Error -> showError(result.error.message.orEmpty())
         is Checkout.Result.Success -> {
+            val checkoutContext = result.checkoutContext
+            val googlePay = checkoutContext.paymentMethods.regular
+                .firstOrNull { it.type == PaymentMethodTypes.GOOGLE_PAY }
+            if (googlePay == null) {
+                showError("Google Pay is not available.")
+                return@launch
+            }
+
             val controller = CheckoutController(
-                target = CheckoutTarget.PaymentMethod(PaymentMethodTypes.GOOGLE_PAY),
-                context = result.checkoutContext,
+                paymentMethod = googlePay,
+                context = checkoutContext,
                 callbacks = AdvancedCheckoutCallbacks(
                     onSubmit = { data ->
                         callPayments(data)
@@ -375,7 +391,7 @@ lifecycleScope.launch {
 }
 ```
 
-If your payment-method response still returns `googlepay_legacy`, target `PaymentMethodTypes.GOOGLE_PAY_LEGACY` instead.
+If your payment-method response still returns `googlepay_legacy`, look for `PaymentMethodTypes.GOOGLE_PAY_LEGACY` instead.
 
 ### Redirects
 

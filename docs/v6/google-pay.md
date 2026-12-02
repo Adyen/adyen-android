@@ -13,7 +13,6 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
-import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.googlepay.GooglePayAllowedPaymentMethods
@@ -40,9 +39,17 @@ viewModelScope.launch {
             showError(result.error.message.orEmpty())
         }
         is Checkout.Result.Success -> {
+            val checkoutContext = result.checkoutContext
+            val googlePay = checkoutContext.paymentMethods.regular
+                .firstOrNull { it.type == PaymentMethodTypes.GOOGLE_PAY }
+            if (googlePay == null) {
+                showError("Google Pay is not available.")
+                return@launch
+            }
+
             val controller = CheckoutController(
-                target = CheckoutTarget.PaymentMethod(PaymentMethodTypes.GOOGLE_PAY),
-                context = result.checkoutContext,
+                paymentMethod = googlePay,
+                context = checkoutContext,
                 callbacks = SessionCheckoutCallbacks(
                     onAction = {
                         showActionScreen()
@@ -63,7 +70,7 @@ viewModelScope.launch {
 
 Render the controller with `CheckoutPaymentMethod(...)` and `CheckoutAction(...)`, as described in [README.md](README.md#rendering-the-compose-flow).
 
-Google Pay can only be used when Google Play services are available and Google reports that the shopper is ready to pay. If not, the component reports an error through `onFailure`. To check this before showing Google Pay in your own UI, call `Checkout.isPaymentMethodAvailable(PaymentMethodTypes.GOOGLE_PAY, checkoutContext)` from a coroutine. See [README.md](README.md#available-payment-methods).
+Google Pay can only be used when Google Play services are available and Google reports that the shopper is ready to pay. If not, the component reports an error through `onFailure`. To check this before showing Google Pay in your own UI, call `Checkout.isPaymentMethodAvailable(googlePay, checkoutContext)` from a coroutine. See [README.md](README.md#available-payment-methods).
 
 If the session doesn't contain a merchant account for Google Pay and you don't pass `merchantAccount`, `CheckoutController(...)` throws a `CheckoutException` with the `INVALID_CONFIGURATION` error code.
 
