@@ -54,9 +54,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.adyen.checkout.core.components.CheckoutAction
 import com.adyen.checkout.core.components.CheckoutPaymentMethod
-import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.example.ui.compose.ResultContent
 import com.adyen.checkout.example.ui.compose.ResultState
 import com.adyen.checkout.example.ui.compose.stringFromUIText
@@ -68,7 +68,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 fun V6Screen(
     theme: CheckoutTheme,
     uiState: V6UiState,
-    onPaymentMethodSelected: (PaymentMethodResponse) -> Unit,
+    onPaymentMethodSelected: (PaymentMethod) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val backPressedDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
@@ -108,7 +108,7 @@ fun V6Screen(
 private fun Component(
     theme: CheckoutTheme,
     uiState: V6UiState.Component,
-    onPaymentMethodSelected: (PaymentMethodResponse) -> Unit,
+    onPaymentMethodSelected: (PaymentMethod) -> Unit,
     modifier: Modifier,
 ) {
     Column(
@@ -212,9 +212,9 @@ private fun DropDownButton(
 
 @Composable
 private fun PaymentMethodOptionsDialog(
-    paymentMethods: List<RegularPaymentMethodResponse>,
-    storedPaymentMethods: List<StoredPaymentMethodResponse>,
-    onItemClick: (PaymentMethodResponse) -> Unit,
+    paymentMethods: List<RegularPaymentMethod>,
+    storedPaymentMethods: List<StoredPaymentMethod>,
+    onItemClick: (PaymentMethod) -> Unit,
     onDismissRequest: () -> Unit,
     theme: CheckoutTheme,
 ) {
@@ -257,8 +257,8 @@ private fun PaymentMethodOptionsDialog(
 
 @Composable
 private fun PaymentMethodItem(
-    paymentMethod: PaymentMethodResponse,
-    onClick: (PaymentMethodResponse) -> Unit,
+    paymentMethod: PaymentMethod,
+    onClick: (PaymentMethod) -> Unit,
     theme: CheckoutTheme,
 ) {
     Column(

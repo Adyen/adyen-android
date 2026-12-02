@@ -9,9 +9,9 @@
 package com.adyen.checkout.core.components.internal
 
 import com.adyen.checkout.core.common.CheckoutContext
-import com.adyen.checkout.core.common.getPaymentMethods
-import com.adyen.checkout.core.common.getStoredPaymentMethods
 import com.adyen.checkout.core.common.internal.helper.adyenLog
+import com.adyen.checkout.core.common.internal.regularPaymentMethodResponses
+import com.adyen.checkout.core.common.internal.storedPaymentMethodResponses
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.CheckoutTarget
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
@@ -44,10 +44,10 @@ internal object PaymentMethodResolver {
     fun resolve(
         target: CheckoutTarget.PaymentMethod,
         context: CheckoutContext,
-    ): RegularPaymentMethodResponse? = context.getPaymentMethods().find { it.type == target.type }
+    ): RegularPaymentMethodResponse? = context.regularPaymentMethodResponses.find { it.type == target.type }
 
     private fun resolveStoredPaymentMethod(
         target: CheckoutTarget.StoredPaymentMethod,
         context: CheckoutContext,
-    ): PaymentMethodResponse? = context.getStoredPaymentMethods().find { it.id == target.id }
+    ): PaymentMethodResponse? = context.storedPaymentMethodResponses.find { it.id == target.id }
 }

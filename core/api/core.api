@@ -289,11 +289,6 @@ public final class com/adyen/checkout/core/common/CheckoutContext$Sessions : com
 	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
-public final class com/adyen/checkout/core/common/CheckoutContextKt {
-	public static final fun getPaymentMethods (Lcom/adyen/checkout/core/common/CheckoutContext;)Ljava/util/List;
-	public static final fun getStoredPaymentMethods (Lcom/adyen/checkout/core/common/CheckoutContext;)Ljava/util/List;
-}
-
 public final class com/adyen/checkout/core/common/CheckoutResultCode : android/os/Parcelable {
 	public static final field $stable I
 	public static final field AUTHENTICATION_FINISHED Lcom/adyen/checkout/core/common/CheckoutResultCode;

@@ -20,6 +20,11 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
+import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 
 internal val CheckoutContext.checkoutAttemptId: String
     get() = when (this) {
@@ -35,6 +40,41 @@ val CheckoutContext.publicKey: String?
         is CheckoutContext.Advanced -> publicKey
         is CheckoutContext.ActionOnly -> publicKey
     }
+
+/**
+ * The `/paymentMethods` response of this context. `null` when the context has none, which is the case for an
+ * action-only context and for a session without payment methods.
+ *
+ * Everything this context exposes about its payment methods derives from this, so it all stays in sync.
+ */
+@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+val CheckoutContext.paymentMethodsResponse: PaymentMethodsResponse?
+    get() = when (this) {
+        is CheckoutContext.Advanced -> paymentMethodsResponse
+        is CheckoutContext.Sessions -> checkoutSession.sessionSetupResponse.paymentMethods
+        is CheckoutContext.ActionOnly -> null
+    }
+
+/**
+ * Creates the [PaymentMethods] that a [CheckoutContext] exposes, from its [paymentMethodsResponse].
+ */
+internal fun CheckoutContext.createPaymentMethods(): PaymentMethods = paymentMethodsResponse.toPaymentMethods()
+
+/**
+ * The regular payment methods of this context, as they appear in the `/paymentMethods` response. Empty when no
+ * regular payment methods are available.
+ */
+@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentMethodResponse>
+    get() = paymentMethodsResponse?.paymentMethods.orEmpty()
+
+/**
+ * The stored payment methods of this context, as they appear in the `/paymentMethods` response. Empty when no
+ * stored payment methods are available.
+ */
+@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
+    get() = paymentMethodsResponse?.storedPaymentMethods.orEmpty()
 
 /**
  * Creates a copy of this context with a different [checkoutConfiguration], keeping the subtype and all of its other
