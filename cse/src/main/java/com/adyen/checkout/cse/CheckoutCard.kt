@@ -9,7 +9,7 @@
 package com.adyen.checkout.cse
 
 /**
- * Raw card data to be encrypted with [Encryptor].
+ * Raw card data to be encrypted with [CheckoutEncryptor].
  *
  * Only the properties that are set are encrypted, so a partial card can be used to encrypt individual card fields.
  *
@@ -18,7 +18,7 @@ package com.adyen.checkout.cse
  * @param expiryYear The expiry year, e.g. "2030".
  * @param securityCode The card security code.
  */
-class Card(
+class CheckoutCard(
     val number: String? = null,
     val expiryMonth: String? = null,
     val expiryYear: String? = null,

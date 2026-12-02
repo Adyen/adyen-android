@@ -1,6 +1,6 @@
 package com.adyen.checkout.cse.internal
 
-import com.adyen.checkout.cse.Encryptor
+import com.adyen.checkout.cse.CheckoutEncryptor
 import org.jose4j.jwa.AlgorithmConstraints
 import org.jose4j.jwe.JsonWebEncryption
 import org.json.JSONObject
@@ -26,22 +26,22 @@ internal class JSONWebEncryptorTest {
         val publicKey = "incorrect format"
         val input = "random input"
 
-        val error = assertThrows<Encryptor.Error> {
+        val error = assertThrows<CheckoutEncryptor.Error> {
             encryptor.encrypt(publicKey, input)
         }
-        assertEquals(Encryptor.Error.Code.INVALID_PUBLIC_KEY, error.code)
+        assertEquals(CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY, error.code)
         assertEquals("Invalid public key", error.message)
     }
 
     @Test
-    fun `when public key cannot be read, then an encryption failed error will be thrown`() {
+    fun `when public key cannot be read, then an invalid public key error will be thrown`() {
         val publicKey = "10001|${"0".repeat(512)}"
         val input = "random input"
 
-        val error = assertThrows<Encryptor.Error> {
+        val error = assertThrows<CheckoutEncryptor.Error> {
             encryptor.encrypt(publicKey, input)
         }
-        assertEquals(Encryptor.Error.Code.ENCRYPTION_FAILED, error.code)
+        assertEquals(CheckoutEncryptor.Error.Code.INVALID_PUBLIC_KEY, error.code)
         assertEquals("Problem reading public key", error.message)
         assertInstanceOf(InvalidKeySpecException::class.java, error.cause)
     }

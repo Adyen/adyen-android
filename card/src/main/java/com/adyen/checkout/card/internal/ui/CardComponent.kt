@@ -57,10 +57,10 @@ import com.adyen.checkout.core.components.internal.ui.state.model.getPaymentData
 import com.adyen.checkout.core.components.internal.ui.state.viewState
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
-import com.adyen.checkout.cse.Card
-import com.adyen.checkout.cse.EncryptedCard
-import com.adyen.checkout.cse.Encryptor
-import com.adyen.checkout.cse.internal.CheckoutEncryptor
+import com.adyen.checkout.cse.CheckoutCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
+import com.adyen.checkout.cse.CheckoutEncryptor
+import com.adyen.checkout.cse.internal.Encryptor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -79,7 +79,7 @@ internal class CardComponent
 @Suppress("LongParameterList")
 constructor(
     private val analyticsManager: AnalyticsManager,
-    private val checkoutEncryptor: CheckoutEncryptor,
+    private val encryptor: Encryptor,
     private val componentParams: CardComponentParams,
     private val detectCardTypeRepository: DetectCardTypeRepository,
     private val componentStateValidator: CardComponentStateValidator,
@@ -193,23 +193,23 @@ constructor(
         }
     }
 
-    private fun CardComponentState.encryptCard(publicKey: String): EncryptedCard? {
+    private fun CardComponentState.encryptCard(publicKey: String): CheckoutEncryptedCard? {
         val expiryDate = expiryDate.getPaymentDataValue()?.let {
             ExpiryDateParser.parseToMonthAndYear(it, returnFullYear = true)
         }
-        val card = Card(
+        val card = CheckoutCard(
             number = cardNumber.getPaymentDataValue(),
             expiryMonth = expiryDate?.first,
             expiryYear = expiryDate?.second,
             securityCode = securityCode.getPaymentDataValue(),
         )
-        return checkoutEncryptor.encrypt(card, publicKey)
+        return encryptor.encrypt(card, publicKey)
             .onFailure(::onEncryptionError)
             .getOrNull()
     }
 
     private fun encryptKcpCardPassword(publicKey: String, kcpCardPassword: String): String? {
-        return checkoutEncryptor.encrypt(Encryptor.Field.KcpPassword, kcpCardPassword, publicKey)
+        return encryptor.encrypt(CheckoutEncryptor.Field.KcpPassword, kcpCardPassword, publicKey)
             .onFailure(::onEncryptionError)
             .getOrNull()
     }

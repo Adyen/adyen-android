@@ -24,7 +24,7 @@ import com.adyen.checkout.core.components.internal.ui.state.model.PickerInputCom
 import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputComponentState
 import com.adyen.checkout.core.components.paymentmethod.CardDetails
-import com.adyen.checkout.cse.EncryptedCard
+import com.adyen.checkout.cse.CheckoutEncryptedCard
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -555,7 +555,7 @@ internal class CardPaymentComponentStateFactoryTest(
         fundingSource = fundingSource,
     )
 
-    private fun createEncryptedCard() = EncryptedCard(
+    private fun createEncryptedCard() = CheckoutEncryptedCard(
         encryptedCardNumber = "encrypted_card_number",
         encryptedExpiryMonth = "encrypted_expiry_month",
         encryptedExpiryYear = "encrypted_expiry_year",
