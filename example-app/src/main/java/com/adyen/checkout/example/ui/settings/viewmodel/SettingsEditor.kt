@@ -123,6 +123,10 @@ internal class SettingsEditor @Inject constructor(
                 keyValueStorage.setInstallmentAmountShown(newValue)
             }
 
+            SettingsIdentifier.SHOW_CARD_SCANNER -> {
+                keyValueStorage.setCardScannerShown(newValue)
+            }
+
             SettingsIdentifier.SPLIT_CARD_FUNDING_SOURCES -> {
                 keyValueStorage.setSplitCardFundingSources(newValue)
             }

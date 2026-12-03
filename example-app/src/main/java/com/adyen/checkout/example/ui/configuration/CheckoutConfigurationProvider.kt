@@ -123,6 +123,7 @@ internal class CheckoutConfigurationProvider @Inject constructor(
             card(
                 showCardholderName = externalConfigurationReader.cardConfiguration?.showCardholderName,
                 billingAddressMode = getBillingAddressMode(),
+                showCardScanner = keyValueStorage.isCardScannerShown(),
                 installmentConfiguration = getInstallmentConfiguration(),
             )
 

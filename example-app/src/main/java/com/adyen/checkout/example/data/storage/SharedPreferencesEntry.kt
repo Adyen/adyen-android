@@ -65,6 +65,10 @@ enum class SharedPreferencesEntry(val key: String, val defaultValue: Any?) {
         key = "card_installment_show_amount",
         defaultValue = SettingsDefaults.CARD_INSTALLMENT_SHOW_AMOUNT,
     ),
+    CARD_SHOW_SCANNER(
+        key = "card_show_scanner",
+        defaultValue = SettingsDefaults.CARD_SHOW_SCANNER,
+    ),
     INTEGRATION_FLOW(
         key = "integration_flow",
         defaultValue = SettingsDefaults.INTEGRATION_FLOW,

@@ -26,6 +26,7 @@ object SettingsDefaults {
     const val INSTANT_PAYMENT_METHOD_TYPE: String = "wechatpaySDK"
     val CARD_INSTALLMENT_OPTIONS_MODE: CardInstallmentOptionsMode = CardInstallmentOptionsMode.NONE
     const val CARD_INSTALLMENT_SHOW_AMOUNT: Boolean = false
+    const val CARD_SHOW_SCANNER: Boolean = true
     val INTEGRATION_FLOW: IntegrationFlow = IntegrationFlow.SESSIONS
     val ANALYTICS_MODE: AnalyticsMode = AnalyticsMode.ALL
     val UI_THEME: UITheme = UITheme.SYSTEM
