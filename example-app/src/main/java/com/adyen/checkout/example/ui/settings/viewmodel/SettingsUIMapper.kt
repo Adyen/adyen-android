@@ -65,6 +65,7 @@ internal class SettingsUIMapper @Inject constructor(
                     getAddressMode(),
                     getInstallmentOptionsMode(),
                     getInstallmentAmountShown(),
+                    getCardScannerShown(),
                 ),
             ),
             SettingsCategory(
@@ -213,6 +214,14 @@ internal class SettingsUIMapper @Inject constructor(
             identifier = SettingsIdentifier.SHOW_INSTALLMENT_AMOUNT,
             titleResId = R.string.settings_title_card_installment_show_amount,
             checked = keyValueStorage.isInstallmentAmountShown(),
+        )
+    }
+
+    private fun getCardScannerShown(): SettingsItem {
+        return SettingsItem.Switch(
+            identifier = SettingsIdentifier.SHOW_CARD_SCANNER,
+            titleResId = R.string.settings_title_card_show_scanner,
+            checked = keyValueStorage.isCardScannerShown(),
         )
     }
 
@@ -450,6 +459,7 @@ internal class SettingsUIMapper @Inject constructor(
             }
 
             SettingsIdentifier.SHOW_INSTALLMENT_AMOUNT,
+            SettingsIdentifier.SHOW_CARD_SCANNER,
             SettingsIdentifier.SPLIT_CARD_FUNDING_SOURCES,
             SettingsIdentifier.REMOVE_STORED_PAYMENT_METHOD,
             SettingsIdentifier.DROP_IN_REDIRECT_HANDLING -> {

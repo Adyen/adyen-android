@@ -14,6 +14,7 @@ import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.ANALYTICS_
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.CARD_ADDRESS_FORM_MODE
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.CARD_INSTALLMENT_OPTIONS_MODE
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.CARD_INSTALLMENT_SHOW_AMOUNT
+import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.CARD_SHOW_SCANNER
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.CURRENCY
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.INSTANT_PAYMENT_METHOD_TYPE
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.INTEGRATION_FLOW
@@ -59,6 +60,8 @@ interface KeyValueStorage {
     fun setInstallmentOptionsMode(cardInstallmentOptionsMode: CardInstallmentOptionsMode)
     fun isInstallmentAmountShown(): Boolean
     fun setInstallmentAmountShown(isInstallmentAmountShown: Boolean)
+    fun isCardScannerShown(): Boolean
+    fun setCardScannerShown(isCardScannerShown: Boolean)
     fun getIntegrationFlow(): IntegrationFlow
     fun setIntegrationFlow(integrationFlow: IntegrationFlow)
     fun getAnalyticsMode(): AnalyticsMode
@@ -188,6 +191,14 @@ internal class DefaultKeyValueStorage @Inject constructor(
 
     override fun setInstallmentAmountShown(isInstallmentAmountShown: Boolean) {
         sharedPreferencesManager.putBoolean(CARD_INSTALLMENT_SHOW_AMOUNT, isInstallmentAmountShown)
+    }
+
+    override fun isCardScannerShown(): Boolean {
+        return sharedPreferencesManager.getBoolean(CARD_SHOW_SCANNER)
+    }
+
+    override fun setCardScannerShown(isCardScannerShown: Boolean) {
+        sharedPreferencesManager.putBoolean(CARD_SHOW_SCANNER, isCardScannerShown)
     }
 
     override fun getIntegrationFlow(): IntegrationFlow {
