@@ -26,6 +26,7 @@ internal class PaymentMethodSupportCheckTest {
     fun `when payment method type is supported, then isSupported returns true`() {
         // GIVEN
         val paymentMethod = CardPaymentMethodResponse(
+            id = "cards-id",
             type = PaymentMethodTypes.SCHEME,
             name = "Cards",
             brands = emptyList(),
@@ -137,6 +138,7 @@ internal class PaymentMethodSupportCheckTest {
     private class UnsupportedPaymentMethodResponse : RegularPaymentMethodResponse() {
         override val type: String = PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS.first()
         override val name: String = "Unknown"
+        override val id: String = "unknown"
 
         override fun writeToParcel(p0: Parcel, p1: Int) = Unit
     }

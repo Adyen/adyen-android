@@ -113,7 +113,7 @@ internal class PaymentMethodProviderTest {
             PaymentMethodProvider.register("txVariant", secondaryFactory)
 
             val actualComponent = PaymentMethodProvider.getPaymentComponent(
-                paymentMethod = GenericPaymentMethodResponse(type = "txVariant", name = "name"),
+                paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
                 coroutineScope = this,
                 analyticsManager = TestAnalyticsManager(),
                 sdkDataProvider = generateSdkDataProvider(),
@@ -175,7 +175,7 @@ internal class PaymentMethodProviderTest {
             PaymentMethodProvider.register("txVariant", factory)
 
             val actualComponent = PaymentMethodProvider.getPaymentComponent(
-                paymentMethod = GenericPaymentMethodResponse(type = "txVariant", name = "name"),
+                paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
                 coroutineScope = this,
                 analyticsManager = TestAnalyticsManager(),
                 sdkDataProvider = generateSdkDataProvider(),
@@ -211,7 +211,11 @@ internal class PaymentMethodProviderTest {
     fun `when get is called for an unregistered and unknown payment method, then GenericPaymentComponent is returned`() =
         runTest {
             val actualComponent = PaymentMethodProvider.getPaymentComponent(
-                paymentMethod = GenericPaymentMethodResponse(type = "unregistered_txVariant", name = "name"),
+                paymentMethod = GenericPaymentMethodResponse(
+                    id = "name-id",
+                    type = "unregistered_txVariant",
+                    name = "name",
+                ),
                 // The component keeps its view state alive in this scope, so it has to be one that the test cancels
                 coroutineScope = backgroundScope,
                 analyticsManager = TestAnalyticsManager(),
@@ -226,7 +230,11 @@ internal class PaymentMethodProviderTest {
     fun `when get is called for an unregistered and unsupported payment method, then null is returned`() =
         runTest {
             val actualComponent = PaymentMethodProvider.getPaymentComponent(
-                paymentMethod = UnsupportedPaymentMethodResponse(type = "unregistered_txVariant", name = "name"),
+                paymentMethod = UnsupportedPaymentMethodResponse(
+                    id = "name-id",
+                    type = "unregistered_txVariant",
+                    name = "name",
+                ),
                 coroutineScope = this,
                 analyticsManager = TestAnalyticsManager(),
                 sdkDataProvider = generateSdkDataProvider(),
@@ -258,7 +266,7 @@ internal class PaymentMethodProviderTest {
         PaymentMethodProvider.register("txVariant", generateFactoryWithAvailabilityCheck(isAvailable = true))
 
         val result = PaymentMethodProvider.isAvailable(
-            paymentMethod = GenericPaymentMethodResponse(type = "txVariant", name = "name"),
+            paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
             params = generateCheckoutParams(),
         )
 
@@ -270,7 +278,7 @@ internal class PaymentMethodProviderTest {
         PaymentMethodProvider.register("txVariant", generateFactoryWithAvailabilityCheck(isAvailable = false))
 
         val result = PaymentMethodProvider.isAvailable(
-            paymentMethod = GenericPaymentMethodResponse(type = "txVariant", name = "name"),
+            paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
             params = generateCheckoutParams(),
         )
 
@@ -285,7 +293,7 @@ internal class PaymentMethodProviderTest {
         )
 
         val result = PaymentMethodProvider.isAvailable(
-            paymentMethod = GenericPaymentMethodResponse(type = "txVariant", name = "name"),
+            paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
             params = generateCheckoutParams(),
         )
 
@@ -297,7 +305,7 @@ internal class PaymentMethodProviderTest {
         PaymentMethodProvider.register("txVariant", factory)
 
         val result = PaymentMethodProvider.isAvailable(
-            paymentMethod = GenericPaymentMethodResponse(type = "txVariant", name = "name"),
+            paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
             params = generateCheckoutParams(),
         )
 
@@ -307,7 +315,11 @@ internal class PaymentMethodProviderTest {
     @Test
     fun `when isAvailable is called for an unregistered generic payment method, then true is returned`() = runTest {
         val result = PaymentMethodProvider.isAvailable(
-            paymentMethod = GenericPaymentMethodResponse(type = "unregistered_txVariant", name = "name"),
+            paymentMethod = GenericPaymentMethodResponse(
+                id = "name-id",
+                type = "unregistered_txVariant",
+                name = "name",
+            ),
             params = generateCheckoutParams(),
         )
 
@@ -318,7 +330,11 @@ internal class PaymentMethodProviderTest {
     fun `when isAvailable is called for an unregistered unsupported payment method, then false is returned`() =
         runTest {
             val result = PaymentMethodProvider.isAvailable(
-                paymentMethod = UnsupportedPaymentMethodResponse(type = "unregistered_txVariant", name = "name"),
+                paymentMethod = UnsupportedPaymentMethodResponse(
+                    id = "name-id",
+                    type = "unregistered_txVariant",
+                    name = "name",
+                ),
                 params = generateCheckoutParams(),
             )
 

@@ -36,7 +36,7 @@ internal class DefaultPaymentMethodRepositoryTest {
     @Test
     fun `when initialized with payment methods, then regulars are set`() {
         val repository = createRepository(
-            paymentMethods = listOf(GenericPaymentMethodResponse(type = "scheme", name = "Cards")),
+            paymentMethods = listOf(GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")),
         )
 
         assertEquals(listOf("scheme" to "Cards"), repository.paymentMethods.map { it.type to it.name })
@@ -51,7 +51,7 @@ internal class DefaultPaymentMethodRepositoryTest {
 
     @Test
     fun `when the response of a regular payment method is requested, then it is returned`() {
-        val card = GenericPaymentMethodResponse(type = "scheme", name = "Cards")
+        val card = GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")
         val repository = createRepository(paymentMethods = listOf(card))
 
         val result = repository.findPaymentMethodResponse(repository.paymentMethods.single())
@@ -61,8 +61,8 @@ internal class DefaultPaymentMethodRepositoryTest {
 
     @Test
     fun `when regular payment methods share a type, then each one finds its own response`() {
-        val givex = GenericPaymentMethodResponse(type = "giftcard", name = "Givex")
-        val svs = GenericPaymentMethodResponse(type = "giftcard", name = "SVS")
+        val givex = GenericPaymentMethodResponse(id = "givex-id", type = "giftcard", name = "Givex")
+        val svs = GenericPaymentMethodResponse(id = "svs-id", type = "giftcard", name = "SVS")
         val repository = createRepository(paymentMethods = listOf(givex, svs))
 
         val result = repository.paymentMethods.map { repository.findPaymentMethodResponse(it) }

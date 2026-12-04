@@ -19,6 +19,7 @@ import org.json.JSONObject
  */
 @Parcelize
 data class UPIPaymentMethodResponse(
+    override val id: String,
     override val type: String,
     override val name: String,
     val apps: List<AppData>?,
@@ -39,6 +40,7 @@ data class UPIPaymentMethodResponse(
 
             override fun deserialize(jsonObject: JSONObject): UPIPaymentMethodResponse {
                 return UPIPaymentMethodResponse(
+                    id = newPaymentMethodResponseId(),
                     type = jsonObject.getString(TYPE),
                     name = jsonObject.getString(NAME),
                     apps = deserializeOptList(

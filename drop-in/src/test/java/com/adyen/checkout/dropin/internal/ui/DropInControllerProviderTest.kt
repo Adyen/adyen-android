@@ -97,8 +97,8 @@ internal class DropInControllerProviderTest {
             showSubmitButton = null,
             paymentMethods = PaymentMethodsResponse(
                 paymentMethods = listOf(
-                    GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "Givex"),
-                    GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "SVS"),
+                    GenericPaymentMethodResponse(id = "givex-id", type = PaymentMethodTypes.GIFTCARD, name = "Givex"),
+                    GenericPaymentMethodResponse(id = "svs-id", type = PaymentMethodTypes.GIFTCARD, name = "SVS"),
                 ),
             ),
         )
@@ -247,7 +247,9 @@ internal class DropInControllerProviderTest {
         private const val STORED_ID = "stored-id-1"
 
         private val CARD_RESPONSE = PaymentMethodsResponse(
-            paymentMethods = listOf(GenericPaymentMethodResponse(type = PaymentMethodTypes.SCHEME, name = "Cards")),
+            paymentMethods = listOf(
+                GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
+            ),
         )
 
         private val CHECKOUT_SESSION = CheckoutSession(

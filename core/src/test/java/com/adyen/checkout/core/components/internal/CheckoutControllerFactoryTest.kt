@@ -346,7 +346,7 @@ internal class CheckoutControllerFactoryTest {
         val context = CheckoutContext.Advanced(
             paymentMethodsResponse = PaymentMethodsResponse(
                 paymentMethods = listOf(
-                    GenericPaymentMethodResponse(type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
+                    GenericPaymentMethodResponse(id = "test-id", type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
                 ),
             ),
             checkoutConfiguration = CheckoutConfiguration(
@@ -411,6 +411,7 @@ internal class CheckoutControllerFactoryTest {
         private const val TEST_ACTION_TYPE = "test_action"
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfghjklzxcvbnmqwerty"
         private val TEST_PAYMENT_METHOD_RESPONSE = GenericPaymentMethodResponse(
+            id = "test-id",
             type = TEST_PAYMENT_METHOD_TYPE,
             name = "Test",
         )

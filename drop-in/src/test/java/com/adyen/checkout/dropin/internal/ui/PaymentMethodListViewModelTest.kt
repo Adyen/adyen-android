@@ -425,6 +425,7 @@ internal class PaymentMethodListViewModelTest {
         )
 
         private val CARD = CardPaymentMethodResponse(
+            id = "cards-id",
             type = PaymentMethodTypes.SCHEME,
             name = "Cards",
             brands = listOf("visa"),
@@ -432,6 +433,7 @@ internal class PaymentMethodListViewModelTest {
         )
 
         private val GOOGLE_PAY = GooglePayPaymentMethodResponse(
+            id = "google-pay-id",
             type = PaymentMethodTypes.GOOGLE_PAY,
             name = "Google Pay",
             brands = emptyList(),
@@ -439,13 +441,18 @@ internal class PaymentMethodListViewModelTest {
         )
 
         private val GOOGLE_PAY_LEGACY = GooglePayPaymentMethodResponse(
+            id = "pay-with-google-id",
             type = PaymentMethodTypes.GOOGLE_PAY_LEGACY,
             name = "Pay with Google",
             brands = emptyList(),
             configuration = null,
         )
 
-        private val GIVEX = GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "Givex")
-        private val SVS = GenericPaymentMethodResponse(type = PaymentMethodTypes.GIFTCARD, name = "SVS")
+        private val GIVEX = GenericPaymentMethodResponse(
+            id = "givex-id",
+            type = PaymentMethodTypes.GIFTCARD,
+            name = "Givex",
+        )
+        private val SVS = GenericPaymentMethodResponse(id = "svs-id", type = PaymentMethodTypes.GIFTCARD, name = "SVS")
     }
 }

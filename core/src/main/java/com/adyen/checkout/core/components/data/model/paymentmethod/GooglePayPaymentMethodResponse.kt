@@ -21,6 +21,7 @@ import org.json.JSONObject
  */
 @Parcelize
 data class GooglePayPaymentMethodResponse(
+    override val id: String,
     override val type: String,
     override val name: String,
     val brands: List<String>,
@@ -45,6 +46,7 @@ data class GooglePayPaymentMethodResponse(
 
                 override fun deserialize(jsonObject: JSONObject): GooglePayPaymentMethodResponse {
                     return GooglePayPaymentMethodResponse(
+                        id = newPaymentMethodResponseId(),
                         type = jsonObject.getString(TYPE),
                         name = jsonObject.getString(NAME),
                         brands = parseOptStringList(jsonObject.optJSONArray(BRANDS)) ?: emptyList(),

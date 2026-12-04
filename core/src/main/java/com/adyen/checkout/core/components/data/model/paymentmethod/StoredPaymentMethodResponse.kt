@@ -21,11 +21,9 @@ import org.json.JSONObject
 abstract class StoredPaymentMethodResponse
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : PaymentMethodResponse() {
-    abstract val id: String
     abstract val supportedShopperInteractions: List<String>
 
     companion object {
-        const val ID = "id"
         const val SUPPORTED_SHOPPER_INTERACTIONS = "supportedShopperInteractions"
 
         @Suppress("TooGenericExceptionThrown")

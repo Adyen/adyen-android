@@ -25,8 +25,8 @@ internal class DropInAnalyticsSourceTest {
     fun `when created, then the source is Drop-in with the regular payment method types in order`() {
         val checkoutContext = createCheckoutContext(
             paymentMethods = listOf(
-                GenericPaymentMethodResponse(type = PaymentMethodTypes.SCHEME, name = "Cards"),
-                GenericPaymentMethodResponse(type = PaymentMethodTypes.IDEAL, name = "iDEAL"),
+                GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
+                GenericPaymentMethodResponse(id = "ideal-id", type = PaymentMethodTypes.IDEAL, name = "iDEAL"),
             ),
             storedPaymentMethods = listOf(STORED_CARD),
         )
