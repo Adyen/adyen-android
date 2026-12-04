@@ -156,8 +156,8 @@
     <string name="adyen_checkout_card_installments_revolving_description" translatable="false">Predetermined amount each month</string>
     <!-- Installments: description of an option to pay in installments, used when the amount of each payment is not shown. %s is replaced with the number of monthly payments, for example "3 monthly payments". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
     <string name="adyen_checkout_card_installments_regular_description" translatable="false">%s monthly payments</string>
-    <!-- Installments: description of an option to pay in installments. The first %s is replaced with the number of monthly payments. The second %s is replaced with the formatted amount of each payment including the currency. Example: "3 monthly payments of $33.95". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
-    <string name="adyen_checkout_card_installments_regular_description_with_price" translatable="false">%s monthly payments of %s</string>
+    <!-- Installments: description of an option to pay in installments. %1$s is replaced with the number of monthly payments. %2$s is replaced with the formatted amount of each payment including the currency. Example: "3 monthly payments of $33.95". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_regular_description_with_price" translatable="false">%1$s monthly payments of %2$s</string>
     <!-- Title of the screen where the shopper selects their country or region, opened from the country/region field of the address form. -->
     <string name="adyen_checkout_country_picker_title" translatable="false">Country or region</string>
     <!-- Country/region selection screen: description below the screen title. The screen has a search field and a list of countries and regions. -->
