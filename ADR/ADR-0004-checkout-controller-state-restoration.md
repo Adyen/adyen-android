@@ -8,7 +8,8 @@
 
 ## Abstract
 
-Passing a `SavedStateHandle` to the `CheckoutController` factory functions turned out not to be enough:
+The first implementation passed a `SavedStateHandle` to the `CheckoutController` factory functions. It turned out not
+to be enough, and was reverted before it reached a release (#3272):
 
 - Several controllers can share one `SavedStateHandle`, so the state has to be keyed per controller.
 - Restoring is implicit: creating a controller means "create, or restore if something is saved under this key". A
@@ -26,15 +27,14 @@ time:
   or null. `Checkout.setup(...)` takes that optional state: it continues the saved session when there is one, otherwise
   it sets up the new one. The merchant then creates controllers from the context as always.
 - **Restoring is explicit.** Only a context set up with a saved state carries a payment in progress. Each controller
-  created from it checks whether its target is the one that was in progress: if so it resumes, once, otherwise it
-  starts fresh.
+  created from it checks whether its payment method is the one that was in progress: if so it resumes, once, otherwise
+  it starts fresh.
 - **Drop-in and components share the session.** Every context of a session is a view on one session state, kept in sync
   in the process and merged by revision across process death.
 - **Partial payments** can be added later without breaking the public API, the way iOS does it: the SDK handles the
   order internally and the context updates itself.
 
-This is a breaking change to the alpha API: the `savedStateHandle` parameter of `CheckoutController(...)` is removed, and
-`CheckoutContext` is no longer `Parcelable`.
+This is a breaking change to the alpha API: `CheckoutContext` is no longer `Parcelable`.
 
 ## Motivation
 
@@ -47,16 +47,30 @@ This is a breaking change to the alpha API: the `savedStateHandle` parameter of 
 
 ### What has to be saved
 
-| State                                                                | Scope      | Where it lives today                          |
-|----------------------------------------------------------------------|------------|-----------------------------------------------|
-| `CheckoutFlowPhase` (`Input`, `Submitted`, `HandlingAction(action)`) | Controller | `CheckoutFlowStateStore` → `SavedStateHandle` |
-| Action component data (`paymentData`, `nativeRedirectData`)          | Controller | `PaymentDataRepository` → `SavedStateHandle`  |
-| Latest `sessionData`                                                 | Session    | `DefaultSessionStateStore`, memory only       |
-| `CheckoutContext` and `CheckoutTarget`                               | Controller | Merchant                                      |
+| State                                                       | Scope      | Where it lives today                                                  |
+|-------------------------------------------------------------|------------|-----------------------------------------------------------------------|
+| Phase of the payment (`Input`, `Submitted`, handling an action) | Controller | Not saved. `CheckoutFlowPhase` was reverted in #3272              |
+| Action component data (`paymentData`, `nativeRedirectData`) | Controller | `PaymentDataRepository` on an in-memory `SavedStateHandle()` created by `ActionHandler` (`TODO - COSDK-1311`) |
+| Latest `sessionData`                                        | Session    | `DefaultSessionStateStore`, memory only                               |
+| `CheckoutContext` and the selected `PaymentMethod`          | Controller | Merchant                                                              |
 
 `sessionData` is scoped to the session, while the phase is scoped to the controller. Drop-in also updates `sessionData`
 outside any controller, when a stored payment method is removed. A future partial payment adds an open order, which is
 also scoped to the session.
+
+### Payment method identity
+
+Controllers are created from the public payment method models of the context: `CheckoutController(paymentMethod,
+context, ...)`, with `paymentMethod` taken from `context.paymentMethods.regular` or `context.paymentMethods.stored`
+(#3279, #3284). The SDK finds the response for a model by its `id` (#3285):
+
+- **Stored payment methods** use the id from the `/paymentMethods` response, so they keep it across setup calls.
+- **Regular payment methods** get a random id (`UUID`) every time their response is deserialized. Parcelling keeps it,
+  but a new `/sessions/{id}/setup` response gives every regular payment method a new id. A model from another context
+  doesn't resolve, so the controller reports the error through `onFailure`.
+
+A restored payment therefore can't be identified by the id of a regular payment method alone, once setup has been called
+again. See [Payment method identity across restore](#payment-method-identity-across-restore).
 
 ### Constraints
 
@@ -77,13 +91,13 @@ also scoped to the session.
 
 ### Option 1 — `SavedStateHandle`, keyed by session ID
 
-The factory functions keep their current shape. Internally the state is keyed by the session ID, so there is at most one
-controller per session. To restore, the merchant keeps the `CheckoutContext` and `CheckoutTarget` and creates the
-controller again with the same `SavedStateHandle`.
+The factory functions get a `SavedStateHandle` parameter, as in the reverted first implementation. Internally the state
+is keyed by the session ID, so there is at most one controller per session. To restore, the merchant keeps the
+`CheckoutContext` and the selected `PaymentMethod`, and creates the controller again with the same `SavedStateHandle`.
 
 ```kotlin
 fun CheckoutController(
-    target: CheckoutTarget,
+    paymentMethod: PaymentMethod,
     context: CheckoutContext.Sessions,
     callbacks: SessionCheckoutCallbacks,
     coroutineScope: CoroutineScope,
@@ -93,7 +107,7 @@ fun CheckoutController(
 
 **Pros:**
 
-- No new public API. It matches how `sessionData` is already keyed in `SessionStateStore`.
+- Small public API change. It matches how `sessionData` is already keyed in `SessionStateStore`.
 
 **Cons:**
 
@@ -102,9 +116,8 @@ fun CheckoutController(
 - At most one controller per session.
 - Restoring is still implicit. Going back mid-payment and picking another payment method in the same session resumes the
   old `HandlingAction`.
-- The merchant still has to keep the context and target. `CheckoutTarget` isn't `Parcelable`, and the context contains
-  the payment methods. If they create a new session after process death, as the example app does, the restore silently
-  misses.
+- The merchant still has to keep the context and the payment method, and the context contains all payment methods. If
+  they create a new session after process death, as the example app does, the restore silently misses.
 
 ### Option 2 — `controller.saveState()` and restore from `SavedState`
 
@@ -135,19 +148,19 @@ fun CheckoutController(
   controller, so restoring needs a second, async path through setup. The merchant has to know which path to take.
 - Following v5, a partial payment would end the controller and hand the order to the merchant, who calls setup a second
   time. iOS hides the order from its public API, and merchants shouldn't have to call setup twice.
-- Saving the context or target with it either exceeds the size budget, or leaves the merchant to keep them.
+- Saving the context or the payment method with it either exceeds the size budget, or leaves the merchant to keep them.
 - The context is a value, so it can't collect state from components. Component state would have to be pushed into a
   global store whenever it changes.
 
 ### Option 3 — a key, with the state written to disk by the SDK
 
-The factory functions take a key instead of a `SavedStateHandle`. The SDK writes the state, including the context and
-target, to disk under that key, and a new factory function restores a controller from just the key.
+The factory functions take a key. The SDK writes the state, including the context and the payment method, to disk under
+that key, and a new factory function restores a controller from just the key.
 
 ```kotlin
 fun CheckoutController(
     key: String,
-    target: CheckoutTarget,
+    paymentMethod: PaymentMethod,
     context: CheckoutContext.Sessions,
     callbacks: SessionCheckoutCallbacks,
     coroutineScope: CoroutineScope,
@@ -189,8 +202,10 @@ state of the payment in progress from its components. See [Proposed solution](#p
 
 **Cons:**
 
-- Breaking change to the alpha API: the `savedStateHandle` parameter is removed and `CheckoutContext` is no longer
-  `Parcelable`. `DropInResultContract.Input` parcels the context today.
+- Breaking change to the alpha API: `CheckoutContext` is no longer `Parcelable`. `DropInResultContract.Input` parcels
+  the context today.
+- Regular payment methods get new ids when setup is called again, so the payment in progress needs its own way to be
+  matched after a restore.
 - Public save and restore only work with a `SavedStateHandle`, so Activity-only integrations and the wrappers need a view
   model on the native side, until the `String` functions are exposed.
 - Setup is async, so the merchant has to hold a redirect return until the controller exists.
@@ -224,7 +239,8 @@ through `SavedStateHandle` extensions.
 | Public save and restore API | Only extension functions that take a `SavedStateHandle`. The `String` based functions are internal |
 | Restore | Sync `Checkout.restore(savedStateHandle)` returns the saved state. `Checkout.setup` takes it as an optional parameter. The merchant needs no `if` |
 | Saved state usage | Single-use. Removed from the handle when a setup with it succeeds |
-| Restoring several controllers | Each controller checks the context: the target that was in progress resumes, any other starts fresh |
+| Restoring several controllers | Each controller checks the context: the payment method that was in progress resumes, any other starts fresh |
+| Identifying the payment in progress | By the id of its payment method. A continued context gives the matching regular payment method its saved id again |
 | Saved state format | Opaque, versioned `String`, internal |
 | Callbacks | Per controller. Drop-in uses `DropInService` for merchant hooks |
 | Action-only | One action per context, passed to setup |
@@ -280,20 +296,23 @@ fun CheckoutContext.saveState(savedStateHandle: SavedStateHandle)
 
 sealed interface CheckoutContext {
 
-    class Sessions : CheckoutContext {
-        val paymentMethods: StateFlow<List<PaymentMethod>>
-        val storedPaymentMethods: StateFlow<List<StoredPaymentMethod>>
-        val amount: StateFlow<Amount?>
+    // Exists today (#3274). Becomes a getter for the current value, so it can change after a partial payment
+    val paymentMethods: PaymentMethods
 
-        // Only set on a context set up with a saved state, until its controller is created
-        val paymentInProgress: PaymentInProgress?
+    class Sessions : CheckoutContext {
+        val amount: Amount?
+
+        // Only set on a context set up with a saved state, until its controller is created. The payment method is
+        // one of paymentMethods
+        val paymentInProgress: PaymentMethod?
     }
 
     class ActionOnly : CheckoutContext
 }
 
+// Exists today (#3279). Unchanged
 fun CheckoutController(
-    target: CheckoutTarget,
+    paymentMethod: PaymentMethod,
     context: CheckoutContext.Sessions,
     callbacks: SessionCheckoutCallbacks,
     coroutineScope: CoroutineScope,
@@ -332,9 +351,12 @@ Rules for the saved state:
 - **Wrong flow.** A state of the action-only flow passed to the sessions setup, or the other way around, is treated as
   nothing to continue. Setup logs it and uses the lambda.
 
-The `savedStateHandle` parameter of the `CheckoutController(...)` functions is removed. `CheckoutController.handleReturn`
-stays as it is: a return is always passed to a specific controller, so the SDK never buffers returns and can't deliver
-one to the wrong controller.
+The `CheckoutController(...)` functions keep their current shape, without a `SavedStateHandle`.
+`CheckoutController.handleReturn` stays as it is: a return is always passed to a specific controller, so the SDK never
+buffers returns and can't deliver one to the wrong controller.
+
+`paymentMethods` keeps its type. iOS exposes its payment methods as computed properties in the same way. If merchants
+need to observe changes after a partial payment, a `Flow` can be added next to it later without breaking anything.
 
 ### Merchant usage
 
@@ -364,8 +386,8 @@ class CheckoutViewModel(private val savedStateHandle: SavedStateHandle) : ViewMo
                     // Android pulls the state when it saves, so the merchant doesn't have to time anything
                     context.saveState(savedStateHandle)
                     // The payment method that was paying resumes, any other one starts fresh
-                    val target = context.paymentInProgress?.target ?: defaultTarget
-                    controller = CheckoutController(target, context, callbacks, viewModelScope).also { controller ->
+                    val paymentMethod = context.paymentInProgress ?: context.paymentMethods.regular.first()
+                    controller = CheckoutController(paymentMethod, context, callbacks, viewModelScope).also { controller ->
                         pendingReturn?.let(controller::handleReturn)
                         pendingReturn = null
                     }
@@ -390,13 +412,15 @@ then is the merchant's responsibility, like any other intent their activity rece
 #### Sessions, several controllers
 
 A merchant who shows a card form and a Google Pay button creates both controllers again, as they would without a
-restore. Each controller looks at the context: if its target is the one that was in progress, it resumes that payment.
-Otherwise it is a completely fresh controller.
+restore. Each controller looks at the context: if its payment method is the one that was in progress, it resumes that
+payment. Otherwise it is a completely fresh controller.
 
 ```kotlin
 // After setup, in the same way whether the session was continued or new
-cardController = CheckoutController(CheckoutTarget.PaymentMethod("scheme"), context, cardCallbacks, viewModelScope)
-googlePayController = CheckoutController(CheckoutTarget.PaymentMethod("googlepay"), context, googlePayCallbacks, viewModelScope)
+val card = context.paymentMethods.regular.first { it.type == PaymentMethodTypes.SCHEME }
+val googlePay = context.paymentMethods.regular.first { it.type == PaymentMethodTypes.GOOGLE_PAY }
+cardController = CheckoutController(card, context, cardCallbacks, viewModelScope)
+googlePayController = CheckoutController(googlePay, context, googlePayCallbacks, viewModelScope)
 // If the card payment was handling a redirect, cardController resumes it and googlePayController starts fresh
 ```
 
@@ -417,7 +441,7 @@ val controller = CheckoutController(context, callbacks, viewModelScope)
 ```
 
 - The context is bound to its action, so restoring needs no matching: the continued context already contains the
-  action, and the merchant doesn't need to have kept it. The equality check in `ActionOnlyCheckoutFlow` goes away.
+  action, and the merchant doesn't need to have kept it.
 - A new action means a new context through setup.
 - Once its action has ended, the context is finished. Creating a controller from it, or a second controller while the
   first one is still handling the action, fails visibly.
@@ -426,8 +450,8 @@ val controller = CheckoutController(context, callbacks, viewModelScope)
 
 ```kotlin
 // No second setup call. The same context now has the remaining amount and its payment methods
-giftCard { onPartialPayment = { showPaymentMethods(context.paymentMethods.value) } }
-val nextController = CheckoutController(nextTarget, context, callbacks, viewModelScope)
+giftCard { onPartialPayment = { showPaymentMethods(context.paymentMethods) } }
+val nextController = CheckoutController(nextPaymentMethod, context, callbacks, viewModelScope)
 ```
 
 ### Alignment with iOS
@@ -437,7 +461,8 @@ iOS won't add state restoration. Its `Checkout` is the equivalent of the live co
 | Topic | iOS | Android | Reason for the difference |
 |---|---|---|---|
 | Setup result | Live `Checkout` | Live `CheckoutContext` | Aligned in behavior. Name to decide |
-| Creating components | `checkout.createPaymentComponent(for:)`, `checkout.createDropIn()` | `CheckoutController(target, context, ...)`, `DropIn.start(launcher, context)` | Existing Android shape |
+| Payment methods | `checkout.paymentMethods`, `checkout.storedPaymentMethods` | `context.paymentMethods.regular`, `context.paymentMethods.stored` | Aligned in behavior |
+| Creating components | `checkout.createPaymentComponent(for: type)` or `(for: identifier)`, `checkout.createDropIn()` | `CheckoutController(paymentMethod, context, ...)`, `DropIn.start(launcher, context)` | Existing Android shape |
 | Callbacks | At setup | Per controller | The context crosses into Drop-in's activity, callbacks can't |
 | Drop-in merchant hooks | Setup callbacks | `DropInService` | Must survive process death |
 | Action-only | `setup(configuration:callbacks:)`, then `handle(action:)`, several actions per checkout | Action passed to setup, then `CheckoutController(context, ...)`, one action per context | The context's lifecycle and saved state are bound to one action. Callbacks: same reason as above |
@@ -457,25 +482,30 @@ Pending discussion.
 
 1. **Naming.** `CheckoutContext` stays as the name of the live object, or aligns with iOS's `Checkout`.
 2. **Is `paymentInProgress` still needed?** Controllers decide themselves whether they resume, so the merchant only
-   needs it to pick which screen to show. If it stays: what it exposes besides the target, and whether it is cleared
-   when its controller is created or when the payment ends.
-3. **Calling `/sessions/{id}/setup` when continuing a saved session.** Always calling it gives a complete context, for
-   example to retry after a failed action, but fails offline. Skipping it without an open order avoids that, but leaves
-   the context without payment methods.
-4. **Second payment while one is in progress.** For example a Google Pay action still pending while Drop-in opens. Reject
+   needs it to pick which screen to show and which payment method to pass. If it stays: whether it is cleared when its
+   controller is created or when the payment ends.
+3. **Calling `/sessions/{id}/setup` when continuing a saved session.** Controllers are created from the payment method
+   models of the context, so a continued sessions context needs its payment methods, and setup is called again. Open:
+   what happens offline. Setup fails, the merchant can retry with the same saved state, and the redirect return has to
+   wait. Action-only doesn't need it.
+4. **Payment method identity across restore.** How the regular payment method in progress is matched in the new setup
+   response (type and position, or a hash of its response), and whether the saved ids of all regular payment methods
+   are restored, so that every model a merchant kept stays valid. See
+   [Payment method identity across restore](#payment-method-identity-across-restore).
+5. **Second payment while one is in progress.** For example a Google Pay action still pending while Drop-in opens. Reject
    the second submit as a visible failure, or document it as unsupported.
-5. **When a context ends.** When its session completes, or when the merchant drops it.
-6. **`CheckoutContext` no longer `Parcelable`.** Merchants who parcel it today break. Acceptable in the alpha.
-7. **Several contexts in one `SavedStateHandle`.** The extensions use one SDK-owned key, so one view model can save one
+6. **When a context ends.** When its session completes, or when the merchant drops it.
+7. **`CheckoutContext` no longer `Parcelable`.** Merchants who parcel it today break. Acceptable in the alpha.
+8. **Several contexts in one `SavedStateHandle`.** The extensions use one SDK-owned key, so one view model can save one
    context. An optional `key` parameter would allow more.
-8. **Integrations without a `SavedStateHandle`.** A `SavedStateHandle` comes from a view model, so Activity-only
+9. **Integrations without a `SavedStateHandle`.** A `SavedStateHandle` comes from a view model, so Activity-only
    integrations and the Flutter and React Native wrappers need a view model on the native side, or the base functions
    exposed later. Exposing them later is an addition.
-9. **Lambda or value for the new session.** The lambda (`setup(configuration, savedState) { fetchSessionResponse() }`)
-   avoids creating a session that isn't used. A `setup(sessionResponse, configuration, savedState)` overload is simpler
-   to read, but makes the merchant call their server's `/sessions` even when a saved session continues. Offer only the
-   lambda, or both.
-10. **Setup taking the `SavedStateHandle` directly.** `setup(configuration, savedStateHandle) { ... }` would be a single
+10. **Lambda or value for the new session.** The lambda (`setup(configuration, savedState) { fetchSessionResponse() }`)
+    avoids creating a session that isn't used. A `setup(sessionResponse, configuration, savedState)` overload is simpler
+    to read, but makes the merchant call their server's `/sessions` even when a saved session continues. Offer only the
+    lambda, or both.
+11. **Setup taking the `SavedStateHandle` directly.** `setup(configuration, savedStateHandle) { ... }` would be a single
     call that also registers saving, but would make every setup depend on `SavedStateHandle`. Keeping `restore` separate
     keeps setup independent of where the state comes from.
 
@@ -511,7 +541,7 @@ stores nothing.
 | `Input`, no order | Nothing |
 | `Input`, order open (later) | Session ID, `sessionData`, order (`pspReference`, `orderData`, maybe `remainingAmount`) |
 | `Submitted` | Session ID, `sessionData`, phase marker (plus the order, if open) |
-| `HandlingAction` | Session ID, `sessionData`, target, action, checkout attempt ID, component state (plus the order, if open) |
+| `HandlingAction` | Session ID, `sessionData`, payment method identity, action, checkout attempt ID, component state (plus the order, if open) |
 | Action-only, `HandlingAction` | Action, checkout attempt ID, component state |
 
 Also saved when needed: the session's `shopperLocale`, if the configuration has none.
@@ -523,7 +553,7 @@ public key.
 A payment can't return to `Input` after an action: in `FullCheckoutFlow`, an action ends in `onComplete` or
 `onFailure`. So a restored payment only needs to finish its action, and needs no payment component. `CheckoutPaymentMethod`
 already renders nothing without one. A payment restored in `Submitted` reports "outcome unknown", as
-`FullCheckoutFlow.failWithUnknownOutcome` already does.
+`FullCheckoutFlow.failWithUnknownOutcome` did in the reverted first implementation.
 
 `sessionData` changing in `Input` without an order doesn't matter: the merchant can create a new session. The
 `onBeforeSubmit` patch happens right before `/payments`, so it is already saved under `Submitted`.
@@ -535,7 +565,7 @@ Shape, about 3 to 6 KB while a payment is in progress:
   "version": 1,
   "session": { "id": "...", "sessionData": "...", "order": null, "revision": 4 },
   "payment": {
-    "target": "...",
+    "paymentMethod": { "kind": "regular", "id": "...", "type": "scheme", "position": 0 },
     "phase": "HandlingAction",
     "action": { "...": "..." },
     "checkoutAttemptId": "...",
@@ -579,7 +609,7 @@ sessionState.update { it.copy(sessionData = response.sessionData) }
 ```
 
 This is pushed right away, because the next call needs it and can come from another controller or from Drop-in. The
-context's public `paymentMethods`, `storedPaymentMethods` and `amount` are mapped from the snapshot.
+context's public `paymentMethods` and `amount` are read from the snapshot.
 
 **The payment in progress, claimed and pulled.** The context has one slot:
 
@@ -590,14 +620,14 @@ internal class PaymentSlot {
 
     fun claim(owner: PaymentOwner): Boolean           // false while another payment is in progress
     fun release(owner: PaymentOwner)                  // no-op unless owner is the current one
-    fun takeRestored(target: CheckoutTarget): RestoredPayment?  // null for any other target, or once taken
+    fun takeRestored(paymentMethod: PaymentMethod): RestoredPayment?  // matched by id. null for any other, or once taken
     fun saveState(): JSONObject? = owner?.saveState() ?: restored?.toJson()
 }
 ```
 
 | Moment | Flow | Slot |
 |---|---|---|
-| Controller created | `takeRestored(target)`. A match resumes in the saved phase and becomes the owner, anything else starts fresh | Restored payment taken, or unchanged |
+| Controller created | `takeRestored(paymentMethod)`. A match resumes in the saved phase and becomes the owner, anything else starts fresh | Restored payment taken, or unchanged |
 | Submit | `claim(this)`. If that fails, the payment fails visibly | Owner set |
 | Action, polling, waiting for a return | Keeps its own phase, action and component state | Unchanged |
 | Completion, failure, `SubmitResult.Retry` | `release(this)` | Empty |
@@ -614,7 +644,8 @@ internal class PaymentSlot {
 
 1. `Checkout.restore` reads the string from the handle. `Checkout.setup` with that state calls `/sessions/{id}/setup`
    if needed, and attaches the payment in progress to the context.
-2. `CheckoutController(target, context, ...)` for that target takes it, once, and builds the flow in the saved phase.
+2. `CheckoutController(paymentMethod, context, ...)` for that payment method takes it, once, and builds the flow in the
+   saved phase.
 3. `ActionHandler.restoreAction(action)` → `ActionComponentProvider.get(action, ...)` → `component.restoreAction(state)`.
 4. The merchant passes the redirect return to the resumed controller with `controller.handleReturn(intent)`.
 
@@ -623,6 +654,28 @@ Per component:
 - **Redirect:** `initState()` takes `paymentData` or `nativeRedirectData` from the action and waits for `handleReturn`.
 - **Await:** polls `action.paymentData` without opening the URL again, for the rest of `DEFAULT_MAX_POLLING_DURATION`.
 - **3DS2:** `restoreAction()` reports "cannot be resumed", because the 3DS2 SDK only keeps the transaction in memory.
+
+### Payment method identity across restore
+
+The payment in progress is matched to a controller by the `id` of its payment method, the same lookup that
+`findPaymentMethodResponse` does today.
+
+- **Stored payment method:** the id comes from the `/paymentMethods` response and survives the new setup call. Saving
+  the id is enough.
+- **Regular payment method:** the new setup response gets new random ids. The saved state keeps the old id and a way to
+  find the same entry again, for example its type and its position among the regular payment methods of that type.
+  After setup, the SDK gives the matching response its saved id back, with `copy(id = savedId)`. The matching
+  `RegularPaymentMethod` in `context.paymentMethods` then has the same id as before process death.
+- If no entry matches, for example because the session's payment methods changed, the payment in progress can't be
+  resumed. The context reports it through the first controller's `onFailure` as "check the payment status on your
+  server", like a payment restored in `Submitted`.
+
+Because the id comes back, a `PaymentMethod` the merchant kept in their own saved state still resolves, at least for
+the payment in progress. Restoring the ids of all regular payment methods would keep every kept model valid, for about
+40 characters per payment method. See the open questions.
+
+Drop-in doesn't need this: its context's data part is parcelled into the launch intent, and parcelling keeps the ids.
+Drop-in already keys its regular payment flows by payment method id (#3282).
 
 ### Rule for components
 
@@ -715,6 +768,9 @@ payment methods before launching Drop-in, and setup would run twice.
   context updates its payment methods and amount. iOS does the same in `Session.performSubmit`.
 - No public order type. iOS made `PartialPaymentOrder` internal in #2828.
 - The payment methods and amount are accessors on the live context, so they can start changing without an API change.
+- The new setup response gives the regular payment methods new ids, so models the merchant kept from before the partial
+  payment no longer resolve. The merchant takes the payment methods from `context.paymentMethods` again, which they do
+  anyway to show the remaining ones.
 - Partial payments can start in Drop-in only, with a visible error for components, as iOS does with
   `PartialPaymentError.notSupportedForComponent`. Supporting components later is an addition.
 - A partial payment callback, if any, goes in the payment method's callbacks block (gift card, meal voucher). A partial
@@ -728,15 +784,15 @@ payment methods before launching Drop-in, and setup would run twice.
 - `DefaultSessionStateStore` becomes the shared session state: `sessionData`, order, payment method changes, completed,
   revision. Its TODOs about memory-only state and never clearing sessions are resolved.
 - `CheckoutControllerFactory` takes the payment in progress from a context set up with a saved state, once, and builds
-  the flow in its phase. `FullCheckoutFlow` and `ActionOnlyCheckoutFlow` get their phase from it, instead of reading
-  `CheckoutFlowStateStore` when they are created.
+  the flow in its phase. `FullCheckoutFlow` and `ActionOnlyCheckoutFlow` get their phase from it. The phase types and
+  the `failWithUnknownOutcome` handling of the first implementation come back in that form (reverted in #3272).
+- After a setup with a saved state, the matching regular payment method response gets its saved id back.
 - The `CheckoutSavedState` keeps a reference to the handle it was read from, so that a successful setup can remove the
   entry.
-- `CheckoutFlowStateStore` no longer writes to a `SavedStateHandle`.
-- `ActionComponentProvider.get` and `ActionFactory.create` lose their `savedStateHandle` parameter. `AwaitComponent`
-  reads `paymentData` from the action, and `PaymentDataRepository` is removed from v6.
-- Every action component implements `RestorableActionComponent`. The check in `ActionHandler.restoreAction` for
-  components that don't is removed.
+- `ActionComponentProvider.get` and `ActionFactory.create` lose their `savedStateHandle` parameter. `ActionHandler`
+  passes an in-memory `SavedStateHandle()` today (`TODO - COSDK-1311`). `AwaitComponent` reads `paymentData` from the
+  action, and `PaymentDataRepository` is removed from v6.
+- `RestorableActionComponent` comes back (reverted in #3272), and every action component implements it.
 - Payment and action components get an internal `saveState(): JSONObject?` contract.
 
 ### Convenience layers considered
