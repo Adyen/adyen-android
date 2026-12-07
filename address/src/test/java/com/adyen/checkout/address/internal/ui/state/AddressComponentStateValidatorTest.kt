@@ -485,6 +485,18 @@ internal class AddressComponentStateValidatorTest {
                 CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
             ),
             arguments(
+                "AU",
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
+            ),
+            arguments(
+                "CA",
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
+            ),
+            arguments(
                 "US",
                 CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS,
                 CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY_ZIP_CODE,

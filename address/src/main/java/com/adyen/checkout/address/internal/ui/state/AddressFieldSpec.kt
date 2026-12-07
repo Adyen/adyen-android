@@ -15,10 +15,14 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
  * The errors name the field in the words of [label], so they always come with it: an error is never formatted with
  * the label, because that cannot be translated correctly.
  *
+ * @param id The field this spec describes.
+ * @param label The label the shopper sees for the field in the selected country, for example "Zip code" in the United
+ * States.
  * @param emptyError The error of a required field that is left empty, or a required picker with nothing selected.
  * @param invalidError The error of a value that does not have the expected format. Null for a field whose value is
  * not checked beyond being filled. The validator treats a null error as valid, so a format check added to a field
  * needs its own invalid error for each of its label variants, or invalid values pass silently.
+ * @param requirementPolicy Whether the field is required, optional or hidden in the selected country.
  */
 internal data class AddressFieldSpec(
     val id: AddressFormElementId,
