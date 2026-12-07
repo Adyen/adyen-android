@@ -28,6 +28,9 @@ internal data class AddressFieldSpec(
     val id: AddressFormElementId,
     val label: CheckoutLocalizationKey,
     val emptyError: CheckoutLocalizationKey,
+    // TODO - Remove the nullable invalidError in a follow-up: the validator should return a validation result that is
+    //  mapped to its error, like CardValidationMapper, and only fields with a format check should have an invalid
+    //  error.
     val invalidError: CheckoutLocalizationKey?,
     val requirementPolicy: RequirementPolicy,
 )
