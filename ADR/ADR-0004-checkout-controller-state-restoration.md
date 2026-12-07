@@ -324,7 +324,13 @@ fun CheckoutController(
     coroutineScope: CoroutineScope,
 ): CheckoutController
 
-DropIn.start(launcher, context: CheckoutContext.Sessions, serviceClass, theme)
+// Exists today. Unchanged
+fun DropIn.start(
+    launcher: DropInLauncher,
+    dropInContext: CheckoutContext.Sessions,
+    serviceClass: Class<out DropInService> = DropInService::class.java,
+    theme: CheckoutTheme = CheckoutTheme(),
+)
 ```
 
 Internally, and for Drop-in through `@RestrictTo(LIBRARY_GROUP)`, the base functions work on the `String`:
