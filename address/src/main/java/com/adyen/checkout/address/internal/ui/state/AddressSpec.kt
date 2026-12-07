@@ -19,14 +19,14 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
 
 /**
  * The address form layout per country: the order of the fields, starting with the country, their labels with the
- * matching errors and which of them are optional. A country only lists the fields that differ from the default.
+ * matching errors and which of them are optional. A country only lists the fields that differ from the default. The
+ * postal code is the only field whose format is checked, so it is a [AddressFieldSpec.Formatted] field that always has
+ * an error for an invalid value.
  *
- * Every spec orders every field; a field a country does not use is hidden. Only the countries that have states require
- * [AddressFormElementId.STATE_OR_PROVINCE], as Web's `hasDataset` (`adyen-web`
- * `packages/lib/src/components/internal/Address/constants.ts`), and their states are requested; every other country
- * hides it.
- *
- * @param postalCode The postal code, whose format is checked, so it always has an error for an invalid value.
+ * [order] lists every field, because only the fields in it are shown and validated; a field a country does not use is
+ * hidden. Only the countries that have states require [AddressFormElementId.STATE_OR_PROVINCE], as Web's `hasDataset`
+ * (`adyen-web` `packages/lib/src/components/internal/Address/constants.ts`), and their states are requested; every
+ * other country hides it.
  */
 internal enum class AddressSpec(
     val order: List<AddressFormElementId>,
@@ -125,11 +125,7 @@ internal enum class AddressSpec(
     ;
 
     /** The country picker, the same in every country. */
-    val country: AddressFieldSpec.Standard = AddressFieldSpec.Standard(
-        label = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
-        emptyError = CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR,
-        requirementPolicy = RequirementPolicy.Required,
-    )
+    val country: AddressFieldSpec.Standard = country()
 
     /** Whether the country has states, which are then requested and required. */
     val hasStates: Boolean = stateOrProvince.requirementPolicy != RequirementPolicy.Hidden
@@ -147,6 +143,12 @@ internal enum class AddressSpec(
         fun fromCountryCode(countryCode: String?): AddressSpec = entries.find { it.name == countryCode } ?: DEFAULT
     }
 }
+
+private fun country() = AddressFieldSpec.Standard(
+    label = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
+    emptyError = CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR,
+    requirementPolicy = RequirementPolicy.Required,
+)
 
 private fun street(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STREET_LABEL,
