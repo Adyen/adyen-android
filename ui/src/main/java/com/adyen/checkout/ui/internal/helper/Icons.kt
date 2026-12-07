@@ -10,12 +10,10 @@ package com.adyen.checkout.ui.internal.helper
 
 import androidx.annotation.RestrictTo
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-@Stable
 @Composable
 fun getThemedIcon(
     backgroundColor: Color,
