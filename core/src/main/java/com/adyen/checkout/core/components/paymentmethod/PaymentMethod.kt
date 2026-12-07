@@ -8,15 +8,13 @@
 
 package com.adyen.checkout.core.components.paymentmethod
 
-import android.os.Parcelable
-
 /**
  * A payment method that is available for the shopper to pay with.
  *
  * Either a [RegularPaymentMethod] or a [StoredPaymentMethod]. More specific types might be added in the future, so
  * always handle unknown subtypes when checking the type of a payment method.
  */
-abstract class PaymentMethod internal constructor() : Parcelable {
+abstract class PaymentMethod internal constructor() {
 
     /**
      * Identifies this payment method among the other payment methods of the same checkout.

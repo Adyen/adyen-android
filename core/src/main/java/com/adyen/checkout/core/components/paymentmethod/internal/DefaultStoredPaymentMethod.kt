@@ -9,9 +9,7 @@
 package com.adyen.checkout.core.components.paymentmethod.internal
 
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
-import kotlinx.parcelize.Parcelize
 
-@Parcelize
 internal data class DefaultStoredPaymentMethod(
     override val id: String,
     override val type: String,
