@@ -341,9 +341,13 @@ internal class AddressSpecTest {
         AddressSpec.entries.forEach { spec ->
             AddressFormElementId.entries.forEach { id ->
                 val field = spec.getFieldSpec(id)
+                val invalidError = when (field) {
+                    is AddressFieldSpec.Formatted -> field.invalidError
+                    is AddressFieldSpec.Standard -> null
+                }
                 assertEquals(
                     ERRORS_BY_LABEL.getValue(field.label),
-                    field.emptyError to (field as? AddressFieldSpec.Formatted)?.invalidError,
+                    field.emptyError to invalidError,
                     "$spec $id should have the errors of ${field.label}",
                 )
             }
