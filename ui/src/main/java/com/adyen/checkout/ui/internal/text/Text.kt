@@ -28,7 +28,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun Title(
+public fun Title(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -40,7 +40,7 @@ fun Title(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun Subtitle(
+public fun Subtitle(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -52,7 +52,7 @@ fun Subtitle(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun Body(
+public fun Body(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -62,9 +62,8 @@ fun Body(
     CheckoutText(text, CheckoutThemeProvider.textStyles.body, color, modifier, maxLines, textAlign)
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun BodyEmphasized(
+internal fun BodyEmphasized(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -76,7 +75,7 @@ fun BodyEmphasized(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun SubHeadline(
+public fun SubHeadline(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -88,7 +87,7 @@ fun SubHeadline(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun SubHeadlineEmphasized(
+public fun SubHeadlineEmphasized(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -98,9 +97,8 @@ fun SubHeadlineEmphasized(
     CheckoutText(text, CheckoutThemeProvider.textStyles.subHeadlineEmphasized, color, modifier, maxLines, textAlign)
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun Footnote(
+internal fun Footnote(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -110,9 +108,8 @@ fun Footnote(
     CheckoutText(text, CheckoutThemeProvider.textStyles.footnote, color, modifier, maxLines, textAlign)
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun FootnoteEmphasized(
+internal fun FootnoteEmphasized(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,
@@ -122,9 +119,8 @@ fun FootnoteEmphasized(
     CheckoutText(text, CheckoutThemeProvider.textStyles.footnoteEmphasized, color, modifier, maxLines, textAlign)
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun Label(
+internal fun Label(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = CheckoutThemeProvider.colors.text,

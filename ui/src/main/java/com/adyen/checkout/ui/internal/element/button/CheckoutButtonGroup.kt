@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.ui.internal.element.button
 
-import androidx.annotation.RestrictTo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,9 +42,8 @@ import com.adyen.checkout.ui.internal.theme.Dimensions
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun CheckoutButtonGroup(
+internal fun CheckoutButtonGroup(
     items: List<String>,
     onItemSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,

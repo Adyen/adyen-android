@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalSwitchStyle(
+public data class InternalSwitchStyle(
     val checkedHandleColor: Color,
     val checkedTrackColor: Color,
     val uncheckedHandleColor: Color,

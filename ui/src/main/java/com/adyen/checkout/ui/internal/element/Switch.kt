@@ -34,7 +34,7 @@ import androidx.compose.material3.SwitchDefaults as MaterialSwitchDefaults
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun SwitchContainer(
+public fun SwitchContainer(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,

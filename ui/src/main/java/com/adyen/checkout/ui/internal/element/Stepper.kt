@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.ui.internal.element
 
-import androidx.annotation.RestrictTo
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -36,9 +35,8 @@ import com.adyen.checkout.ui.internal.theme.CheckoutThemeProvider
 import com.adyen.checkout.ui.internal.theme.Dimensions
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun Stepper(
+internal fun Stepper(
     steps: List<String>,
     modifier: Modifier = Modifier,
 ) {

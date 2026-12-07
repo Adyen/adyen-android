@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.Color
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun getThemedIcon(
+public fun getThemedIcon(
     backgroundColor: Color,
     lightDrawableId: Int,
     darkDrawableId: Int,

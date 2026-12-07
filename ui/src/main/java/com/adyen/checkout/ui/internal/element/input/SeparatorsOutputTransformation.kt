@@ -17,7 +17,7 @@ import androidx.compose.foundation.text.input.TextFieldBuffer
  * [SeparatorsTextFieldBufferTransformation] (for example if there are multiple possible list of separators).
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class SeparatorsOutputTransformation(private val separators: List<TextFieldSeparator>) : OutputTransformation {
+public class SeparatorsOutputTransformation(private val separators: List<TextFieldSeparator>) : OutputTransformation {
 
     private val transformation = SeparatorsTextFieldBufferTransformation()
 

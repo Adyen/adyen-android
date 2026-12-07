@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.Dp
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalTextFieldStyle(
+public data class InternalTextFieldStyle(
     val backgroundColor: Color,
     val textColor: Color,
     val activeColor: Color,

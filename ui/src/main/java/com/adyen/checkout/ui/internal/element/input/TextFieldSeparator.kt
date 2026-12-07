@@ -14,7 +14,7 @@ import androidx.annotation.RestrictTo
  * Indexes should not include existing separators but only the raw string.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class TextFieldSeparator(
+public data class TextFieldSeparator(
     val character: Char,
     val indexInRawString: Int,
 )

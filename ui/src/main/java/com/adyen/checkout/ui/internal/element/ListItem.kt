@@ -58,7 +58,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun ListItem(
+public fun ListItem(
     title: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun ComponentScaffold(
+public fun ComponentScaffold(
     footer: (@Composable () -> Unit)?,
     disableInteraction: Boolean,
     modifier: Modifier = Modifier,

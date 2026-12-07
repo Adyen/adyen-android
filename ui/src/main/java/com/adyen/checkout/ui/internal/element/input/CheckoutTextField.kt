@@ -95,7 +95,7 @@ import kotlinx.coroutines.flow.collectLatest
 @Suppress("LongMethod")
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun CheckoutTextField(
+public fun CheckoutTextField(
     state: TextFieldState,
     label: String?,
     contentType: ContentType?,
@@ -210,7 +210,7 @@ fun CheckoutTextField(
 }
 
 @Composable
-fun rememberTextFieldStateWithCurrentValue(currentText: String): TextFieldState {
+public fun rememberTextFieldStateWithCurrentValue(currentText: String): TextFieldState {
     // rememberTextFieldState is explicitly not used to prevent storing sensitive data in the saved state
     val state = remember { TextFieldState(currentText) }
     LaunchedEffect(currentText) {

@@ -26,7 +26,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  */
 @Composable
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutThemePreviewWrapper(
+public fun CheckoutThemePreviewWrapper(
     theme: CheckoutTheme,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
