@@ -2239,7 +2239,7 @@ public abstract interface class com/adyen/checkout/core/components/paymentmethod
 	public abstract fun isValid ()Z
 }
 
-public abstract class com/adyen/checkout/core/components/paymentmethod/PaymentMethod : android/os/Parcelable {
+public abstract class com/adyen/checkout/core/components/paymentmethod/PaymentMethod {
 	public static final field $stable I
 	public abstract fun getId ()Ljava/lang/String;
 	public abstract fun getName ()Ljava/lang/String;
