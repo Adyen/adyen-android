@@ -31,7 +31,6 @@ import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -129,7 +128,6 @@ internal fun CheckoutTextFieldDecorationBox(
     }
 }
 
-@Stable
 private fun Modifier.styledBackground(
     style: InternalTextFieldStyle,
     isFocused: Boolean,
