@@ -11,8 +11,18 @@ package com.adyen.checkout.address.internal.ui.state
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 
+/**
+ * The errors name the field in the words of [label], so they always come with it: an error is never formatted with
+ * the label, because that cannot be translated correctly.
+ *
+ * @param emptyError The error of a required field that is left empty, or a required picker with nothing selected.
+ * @param invalidError The error of a value that does not have the expected format. Null for a field whose value is
+ * not checked beyond being filled.
+ */
 internal data class AddressFieldSpec(
     val id: AddressFormElementId,
     val label: CheckoutLocalizationKey,
+    val emptyError: CheckoutLocalizationKey,
+    val invalidError: CheckoutLocalizationKey?,
     val requirementPolicy: RequirementPolicy,
 )

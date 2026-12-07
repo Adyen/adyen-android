@@ -37,10 +37,46 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.street.error?.message)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.houseNumberOrName.error?.message)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.city.error?.message)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY, result.street.error?.message)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY, result.houseNumberOrName.error?.message)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY, result.city.error?.message)
+    }
+
+    @ParameterizedTest
+    @MethodSource("emptyErrorByCountrySource")
+    fun `when a required field is blank then its error follows the label of the country`(
+        country: String,
+        expectedStreetError: CheckoutLocalizationKey,
+        expectedPostalCodeError: CheckoutLocalizationKey,
+        expectedCityError: CheckoutLocalizationKey,
+    ) {
+        // GIVEN
+        val state = createState(EMPTY_ADDRESS.copy(country = country))
+
+        // WHEN
+        val result = validator.validate(state)
+
+        // THEN
+        assertEquals(expectedStreetError, result.street.error?.message)
+        assertEquals(expectedPostalCodeError, result.postalCode.error?.message)
+        assertEquals(expectedCityError, result.city.error?.message)
+    }
+
+    @ParameterizedTest
+    @MethodSource("stateErrorByCountrySource")
+    fun `when no state is selected then its error follows the label of the country`(
+        country: String,
+        expectedError: CheckoutLocalizationKey,
+    ) {
+        // GIVEN
+        val state = createState(EMPTY_ADDRESS.copy(country = country)).withStateOptions(selected = null)
+
+        // WHEN
+        val result = validator.validate(state)
+
+        // THEN
+        assertEquals(expectedError, result.stateOrProvince.error?.message)
     }
 
     @Test
@@ -76,7 +112,10 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR, result.stateOrProvince.error?.message)
+        assertEquals(
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            result.stateOrProvince.error?.message,
+        )
     }
 
     @Test
@@ -101,7 +140,10 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR, result.stateOrProvince.error?.message)
+        assertEquals(
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            result.stateOrProvince.error?.message,
+        )
         assertFalse(validator.isValid(result))
     }
 
@@ -168,7 +210,7 @@ internal class AddressComponentStateValidatorTest {
     @Test
     fun `when an error is already visible then revalidating keeps it visible`() {
         // GIVEN
-        val visibleError = InputError(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, isVisible = true)
+        val visibleError = InputError(CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY, isVisible = true)
         val state = createState(US_ADDRESS).copy(
             street = TextInputComponentState(error = visibleError),
             states = STATES,
@@ -217,6 +259,7 @@ internal class AddressComponentStateValidatorTest {
     fun `when the postal code does not match the country pattern then it is invalid`(
         country: String,
         postalCode: String,
+        expectedError: CheckoutLocalizationKey,
     ) {
         // GIVEN
         val state = createState(NL_ADDRESS.copy(country = country, postalCode = postalCode))
@@ -225,7 +268,7 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
+        assertEquals(expectedError, result.postalCode.error?.message)
     }
 
     @Test
@@ -249,7 +292,7 @@ internal class AddressComponentStateValidatorTest {
         val result = validator.validate(state)
 
         // THEN
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY, result.postalCode.error?.message)
     }
 
     @ParameterizedTest
@@ -276,7 +319,7 @@ internal class AddressComponentStateValidatorTest {
 
         // THEN
         assertNull(state.postalCode.error)
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, result.postalCode.error?.message)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE, result.postalCode.error?.message)
     }
 
     @Test
@@ -385,6 +428,15 @@ internal class AddressComponentStateValidatorTest {
             stateOrProvince = null,
         )
 
+        private val EMPTY_ADDRESS = AddressModel(
+            country = null,
+            street = null,
+            houseNumberOrName = null,
+            postalCode = null,
+            city = null,
+            stateOrProvince = null,
+        )
+
         private val STATES = listOf(
             AddressRegion(code = "CA", name = "California"),
             AddressRegion(code = "ON", name = "Ontario"),
@@ -413,13 +465,53 @@ internal class AddressComponentStateValidatorTest {
 
         @JvmStatic
         fun mismatchingPostalCodeSource() = listOf(
-            arguments("US", "1234"),
-            arguments("US", "12345abc"),
-            arguments("US", "12345-12"),
-            arguments("JP", "107-005"),
-            arguments("NL", "1234"),
-            arguments("CA", "12345"),
-            arguments("BR", "1234567"),
+            // country, postalCode, expectedError
+            arguments("US", "1234", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE),
+            arguments("US", "12345abc", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE),
+            arguments("US", "12345-12", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE),
+            arguments("JP", "107-005", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR),
+            arguments("NL", "1234", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR),
+            arguments("CA", "12345", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR),
+            arguments("BR", "1234567", CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR),
+        )
+
+        @JvmStatic
+        fun emptyErrorByCountrySource() = listOf(
+            // country, expectedStreetError, expectedPostalCodeError, expectedCityError
+            arguments(
+                "NL",
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
+            ),
+            arguments(
+                "US",
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY_ZIP_CODE,
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
+            ),
+            arguments(
+                "GB",
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN,
+            ),
+            arguments(
+                "JP",
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_NAME_AND_BLOCK_NUMBER,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN,
+            ),
+        )
+
+        @JvmStatic
+        fun stateErrorByCountrySource() = listOf(
+            // country, expectedError
+            arguments("AU", CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE),
+            arguments("BR", CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE),
+            arguments("US", CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE),
+            arguments("CA", CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY),
+            arguments("JP", CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE),
         )
 
         @JvmStatic

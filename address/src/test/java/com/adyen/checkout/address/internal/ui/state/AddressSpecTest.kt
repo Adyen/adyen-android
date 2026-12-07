@@ -334,4 +334,56 @@ internal class AddressSpecTest {
             spec.getFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME).label,
         )
     }
+
+    // An error names its field in the words of the label, so it has to follow the label variant the shopper sees.
+    @Test
+    fun `when any country is selected then each field has the errors of its label`() {
+        AddressSpec.entries.forEach { spec ->
+            spec.fields.forEach { field ->
+                assertEquals(
+                    ERRORS_BY_LABEL.getValue(field.label),
+                    field.emptyError to field.invalidError,
+                    "$spec ${field.id} should have the errors of ${field.label}",
+                )
+            }
+        }
+    }
+
+    companion object {
+        // label to (emptyError, invalidError)
+        private val ERRORS_BY_LABEL = mapOf(
+            CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL to (CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR to null),
+            CheckoutLocalizationKey.ADDRESS_STREET_LABEL to
+                (CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY to null),
+            CheckoutLocalizationKey.ADDRESS_STREET_LABEL_ADDRESS to
+                (CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS to null),
+            CheckoutLocalizationKey.ADDRESS_STREET_LABEL_NAME_AND_BLOCK_NUMBER to
+                (CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_NAME_AND_BLOCK_NUMBER to null),
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL to
+                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY to null),
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE to
+                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE to null),
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER to
+                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_BUILDING_NAME_ROOM_NUMBER to null),
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL to Pair(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR,
+            ),
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL_ZIP_CODE to Pair(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY_ZIP_CODE,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE,
+            ),
+            CheckoutLocalizationKey.ADDRESS_CITY_LABEL to (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY to null),
+            CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN to
+                (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PROVINCE_OR_TERRITORY to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PREFECTURE to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE to null),
+        )
+    }
 }
