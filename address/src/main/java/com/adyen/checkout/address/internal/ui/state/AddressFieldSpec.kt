@@ -17,7 +17,8 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
  *
  * @param emptyError The error of a required field that is left empty, or a required picker with nothing selected.
  * @param invalidError The error of a value that does not have the expected format. Null for a field whose value is
- * not checked beyond being filled.
+ * not checked beyond being filled. The validator treats a null error as valid, so a format check added to a field
+ * needs its own invalid error for each of its label variants, or invalid values pass silently.
  */
 internal data class AddressFieldSpec(
     val id: AddressFormElementId,
