@@ -339,11 +339,12 @@ internal class AddressSpecTest {
     @Test
     fun `when any country is selected then each field has the errors of its label`() {
         AddressSpec.entries.forEach { spec ->
-            spec.fields.forEach { field ->
+            AddressFormElementId.entries.forEach { id ->
+                val field = spec.getFieldSpec(id)
                 assertEquals(
                     ERRORS_BY_LABEL.getValue(field.label),
-                    field.emptyError to field.invalidError,
-                    "$spec ${field.id} should have the errors of ${field.label}",
+                    field.emptyError to (field as? AddressFieldSpec.Formatted)?.invalidError,
+                    "$spec $id should have the errors of ${field.label}",
                 )
             }
         }
