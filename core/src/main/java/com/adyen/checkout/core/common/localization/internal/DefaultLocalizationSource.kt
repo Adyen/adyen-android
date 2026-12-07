@@ -29,6 +29,13 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.ADDRESS_STREET_LABEL_NAME_AND_BLOCK_NUMBER ->
                 R.string.adyen_checkout_address_street_label_name_and_block_number
 
+            CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY -> R.string.adyen_checkout_address_street_error_empty
+            CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS ->
+                R.string.adyen_checkout_address_street_error_empty_address
+
+            CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_NAME_AND_BLOCK_NUMBER ->
+                R.string.adyen_checkout_address_street_error_empty_name_and_block_number
+
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL -> R.string.adyen_checkout_address_house_number_label
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE ->
                 R.string.adyen_checkout_address_house_number_label_apartment_suite
@@ -36,12 +43,35 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER ->
                 R.string.adyen_checkout_address_house_number_label_building_name_room_number
 
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY ->
+                R.string.adyen_checkout_address_house_number_error_empty
+
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE ->
+                R.string.adyen_checkout_address_house_number_error_empty_apartment_suite
+
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_BUILDING_NAME_ROOM_NUMBER ->
+                R.string.adyen_checkout_address_house_number_error_empty_building_name_room_number
+
             CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL -> R.string.adyen_checkout_address_postal_code_label
             CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL_ZIP_CODE ->
                 R.string.adyen_checkout_address_postal_code_label_zip_code
 
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR -> R.string.adyen_checkout_address_postal_code_error
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY ->
+                R.string.adyen_checkout_address_postal_code_error_empty
+
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY_ZIP_CODE ->
+                R.string.adyen_checkout_address_postal_code_error_empty_zip_code
+
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE ->
+                R.string.adyen_checkout_address_postal_code_error_zip_code
+
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL -> R.string.adyen_checkout_address_city_label
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN -> R.string.adyen_checkout_address_city_label_city_town
+            CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY -> R.string.adyen_checkout_address_city_error_empty
+            CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN ->
+                R.string.adyen_checkout_address_city_error_empty_city_town
+
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL ->
                 R.string.adyen_checkout_address_state_or_province_label
 
@@ -56,6 +86,15 @@ internal class DefaultLocalizationSource {
 
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR ->
                 R.string.adyen_checkout_address_state_or_province_error
+
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE ->
+                R.string.adyen_checkout_address_state_or_province_error_state
+
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY ->
+                R.string.adyen_checkout_address_state_or_province_error_province_or_territory
+
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE ->
+                R.string.adyen_checkout_address_state_or_province_error_prefecture
 
             CheckoutLocalizationKey.ADDRESS_INVALID_CHARACTERS_ERROR ->
                 R.string.adyen_checkout_address_invalid_characters_error

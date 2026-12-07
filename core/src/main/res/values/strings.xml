@@ -28,20 +28,44 @@
     <string name="adyen_checkout_address_street_label_address" translatable="false">Address</string>
     <!-- Address form: label of the street field for addresses in Japan. -->
     <string name="adyen_checkout_address_street_label_name_and_block_number" translatable="false">Street name and block number</string>
+    <!-- Address form: error message below the street field when it is left empty. -->
+    <string name="adyen_checkout_address_street_error_empty" translatable="false">Enter the street</string>
+    <!-- Address form: error message below the street field when it is left empty, for addresses in Australia, Canada and the United States, where the field is labeled "Address" and holds the street address. -->
+    <string name="adyen_checkout_address_street_error_empty_address" translatable="false">Enter the address</string>
+    <!-- Address form: error message below the street field when it is left empty, for addresses in Japan, where the field is labeled "Street name and block number". -->
+    <string name="adyen_checkout_address_street_error_empty_name_and_block_number" translatable="false">Enter the street name and block number</string>
     <!-- Address form: label of the house number field. -->
     <string name="adyen_checkout_address_house_number_label" translatable="false">House number</string>
     <!-- Address form: label of the house number field for addresses in Australia, Canada and the United States, where it holds the apartment or suite number. -->
     <string name="adyen_checkout_address_house_number_label_apartment_suite" translatable="false">Apartment / Suite</string>
     <!-- Address form: label of the house number field for addresses in Japan, where it holds the building name and room number. -->
     <string name="adyen_checkout_address_house_number_label_building_name_room_number" translatable="false">Building name, room number</string>
+    <!-- Address form: error message below the house number field when it is left empty. -->
+    <string name="adyen_checkout_address_house_number_error_empty" translatable="false">Enter the house number</string>
+    <!-- Address form: error message below the house number field when it is left empty, for addresses in Australia, Canada and the United States, where the field is labeled "Apartment / Suite" and holds the apartment or suite number. -->
+    <string name="adyen_checkout_address_house_number_error_empty_apartment_suite" translatable="false">Enter the apartment / suite</string>
+    <!-- Address form: error message below the house number field when it is left empty, for addresses in Japan, where the field is labeled "Building name, room number". -->
+    <string name="adyen_checkout_address_house_number_error_empty_building_name_room_number" translatable="false">Enter the building name, room number</string>
     <!-- Address form: label of the postal code field. -->
     <string name="adyen_checkout_address_postal_code_label" translatable="false">Postal code</string>
     <!-- Address form: label of the postal code field for addresses in the United States. -->
     <string name="adyen_checkout_address_postal_code_label_zip_code" translatable="false">Zip code</string>
+    <!-- Address form: error message below the postal code field when the postal code does not have the format of the selected country. -->
+    <string name="adyen_checkout_address_postal_code_error" translatable="false">Enter a valid postal code</string>
+    <!-- Address form: error message below the postal code field when it is left empty. -->
+    <string name="adyen_checkout_address_postal_code_error_empty" translatable="false">Enter the postal code</string>
+    <!-- Address form: error message below the postal code field when it is left empty, for addresses in the United States, where the field is labeled "Zip code". -->
+    <string name="adyen_checkout_address_postal_code_error_empty_zip_code" translatable="false">Enter the zip code</string>
+    <!-- Address form: error message below the postal code field when the zip code does not have the United States format, for addresses in the United States, where the field is labeled "Zip code". -->
+    <string name="adyen_checkout_address_postal_code_error_zip_code" translatable="false">Enter a valid zip code</string>
     <!-- Address form: label of the city field. -->
     <string name="adyen_checkout_address_city_label" translatable="false">City</string>
     <!-- Address form: label of the city field for addresses in the United Kingdom and Japan. -->
     <string name="adyen_checkout_address_city_label_city_town" translatable="false">City / Town</string>
+    <!-- Address form: error message below the city field when it is left empty. -->
+    <string name="adyen_checkout_address_city_error_empty" translatable="false">Enter the city</string>
+    <!-- Address form: error message below the city field when it is left empty, for addresses in the United Kingdom and Japan, where the field is labeled "City / Town". -->
+    <string name="adyen_checkout_address_city_error_empty_city_town" translatable="false">Enter the city / town</string>
     <!-- Address form: label of the state or province field, and title of the screen where the shopper selects it. -->
     <string name="adyen_checkout_address_state_or_province_label" translatable="false">State or province</string>
     <!-- Address form: label of the state field for addresses in Australia, Brazil and the United States, and title of the screen where the shopper selects the state. -->
@@ -52,8 +76,14 @@
     <string name="adyen_checkout_address_state_or_province_label_prefecture" translatable="false">Prefecture</string>
     <!-- Address form: error message below the state or province field when nothing is selected. -->
     <string name="adyen_checkout_address_state_or_province_error" translatable="false">Select a state or province</string>
-    <!-- Address form: error message below the street, house number or city field when the text contains characters that are not allowed, such as emoji. %s is replaced with the field label in lower case, for example "street". -->
-    <string name="adyen_checkout_address_invalid_characters_error" translatable="false">Some special characters are not allowed, enter a valid %s</string>
+    <!-- Address form: error message below the state field when no state is selected, for addresses in Australia, Brazil and the United States. -->
+    <string name="adyen_checkout_address_state_or_province_error_state" translatable="false">Select a state</string>
+    <!-- Address form: error message below the province or territory field when nothing is selected, for addresses in Canada. -->
+    <string name="adyen_checkout_address_state_or_province_error_province_or_territory" translatable="false">Select a province or territory</string>
+    <!-- Address form: error message below the prefecture field when no prefecture is selected, for addresses in Japan. -->
+    <string name="adyen_checkout_address_state_or_province_error_prefecture" translatable="false">Select a prefecture</string>
+    <!-- Address form: error message below the street, house number or city field when the text contains characters that are not allowed, such as emoji. -->
+    <string name="adyen_checkout_address_invalid_characters_error" translatable="false">Some special characters are not allowed</string>
     <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): screen title. -->
     <string name="adyen_checkout_authentication_title" translatable="false">Security check</string>
     <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): description below the screen title. -->
