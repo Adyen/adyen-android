@@ -28,7 +28,9 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
  * (`adyen-web` `packages/lib/src/components/internal/Address/constants.ts`), and their states are requested; every
  * other country hides it.
  */
+@Suppress("LongParameterList")
 internal enum class AddressSpec(
+    val country: AddressFieldSpec.Standard = country(),
     val order: List<AddressFormElementId>,
     val street: AddressFieldSpec.Standard = street(),
     val houseNumberOrName: AddressFieldSpec.Standard = houseNumberOrName(),
@@ -123,9 +125,6 @@ internal enum class AddressSpec(
         ),
     ),
     ;
-
-    /** The country picker, the same in every country. */
-    val country: AddressFieldSpec.Standard = country()
 
     /** Whether the country has states, which are then requested and required. */
     val hasStates: Boolean = stateOrProvince.requirementPolicy != RequirementPolicy.Hidden
