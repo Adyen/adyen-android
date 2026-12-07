@@ -252,8 +252,6 @@
     <string name="adyen_checkout_general_cancel_label" translatable="false">Cancel</string>
     <!-- Accessibility label of the close button at the top of a screen. Screen readers read it aloud; it is not visible on screen. -->
     <string name="adyen_checkout_general_close_accessibility" translatable="false">Close</string>
-    <!-- Address form: error message below a text field when it is left empty or its value is not valid. %s is replaced with the field label in lower case. Example: "Enter a valid zip code". -->
-    <string name="adyen_checkout_general_field_error" translatable="false">Enter a valid %s</string>
     <!-- Text added after the label of a field that the shopper may leave empty. Example: "Apartment / Suite (Optional)". -->
     <string name="adyen_checkout_general_optional_label" translatable="false">(Optional)</string>
     <!-- Placeholder text of the search field on screens where the shopper selects from a list, for example the country/region selection screen. -->

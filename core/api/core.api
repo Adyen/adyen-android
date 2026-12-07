@@ -574,7 +574,6 @@ public final class com/adyen/checkout/core/common/localization/CheckoutLocalizat
 	public static final field GENERAL_BACK_ACCESSIBILITY Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_CANCEL_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_CLOSE_ACCESSIBILITY Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public static final field GENERAL_FIELD_ERROR Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_OPTIONAL_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field GENERAL_SEARCH_PLACEHOLDER Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public static final field MBWAY_COUNTRY_CODE_LABEL Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;

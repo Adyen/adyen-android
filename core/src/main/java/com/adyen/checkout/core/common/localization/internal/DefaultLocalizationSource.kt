@@ -293,7 +293,6 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.GENERAL_BACK_ACCESSIBILITY -> R.string.adyen_checkout_general_back_accessibility
             CheckoutLocalizationKey.GENERAL_CANCEL_LABEL -> R.string.adyen_checkout_general_cancel_label
             CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY -> R.string.adyen_checkout_general_close_accessibility
-            CheckoutLocalizationKey.GENERAL_FIELD_ERROR -> R.string.adyen_checkout_general_field_error
             CheckoutLocalizationKey.GENERAL_OPTIONAL_LABEL -> R.string.adyen_checkout_general_optional_label
             CheckoutLocalizationKey.GENERAL_SEARCH_PLACEHOLDER -> R.string.adyen_checkout_general_search_placeholder
 
