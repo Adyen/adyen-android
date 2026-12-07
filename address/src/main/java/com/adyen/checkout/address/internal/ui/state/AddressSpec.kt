@@ -164,18 +164,24 @@ internal enum class AddressSpec(
 private fun country(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR,
-) = AddressFieldSpec(AddressFormElementId.COUNTRY, label, emptyError, null, RequirementPolicy.Required)
+) = AddressFieldSpec(AddressFormElementId.COUNTRY, label, emptyError, invalidError = null, RequirementPolicy.Required)
 
 private fun street(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STREET_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY,
-) = AddressFieldSpec(AddressFormElementId.STREET, label, emptyError, null, RequirementPolicy.Required)
+) = AddressFieldSpec(AddressFormElementId.STREET, label, emptyError, invalidError = null, RequirementPolicy.Required)
 
 private fun houseNumberOrName(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY,
     requirementPolicy: RequirementPolicy = RequirementPolicy.Required,
-) = AddressFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME, label, emptyError, null, requirementPolicy)
+) = AddressFieldSpec(
+    AddressFormElementId.HOUSE_NUMBER_OR_NAME,
+    label,
+    emptyError,
+    invalidError = null,
+    requirementPolicy,
+)
 
 private fun postalCode(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL,
@@ -186,10 +192,10 @@ private fun postalCode(
 private fun city(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_CITY_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
-) = AddressFieldSpec(AddressFormElementId.CITY, label, emptyError, null, RequirementPolicy.Required)
+) = AddressFieldSpec(AddressFormElementId.CITY, label, emptyError, invalidError = null, RequirementPolicy.Required)
 
 private fun stateOrProvince(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR,
     requirementPolicy: RequirementPolicy = RequirementPolicy.Required,
-) = AddressFieldSpec(AddressFormElementId.STATE_OR_PROVINCE, label, emptyError, null, requirementPolicy)
+) = AddressFieldSpec(AddressFormElementId.STATE_OR_PROVINCE, label, emptyError, invalidError = null, requirementPolicy)
