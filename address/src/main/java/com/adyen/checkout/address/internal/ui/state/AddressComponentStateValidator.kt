@@ -13,9 +13,7 @@ import com.adyen.checkout.address.internal.ui.properties.PostalCodeProperties
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.internal.ui.state.ComponentStateValidator
 import com.adyen.checkout.core.components.internal.ui.state.model.PickerInputComponentState
-import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputComponentState
-import com.adyen.checkout.core.components.internal.ui.state.model.requiresValidation
 
 internal class AddressComponentStateValidator : ComponentStateValidator<AddressComponentState> {
 
@@ -41,29 +39,24 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
     override fun isValid(state: AddressComponentState): Boolean = state.form.isFormValid
 
     /**
-     * A blank postal code gets the empty error. Otherwise it must contain the selected country's pattern, matched
-     * unanchored as on Web, or it gets the invalid error; a country without a pattern accepts any value.
+     * An empty postal code gets the empty error if the spec requires it. A filled one must contain the selected
+     * country's pattern, matched unanchored as on Web, or it gets the invalid error; a country without a pattern
+     * accepts any value.
      */
     private fun AddressComponentState.validatePostalCode(): CheckoutLocalizationKey? {
-        val fieldSpec = spec.postalCode
+        val text = postalCode.text.trim()
         val pattern = PostalCodeProperties.getPattern(country.selected)
-        return when {
-            !postalCode.requiresValidation() -> null
-            postalCode.text.isBlank() -> fieldSpec.emptyError
-            pattern == null || pattern.containsMatchIn(postalCode.text.trim()) -> null
-            else -> fieldSpec.invalidError
-        }
+        return validateRequired(AddressFormElementId.POSTAL_CODE, isEmpty = postalCode.text.isBlank())
+            ?: spec.postalCode.invalidError.takeIf {
+                text.isNotEmpty() && pattern != null && !pattern.containsMatchIn(text)
+            }
     }
 
     /** A picker the spec requires needs a selection; an optional or hidden one never has an error. */
     private fun AddressComponentState.validateSelection(
         id: AddressFormElementId,
         picker: PickerInputComponentState<*>,
-    ): CheckoutLocalizationKey? {
-        val fieldSpec = spec.getFieldSpec(id)
-        val isRequired = fieldSpec.requirementPolicy == RequirementPolicy.Required
-        return fieldSpec.emptyError.takeIf { isRequired && picker.selected == null }
-    }
+    ): CheckoutLocalizationKey? = validateRequired(id, isEmpty = picker.selected == null)
 
     /**
      * The street, the house number and the city: required as their spec says, and free of emoji and control
@@ -73,17 +66,22 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
         id: AddressFormElementId,
         input: TextInputComponentState,
     ): CheckoutLocalizationKey? =
-        validateRequiredText(id, input)
+        validateRequired(id, isEmpty = input.text.isBlank())
             ?: CheckoutLocalizationKey.ADDRESS_INVALID_CHARACTERS_ERROR.takeIf {
                 AddressCharacters.containsInvalidCharacters(input.text)
             }
 
-    /** An optional field is only validated when it has content, so a blank optional field is valid. */
-    private fun AddressComponentState.validateRequiredText(
+    /**
+     * A required field left empty, or a required picker with nothing selected, gets its empty error. An optional or
+     * hidden field is valid when empty, so it has no empty error. Whether a field is required comes from the spec
+     * alone, not from the input state's policy, which the reducer and the factory only copy from the spec.
+     */
+    private fun AddressComponentState.validateRequired(
         id: AddressFormElementId,
-        input: TextInputComponentState,
-    ): CheckoutLocalizationKey? =
-        spec.getFieldSpec(id).emptyError.takeIf {
-            input.requiresValidation() && input.text.isBlank()
-        }
+        isEmpty: Boolean,
+    ): CheckoutLocalizationKey? = when (val requirement = spec.getFieldSpec(id).requirement) {
+        is AddressFieldRequirement.Required -> requirement.emptyError.takeIf { isEmpty }
+        AddressFieldRequirement.Optional,
+        AddressFieldRequirement.Hidden -> null
+    }
 }
