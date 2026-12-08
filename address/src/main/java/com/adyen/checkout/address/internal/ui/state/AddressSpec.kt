@@ -30,8 +30,8 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
  */
 @Suppress("LongParameterList")
 internal enum class AddressSpec(
-    val country: AddressFieldSpec.Standard = country(),
     val order: List<AddressFormElementId>,
+    val country: AddressFieldSpec.Standard = country(),
     val street: AddressFieldSpec.Standard = street(),
     val houseNumberOrName: AddressFieldSpec.Standard = houseNumberOrName(),
     val postalCode: AddressFieldSpec.Formatted = postalCode(),
