@@ -2148,6 +2148,23 @@ public final class com/adyen/checkout/core/components/paymentmethod/CardDetails 
 public final class com/adyen/checkout/core/components/paymentmethod/CardDetails$Companion {
 }
 
+public final class com/adyen/checkout/core/components/paymentmethod/CardPaymentMethod : com/adyen/checkout/core/components/paymentmethod/RegularPaymentMethod {
+	public static final field $stable I
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrands ()Ljava/util/List;
+	public final fun getFundingSource ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/adyen/checkout/core/components/paymentmethod/GenericDetails : com/adyen/checkout/core/components/paymentmethod/PaymentMethodDetails {
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
@@ -2394,6 +2411,27 @@ public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDe
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDetails$Companion {
+}
+
+public final class com/adyen/checkout/core/components/paymentmethod/StoredCardPaymentMethod : com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethod {
+	public static final field $stable I
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcom/adyen/checkout/core/common/CardBrand;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrand ()Lcom/adyen/checkout/core/common/CardBrand;
+	public final fun getExpiryMonth ()Ljava/lang/String;
+	public final fun getExpiryYear ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public final fun getLastFour ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract class com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethod : com/adyen/checkout/core/components/paymentmethod/PaymentMethod {
