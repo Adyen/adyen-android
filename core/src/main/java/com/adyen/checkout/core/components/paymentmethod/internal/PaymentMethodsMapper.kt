@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components.paymentmethod.internal
 
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CardFundingSource
 import com.adyen.checkout.core.components.data.model.paymentmethod.BCMCPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
@@ -33,7 +34,7 @@ private fun RegularPaymentMethodResponse.toPaymentMethod(): RegularPaymentMethod
         type = type,
         name = name,
         brands = brands.map(::CardBrand),
-        fundingSource = fundingSource,
+        fundingSource = fundingSource?.let(::CardFundingSource),
     )
 
     is BCMCPaymentMethodResponse -> CardPaymentMethod(
@@ -41,7 +42,7 @@ private fun RegularPaymentMethodResponse.toPaymentMethod(): RegularPaymentMethod
         type = type,
         name = name,
         brands = brands.map(::CardBrand),
-        fundingSource = fundingSource,
+        fundingSource = fundingSource?.let(::CardFundingSource),
     )
 
     else -> DefaultRegularPaymentMethod(id = id, type = type, name = name)

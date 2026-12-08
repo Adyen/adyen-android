@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components.paymentmethod
 
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CardFundingSource
 
 /**
  * A card payment method, including card-like payment methods such as Bancontact.
@@ -16,8 +17,8 @@ import com.adyen.checkout.core.common.CardBrand
  * Check [type] to tell a card scheme (`scheme`) from Bancontact (`bcmc`).
  *
  * @property brands The supported card brands, in the order of the `/paymentMethods` response.
- * @property fundingSource The funding source of the card, such as `credit` or `debit`, when the response splits cards
- * by funding source. `null` otherwise.
+ * @property fundingSource The funding source of the card, such as [CardFundingSource.CREDIT] or
+ * [CardFundingSource.DEBIT], when the response splits cards by funding source. `null` otherwise.
  */
 @ConsistentCopyVisibility
 data class CardPaymentMethod internal constructor(
@@ -25,5 +26,5 @@ data class CardPaymentMethod internal constructor(
     override val type: String,
     override val name: String,
     val brands: List<CardBrand>,
-    val fundingSource: String?,
+    val fundingSource: CardFundingSource?,
 ) : RegularPaymentMethod()

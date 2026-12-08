@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components.paymentmethod.internal
 
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CardFundingSource
 import com.adyen.checkout.core.components.data.model.paymentmethod.BCMCPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
@@ -144,7 +145,7 @@ internal class PaymentMethodsMapperTest {
             type = "scheme",
             name = "Cards",
             brands = listOf(CardBrand.VISA, CardBrand.MASTERCARD),
-            fundingSource = "debit",
+            fundingSource = CardFundingSource.DEBIT,
         )
         assertEquals(expected, result.regular.single())
     }
@@ -188,7 +189,18 @@ internal class PaymentMethodsMapperTest {
 
         val cards = result.regular.map { it as CardPaymentMethod }
         assertEquals(listOf("credit-id", "debit-id"), cards.map { it.id })
-        assertEquals(listOf("credit", "debit"), cards.map { it.fundingSource })
+        assertEquals(listOf(CardFundingSource.CREDIT, CardFundingSource.DEBIT), cards.map { it.fundingSource })
+    }
+
+    @Test
+    fun `when a card response has an unknown funding source then it is kept`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(cardResponse(id = "prepaid-id", name = "Prepaid Card", fundingSource = "prepaid")),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        assertEquals(CardFundingSource("prepaid"), (result.regular.single() as CardPaymentMethod).fundingSource)
     }
 
     @Test
