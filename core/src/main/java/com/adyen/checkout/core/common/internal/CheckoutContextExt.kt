@@ -31,6 +31,7 @@ import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.internal.storedPaymentMethodResponses
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 
 internal val CheckoutContext.checkoutAttemptId: String
@@ -76,12 +77,13 @@ internal val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentM
     get() = paymentMethodsResponse?.paymentMethods.orEmpty()
 
 /**
- * The stored payment methods of this context, as they appear in the `/paymentMethods` response. Empty when no
- * stored payment methods are available.
+ * The stored payment methods of this context, in the order of the `/paymentMethods` response. When several share an
+ * id, only the first one is kept, the same as in [CheckoutContext.paymentMethods]. Empty when no stored payment methods
+ * are available.
  */
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
-    get() = paymentMethodsResponse?.storedPaymentMethods.orEmpty()
+    get() = paymentMethodsResponse.storedPaymentMethodResponses()
 
 /**
  * Finds the response of the regular payment method in this context that has the same id as [paymentMethod].

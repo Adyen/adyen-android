@@ -25,8 +25,14 @@ import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 
 internal fun PaymentMethodsResponse?.toPaymentMethods() = PaymentMethods(
     regular = this?.paymentMethods.orEmpty().map { it.toPaymentMethod() },
-    stored = this?.storedPaymentMethods.orEmpty().map { it.toPaymentMethod() },
+    stored = storedPaymentMethodResponses().map { it.toPaymentMethod() },
 )
+
+/**
+ * The stored payment methods of this response, keeping only the first one of those that share an id.
+ */
+internal fun PaymentMethodsResponse?.storedPaymentMethodResponses(): List<StoredPaymentMethodResponse> =
+    this?.storedPaymentMethods.orEmpty().distinctBy { it.id }
 
 private fun RegularPaymentMethodResponse.toPaymentMethod(): RegularPaymentMethod = when (this) {
     is CardPaymentMethodResponse -> CardPaymentMethod(

@@ -288,14 +288,19 @@ internal class PaymentMethodsMapperTest {
     }
 
     @Test
-    fun `when stored responses share an id then every entry is kept`() {
+    fun `when stored responses share an id then only the first is kept`() {
         val paymentMethods = PaymentMethodsResponse(
-            storedPaymentMethods = listOf(storedResponse(id = "same-id"), storedResponse(id = "same-id")),
+            storedPaymentMethods = listOf(
+                storedResponse(id = "same-id", name = "First"),
+                storedResponse(id = "other-id"),
+                storedResponse(id = "same-id", name = "Second"),
+            ),
         )
 
         val result = paymentMethods.toPaymentMethods()
 
-        assertEquals(listOf("same-id", "same-id"), result.stored.map { it.id })
+        assertEquals(listOf("same-id", "other-id"), result.stored.map { it.id })
+        assertEquals("First", result.stored.first().name)
     }
 
     private fun cardResponse(id: String, name: String, fundingSource: String) = CardPaymentMethodResponse(
@@ -306,9 +311,9 @@ internal class PaymentMethodsMapperTest {
         fundingSource = fundingSource,
     )
 
-    private fun storedResponse(id: String) = StoredUnsupportedPaymentMethodResponse(
+    private fun storedResponse(id: String, name: String = "Stored card") = StoredUnsupportedPaymentMethodResponse(
         type = "scheme",
-        name = "Stored card",
+        name = name,
         id = id,
         supportedShopperInteractions = emptyList(),
     )
