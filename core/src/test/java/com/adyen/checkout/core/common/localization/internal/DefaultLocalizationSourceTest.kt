@@ -124,14 +124,6 @@ internal class DefaultLocalizationSourceTest(
                 R.string.adyen_checkout_address_house_number_error_empty,
             ),
             arguments(
-                CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE,
-                R.string.adyen_checkout_address_house_number_error_empty_apartment_suite,
-            ),
-            arguments(
-                CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_BUILDING_NAME_ROOM_NUMBER,
-                R.string.adyen_checkout_address_house_number_error_empty_building_name_room_number,
-            ),
-            arguments(
                 CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR,
                 R.string.adyen_checkout_address_postal_code_error,
             ),

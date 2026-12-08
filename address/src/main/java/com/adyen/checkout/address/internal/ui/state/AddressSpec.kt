@@ -42,7 +42,6 @@ internal enum class AddressSpec(
             ),
             houseNumberOrName(
                 label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-                emptyError = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE,
                 requirementPolicy = RequirementPolicy.Optional,
             ),
             city(),
@@ -75,7 +74,6 @@ internal enum class AddressSpec(
             ),
             houseNumberOrName(
                 label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-                emptyError = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE,
                 requirementPolicy = RequirementPolicy.Optional,
             ),
             city(),
@@ -117,7 +115,6 @@ internal enum class AddressSpec(
             ),
             houseNumberOrName(
                 label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER,
-                emptyError = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_BUILDING_NAME_ROOM_NUMBER,
                 requirementPolicy = RequirementPolicy.Optional,
             ),
         ),
@@ -131,7 +128,6 @@ internal enum class AddressSpec(
             ),
             houseNumberOrName(
                 label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-                emptyError = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE,
                 requirementPolicy = RequirementPolicy.Optional,
             ),
             city(),
@@ -196,6 +192,6 @@ private fun city(
 
 private fun stateOrProvince(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL,
-    emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR,
+    emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
     requirementPolicy: RequirementPolicy = RequirementPolicy.Required,
 ) = AddressFieldSpec(AddressFormElementId.STATE_OR_PROVINCE, label, emptyError, invalidError = null, requirementPolicy)

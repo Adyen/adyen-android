@@ -93,7 +93,7 @@ internal class AddressViewStateProducerTest {
     @Test
     fun `when a picker has a visible error then its element carries the message`() {
         // GIVEN
-        val visibleError = InputError(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR, isVisible = true)
+        val visibleError = InputError(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE, isVisible = true)
         val state = createState().copy(stateOrProvince = PickerInputComponentState(error = visibleError))
 
         // WHEN
@@ -101,7 +101,7 @@ internal class AddressViewStateProducerTest {
 
         // THEN
         val stateOrProvince = viewState.elements.filterIsInstance<AddressFormElement.StateOrProvince>().single()
-        assertEquals(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR, stateOrProvince.errorMessage)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE, stateOrProvince.errorMessage)
     }
 
     @Test

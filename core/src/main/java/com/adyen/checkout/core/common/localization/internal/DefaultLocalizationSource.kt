@@ -46,12 +46,6 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY ->
                 R.string.adyen_checkout_address_house_number_error_empty
 
-            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE ->
-                R.string.adyen_checkout_address_house_number_error_empty_apartment_suite
-
-            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_BUILDING_NAME_ROOM_NUMBER ->
-                R.string.adyen_checkout_address_house_number_error_empty_building_name_room_number
-
             CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL -> R.string.adyen_checkout_address_postal_code_label
             CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL_ZIP_CODE ->
                 R.string.adyen_checkout_address_postal_code_label_zip_code
@@ -83,9 +77,6 @@ internal class DefaultLocalizationSource {
 
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PREFECTURE ->
                 R.string.adyen_checkout_address_state_or_province_label_prefecture
-
-            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR ->
-                R.string.adyen_checkout_address_state_or_province_error
 
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE ->
                 R.string.adyen_checkout_address_state_or_province_error_state

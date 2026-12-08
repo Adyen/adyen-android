@@ -42,10 +42,6 @@
     <string name="adyen_checkout_address_house_number_label_building_name_room_number" translatable="false">Building name, room number</string>
     <!-- Address form: error message below the house number field when it is left empty. -->
     <string name="adyen_checkout_address_house_number_error_empty" translatable="false">Enter the house number</string>
-    <!-- Address form: error message below the house number field when it is left empty, for addresses in Australia, Canada and the United States, where the field is labeled "Apartment / Suite" and holds the apartment or suite number. -->
-    <string name="adyen_checkout_address_house_number_error_empty_apartment_suite" translatable="false">Enter the apartment / suite</string>
-    <!-- Address form: error message below the house number field when it is left empty, for addresses in Japan, where the field is labeled "Building name, room number". -->
-    <string name="adyen_checkout_address_house_number_error_empty_building_name_room_number" translatable="false">Enter the building name, room number</string>
     <!-- Address form: label of the postal code field. -->
     <string name="adyen_checkout_address_postal_code_label" translatable="false">Postal code</string>
     <!-- Address form: label of the postal code field for addresses in the United States. -->
@@ -74,8 +70,6 @@
     <string name="adyen_checkout_address_state_or_province_label_province_or_territory" translatable="false">Province or Territory</string>
     <!-- Address form: label of the prefecture field for addresses in Japan, and title of the screen where the shopper selects the prefecture. -->
     <string name="adyen_checkout_address_state_or_province_label_prefecture" translatable="false">Prefecture</string>
-    <!-- Address form: error message below the state or province field when nothing is selected. -->
-    <string name="adyen_checkout_address_state_or_province_error" translatable="false">Select a state or province</string>
     <!-- Address form: error message below the state field when no state is selected, for addresses in Australia, Brazil and the United States. -->
     <string name="adyen_checkout_address_state_or_province_error_state" translatable="false">Select a state</string>
     <!-- Address form: error message below the province or territory field when nothing is selected, for addresses in Canada. -->

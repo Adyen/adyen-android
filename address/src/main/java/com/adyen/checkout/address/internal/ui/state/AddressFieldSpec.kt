@@ -27,6 +27,9 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
 internal data class AddressFieldSpec(
     val id: AddressFormElementId,
     val label: CheckoutLocalizationKey,
+    // TODO - Only required fields should have an empty error: an optional or hidden field can never show it. Until
+    //  then, the optional house number of AU, CA, JP and US uses ADDRESS_HOUSE_NUMBER_ERROR_EMPTY and the hidden
+    //  state of DEFAULT and GB uses ADDRESS_STATE_OR_PROVINCE_ERROR_STATE as placeholders that are never shown.
     val emptyError: CheckoutLocalizationKey,
     // TODO - Remove the nullable invalidError in a follow-up: the validator should return a validation result that is
     //  mapped to its error, like CardValidationMapper, and only fields with a format check should have an invalid

@@ -350,7 +350,8 @@ internal class AddressSpecTest {
     }
 
     companion object {
-        // label to (emptyError, invalidError)
+        // label to (emptyError, invalidError). The apartment / suite and building name, room number fields are always
+        // optional and the base state or province field is always hidden, so their empty errors are placeholders.
         private val ERRORS_BY_LABEL = mapOf(
             CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL to (CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR to null),
             CheckoutLocalizationKey.ADDRESS_STREET_LABEL to
@@ -362,9 +363,9 @@ internal class AddressSpecTest {
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL to
                 (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY to null),
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE to
-                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_APARTMENT_SUITE to null),
+                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY to null),
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER to
-                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY_BUILDING_NAME_ROOM_NUMBER to null),
+                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY to null),
             CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL to Pair(
                 CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
                 CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR,
@@ -377,7 +378,7 @@ internal class AddressSpecTest {
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN to
                 (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN to null),
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL to
-                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR to null),
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE to null),
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE to
                 (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE to null),
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PROVINCE_OR_TERRITORY to
