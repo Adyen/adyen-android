@@ -17,15 +17,15 @@ import com.adyen.checkout.ui.internal.element.input.TextFieldSeparator
  * - Amex, formatted as such 1234 123456 12345 1234
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CardNumberProperties {
+public object CardNumberProperties {
 
-    const val CARD_NUMBER_MINIMUM_LENGTH = 12
-    const val CARD_NUMBER_MAXIMUM_LENGTH = 19
+    internal const val CARD_NUMBER_MINIMUM_LENGTH: Int = 12
+    public const val CARD_NUMBER_MAXIMUM_LENGTH: Int = 19
 
-    const val CARD_NUMBER_SEPARATOR = ' '
+    public const val CARD_NUMBER_SEPARATOR: Char = ' '
 
     // e.g 1234 1234 1234 1234 123
-    val CARD_NUMBER_DEFAULT_SEPARATORS = listOf(
+    public val CARD_NUMBER_DEFAULT_SEPARATORS: List<TextFieldSeparator> = listOf(
         TextFieldSeparator(CARD_NUMBER_SEPARATOR, 4),
         TextFieldSeparator(CARD_NUMBER_SEPARATOR, 8),
         TextFieldSeparator(CARD_NUMBER_SEPARATOR, 12),
@@ -33,7 +33,7 @@ object CardNumberProperties {
     )
 
     // e.g 1234 123456 12345 1234
-    val CARD_NUMBER_AMEX_SEPARATORS = listOf(
+    public val CARD_NUMBER_AMEX_SEPARATORS: List<TextFieldSeparator> = listOf(
         TextFieldSeparator(CARD_NUMBER_SEPARATOR, 4),
         TextFieldSeparator(CARD_NUMBER_SEPARATOR, 10),
         TextFieldSeparator(CARD_NUMBER_SEPARATOR, 15),

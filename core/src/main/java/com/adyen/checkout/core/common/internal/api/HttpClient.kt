@@ -11,15 +11,15 @@ package com.adyen.checkout.core.common.internal.api
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface HttpClient {
+public interface HttpClient {
 
-    suspend fun get(
+    public suspend fun get(
         path: String,
         queryParameters: Map<String, String> = emptyMap(),
         headers: Map<String, String> = emptyMap()
     ): AdyenApiResponse
 
-    suspend fun post(
+    public suspend fun post(
         path: String,
         jsonBody: String,
         queryParameters: Map<String, String> = emptyMap(),

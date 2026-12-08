@@ -11,11 +11,11 @@ package com.adyen.checkout.core.analytics.internal
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed class AnalyticsSource {
-    data class DropIn(val paymentMethodList: List<String>) : AnalyticsSource()
-    data class PaymentComponent(val paymentMethodType: String) : AnalyticsSource()
+public sealed class AnalyticsSource {
+    public data class DropIn(val paymentMethodList: List<String>) : AnalyticsSource()
+    public data class PaymentComponent(val paymentMethodType: String) : AnalyticsSource()
 
-    fun getPaymentMethods(): List<String> = when (this) {
+    public fun getPaymentMethods(): List<String> = when (this) {
         is DropIn -> paymentMethodList
         is PaymentComponent -> listOf(paymentMethodType)
     }

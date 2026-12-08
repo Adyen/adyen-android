@@ -13,15 +13,15 @@ import androidx.annotation.RestrictTo
 @Suppress("TooManyFunctions")
 @OptIn(DirectAnalyticsEventCreation::class)
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object GenericEvents {
+public object GenericEvents {
 
     // Info events
-    fun rendered(
+    public fun rendered(
         component: String,
         isStoredPaymentMethod: Boolean? = null,
         brand: String? = null,
         configData: Map<String, String>? = null,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.RENDERED,
         isStoredPaymentMethod = isStoredPaymentMethod,
@@ -29,12 +29,12 @@ object GenericEvents {
         configData = configData,
     )
 
-    fun displayed(
+    public fun displayed(
         component: String,
         target: String,
         brand: String? = null,
         configData: Map<String, String>? = null
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.DISPLAYED,
         target = target,
@@ -42,21 +42,21 @@ object GenericEvents {
         brand = brand,
     )
 
-    fun clicked(
+    public fun clicked(
         component: String,
         target: String,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.CLICKED,
         target = target,
     )
 
-    fun selected(
+    public fun selected(
         component: String,
         target: String,
         issuer: String? = null,
         brand: String? = null
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.SELECTED,
         target = target,
@@ -64,10 +64,10 @@ object GenericEvents {
         brand = brand,
     )
 
-    fun input(
+    public fun input(
         component: String,
         target: String,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.INPUT,
         target = target,
@@ -76,10 +76,10 @@ object GenericEvents {
     // This might move to the Input fields itself and not be bound to any component. But we should find a way to
     // define targets. We could create an enum for target per module
     @Suppress("Unused")
-    fun focus(
+    public fun focus(
         component: String,
         target: String,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.FOCUS,
         target = target,
@@ -88,31 +88,31 @@ object GenericEvents {
     // This might move to the Input fields itself and not be bound to any component. But we should find a way to
     // define targets. We could create an enum for target per module
     @Suppress("Unused")
-    fun unfocus(
+    internal fun unfocus(
         component: String,
         target: String,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.UNFOCUS,
         target = target,
     )
 
-    fun download(
+    public fun download(
         component: String,
         target: String,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.DOWNLOAD,
         target = target,
     )
 
     @Suppress("Unused")
-    fun invalidField(
+    public fun invalidField(
         component: String,
         target: String,
         validationErrorCode: String?,
         validationErrorMessage: String?,
-    ) = AnalyticsEvent.Info(
+    ): AnalyticsEvent.Info = AnalyticsEvent.Info(
         component = component,
         type = AnalyticsEvent.Info.Type.VALIDATION_ERROR,
         target = target,
@@ -121,18 +121,18 @@ object GenericEvents {
     )
 
     // Log events
-    fun submit(
+    public fun submit(
         component: String,
-    ) = AnalyticsEvent.Log(
+    ): AnalyticsEvent.Log = AnalyticsEvent.Log(
         component = component,
         type = AnalyticsEvent.Log.Type.SUBMIT,
     )
 
-    fun action(
+    public fun action(
         component: String,
         subType: String,
         message: String? = null
-    ) = AnalyticsEvent.Log(
+    ): AnalyticsEvent.Log = AnalyticsEvent.Log(
         component = component,
         type = AnalyticsEvent.Log.Type.ACTION,
         subType = subType,
@@ -140,12 +140,12 @@ object GenericEvents {
     )
 
     // Error events
-    fun error(
+    public fun error(
         component: String,
         event: ErrorEvent,
         target: String? = null,
         message: String? = null,
-    ) = AnalyticsEvent.Error(
+    ): AnalyticsEvent.Error = AnalyticsEvent.Error(
         component = component,
         errorType = event.errorType,
         code = event.errorCode,

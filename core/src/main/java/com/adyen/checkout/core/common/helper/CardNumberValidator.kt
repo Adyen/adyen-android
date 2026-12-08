@@ -18,7 +18,7 @@ import com.adyen.checkout.core.common.internal.properties.CardNumberProperties.C
  * Use this when building a custom card UI to validate the card number independently of the built-in
  * card component.
  */
-object CardNumberValidator {
+public object CardNumberValidator {
 
     // Luhn Check
     private const val RADIX = 10
@@ -32,7 +32,7 @@ object CardNumberValidator {
      *
      * @return Validation result.
      */
-    fun validateCardNumber(number: String, enableLuhnCheck: Boolean): CardNumberValidationResult {
+    public fun validateCardNumber(number: String, enableLuhnCheck: Boolean): CardNumberValidationResult {
         val normalizedNumber = StringUtil.normalize(number)
         val length = normalizedNumber.length
         return when {

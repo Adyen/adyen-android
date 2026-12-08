@@ -9,12 +9,10 @@
 package com.adyen.checkout.core.common.internal.model
 
 import android.os.Parcel
-import androidx.annotation.RestrictTo
 import kotlinx.parcelize.Parceler
 import org.json.JSONObject
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object JSONObjectParceler : Parceler<JSONObject?> {
+internal object JSONObjectParceler : Parceler<JSONObject?> {
 
     private const val FLAG_NULL = 0
     private const val FLAG_NON_NULL = 1

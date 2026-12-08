@@ -20,7 +20,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-suspend fun <T : ModelObject> HttpClient.get(
+public suspend fun <T : ModelObject> HttpClient.get(
     path: String,
     responseSerializer: ModelObject.Serializer<T>,
     queryParameters: Map<String, String> = emptyMap(),
@@ -35,7 +35,7 @@ suspend fun <T : ModelObject> HttpClient.get(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-suspend fun <T : ModelObject> HttpClient.getList(
+public suspend fun <T : ModelObject> HttpClient.getList(
     path: String,
     responseSerializer: ModelObject.Serializer<T>,
     queryParameters: Map<String, String> = emptyMap(),
@@ -50,7 +50,7 @@ suspend fun <T : ModelObject> HttpClient.getList(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-suspend fun <T : ModelObject, R : ModelObject> HttpClient.post(
+public suspend fun <T : ModelObject, R : ModelObject> HttpClient.post(
     path: String,
     body: T,
     requestSerializer: ModelObject.Serializer<T>,

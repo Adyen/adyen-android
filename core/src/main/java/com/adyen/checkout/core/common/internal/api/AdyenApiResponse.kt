@@ -11,7 +11,7 @@ package com.adyen.checkout.core.common.internal.api
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class AdyenApiResponse(
+public data class AdyenApiResponse(
     val path: String,
     val statusCode: Int,
     val headers: Map<String, String>,

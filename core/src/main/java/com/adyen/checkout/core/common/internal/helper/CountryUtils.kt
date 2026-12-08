@@ -14,9 +14,9 @@ import com.adyen.checkout.core.components.internal.ui.model.CountryModel
 import java.util.Locale
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CountryUtils {
+public object CountryUtils {
 
-    fun getLocalizedCountries(
+    public fun getLocalizedCountries(
         shopperLocale: Locale,
         allowedISOCodes: List<String>? = null,
         comparator: Comparator<CountryModel> = compareBy { it.countryName },
@@ -40,7 +40,7 @@ object CountryUtils {
      * @return the list of countries.
      */
     @JvmStatic
-    fun getCountries(allowedISOCodes: List<String>? = null): List<CountryInfo> {
+    public fun getCountries(allowedISOCodes: List<String>? = null): List<CountryInfo> {
         if (allowedISOCodes == null) return countries
         return countries.filter { allowedISOCodes.contains(it.isoCode) }
     }
@@ -53,7 +53,7 @@ object CountryUtils {
      * @return the localized country name.
      */
     @JvmStatic
-    fun getCountryName(isoCode: String, locale: Locale): String {
+    public fun getCountryName(isoCode: String, locale: Locale): String {
         val countryLocale = Locale("", isoCode)
         return countryLocale.getDisplayCountry(locale)
     }
@@ -308,7 +308,7 @@ object CountryUtils {
  * Class that holds data about a given country
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class CountryInfo(
+public data class CountryInfo(
     val isoCode: String,
     val callingCode: String,
 )

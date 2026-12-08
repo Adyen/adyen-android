@@ -14,4 +14,4 @@ import androidx.annotation.RestrictTo
 @RequiresOptIn("Avoid using AnalyticsEvent directly")
 @Target(AnnotationTarget.CONSTRUCTOR)
 @Retention(AnnotationRetention.BINARY)
-annotation class DirectAnalyticsEventCreation
+public annotation class DirectAnalyticsEventCreation

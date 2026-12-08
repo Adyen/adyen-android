@@ -12,7 +12,7 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentConfiguration
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class AdditionalSessionParams(
+public data class AdditionalSessionParams(
     val sessionId: String,
     val enableStoreDetails: Boolean?,
     val installmentConfiguration: SessionInstallmentConfiguration?,

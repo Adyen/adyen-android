@@ -12,6 +12,6 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.CheckoutLogLevel
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun interface LogWriter {
-    fun write(level: CheckoutLogLevel, tag: String, message: String, throwable: Throwable?)
+public fun interface LogWriter {
+    public fun write(level: CheckoutLogLevel, tag: String, message: String, throwable: Throwable?)
 }

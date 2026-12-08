@@ -11,12 +11,10 @@ package com.adyen.checkout.core.common.internal.helper
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.net.Uri
-import androidx.annotation.RestrictTo
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CustomTabsLauncher {
+internal object CustomTabsLauncher {
     fun launchCustomTab(context: Context, uri: Uri): Boolean {
         @Suppress("SwallowedException")
         return try {

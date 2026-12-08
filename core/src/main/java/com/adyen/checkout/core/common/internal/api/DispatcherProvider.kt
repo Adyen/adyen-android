@@ -15,42 +15,42 @@ import kotlinx.coroutines.MainCoroutineDispatcher
 
 @Suppress("NotDispatcherProvider")
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object DispatcherProvider {
+public object DispatcherProvider {
 
     private var mainFactory = { Dispatchers.Main }
-    val Main: MainCoroutineDispatcher get() = mainFactory()
+    public val Main: MainCoroutineDispatcher get() = mainFactory()
 
     private var defaultFactory = { Dispatchers.Default }
-    val Default: CoroutineDispatcher get() = defaultFactory()
+    public val Default: CoroutineDispatcher get() = defaultFactory()
 
     private var ioFactory = { Dispatchers.IO }
-    val IO: CoroutineDispatcher get() = ioFactory()
+    public val IO: CoroutineDispatcher get() = ioFactory()
 
-    fun overrideMain(dispatcher: MainCoroutineDispatcher) {
+    internal fun overrideMain(dispatcher: MainCoroutineDispatcher) {
         mainFactory = { dispatcher }
     }
 
-    fun overrideIO(dispatcher: CoroutineDispatcher) {
+    public fun overrideIO(dispatcher: CoroutineDispatcher) {
         ioFactory = { dispatcher }
     }
 
-    fun overrideDefault(dispatcher: CoroutineDispatcher) {
+    public fun overrideDefault(dispatcher: CoroutineDispatcher) {
         defaultFactory = { dispatcher }
     }
 
-    fun resetMain() {
+    internal fun resetMain() {
         mainFactory = { Dispatchers.Main }
     }
 
-    fun resetIO() {
+    internal fun resetIO() {
         ioFactory = { Dispatchers.IO }
     }
 
-    fun resetDefault() {
+    internal fun resetDefault() {
         defaultFactory = { Dispatchers.Default }
     }
 
-    fun resetAll() {
+    public fun resetAll() {
         resetMain()
         resetIO()
         resetDefault()

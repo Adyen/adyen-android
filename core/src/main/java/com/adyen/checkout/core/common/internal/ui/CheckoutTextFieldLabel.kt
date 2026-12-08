@@ -23,7 +23,7 @@ import com.adyen.checkout.core.common.localization.internal.helper.resolveString
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun resolveTextFieldLabel(label: CheckoutLocalizationKey, isOptional: Boolean): String {
+public fun resolveTextFieldLabel(label: CheckoutLocalizationKey, isOptional: Boolean): String {
     val resolvedLabel = resolveString(label)
     if (!isOptional) return resolvedLabel
     return "$resolvedLabel ${resolveString(CheckoutLocalizationKey.GENERAL_OPTIONAL_LABEL)}"

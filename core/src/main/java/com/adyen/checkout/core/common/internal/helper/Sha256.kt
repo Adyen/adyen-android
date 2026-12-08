@@ -12,7 +12,7 @@ import androidx.annotation.RestrictTo
 import java.security.MessageDigest
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object Sha256 {
+public object Sha256 {
 
     private const val SHA_256 = "SHA-256"
     private val digest = MessageDigest.getInstance(SHA_256)
@@ -23,7 +23,7 @@ object Sha256 {
         return digest.digest()
     }
 
-    fun hashString(string: String): String {
+    public fun hashString(string: String): String {
         return String(hash(string.toByteArray(Charsets.UTF_8)), Charsets.UTF_8)
     }
 }

@@ -41,8 +41,7 @@ internal val CheckoutContext.checkoutAttemptId: String
         is CheckoutContext.ActionOnly -> checkoutAttemptId
     }
 
-@get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-val CheckoutContext.publicKey: String?
+internal val CheckoutContext.publicKey: String?
     get() = when (this) {
         is CheckoutContext.Sessions -> publicKey
         is CheckoutContext.Advanced -> publicKey
@@ -82,7 +81,7 @@ internal val CheckoutContext.regularPaymentMethodResponses: List<RegularPaymentM
  * are available.
  */
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
+public val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodResponse>
     get() = paymentMethodsResponse.storedPaymentMethodResponses()
 
 /**
@@ -91,7 +90,9 @@ val CheckoutContext.storedPaymentMethodResponses: List<StoredPaymentMethodRespon
  * Returns `null` when no regular payment method in this context has that id.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutContext.findPaymentMethodResponse(paymentMethod: RegularPaymentMethod): RegularPaymentMethodResponse? {
+public fun CheckoutContext.findPaymentMethodResponse(
+    paymentMethod: RegularPaymentMethod,
+): RegularPaymentMethodResponse? {
     return regularPaymentMethodResponses.firstOrNull { it.id == paymentMethod.id }
 }
 
@@ -130,7 +131,7 @@ internal fun CheckoutContext.findPaymentMethodResponse(paymentMethod: PaymentMet
  * The copy of each subtype is internal, since a [CheckoutContext] is only ever meant to come out of [Checkout.setup].
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutContext.withCheckoutConfiguration(checkoutConfiguration: CheckoutConfiguration): CheckoutContext {
+public fun CheckoutContext.withCheckoutConfiguration(checkoutConfiguration: CheckoutConfiguration): CheckoutContext {
     return when (this) {
         is CheckoutContext.Advanced -> copy(checkoutConfiguration = checkoutConfiguration)
         is CheckoutContext.Sessions -> copy(checkoutConfiguration = checkoutConfiguration)

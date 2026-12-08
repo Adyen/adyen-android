@@ -8,9 +8,6 @@
 
 package com.adyen.checkout.core.common.internal.helper
 
-import androidx.annotation.RestrictTo
-
 @DslMarker
 @Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE)
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-annotation class CheckoutConfigurationMarker
+internal annotation class CheckoutConfigurationMarker

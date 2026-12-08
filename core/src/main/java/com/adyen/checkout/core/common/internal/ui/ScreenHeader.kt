@@ -30,7 +30,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun ScreenHeader(
+public fun ScreenHeader(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,

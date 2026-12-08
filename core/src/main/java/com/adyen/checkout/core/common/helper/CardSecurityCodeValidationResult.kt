@@ -11,7 +11,7 @@ package com.adyen.checkout.core.common.helper
 /**
  * Possible validation results for security code validation. (@see [CardSecurityCodeValidator.validateSecurityCode]
  */
-sealed interface CardSecurityCodeValidationResult {
-    class Valid : CardSecurityCodeValidationResult
-    class Invalid : CardSecurityCodeValidationResult
+public sealed interface CardSecurityCodeValidationResult {
+    public class Valid : CardSecurityCodeValidationResult
+    public class Invalid : CardSecurityCodeValidationResult
 }

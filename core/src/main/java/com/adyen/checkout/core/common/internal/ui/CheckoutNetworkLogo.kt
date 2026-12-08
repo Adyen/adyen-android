@@ -35,7 +35,7 @@ import com.adyen.checkout.ui.internal.theme.Dimensions
  * except a stored card. There is no logo to load for the `scheme` payment method type itself.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-const val CARD_LOGO_TX_VARIANT = "card"
+public const val CARD_LOGO_TX_VARIANT: String = "card"
 
 /**
  * Composable that loads a logo using the Adyen environment and txVariant.
@@ -49,7 +49,7 @@ const val CARD_LOGO_TX_VARIANT = "card"
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun CheckoutNetworkLogo(
+public fun CheckoutNetworkLogo(
     txVariant: String,
     modifier: Modifier = Modifier,
     txSubVariant: String = "",
