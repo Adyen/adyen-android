@@ -14,11 +14,11 @@ import androidx.compose.ui.Modifier
 import com.adyen.checkout.core.components.internal.ui.EventComponent
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ActionComponent :
+public interface ActionComponent :
     EventComponent<ActionComponentEvent> {
 
     @Composable
-    fun Content(modifier: Modifier)
+    public fun Content(modifier: Modifier)
 
-    fun handleAction()
+    public fun handleAction()
 }

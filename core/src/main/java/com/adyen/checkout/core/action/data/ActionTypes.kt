@@ -10,9 +10,9 @@ package com.adyen.checkout.core.action.data
 /**
  * Helper class with a list of all the currently supported Actions on Components and Drop-In.
  */
-object ActionTypes {
-    const val AWAIT = "await"
-    const val REDIRECT = "redirect"
-    const val NATIVE_REDIRECT = "nativeRedirect"
-    const val THREEDS2 = "threeDS2"
+public object ActionTypes {
+    public const val AWAIT: String = "await"
+    public const val REDIRECT: String = "redirect"
+    public const val NATIVE_REDIRECT: String = "nativeRedirect"
+    public const val THREEDS2: String = "threeDS2"
 }

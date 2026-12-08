@@ -16,6 +16,6 @@ package com.adyen.checkout.core.error
  *
  * @param error The [CheckoutError] containing details about what went wrong.
  */
-class CheckoutException(
-    val error: CheckoutError
+public class CheckoutException(
+    public val error: CheckoutError
 ) : RuntimeException(error.message, error.cause)

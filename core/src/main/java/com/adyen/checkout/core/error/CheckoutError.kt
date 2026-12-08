@@ -15,7 +15,7 @@ package com.adyen.checkout.core.error
  * @param message A human-readable description of the error.
  * @param cause The underlying exception that caused this error, if any.
  */
-data class CheckoutError(
+public data class CheckoutError(
     val code: String,
     val message: String?,
     val cause: Throwable? = null,
@@ -24,21 +24,21 @@ data class CheckoutError(
     /**
      * Standard error codes for checkout errors.
      */
-    object ErrorCode {
+    public object ErrorCode {
         // Checkout Configuration Errors
-        const val INVALID_CLIENT_KEY = "InvalidClientKey"
-        const val INVALID_LOCALE = "InvalidLocale"
-        const val INVALID_CURRENCY_CODE = "InvalidCurrencyCode"
-        const val INVALID_AMOUNT_VALUE = "InvalidAmountValue"
-        const val INVALID_CONFIGURATION = "InvalidConfiguration"
+        public const val INVALID_CLIENT_KEY: String = "InvalidClientKey"
+        public const val INVALID_LOCALE: String = "InvalidLocale"
+        public const val INVALID_CURRENCY_CODE: String = "InvalidCurrencyCode"
+        public const val INVALID_AMOUNT_VALUE: String = "InvalidAmountValue"
+        public const val INVALID_CONFIGURATION: String = "InvalidConfiguration"
 
         // Session Setup Errors
-        const val SESSION_SETUP_FAILURE = "SessionSetupFailure"
+        public const val SESSION_SETUP_FAILURE: String = "SessionSetupFailure"
 
         // General Errors
-        const val CANCELLED = "Cancelled"
-        const val HTTP = "HttpError"
-        const val PAYMENT_METHOD_FAILURE = "PaymentMethodFailure"
-        const val GENERIC = "Generic"
+        public const val CANCELLED: String = "Cancelled"
+        public const val HTTP: String = "HttpError"
+        public const val PAYMENT_METHOD_FAILURE: String = "PaymentMethodFailure"
+        public const val GENERIC: String = "Generic"
     }
 }

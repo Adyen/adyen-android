@@ -21,19 +21,19 @@ import org.json.JSONObject
  * [Action.SERIALIZER] can be used to serialize and deserialize the subclasses of [Action] without having to know the
  * exact type of the subclass.
  */
-abstract class Action : ModelObject() {
-    abstract val type: String
-    abstract val paymentData: String?
-    abstract val paymentMethodType: String?
+public abstract class Action : ModelObject() {
+    public abstract val type: String
+    public abstract val paymentData: String?
+    public abstract val paymentMethodType: String?
 
-    companion object {
-        const val TYPE = "type"
-        const val PAYMENT_DATA = "paymentData"
-        const val PAYMENT_METHOD_TYPE = "paymentMethodType"
+    public companion object {
+        public const val TYPE: String = "type"
+        public const val PAYMENT_DATA: String = "paymentData"
+        public const val PAYMENT_METHOD_TYPE: String = "paymentMethodType"
 
         @Suppress("TooGenericExceptionThrown")
         @JvmField
-        val SERIALIZER: Serializer<Action> = object : Serializer<Action> {
+        public val SERIALIZER: Serializer<Action> = object : Serializer<Action> {
             override fun serialize(modelObject: Action): JSONObject {
                 return getChildSerializer(modelObject.type).serialize(modelObject)
             }

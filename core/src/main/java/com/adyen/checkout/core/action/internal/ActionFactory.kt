@@ -16,9 +16,9 @@ import com.adyen.checkout.core.common.internal.CheckoutParams
 import kotlinx.coroutines.CoroutineScope
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ActionFactory<A : Action, T : ActionComponent> {
+public interface ActionFactory<A : Action, T : ActionComponent> {
 
-    fun create(
+    public fun create(
         action: A,
         coroutineScope: CoroutineScope,
         analyticsManager: AnalyticsManager,

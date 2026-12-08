@@ -37,7 +37,7 @@ import androidx.annotation.RestrictTo
  * @param cause The underlying cause of this error, if any.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed class InternalCheckoutError(
+public sealed class InternalCheckoutError(
     message: String,
     cause: Throwable? = null,
 ) : Exception(message, cause)

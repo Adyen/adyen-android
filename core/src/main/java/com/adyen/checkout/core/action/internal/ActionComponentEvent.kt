@@ -13,15 +13,15 @@ import com.adyen.checkout.core.action.data.ActionComponentData
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed class ActionComponentEvent {
+public sealed class ActionComponentEvent {
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class ActionDetails(
+    public data class ActionDetails(
         val data: ActionComponentData
     ) : ActionComponentEvent()
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Error(
+    public data class Error(
         val error: InternalCheckoutError
     ) : ActionComponentEvent()
 }

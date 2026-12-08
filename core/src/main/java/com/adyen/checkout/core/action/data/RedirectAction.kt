@@ -12,7 +12,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class RedirectAction(
+public data class RedirectAction(
     override val type: String,
     override val paymentData: String?,
     override val paymentMethodType: String?,
@@ -21,14 +21,14 @@ data class RedirectAction(
     val nativeRedirectData: String?,
 ) : Action() {
 
-    companion object {
-        const val ACTION_TYPE = ActionTypes.REDIRECT
+    public companion object {
+        public const val ACTION_TYPE: String = ActionTypes.REDIRECT
         private const val METHOD = "method"
         private const val URL = "url"
         private const val NATIVE_REDIRECT_DATA = "nativeRedirectData"
 
         @JvmField
-        val SERIALIZER: Serializer<RedirectAction> = object : Serializer<RedirectAction> {
+        public val SERIALIZER: Serializer<RedirectAction> = object : Serializer<RedirectAction> {
             override fun serialize(modelObject: RedirectAction): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

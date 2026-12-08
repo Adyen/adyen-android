@@ -12,6 +12,6 @@ import android.content.Intent
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ReturningActionComponent {
-    fun handleReturn(intent: Intent)
+public interface ReturningActionComponent {
+    public fun handleReturn(intent: Intent)
 }

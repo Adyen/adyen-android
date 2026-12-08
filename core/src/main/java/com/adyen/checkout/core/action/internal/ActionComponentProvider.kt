@@ -19,18 +19,18 @@ import kotlinx.coroutines.CoroutineScope
 import java.util.concurrent.ConcurrentHashMap
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object ActionComponentProvider {
+public object ActionComponentProvider {
 
     private val factories = ConcurrentHashMap<String, ActionFactory<*, *>>()
 
-    fun register(
+    public fun register(
         actionType: String,
         factory: ActionFactory<*, *>,
     ) {
         factories[actionType] = factory
     }
 
-    fun get(
+    internal fun get(
         action: Action,
         coroutineScope: CoroutineScope,
         analyticsManager: AnalyticsManager,

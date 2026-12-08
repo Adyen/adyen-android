@@ -14,9 +14,9 @@ import com.adyen.checkout.core.common.internal.ui.CARD_LOGO_TX_VARIANT
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object ActionFormatter {
+public object ActionFormatter {
 
-    fun getIcon(action: Action): String = when (val paymentMethodType = action.paymentMethodType) {
+    public fun getIcon(action: Action): String = when (val paymentMethodType = action.paymentMethodType) {
         PaymentMethodTypes.SCHEME -> CARD_LOGO_TX_VARIANT
         else -> paymentMethodType.orEmpty()
     }

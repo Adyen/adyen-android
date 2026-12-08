@@ -11,6 +11,6 @@ package com.adyen.checkout.core.redirect.internal.ui
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed class RedirectViewEvent {
-    data class Redirect(val url: String) : RedirectViewEvent()
+public sealed class RedirectViewEvent {
+    public data class Redirect(val url: String) : RedirectViewEvent()
 }

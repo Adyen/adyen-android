@@ -19,17 +19,17 @@ import org.json.JSONObject
  * [ActionComponentData.SERIALIZER] to serialize it to a [JSONObject].
  */
 @Parcelize
-data class ActionComponentData(
+public data class ActionComponentData(
     val paymentData: String? = null,
     val details: @WriteWith<JSONObjectParceler> JSONObject? = null,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val PAYMENT_DATA = "paymentData"
         private const val DETAILS = "details"
 
         @JvmField
-        val SERIALIZER: Serializer<ActionComponentData> = object : Serializer<ActionComponentData> {
+        public val SERIALIZER: Serializer<ActionComponentData> = object : Serializer<ActionComponentData> {
             override fun serialize(modelObject: ActionComponentData): JSONObject {
                 return JSONObject().apply {
                     putOpt(PAYMENT_DATA, modelObject.paymentData)

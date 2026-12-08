@@ -20,8 +20,8 @@ import com.adyen.checkout.core.common.internal.model.ErrorResponseBody
  * @param errorBody The parsed error response body from the server, if available.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class HttpError(
-    val code: Int,
+public class HttpError(
+    public val code: Int,
     message: String,
-    val errorBody: ErrorResponseBody?,
+    internal val errorBody: ErrorResponseBody?,
 ) : InternalCheckoutError(message)

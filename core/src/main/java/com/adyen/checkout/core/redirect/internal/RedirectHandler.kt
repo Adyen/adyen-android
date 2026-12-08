@@ -14,7 +14,7 @@ import com.adyen.checkout.core.error.internal.InternalCheckoutError
 import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface RedirectHandler {
+public interface RedirectHandler {
     /**
      * A redirect may return to the application using the ReturnUrl when properly setup in an Intent Filter. Is usually
      * contains result information as parameters on that returnUrl. This method parses those results and returns a
@@ -24,12 +24,12 @@ interface RedirectHandler {
      * @return The parsed value to be passed on the payments/details call, on the details parameter.
      */
     @Throws(InternalCheckoutError::class)
-    fun parseRedirectResult(data: Uri?): JSONObject
+    public fun parseRedirectResult(data: Uri?): JSONObject
 
     @Throws(InternalCheckoutError::class)
-    fun launchUriRedirect(context: Context, url: String)
+    public fun launchUriRedirect(context: Context, url: String)
 
-    fun setOnRedirectListener(listener: () -> Unit)
+    public fun setOnRedirectListener(listener: () -> Unit)
 
-    fun removeOnRedirectListener()
+    public fun removeOnRedirectListener()
 }

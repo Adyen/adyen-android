@@ -12,7 +12,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class Threeds2Action(
+public data class Threeds2Action(
     override val type: String,
     override val paymentData: String?,
     override val paymentMethodType: String?,
@@ -21,15 +21,15 @@ data class Threeds2Action(
     val authorisationToken: String?,
 ) : Action() {
 
-    companion object {
-        const val ACTION_TYPE = ActionTypes.THREEDS2
+    public companion object {
+        public const val ACTION_TYPE: String = ActionTypes.THREEDS2
 
         private const val TOKEN = "token"
         private const val SUBTYPE = "subtype"
         private const val AUTHORISATION_TOKEN = "authorisationToken"
 
         @JvmField
-        val SERIALIZER: Serializer<Threeds2Action> = object : Serializer<Threeds2Action> {
+        public val SERIALIZER: Serializer<Threeds2Action> = object : Serializer<Threeds2Action> {
             override fun serialize(modelObject: Threeds2Action): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)
@@ -54,13 +54,13 @@ data class Threeds2Action(
         }
     }
 
-    enum class SubType(val value: String) {
+    public enum class SubType(public val value: String) {
         FINGERPRINT("fingerprint"),
         CHALLENGE("challenge");
 
-        companion object {
+        public companion object {
             @JvmStatic
-            fun parse(value: String): SubType {
+            public fun parse(value: String): SubType {
                 return when (value) {
                     FINGERPRINT.value -> FINGERPRINT
                     CHALLENGE.value -> CHALLENGE

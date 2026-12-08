@@ -16,21 +16,21 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class SessionSetupConfiguration(
+public data class SessionSetupConfiguration(
     val enableStoreDetails: Boolean? = null,
     val showInstallmentAmount: Boolean = false,
     val installmentOptions: Map<String, SessionSetupInstallmentOptions?>? = null,
     val showRemovePaymentMethodButton: Boolean? = null,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val ENABLE_STORE_DETAILS = "enableStoreDetails"
         private const val SHOW_INSTALLMENT_AMOUNT = "showInstallmentAmount"
         private const val INSTALLMENT_OPTIONS = "installmentOptions"
         private const val SHOW_REMOVE_PAYMENT_METHOD_BUTTON = "showRemovePaymentMethodButton"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionSetupConfiguration> = object : Serializer<SessionSetupConfiguration> {
+        public val SERIALIZER: Serializer<SessionSetupConfiguration> = object : Serializer<SessionSetupConfiguration> {
             override fun serialize(modelObject: SessionSetupConfiguration): JSONObject {
                 return JSONObject().apply {
                     putOpt(ENABLE_STORE_DETAILS, modelObject.enableStoreDetails)

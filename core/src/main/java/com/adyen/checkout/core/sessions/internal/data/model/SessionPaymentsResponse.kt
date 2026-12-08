@@ -19,7 +19,7 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class SessionPaymentsResponse(
+public data class SessionPaymentsResponse(
     val sessionData: String,
     val status: String?,
     val resultCode: String?,
@@ -28,7 +28,7 @@ data class SessionPaymentsResponse(
     val sessionResult: String?,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val SESSION_DATA = "sessionData"
         private const val STATUS = "status"
         private const val RESULT_CODE = "resultCode"
@@ -37,7 +37,7 @@ data class SessionPaymentsResponse(
         private const val SESSION_RESULT = "sessionResult"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionPaymentsResponse> = object : Serializer<SessionPaymentsResponse> {
+        public val SERIALIZER: Serializer<SessionPaymentsResponse> = object : Serializer<SessionPaymentsResponse> {
             override fun serialize(modelObject: SessionPaymentsResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(SESSION_DATA, modelObject.sessionData)

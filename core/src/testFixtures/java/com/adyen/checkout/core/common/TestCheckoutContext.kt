@@ -21,11 +21,11 @@ import com.adyen.checkout.core.sessions.CheckoutSession
  * either: [CheckoutContext] is a sealed interface and its subtypes are final data classes. This fixture hands out
  * the real thing instead, so that no test has to mock a sealed subtype.
  */
-object TestCheckoutContext {
+public object TestCheckoutContext {
 
-    const val TEST_CHECKOUT_ATTEMPT_ID = "test_checkout_attempt_id"
+    public const val TEST_CHECKOUT_ATTEMPT_ID: String = "test_checkout_attempt_id"
 
-    fun advanced(
+    public fun advanced(
         paymentMethods: PaymentMethodsResponse,
         checkoutConfiguration: CheckoutConfiguration,
         checkoutAttemptId: String = TEST_CHECKOUT_ATTEMPT_ID,
@@ -37,7 +37,7 @@ object TestCheckoutContext {
         publicKey = publicKey,
     )
 
-    fun sessions(
+    public fun sessions(
         checkoutSession: CheckoutSession,
         checkoutConfiguration: CheckoutConfiguration,
         checkoutAttemptId: String = TEST_CHECKOUT_ATTEMPT_ID,
@@ -49,7 +49,7 @@ object TestCheckoutContext {
         publicKey = publicKey,
     )
 
-    fun actionOnly(
+    public fun actionOnly(
         action: Action,
         checkoutConfiguration: CheckoutConfiguration,
         checkoutAttemptId: String = TEST_CHECKOUT_ATTEMPT_ID,

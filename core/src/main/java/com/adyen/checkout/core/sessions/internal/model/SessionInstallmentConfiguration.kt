@@ -11,7 +11,7 @@ package com.adyen.checkout.core.sessions.internal.model
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class SessionInstallmentConfiguration(
+public data class SessionInstallmentConfiguration(
     val installmentOptions: Map<String, SessionInstallmentOptionsParams?>?,
     val showInstallmentAmount: Boolean?
 )

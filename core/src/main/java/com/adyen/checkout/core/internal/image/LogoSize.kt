@@ -11,7 +11,7 @@ package com.adyen.checkout.core.internal.image
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class LogoSize(val value: String) {
+public enum class LogoSize(internal val value: String) {
     /**
      * Size for small logos (height: 26dp).
      */

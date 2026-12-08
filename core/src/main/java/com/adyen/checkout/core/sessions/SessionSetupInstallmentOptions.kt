@@ -17,19 +17,19 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class SessionSetupInstallmentOptions(
+public data class SessionSetupInstallmentOptions(
     val plans: List<String>?,
     val preselectedValue: Int?,
     val values: List<Int>?
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val PLANS = "plans"
         private const val PRESELECTED_VALUE = "preselectedValue"
         private const val VALUES = "values"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionSetupInstallmentOptions> =
+        public val SERIALIZER: Serializer<SessionSetupInstallmentOptions> =
             object : Serializer<SessionSetupInstallmentOptions> {
                 override fun serialize(modelObject: SessionSetupInstallmentOptions): JSONObject {
                     return JSONObject().apply {

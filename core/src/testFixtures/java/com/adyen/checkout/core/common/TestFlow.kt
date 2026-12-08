@@ -22,17 +22,17 @@ import kotlin.coroutines.CoroutineContext
  * Collects the values of a flow into a list.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-class TestFlow<T> internal constructor(flow: Flow<T>, testScheduler: TestCoroutineScheduler) : CoroutineScope {
+public class TestFlow<T> internal constructor(flow: Flow<T>, testScheduler: TestCoroutineScheduler) : CoroutineScope {
 
     private val coroutineJob: Job = Job()
     override val coroutineContext: CoroutineContext = UnconfinedTestDispatcher(testScheduler) + coroutineJob
 
     private val _values = mutableListOf<T>()
-    val values: List<T> = _values
+    public val values: List<T> = _values
 
-    val latestValue: T get() = values.last()
+    public val latestValue: T get() = values.last()
 
-    var completionThrowable: Throwable? = null
+    public var completionThrowable: Throwable? = null
         private set
 
     init {
@@ -46,6 +46,6 @@ class TestFlow<T> internal constructor(flow: Flow<T>, testScheduler: TestCorouti
 /**
  * Extension method to create a [TestFlow].
  */
-fun <T> Flow<T>.test(testScheduler: TestCoroutineScheduler): TestFlow<T> {
+public fun <T> Flow<T>.test(testScheduler: TestCoroutineScheduler): TestFlow<T> {
     return TestFlow(this, testScheduler)
 }

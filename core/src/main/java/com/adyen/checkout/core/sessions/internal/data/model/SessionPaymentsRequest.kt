@@ -19,16 +19,16 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class SessionPaymentsRequest(
+public data class SessionPaymentsRequest(
     val sessionData: String,
     val paymentComponentData: PaymentComponentData<out PaymentMethodDetails>
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val SESSION_DATA = "sessionData"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionPaymentsRequest> = object : Serializer<SessionPaymentsRequest> {
+        public val SERIALIZER: Serializer<SessionPaymentsRequest> = object : Serializer<SessionPaymentsRequest> {
             override fun serialize(modelObject: SessionPaymentsRequest): JSONObject {
                 val paymentComponentJson = PaymentComponentData.SERIALIZER.serialize(modelObject.paymentComponentData)
                 // SessionPaymentsRequest is actually paymentComponentJson with the sessionData appended to it
