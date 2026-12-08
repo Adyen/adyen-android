@@ -190,13 +190,20 @@ internal class AddressSpecTest {
         }
     }
 
+    // The order is listed separately from the fields, so it has to name every field exactly once: a field listed twice
+    // would show up twice in the form.
     @Test
-    fun `when any country is selected then its spec lists every address field`() {
+    fun `when any country is selected then its spec lists every address field once`() {
         AddressSpec.entries.forEach { spec ->
             assertEquals(
                 AddressFormElementId.entries.toSet(),
                 spec.order.toSet(),
                 "$spec should list every address field",
+            )
+            assertEquals(
+                AddressFormElementId.entries.size,
+                spec.order.size,
+                "$spec should list each address field only once",
             )
         }
     }
@@ -339,11 +346,16 @@ internal class AddressSpecTest {
     @Test
     fun `when any country is selected then each field has the errors of its label`() {
         AddressSpec.entries.forEach { spec ->
-            spec.fields.forEach { field ->
+            AddressFormElementId.entries.forEach { id ->
+                val field = spec.getFieldSpec(id)
+                val invalidError = when (field) {
+                    is AddressFieldSpec.Formatted -> field.invalidError
+                    is AddressFieldSpec.Standard -> null
+                }
                 assertEquals(
                     ERRORS_BY_LABEL.getValue(field.label),
-                    field.emptyError to field.invalidError,
-                    "$spec ${field.id} should have the errors of ${field.label}",
+                    field.emptyError to invalidError,
+                    "$spec $id should have the errors of ${field.label}",
                 )
             }
         }

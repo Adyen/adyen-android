@@ -45,7 +45,7 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
      * unanchored as on Web, or it gets the invalid error; a country without a pattern accepts any value.
      */
     private fun AddressComponentState.validatePostalCode(): CheckoutLocalizationKey? {
-        val fieldSpec = spec.getFieldSpec(AddressFormElementId.POSTAL_CODE)
+        val fieldSpec = spec.postalCode
         val pattern = PostalCodeProperties.getPattern(country.selected)
         return when {
             !postalCode.requiresValidation() -> null
