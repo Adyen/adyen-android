@@ -15,15 +15,15 @@ import org.json.JSONObject
  * Payment method model for SEPA Direct Debit.
  */
 @Parcelize
-data class SEPADirectDebitPaymentMethodResponse(
+public data class SEPADirectDebitPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<SEPADirectDebitPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<SEPADirectDebitPaymentMethodResponse> =
             object : Serializer<SEPADirectDebitPaymentMethodResponse> {
                 override fun serialize(modelObject: SEPADirectDebitPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

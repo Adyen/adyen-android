@@ -18,28 +18,29 @@ import org.json.JSONObject
  * Specific stored payment method types extend this class with their own fields.
  * Unknown unsupported stored payment methods are deserialized as [StoredUnsupportedPaymentMethodResponse].
  */
-abstract class StoredPaymentMethodResponse
+public abstract class StoredPaymentMethodResponse
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : PaymentMethodResponse() {
-    abstract val supportedShopperInteractions: List<String>
+    public abstract val supportedShopperInteractions: List<String>
 
-    companion object {
-        const val SUPPORTED_SHOPPER_INTERACTIONS = "supportedShopperInteractions"
+    public companion object {
+        public const val SUPPORTED_SHOPPER_INTERACTIONS: String = "supportedShopperInteractions"
 
         @Suppress("TooGenericExceptionThrown")
         @JvmField
-        val SERIALIZER: Serializer<StoredPaymentMethodResponse> = object : Serializer<StoredPaymentMethodResponse> {
-            override fun serialize(modelObject: StoredPaymentMethodResponse): JSONObject {
-                val serializer = getChildSerializer(modelObject.type)
-                return serializer.serialize(modelObject)
-            }
+        public val SERIALIZER: Serializer<StoredPaymentMethodResponse> =
+            object : Serializer<StoredPaymentMethodResponse> {
+                override fun serialize(modelObject: StoredPaymentMethodResponse): JSONObject {
+                    val serializer = getChildSerializer(modelObject.type)
+                    return serializer.serialize(modelObject)
+                }
 
-            override fun deserialize(jsonObject: JSONObject): StoredPaymentMethodResponse {
-                val type = jsonObject.getString(TYPE)
-                val serializer = getChildSerializer(type)
-                return serializer.deserialize(jsonObject)
+                override fun deserialize(jsonObject: JSONObject): StoredPaymentMethodResponse {
+                    val type = jsonObject.getString(TYPE)
+                    val serializer = getChildSerializer(type)
+                    return serializer.deserialize(jsonObject)
+                }
             }
-        }
 
         @Suppress("CyclomaticComplexMethod")
         private fun getChildSerializer(paymentMethodType: String): Serializer<StoredPaymentMethodResponse> {

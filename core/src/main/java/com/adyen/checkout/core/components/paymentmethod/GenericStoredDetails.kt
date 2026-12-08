@@ -13,15 +13,15 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class GenericStoredDetails(
+public data class GenericStoredDetails(
     override val type: String,
     override val sdkData: String?,
     override val storedPaymentMethodId: String?,
 ) : StoredPaymentMethodDetails() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<GenericStoredDetails> = object : Serializer<GenericStoredDetails> {
+        public val SERIALIZER: Serializer<GenericStoredDetails> = object : Serializer<GenericStoredDetails> {
             override fun serialize(modelObject: GenericStoredDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

@@ -15,15 +15,15 @@ import org.json.JSONObject
  * Payment method model for Boleto.
  */
 @Parcelize
-data class BoletoPaymentMethodResponse(
+public data class BoletoPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<BoletoPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<BoletoPaymentMethodResponse> =
             object : Serializer<BoletoPaymentMethodResponse> {
                 override fun serialize(modelObject: BoletoPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

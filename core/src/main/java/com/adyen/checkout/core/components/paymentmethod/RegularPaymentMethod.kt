@@ -11,4 +11,4 @@ package com.adyen.checkout.core.components.paymentmethod
 /**
  * A payment method that is not stored for the shopper.
  */
-abstract class RegularPaymentMethod internal constructor() : PaymentMethod()
+public abstract class RegularPaymentMethod internal constructor() : PaymentMethod()

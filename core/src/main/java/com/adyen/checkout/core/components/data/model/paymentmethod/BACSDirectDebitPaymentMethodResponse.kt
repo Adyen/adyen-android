@@ -15,15 +15,15 @@ import org.json.JSONObject
  * Payment method model for BACS Direct Debit.
  */
 @Parcelize
-data class BACSDirectDebitPaymentMethodResponse(
+public data class BACSDirectDebitPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<BACSDirectDebitPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<BACSDirectDebitPaymentMethodResponse> =
             object : Serializer<BACSDirectDebitPaymentMethodResponse> {
                 override fun serialize(modelObject: BACSDirectDebitPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

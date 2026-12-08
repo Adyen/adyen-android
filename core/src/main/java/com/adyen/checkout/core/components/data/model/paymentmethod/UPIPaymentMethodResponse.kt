@@ -18,18 +18,18 @@ import org.json.JSONObject
  * Payment method model for UPI.
  */
 @Parcelize
-data class UPIPaymentMethodResponse(
+public data class UPIPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
     val apps: List<AppData>?,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val APPS = "apps"
 
         @JvmField
-        val SERIALIZER: Serializer<UPIPaymentMethodResponse> = object : Serializer<UPIPaymentMethodResponse> {
+        public val SERIALIZER: Serializer<UPIPaymentMethodResponse> = object : Serializer<UPIPaymentMethodResponse> {
             override fun serialize(modelObject: UPIPaymentMethodResponse): JSONObject {
                 return JSONObject().apply {
                     put(TYPE, modelObject.type)
