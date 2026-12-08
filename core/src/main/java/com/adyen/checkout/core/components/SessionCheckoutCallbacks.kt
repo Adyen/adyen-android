@@ -23,7 +23,7 @@ import com.adyen.checkout.core.error.CheckoutError
  * Return [BeforeSubmitResult.Proceed] to continue, optionally with modified shopper data or patched session data.
  * Return [BeforeSubmitResult.Abort] to stop submission without triggering [onFailure].
  */
-class SessionCheckoutCallbacks(
+public class SessionCheckoutCallbacks(
     internal val onAction: (actionData: ActionData) -> Unit,
     internal val onComplete: (result: SessionCheckoutResult) -> Unit,
     internal val onFailure: (CheckoutError) -> Unit,

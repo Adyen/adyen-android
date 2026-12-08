@@ -18,12 +18,12 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymen
  * this interface are considered always available.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface PaymentMethodAvailabilityCheck {
+public interface PaymentMethodAvailabilityCheck {
 
     /**
      * Returns whether the payment method can be used in the current environment.
      */
-    suspend fun isAvailable(
+    public suspend fun isAvailable(
         paymentMethod: RegularPaymentMethodResponse,
         params: CheckoutParams,
     ): Boolean

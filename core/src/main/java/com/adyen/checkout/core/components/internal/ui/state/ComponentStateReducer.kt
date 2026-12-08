@@ -11,7 +11,7 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ComponentStateReducer<C : ComponentState, I : ComponentStateIntent> {
+public interface ComponentStateReducer<C : ComponentState, I : ComponentStateIntent> {
 
-    fun reduce(state: C, intent: I): C
+    public fun reduce(state: C, intent: I): C
 }

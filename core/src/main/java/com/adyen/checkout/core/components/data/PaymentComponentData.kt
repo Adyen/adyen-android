@@ -24,7 +24,7 @@ import org.json.JSONObject
  * needs.
  */
 @Parcelize
-data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDetails>(
+public data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDetails>(
     val paymentMethod: PaymentMethodDetailsT?,
     val order: OrderRequest?,
     val storePaymentMethod: Boolean? = null,
@@ -40,7 +40,7 @@ data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDetails>(
     val supportNativeRedirect: Boolean? = true,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val PAYMENT_METHOD = "paymentMethod"
         private const val STORE_PAYMENT_METHOD = "storePaymentMethod"
         private const val SHOPPER_REFERENCE = "shopperReference"
@@ -56,7 +56,7 @@ data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDetails>(
         private const val SUPPORT_NATIVE_REDIRECT = "supportNativeRedirect"
 
         @JvmField
-        val SERIALIZER: Serializer<PaymentComponentData<*>> =
+        public val SERIALIZER: Serializer<PaymentComponentData<*>> =
             object : Serializer<PaymentComponentData<*>> {
                 override fun serialize(modelObject: PaymentComponentData<*>): JSONObject {
                     return JSONObject().apply {

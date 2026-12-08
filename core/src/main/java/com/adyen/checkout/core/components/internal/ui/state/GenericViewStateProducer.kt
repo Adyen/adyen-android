@@ -13,7 +13,7 @@ import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.internal.ui.state.model.PayButtonViewState
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class GenericViewStateProducer(
+public class GenericViewStateProducer(
     private val amount: Amount?,
     private val showSubmitButton: Boolean,
 ) : ViewStateProducer<GenericComponentState, GenericViewState> {

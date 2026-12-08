@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.components.internal.ui
 
-import androidx.annotation.RestrictTo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -23,9 +22,8 @@ import com.adyen.checkout.ui.internal.helper.ThemePreviewParameterProvider
 import com.adyen.checkout.ui.theme.CheckoutTheme
 import kotlinx.coroutines.flow.StateFlow
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun GenericContent(
+internal fun GenericContent(
     viewStateFlow: StateFlow<GenericViewState>,
     onSubmitClick: () -> Unit,
     modifier: Modifier = Modifier,

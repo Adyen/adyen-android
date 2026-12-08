@@ -18,7 +18,7 @@ import com.adyen.checkout.core.common.CheckoutResultCode
  * @property sessionResult If it is not null, you can forward this alongside [sessionId] to your server to fetch the
  * result of the payment.
  */
-data class SessionCheckoutResult(
+public data class SessionCheckoutResult(
     val resultCode: CheckoutResultCode,
     val sessionId: String,
     val sessionResult: String?,

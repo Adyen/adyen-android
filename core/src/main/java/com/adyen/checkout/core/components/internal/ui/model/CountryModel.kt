@@ -11,7 +11,7 @@ package com.adyen.checkout.core.components.internal.ui.model
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class CountryModel(
+public data class CountryModel(
     val isoCode: String,
     val countryName: String,
     val callingCode: String,

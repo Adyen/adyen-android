@@ -14,6 +14,6 @@ import androidx.annotation.RestrictTo
  * Identifies any UI element that belongs to a form, not only text inputs.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface FormElementId {
-    val isTextInput: Boolean
+public interface FormElementId {
+    public val isTextInput: Boolean
 }

@@ -18,7 +18,7 @@ import com.adyen.checkout.core.components.internal.ui.state.form.KeyboardAction
 import com.adyen.checkout.core.components.internal.ui.state.form.keyboardActionFor
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class TextInputViewState(
+public data class TextInputViewState(
     // Because of how our CheckoutTextField composable works, this field is only used as initial value, but will update
     // with the latest value of the input field.
     val text: String = "",
@@ -49,7 +49,7 @@ data class TextInputViewState(
  * for its view state.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <Id : FormElementId> TextInputComponentState.toViewState(
+public fun <Id : FormElementId> TextInputComponentState.toViewState(
     form: FormState<Id>,
     focusRequest: FocusRequest<Id>?,
     id: Id,
@@ -69,5 +69,5 @@ fun <Id : FormElementId> TextInputComponentState.toViewState(
 
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @VisibleForTesting
-val TextInputComponentState.isErrorVisible: Boolean
+public val TextInputComponentState.isErrorVisible: Boolean
     get() = error?.isVisible == true

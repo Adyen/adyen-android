@@ -14,17 +14,17 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class OrderRequest constructor(
+public data class OrderRequest constructor(
     val pspReference: String,
     val orderData: String
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val PSP_REFERENCE = "pspReference"
         private const val ORDER_DATA = "orderData"
 
         @JvmField
-        val SERIALIZER: Serializer<OrderRequest> = object : Serializer<OrderRequest> {
+        public val SERIALIZER: Serializer<OrderRequest> = object : Serializer<OrderRequest> {
             override fun serialize(modelObject: OrderRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(PSP_REFERENCE, modelObject.pspReference)
@@ -42,4 +42,4 @@ data class OrderRequest constructor(
     }
 }
 
-typealias Order = OrderRequest
+public typealias Order = OrderRequest

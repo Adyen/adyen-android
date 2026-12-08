@@ -27,7 +27,7 @@ import com.adyen.checkout.core.error.CheckoutError
  * @param onComplete Called when the payment is completed.
  * @param additionalCallbacksBlock An optional block to register payment-method-specific [CheckoutAdditionalCallback]s.
  */
-class AdvancedCheckoutCallbacks(
+public class AdvancedCheckoutCallbacks(
     internal val onSubmit: suspend (data: PaymentComponentData<*>) -> SubmitResult,
     internal val onAction: (actionData: ActionData) -> Unit,
     internal val onAdditionalDetails: suspend (data: ActionComponentData) -> AdditionalDetailsResult,

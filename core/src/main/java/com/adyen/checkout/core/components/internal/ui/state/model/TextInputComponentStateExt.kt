@@ -15,7 +15,7 @@ import androidx.annotation.RestrictTo
  * `PaymentMethodDetails` class and sent as it is through the `onSubmit` callback.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun TextInputComponentState.getPaymentDataValue(): String? {
+public fun TextInputComponentState.getPaymentDataValue(): String? {
     return text.takeIf { requirementPolicy != RequirementPolicy.Hidden && it.isNotBlank() }
 }
 
@@ -23,7 +23,7 @@ fun TextInputComponentState.getPaymentDataValue(): String? {
  * Returns true if the text field requires further validation based on its requirement policy and current text value.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun TextInputComponentState.requiresValidation(): Boolean {
+public fun TextInputComponentState.requiresValidation(): Boolean {
     return when (requirementPolicy) {
         RequirementPolicy.Hidden -> false
         RequirementPolicy.Optional -> text.isNotBlank()

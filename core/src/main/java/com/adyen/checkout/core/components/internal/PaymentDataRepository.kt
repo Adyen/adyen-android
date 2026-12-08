@@ -12,22 +12,22 @@ import androidx.annotation.RestrictTo
 import androidx.lifecycle.SavedStateHandle
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class PaymentDataRepository(
+public class PaymentDataRepository(
     private val savedStateHandle: SavedStateHandle,
 ) {
-    var paymentData: String?
+    public var paymentData: String?
         get() = savedStateHandle[PAYMENT_DATA_KEY]
         set(paymentData) {
             savedStateHandle[PAYMENT_DATA_KEY] = paymentData
         }
 
-    var nativeRedirectData: String?
+    public var nativeRedirectData: String?
         get() = savedStateHandle[NATIVE_REDIRECT_DATA]
         set(paymentData) {
             savedStateHandle[NATIVE_REDIRECT_DATA] = paymentData
         }
 
-    companion object {
+    public companion object {
         private const val PAYMENT_DATA_KEY = "adyen_checkout_payment_data"
         private const val NATIVE_REDIRECT_DATA = "adyen_checkout_native_redirect_data"
     }

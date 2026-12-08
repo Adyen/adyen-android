@@ -20,7 +20,7 @@ import com.adyen.checkout.core.components.internal.ui.state.model.TextInputCompo
  * Unlike a text input it cannot take focus, so its error only becomes visible when validation errors are highlighted.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class PickerInputComponentState<T>(
+public data class PickerInputComponentState<T>(
     val selected: T? = null,
     val error: InputError? = null,
 ) {
@@ -29,13 +29,13 @@ data class PickerInputComponentState<T>(
      * Replaces the error, keeping whether it is currently visible. Use this from a validator: replacing a message must
      * not hide an error the shopper is already reading.
      */
-    fun updateError(message: CheckoutLocalizationKey?): PickerInputComponentState<T> = copy(
+    public fun updateError(message: CheckoutLocalizationKey?): PickerInputComponentState<T> = copy(
         error = message?.let { InputError(it, isVisible = error?.isVisible == true) },
     )
 
-    fun showErrorIfPresent(): PickerInputComponentState<T> = copy(error = error?.copy(isVisible = true))
+    public fun showErrorIfPresent(): PickerInputComponentState<T> = copy(error = error?.copy(isVisible = true))
 }
 
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-val PickerInputComponentState<*>.visibleErrorMessage: CheckoutLocalizationKey?
+public val PickerInputComponentState<*>.visibleErrorMessage: CheckoutLocalizationKey?
     get() = error?.takeIf { it.isVisible }?.message

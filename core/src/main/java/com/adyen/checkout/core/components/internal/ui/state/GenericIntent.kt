@@ -11,8 +11,8 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed interface GenericIntent : ComponentStateIntent {
+public sealed interface GenericIntent : ComponentStateIntent {
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class UpdateLoading(val isLoading: Boolean) : GenericIntent
+    public data class UpdateLoading(val isLoading: Boolean) : GenericIntent
 }

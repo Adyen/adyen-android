@@ -16,20 +16,20 @@ import com.adyen.checkout.core.action.data.Action as ActionResponse
 /**
  * Represents the outcome of a checkout operation.
  */
-sealed interface SubmitResult {
+public sealed interface SubmitResult {
 
     /** Indicates the payment process has completed and carries a final `resultCode`. */
-    data class Completion(val resultCode: String) : SubmitResult
+    public data class Completion(val resultCode: String) : SubmitResult
 
     /** Indicates that an additional action is required from the shopper. */
-    data class Action(val action: ActionResponse) : SubmitResult
+    public data class Action(val action: ActionResponse) : SubmitResult
 
     /**
      * Indicates the SDK should re-prompt the shopper. Loops back into the next `onSubmit()`.
      *
      * @param errorMessage Optional shopper-facing message the SDK can surface before re-prompting.
      */
-    data class Retry(val errorMessage: String? = null) : SubmitResult
+    public data class Retry(val errorMessage: String? = null) : SubmitResult
 
     /**
      * Indicates that a partial payment has been made.
@@ -37,7 +37,7 @@ sealed interface SubmitResult {
      * Not available in alpha01.
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class PartialPayment(
+    public data class PartialPayment(
         val order: OrderResponse,
         val paymentMethods: PaymentMethodsResponse,
     ) : SubmitResult

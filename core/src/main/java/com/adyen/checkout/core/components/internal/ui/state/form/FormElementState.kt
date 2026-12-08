@@ -19,7 +19,7 @@ import com.adyen.checkout.core.components.internal.ui.state.model.TextInputCompo
  * @param isValid Elements that cannot be invalid, such as switches, use true.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class FormElementState<Id : FormElementId>(
+public data class FormElementState<Id : FormElementId>(
     val id: Id,
     val isValid: Boolean,
 )
@@ -28,7 +28,7 @@ data class FormElementState<Id : FormElementId>(
  * Returns this text input as a form element, or null when it is hidden.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <Id : FormElementId> TextInputComponentState.toFormElementIfVisible(id: Id): FormElementState<Id>? {
+public fun <Id : FormElementId> TextInputComponentState.toFormElementIfVisible(id: Id): FormElementState<Id>? {
     val isVisible = requirementPolicy != RequirementPolicy.Hidden
     return if (isVisible) {
         val isValid = error == null
@@ -46,5 +46,5 @@ fun <Id : FormElementId> TextInputComponentState.toFormElementIfVisible(id: Id):
  * decided by the caller.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <Id : FormElementId> PickerInputComponentState<*>.toFormElement(id: Id): FormElementState<Id> =
+public fun <Id : FormElementId> PickerInputComponentState<*>.toFormElement(id: Id): FormElementState<Id> =
     FormElementState(id = id, isValid = error == null)

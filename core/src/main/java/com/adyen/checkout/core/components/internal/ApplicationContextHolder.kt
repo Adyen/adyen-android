@@ -25,7 +25,7 @@ import com.adyen.checkout.core.components.CheckoutController
  */
 @SuppressLint("StaticFieldLeak")
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object ApplicationContextHolder {
+public object ApplicationContextHolder {
 
     @Volatile
     private var applicationContext: Context? = null
@@ -34,7 +34,7 @@ object ApplicationContextHolder {
      * Stores the application context. Always coerces to [Context.getApplicationContext] to avoid
      * accidentally retaining an Activity or Service context.
      */
-    fun set(context: Context) {
+    internal fun set(context: Context) {
         applicationContext = context.applicationContext
     }
 
@@ -44,12 +44,12 @@ object ApplicationContextHolder {
      * @throws IllegalStateException if the context has not been initialized yet, which only
      * happens when `androidx.startup` is disabled by the host app.
      */
-    fun require(): Context = applicationContext ?: error(
+    public fun require(): Context = applicationContext ?: error(
         "Adyen Checkout has not been initialized. This usually means androidx.startup was disabled in your app.",
     )
 
     @VisibleForTesting
-    fun reset() {
+    internal fun reset() {
         applicationContext = null
     }
 }

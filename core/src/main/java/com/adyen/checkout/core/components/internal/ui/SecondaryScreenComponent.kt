@@ -14,12 +14,12 @@ import androidx.compose.ui.Modifier
 import kotlinx.coroutines.flow.Flow
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface SecondaryScreenComponent {
+public interface SecondaryScreenComponent {
 
-    val navigation: Flow<SecondaryNavigationEvent>
+    public val navigation: Flow<SecondaryNavigationEvent>
 
     @Composable
-    fun SecondaryContent(
+    public fun SecondaryContent(
         identifier: String,
         modifier: Modifier
     )

@@ -18,14 +18,14 @@ import androidx.annotation.RestrictTo
  *
  * @param additionalCallbacksBlock An optional block to register payment-method-specific [CheckoutAdditionalCallback]s.
  */
-abstract class CheckoutCallbacks(
+public abstract class CheckoutCallbacks(
     additionalCallbacksBlock: CheckoutCallbacks.() -> Unit,
 ) {
 
     private val _additionalCallbacks = mutableSetOf<CheckoutAdditionalCallback>()
 
     @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    val additionalCallbacks: Set<CheckoutAdditionalCallback>
+    public val additionalCallbacks: Set<CheckoutAdditionalCallback>
         get() = _additionalCallbacks
 
     init {
@@ -33,7 +33,7 @@ abstract class CheckoutCallbacks(
     }
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    fun addAdditionalCallback(callback: CheckoutAdditionalCallback) {
+    public fun addAdditionalCallback(callback: CheckoutAdditionalCallback) {
         _additionalCallbacks.add(callback)
     }
 }
@@ -45,11 +45,11 @@ abstract class CheckoutCallbacks(
  * in that case this returns the first one added.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-inline fun <reified T : CheckoutAdditionalCallback> Set<CheckoutAdditionalCallback>.getAdditionalCallback(): T? {
+public inline fun <reified T : CheckoutAdditionalCallback> Set<CheckoutAdditionalCallback>.getAdditionalCallback(): T? {
     return find { it is T } as? T
 }
 
 /**
  * Marker interface for payment-method-specific callbacks that can be registered through [CheckoutCallbacks].
  */
-interface CheckoutAdditionalCallback
+public interface CheckoutAdditionalCallback

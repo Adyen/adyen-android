@@ -11,9 +11,9 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ComponentStateValidator<C : ComponentState> {
+public interface ComponentStateValidator<C : ComponentState> {
 
-    fun validate(state: C): C
+    public fun validate(state: C): C
 
-    fun isValid(state: C): Boolean
+    public fun isValid(state: C): Boolean
 }

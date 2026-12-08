@@ -39,15 +39,15 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface StatusRepository {
+public interface StatusRepository {
 
-    fun poll(paymentData: String, maxPollingDuration: Long): Flow<Result<StatusResponse>>
+    public fun poll(paymentData: String, maxPollingDuration: Long): Flow<Result<StatusResponse>>
 
-    fun refreshStatus(paymentData: String)
+    public fun refreshStatus(paymentData: String)
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class DefaultStatusRepository(
+public class DefaultStatusRepository(
     private val statusService: StatusService,
     private val clientKey: String,
     private val timeSource: TimeSource = TimeSource.Monotonic,
@@ -135,7 +135,7 @@ class DefaultStatusRepository(
         refreshFlow.trySend(paymentData)
     }
 
-    companion object {
+    public companion object {
         private val POLLING_DELAY_FAST = 2.seconds.inWholeMilliseconds
         private val POLLING_DELAY_SLOW = 10.seconds.inWholeMilliseconds
         private val POLLING_THRESHOLD = 60.seconds.inWholeMilliseconds

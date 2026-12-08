@@ -38,11 +38,11 @@ import kotlinx.coroutines.CoroutineScope
  * analytics setup call. When it is null, every controller creates its own [AnalyticsManager].
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class CheckoutControllerFactory(
+public class CheckoutControllerFactory(
     private val analyticsManager: AnalyticsManager? = null,
 ) {
 
-    fun create(
+    public fun create(
         paymentMethod: PaymentMethod,
         context: CheckoutContext.Advanced,
         callbacks: AdvancedCheckoutCallbacks,
@@ -59,7 +59,7 @@ class CheckoutControllerFactory(
         )
     }
 
-    fun create(
+    public fun create(
         paymentMethod: PaymentMethod,
         context: CheckoutContext.Sessions,
         callbacks: SessionCheckoutCallbacks,
@@ -81,7 +81,7 @@ class CheckoutControllerFactory(
         )
     }
 
-    fun create(
+    public fun create(
         context: CheckoutContext.ActionOnly,
         callbacks: ActionOnlyCheckoutCallbacks,
         coroutineScope: CoroutineScope,

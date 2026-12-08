@@ -14,7 +14,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class Address(
+public data class Address(
     val city: String?,
     val country: String?,
     val houseNumberOrName: String?,
@@ -23,18 +23,18 @@ data class Address(
     val street: String?,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val CITY = "city"
         private const val COUNTRY = "country"
         private const val HOUSE_NUMBER_OR_NAME = "houseNumberOrName"
         private const val POSTAL_CODE = "postalCode"
         private const val STATE_OR_PROVINCE = "stateOrProvince"
         private const val STREET = "street"
-        const val ADDRESS_NULL_PLACEHOLDER = "null"
-        const val ADDRESS_COUNTRY_NULL_PLACEHOLDER = "ZZ"
+        public const val ADDRESS_NULL_PLACEHOLDER: String = "null"
+        public const val ADDRESS_COUNTRY_NULL_PLACEHOLDER: String = "ZZ"
 
         @JvmField
-        val SERIALIZER: Serializer<Address> = object : Serializer<Address> {
+        public val SERIALIZER: Serializer<Address> = object : Serializer<Address> {
             override fun serialize(modelObject: Address): JSONObject {
                 return JSONObject().apply {
                     putOpt(CITY, modelObject.city)

@@ -17,12 +17,12 @@ import com.adyen.checkout.core.components.internal.Configuration
  * such as `dropIn(...)` or `card(...)`.
  */
 @CheckoutConfigurationMarker
-class CheckoutConfigurationScope internal constructor() {
+public class CheckoutConfigurationScope internal constructor() {
 
     private val configurations = mutableMapOf<String, Configuration>()
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    fun addConfiguration(configuration: Configuration) {
+    public fun addConfiguration(configuration: Configuration) {
         // In the future if we might need to support multiple configurations of the same type we should use the payment
         // method type as the key instead of the class name.
         configurations[configuration::class.java.name] = configuration

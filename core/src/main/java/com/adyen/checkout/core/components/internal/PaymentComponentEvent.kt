@@ -12,15 +12,15 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed class PaymentComponentEvent {
+public sealed class PaymentComponentEvent {
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Submit(
+    public data class Submit(
         val state: BasePaymentComponentState
     ) : PaymentComponentEvent()
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Error(
+    public data class Error(
         val error: InternalCheckoutError
     ) : PaymentComponentEvent()
 }

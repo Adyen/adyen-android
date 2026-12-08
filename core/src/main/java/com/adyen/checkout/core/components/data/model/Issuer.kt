@@ -13,19 +13,19 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class Issuer(
+public data class Issuer(
     val id: String,
     val name: String,
     val isDisabled: Boolean = false,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val ID = "id"
         private const val NAME = "name"
         private const val DISABLED = "disabled"
 
         @JvmField
-        val SERIALIZER: Serializer<Issuer> = object : Serializer<Issuer> {
+        public val SERIALIZER: Serializer<Issuer> = object : Serializer<Issuer> {
             override fun serialize(modelObject: Issuer): JSONObject {
                 return JSONObject().apply {
                     put(ID, modelObject.id)

@@ -21,17 +21,17 @@ import java.util.Currency
 import java.util.Locale
 
 @Parcelize
-data class Amount(
+public data class Amount(
     val currency: String,
     val value: Long = 0L,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val CURRENCY = "currency"
         private const val VALUE = "value"
 
         @JvmField
-        val SERIALIZER: Serializer<Amount> = object : Serializer<Amount> {
+        public val SERIALIZER: Serializer<Amount> = object : Serializer<Amount> {
             override fun serialize(modelObject: Amount): JSONObject {
                 return JSONObject().apply {
                     put(CURRENCY, modelObject.currency)
@@ -50,7 +50,7 @@ data class Amount(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun Amount.format(locale: Locale): String {
+public fun Amount.format(locale: Locale): String {
     return runCatching {
         val currencyCode = currency
         val currency = Currency.getInstance(currencyCode)

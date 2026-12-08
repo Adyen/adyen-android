@@ -26,17 +26,16 @@ import com.adyen.checkout.core.common.internal.ui.CheckoutTextFieldTrailingIcon
  */
 @Immutable
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-abstract class TrailingIcon {
+public abstract class TrailingIcon {
 
     /**
      * No icon is displayed.
      */
-    @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data object Empty : TrailingIcon()
+    internal data object Empty : TrailingIcon()
 
     /**
      * The generic error icon, displayed whenever the field is showing an error.
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data object Error : TrailingIcon()
+    public data object Error : TrailingIcon()
 }

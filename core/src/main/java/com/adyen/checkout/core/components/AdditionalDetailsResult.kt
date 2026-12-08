@@ -8,8 +8,8 @@
 
 package com.adyen.checkout.core.components
 
-sealed interface AdditionalDetailsResult {
+public sealed interface AdditionalDetailsResult {
 
     /** Indicates the additional-details exchange has completed and carries a final `resultCode`. */
-    data class Completion(val resultCode: String) : AdditionalDetailsResult
+    public data class Completion(val resultCode: String) : AdditionalDetailsResult
 }

@@ -12,7 +12,7 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.internal.ui.state.model.PayButtonViewState
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class GenericViewState(
+public data class GenericViewState(
     val isLoading: Boolean,
     val payButtonViewState: PayButtonViewState?
 ) : ViewState

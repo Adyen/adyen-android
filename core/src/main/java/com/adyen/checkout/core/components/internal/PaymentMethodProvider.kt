@@ -26,12 +26,12 @@ import kotlinx.coroutines.CoroutineScope
 import java.util.concurrent.ConcurrentHashMap
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
+public object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
 
     private val factories = ConcurrentHashMap<String, PaymentComponentFactory<*>>()
     private val storedFactories = ConcurrentHashMap<String, StoredPaymentComponentFactory<*>>()
 
-    fun register(
+    public fun register(
         txVariant: String,
         factory: ComponentFactory,
     ) {
@@ -45,7 +45,7 @@ object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
     }
 
     @Suppress("LongParameterList")
-    fun getPaymentComponent(
+    internal fun getPaymentComponent(
         paymentMethod: RegularPaymentMethodResponse,
         coroutineScope: CoroutineScope,
         analyticsManager: AnalyticsManager,
@@ -78,7 +78,7 @@ object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
      * Returns whether the SDK can create a component for [storedPaymentMethod], which is the case when a stored
      * factory is registered for its type.
      */
-    fun isAvailable(storedPaymentMethod: StoredPaymentMethodResponse): Boolean {
+    internal fun isAvailable(storedPaymentMethod: StoredPaymentMethodResponse): Boolean {
         return storedFactories.containsKey(storedPaymentMethod.type)
     }
 
@@ -105,7 +105,7 @@ object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
         }
     }
 
-    fun getStoredPaymentComponent(
+    internal fun getStoredPaymentComponent(
         storedPaymentMethod: StoredPaymentMethodResponse,
         coroutineScope: CoroutineScope,
         analyticsManager: AnalyticsManager,
