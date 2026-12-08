@@ -20,20 +20,21 @@ internal sealed interface AddressFieldSpec {
     /** The label the shopper sees in the selected country, for example "Zip code" in the United States. */
     val label: CheckoutLocalizationKey
 
-    /** The error of a required field that is left empty, or a required picker with nothing selected. */
-    // TODO - Only required fields should have an empty error: an optional or hidden field can never show it. Until
-    //  then, the optional house number of AU, CA, JP and US uses ADDRESS_HOUSE_NUMBER_ERROR_EMPTY and the hidden
-    //  state of DEFAULT and GB uses ADDRESS_STATE_OR_PROVINCE_ERROR_STATE as placeholders that are never shown.
-    val emptyError: CheckoutLocalizationKey
+    /** Whether the field is required, optional or hidden. Only a required field has an empty error. */
+    val requirement: AddressFieldRequirement
 
-    /** Whether the field is required, optional or hidden in the selected country. */
+    /** The policy of the field's input state, derived from [requirement]. */
     val requirementPolicy: RequirementPolicy
+        get() = when (requirement) {
+            is AddressFieldRequirement.Required -> RequirementPolicy.Required
+            AddressFieldRequirement.Optional -> RequirementPolicy.Optional
+            AddressFieldRequirement.Hidden -> RequirementPolicy.Hidden
+        }
 
     /** A field that is only checked for being filled. */
     data class Standard(
         override val label: CheckoutLocalizationKey,
-        override val emptyError: CheckoutLocalizationKey,
-        override val requirementPolicy: RequirementPolicy,
+        override val requirement: AddressFieldRequirement,
     ) : AddressFieldSpec
 
     /**
@@ -43,8 +44,7 @@ internal sealed interface AddressFieldSpec {
      */
     data class Formatted(
         override val label: CheckoutLocalizationKey,
-        override val emptyError: CheckoutLocalizationKey,
+        override val requirement: AddressFieldRequirement,
         val invalidError: CheckoutLocalizationKey,
-        override val requirementPolicy: RequirementPolicy,
     ) : AddressFieldSpec
 }

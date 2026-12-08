@@ -15,7 +15,6 @@ import com.adyen.checkout.address.internal.ui.state.AddressFormElementId.POSTAL_
 import com.adyen.checkout.address.internal.ui.state.AddressFormElementId.STATE_OR_PROVINCE
 import com.adyen.checkout.address.internal.ui.state.AddressFormElementId.STREET
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
-import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 
 /**
  * The address form layout per country: the order of the fields, starting with the country, their labels with the
@@ -36,7 +35,7 @@ internal enum class AddressSpec(
     val houseNumberOrName: AddressFieldSpec.Standard = houseNumberOrName(),
     val postalCode: AddressFieldSpec.Formatted = postalCode(),
     val city: AddressFieldSpec.Standard = city(),
-    val stateOrProvince: AddressFieldSpec.Standard = stateOrProvince(requirementPolicy = RequirementPolicy.Hidden),
+    val stateOrProvince: AddressFieldSpec.Standard = stateOrProvince(),
 ) {
     DEFAULT(
         order = listOf(COUNTRY, STREET, HOUSE_NUMBER_OR_NAME, POSTAL_CODE, CITY, STATE_OR_PROVINCE),
@@ -49,18 +48,22 @@ internal enum class AddressSpec(
         ),
         houseNumberOrName = houseNumberOrName(
             label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-            requirementPolicy = RequirementPolicy.Optional,
+            requirement = AddressFieldRequirement.Optional,
         ),
         stateOrProvince = stateOrProvince(
             label = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE,
-            emptyError = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            requirement = AddressFieldRequirement.Required(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            ),
         ),
     ),
     BR(
         order = listOf(COUNTRY, STREET, HOUSE_NUMBER_OR_NAME, POSTAL_CODE, CITY, STATE_OR_PROVINCE),
         stateOrProvince = stateOrProvince(
             label = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE,
-            emptyError = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            requirement = AddressFieldRequirement.Required(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            ),
         ),
     ),
     CA(
@@ -71,11 +74,13 @@ internal enum class AddressSpec(
         ),
         houseNumberOrName = houseNumberOrName(
             label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-            requirementPolicy = RequirementPolicy.Optional,
+            requirement = AddressFieldRequirement.Optional,
         ),
         stateOrProvince = stateOrProvince(
             label = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PROVINCE_OR_TERRITORY,
-            emptyError = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY,
+            requirement = AddressFieldRequirement.Required(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY,
+            ),
         ),
     ),
     GB(
@@ -89,7 +94,9 @@ internal enum class AddressSpec(
         order = listOf(COUNTRY, POSTAL_CODE, STATE_OR_PROVINCE, CITY, STREET, HOUSE_NUMBER_OR_NAME),
         stateOrProvince = stateOrProvince(
             label = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PREFECTURE,
-            emptyError = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE,
+            requirement = AddressFieldRequirement.Required(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE,
+            ),
         ),
         city = city(
             label = CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN,
@@ -101,7 +108,7 @@ internal enum class AddressSpec(
         ),
         houseNumberOrName = houseNumberOrName(
             label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER,
-            requirementPolicy = RequirementPolicy.Optional,
+            requirement = AddressFieldRequirement.Optional,
         ),
     ),
     US(
@@ -112,11 +119,13 @@ internal enum class AddressSpec(
         ),
         houseNumberOrName = houseNumberOrName(
             label = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-            requirementPolicy = RequirementPolicy.Optional,
+            requirement = AddressFieldRequirement.Optional,
         ),
         stateOrProvince = stateOrProvince(
             label = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE,
-            emptyError = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            requirement = AddressFieldRequirement.Required(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+            ),
         ),
         postalCode = postalCode(
             label = CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL_ZIP_CODE,
@@ -127,7 +136,7 @@ internal enum class AddressSpec(
     ;
 
     /** Whether the country has states, which are then requested and required. */
-    val hasStates: Boolean = stateOrProvince.requirementPolicy != RequirementPolicy.Hidden
+    val hasStates: Boolean = stateOrProvince.requirement != AddressFieldRequirement.Hidden
 
     fun getFieldSpec(id: AddressFormElementId): AddressFieldSpec = when (id) {
         COUNTRY -> country
@@ -145,34 +154,33 @@ internal enum class AddressSpec(
 
 private fun country() = AddressFieldSpec.Standard(
     label = CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
-    emptyError = CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR,
-    requirementPolicy = RequirementPolicy.Required,
+    requirement = AddressFieldRequirement.Required(CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR),
 )
 
 private fun street(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STREET_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY,
-) = AddressFieldSpec.Standard(label, emptyError, RequirementPolicy.Required)
+) = AddressFieldSpec.Standard(label, AddressFieldRequirement.Required(emptyError))
 
 private fun houseNumberOrName(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL,
-    emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY,
-    requirementPolicy: RequirementPolicy = RequirementPolicy.Required,
-) = AddressFieldSpec.Standard(label, emptyError, requirementPolicy)
+    requirement: AddressFieldRequirement =
+        AddressFieldRequirement.Required(CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY),
+) = AddressFieldSpec.Standard(label, requirement)
 
 private fun postalCode(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
     invalidError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR,
-) = AddressFieldSpec.Formatted(label, emptyError, invalidError, RequirementPolicy.Required)
+) = AddressFieldSpec.Formatted(label, AddressFieldRequirement.Required(emptyError), invalidError)
 
 private fun city(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_CITY_LABEL,
     emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
-) = AddressFieldSpec.Standard(label, emptyError, RequirementPolicy.Required)
+) = AddressFieldSpec.Standard(label, AddressFieldRequirement.Required(emptyError))
 
+/** The state or province is hidden unless a country with states requires it. */
 private fun stateOrProvince(
     label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL,
-    emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
-    requirementPolicy: RequirementPolicy = RequirementPolicy.Required,
-) = AddressFieldSpec.Standard(label, emptyError, requirementPolicy)
+    requirement: AddressFieldRequirement = AddressFieldRequirement.Hidden,
+) = AddressFieldSpec.Standard(label, requirement)
