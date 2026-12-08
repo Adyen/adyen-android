@@ -13,7 +13,6 @@ import com.adyen.checkout.address.internal.ui.model.AddressModel
 import com.adyen.checkout.address.internal.ui.model.AddressRegion
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.internal.ui.state.model.PickerInputComponentState
-import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputComponentState
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputComponentState.InputError
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -84,35 +83,6 @@ internal class AddressComponentStateValidatorTest {
     fun `when an optional field is blank then it has no error`() {
         // GIVEN
         val state = createState(US_ADDRESS.copy(houseNumberOrName = null))
-
-        // WHEN
-        val result = validator.validate(state)
-
-        // THEN
-        assertNull(result.houseNumberOrName.error)
-    }
-
-    // The spec decides whether a field is required, not the policy the input state was created with.
-    @Test
-    fun `when the spec requires a field the input state marks optional then a blank value has an error`() {
-        // GIVEN
-        val state = createState(NL_ADDRESS.copy(street = null)).let {
-            it.copy(street = it.street.copy(requirementPolicy = RequirementPolicy.Optional))
-        }
-
-        // WHEN
-        val result = validator.validate(state)
-
-        // THEN
-        assertEquals(CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY, result.street.error?.message)
-    }
-
-    @Test
-    fun `when the spec makes a field optional the input state marks required then a blank value has no error`() {
-        // GIVEN
-        val state = createState(US_ADDRESS.copy(houseNumberOrName = null)).let {
-            it.copy(houseNumberOrName = it.houseNumberOrName.copy(requirementPolicy = RequirementPolicy.Required))
-        }
 
         // WHEN
         val result = validator.validate(state)
