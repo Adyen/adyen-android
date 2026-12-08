@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.card.internal.ui
 
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.helper.CardConfigDataGenerator
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
@@ -25,6 +24,7 @@ import com.adyen.checkout.card.internal.ui.state.StoredCardViewStateProducer
 import com.adyen.checkout.core.analytics.internal.ErrorEvent
 import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
@@ -338,8 +338,8 @@ internal class StoredCardComponentTest(
         supportedCardBrands = emptyList(),
         showStorePaymentMethod = false,
         showSupportedCardBrandLogos = false,
-        socialSecurityNumberVisibility = FieldVisibility.HIDE,
-        koreanAuthenticationVisibility = FieldVisibility.HIDE,
+        socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+        koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
         billingAddressParams = BillingAddressParams.None,
         cvcVisibility = CVCVisibility.ALWAYS_HIDE,
         storedCVCVisibility = storedCVCVisibility,

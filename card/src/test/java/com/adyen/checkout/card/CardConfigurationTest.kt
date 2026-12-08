@@ -9,6 +9,7 @@
 package com.adyen.checkout.card
 
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
@@ -34,13 +35,13 @@ internal class CardConfigurationTest {
         billingAddressMode: BillingAddressMode = BillingAddressMode.PostalCode(),
     ) = CardConfiguration(
         billingAddressMode = billingAddressMode,
-        koreanAuthenticationVisibility = FieldVisibility.SHOW,
+        koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW,
         showCardholderName = true,
         showSecurityCode = false,
         showSecurityCodeForStoredCard = true,
         showStorePaymentMethod = false,
         showSupportedCardBrandLogos = true,
-        socialSecurityNumberVisibility = FieldVisibility.HIDE,
+        socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
         supportedCardBrands = listOf(CardBrand("visa"), CardBrand("mc")),
         showCardScanner = false,
         installmentConfiguration = InstallmentConfiguration(

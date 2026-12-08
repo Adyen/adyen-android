@@ -8,11 +8,11 @@
 
 package com.adyen.checkout.card.internal.helper
 
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
 import com.adyen.checkout.card.internal.ui.model.StoredCVCVisibility
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.internal.CheckoutParams
 
 internal class CardConfigDataGenerator(
@@ -75,10 +75,10 @@ internal class CardConfigDataGenerator(
         }
     }
 
-    private fun FieldVisibility.toTrackableValue(): String {
+    private fun CheckoutFieldVisibility.toTrackableValue(): String {
         return when (this) {
-            FieldVisibility.HIDE -> "hide"
-            FieldVisibility.SHOW -> "show"
+            CheckoutFieldVisibility.HIDE -> "hide"
+            CheckoutFieldVisibility.SHOW -> "show"
         }
     }
 }

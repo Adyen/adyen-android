@@ -289,6 +289,14 @@ public final class com/adyen/checkout/core/common/CheckoutContext$Sessions : com
 	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
+public final class com/adyen/checkout/core/common/CheckoutFieldVisibility : java/lang/Enum {
+	public static final field HIDE Lcom/adyen/checkout/core/common/CheckoutFieldVisibility;
+	public static final field SHOW Lcom/adyen/checkout/core/common/CheckoutFieldVisibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/adyen/checkout/core/common/CheckoutFieldVisibility;
+	public static fun values ()[Lcom/adyen/checkout/core/common/CheckoutFieldVisibility;
+}
+
 public final class com/adyen/checkout/core/common/CheckoutResultCode : android/os/Parcelable {
 	public static final field $stable I
 	public static final field AUTHENTICATION_FINISHED Lcom/adyen/checkout/core/common/CheckoutResultCode;

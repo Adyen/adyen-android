@@ -9,6 +9,7 @@
 package com.adyen.checkout.card
 
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutConfigurationScope
 import com.adyen.checkout.core.components.internal.Configuration
@@ -22,13 +23,13 @@ import kotlinx.parcelize.Parcelize
 @Suppress("LongParameterList")
 data class CardConfiguration internal constructor(
     val billingAddressMode: BillingAddressMode?,
-    val koreanAuthenticationVisibility: FieldVisibility?,
+    val koreanAuthenticationVisibility: CheckoutFieldVisibility?,
     val showCardholderName: Boolean?,
     val showSecurityCode: Boolean?,
     val showSecurityCodeForStoredCard: Boolean?,
     val showStorePaymentMethod: Boolean?,
     val showSupportedCardBrandLogos: Boolean?,
-    val socialSecurityNumberVisibility: FieldVisibility?,
+    val socialSecurityNumberVisibility: CheckoutFieldVisibility?,
     val supportedCardBrands: List<CardBrand>?,
     val showCardScanner: Boolean?,
     val installmentConfiguration: InstallmentConfiguration?,
@@ -59,13 +60,13 @@ data class CardConfiguration internal constructor(
 @JvmOverloads
 fun CheckoutConfigurationScope.card(
     billingAddressMode: BillingAddressMode? = null,
-    koreanAuthenticationVisibility: FieldVisibility? = null,
+    koreanAuthenticationVisibility: CheckoutFieldVisibility? = null,
     showCardholderName: Boolean? = null,
     showSecurityCode: Boolean? = null,
     showSecurityCodeForStoredCard: Boolean? = null,
     showStorePaymentMethod: Boolean? = null,
     showSupportedCardBrandLogos: Boolean? = null,
-    socialSecurityNumberVisibility: FieldVisibility? = null,
+    socialSecurityNumberVisibility: CheckoutFieldVisibility? = null,
     supportedCardBrands: List<CardBrand>? = null,
     showCardScanner: Boolean? = null,
     installmentConfiguration: InstallmentConfiguration? = null,

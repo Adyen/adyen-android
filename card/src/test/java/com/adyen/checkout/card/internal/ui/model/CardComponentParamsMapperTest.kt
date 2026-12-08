@@ -10,10 +10,10 @@ package com.adyen.checkout.card.internal.ui.model
 
 import com.adyen.checkout.card.BillingAddressMode
 import com.adyen.checkout.card.CardConfiguration
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.InstallmentConfiguration
 import com.adyen.checkout.card.InstallmentOptions
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.internal.AdditionalSessionParams
 import com.adyen.checkout.core.common.internal.CheckoutParams
@@ -229,19 +229,21 @@ internal class CardComponentParamsMapperTest {
             paymentMethod = null,
         )
 
-        assertEquals(FieldVisibility.HIDE, params.socialSecurityNumberVisibility)
+        assertEquals(CheckoutFieldVisibility.HIDE, params.socialSecurityNumberVisibility)
     }
 
     @Test
     fun `when socialSecurityNumberVisibility is SHOW then it is passed through`() {
         val params = mapper.mapToParams(
             params = generateCheckoutParams(
-                cardConfiguration = createCardConfiguration(socialSecurityNumberVisibility = FieldVisibility.SHOW),
+                cardConfiguration = createCardConfiguration(
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW,
+                ),
             ),
             paymentMethod = null,
         )
 
-        assertEquals(FieldVisibility.SHOW, params.socialSecurityNumberVisibility)
+        assertEquals(CheckoutFieldVisibility.SHOW, params.socialSecurityNumberVisibility)
     }
 
     @Test
@@ -253,19 +255,21 @@ internal class CardComponentParamsMapperTest {
             paymentMethod = null,
         )
 
-        assertEquals(FieldVisibility.HIDE, params.koreanAuthenticationVisibility)
+        assertEquals(CheckoutFieldVisibility.HIDE, params.koreanAuthenticationVisibility)
     }
 
     @Test
     fun `when koreanAuthenticationVisibility is SHOW then it is passed through`() {
         val params = mapper.mapToParams(
             params = generateCheckoutParams(
-                cardConfiguration = createCardConfiguration(koreanAuthenticationVisibility = FieldVisibility.SHOW),
+                cardConfiguration = createCardConfiguration(
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW,
+                ),
             ),
             paymentMethod = null,
         )
 
-        assertEquals(FieldVisibility.SHOW, params.koreanAuthenticationVisibility)
+        assertEquals(CheckoutFieldVisibility.SHOW, params.koreanAuthenticationVisibility)
     }
 
     @Test
@@ -552,8 +556,8 @@ internal class CardComponentParamsMapperTest {
                     showSecurityCode = false,
                     showSecurityCodeForStoredCard = false,
                     showSupportedCardBrandLogos = false,
-                    socialSecurityNumberVisibility = FieldVisibility.SHOW,
-                    koreanAuthenticationVisibility = FieldVisibility.SHOW,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW,
                     billingAddressMode = BillingAddressMode.PostalCode(),
                     showCardScanner = false,
                     installmentConfiguration = createInstallmentConfiguration(
@@ -570,8 +574,8 @@ internal class CardComponentParamsMapperTest {
             supportedCardBrands = customBrands,
             showStorePaymentMethod = false,
             showSupportedCardBrandLogos = false,
-            socialSecurityNumberVisibility = FieldVisibility.SHOW,
-            koreanAuthenticationVisibility = FieldVisibility.SHOW,
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW,
+            koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW,
             billingAddressParams = BillingAddressParams.PostalCode(hideForCardBrands = emptySet()),
             cvcVisibility = CVCVisibility.ALWAYS_HIDE,
             storedCVCVisibility = StoredCVCVisibility.HIDE,
@@ -639,8 +643,8 @@ internal class CardComponentParamsMapperTest {
         showSecurityCode: Boolean? = null,
         showSecurityCodeForStoredCard: Boolean? = null,
         showSupportedCardBrandLogos: Boolean? = null,
-        socialSecurityNumberVisibility: FieldVisibility? = null,
-        koreanAuthenticationVisibility: FieldVisibility? = null,
+        socialSecurityNumberVisibility: CheckoutFieldVisibility? = null,
+        koreanAuthenticationVisibility: CheckoutFieldVisibility? = null,
         billingAddressMode: BillingAddressMode? = null,
         showCardScanner: Boolean? = null,
         installmentConfiguration: InstallmentConfiguration? = null,
@@ -675,8 +679,8 @@ internal class CardComponentParamsMapperTest {
         supportedCardBrands: List<CardBrand> = CardComponentParamsMapper.DEFAULT_SUPPORTED_CARDS_LIST,
         showStorePaymentMethod: Boolean = true,
         showSupportedCardBrandLogos: Boolean = true,
-        socialSecurityNumberVisibility: FieldVisibility = FieldVisibility.HIDE,
-        koreanAuthenticationVisibility: FieldVisibility = FieldVisibility.HIDE,
+        socialSecurityNumberVisibility: CheckoutFieldVisibility = CheckoutFieldVisibility.HIDE,
+        koreanAuthenticationVisibility: CheckoutFieldVisibility = CheckoutFieldVisibility.HIDE,
         billingAddressParams: BillingAddressParams = BillingAddressParams.None,
         cvcVisibility: CVCVisibility = CVCVisibility.ALWAYS_SHOW,
         storedCVCVisibility: StoredCVCVisibility = StoredCVCVisibility.SHOW,

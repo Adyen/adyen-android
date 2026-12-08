@@ -11,7 +11,6 @@ package com.adyen.checkout.card.internal.ui
 import com.adyen.checkout.address.internal.ui.AddressComponent
 import com.adyen.checkout.address.internal.ui.AddressComponentEvent
 import com.adyen.checkout.address.internal.ui.model.AddressModel
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.analytics.DualBrandCardEvents
 import com.adyen.checkout.card.internal.data.api.DetectCardTypeRepository
 import com.adyen.checkout.card.internal.data.model.Brand
@@ -40,6 +39,7 @@ import com.adyen.checkout.core.analytics.internal.ErrorEvent
 import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
@@ -510,7 +510,7 @@ internal class CardComponentTest(
         private fun createKoreanAuthenticationComponent(): CardComponent {
             val component = createValidComponent(
                 cardComponentParams = createCardComponentParams()
-                    .copy(koreanAuthenticationVisibility = FieldVisibility.SHOW),
+                    .copy(koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW),
             )
             component.handleIntent(CardIntent.UpdateKcpBirthDateOrTaxNumber("260403"))
             component.handleIntent(CardIntent.UpdateKcpCardPassword("12"))
@@ -685,8 +685,8 @@ internal class CardComponentTest(
         supportedCardBrands = emptyList(),
         showStorePaymentMethod = false,
         showSupportedCardBrandLogos = false,
-        socialSecurityNumberVisibility = FieldVisibility.HIDE,
-        koreanAuthenticationVisibility = FieldVisibility.HIDE,
+        socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+        koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
         billingAddressParams = BillingAddressParams.None,
         cvcVisibility = CVCVisibility.ALWAYS_HIDE,
         storedCVCVisibility = StoredCVCVisibility.HIDE,

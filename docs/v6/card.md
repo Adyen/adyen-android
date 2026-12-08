@@ -13,12 +13,12 @@ Import the APIs used by the card guides:
 
 ```kotlin
 import com.adyen.checkout.card.BillingAddressMode
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.OnBinChangeCallback
 import com.adyen.checkout.card.OnBinLookupCallback
 import com.adyen.checkout.card.card
 import com.adyen.checkout.authentication.authentication
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutConfiguration
@@ -35,13 +35,13 @@ val configuration = CheckoutConfiguration(
 ) {
     card(
         billingAddressMode = BillingAddressMode.PostalCode(),
-        koreanAuthenticationVisibility = FieldVisibility.SHOW,
+        koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW,
         showCardholderName = true,
         showSecurityCode = true,
         showSecurityCodeForStoredCard = true,
         showStorePaymentMethod = true,
         showSupportedCardBrandLogos = true,
-        socialSecurityNumberVisibility = FieldVisibility.HIDE,
+        socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
         supportedCardBrands = listOf(CardBrand.VISA, CardBrand.MASTERCARD),
         showCardScanner = true,
     )
