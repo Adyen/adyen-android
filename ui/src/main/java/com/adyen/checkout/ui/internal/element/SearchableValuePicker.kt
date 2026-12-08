@@ -27,7 +27,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun SearchableValuePicker(
+public fun SearchableValuePicker(
     searchHint: String,
     items: List<ValuePickerItem>,
     onItemClick: (ValuePickerItem) -> Unit,

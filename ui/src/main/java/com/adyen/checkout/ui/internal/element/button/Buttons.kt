@@ -40,7 +40,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun PrimaryButton(
+public fun PrimaryButton(
     onClick: () -> Unit,
     text: String,
     modifier: Modifier = Modifier,
@@ -99,7 +99,7 @@ private fun PrimaryButtonPreview(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun SecondaryButton(
+public fun SecondaryButton(
     onClick: () -> Unit,
     text: String,
     modifier: Modifier = Modifier,
@@ -156,9 +156,8 @@ private fun SecondaryButtonPreview(
     }
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun TertiaryButton(
+internal fun TertiaryButton(
     onClick: () -> Unit,
     text: String,
     modifier: Modifier = Modifier,
@@ -217,7 +216,7 @@ private fun TertiaryButtonPreview(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun DestructiveButton(
+public fun DestructiveButton(
     onClick: () -> Unit,
     text: String,
     modifier: Modifier = Modifier,
@@ -335,7 +334,7 @@ private fun CheckoutButton(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class CheckoutButtonState {
+public enum class CheckoutButtonState {
     ENABLED,
     LOADING,
     DISABLED,

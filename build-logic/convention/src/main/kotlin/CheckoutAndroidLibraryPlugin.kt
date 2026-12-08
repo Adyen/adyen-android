@@ -16,9 +16,12 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.create
 import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 import org.jetbrains.kotlin.gradle.plugin.extraProperties
+import javax.inject.Inject
 
 class CheckoutAndroidLibraryPlugin : Plugin<Project> {
 
@@ -64,6 +67,7 @@ class CheckoutAndroidLibraryPlugin : Plugin<Project> {
 
             configureBcvWorkaround()
             configureComposeCompiler()
+            extensions.create<CheckoutApiGuardExtension>("checkoutApiGuard", this)
         }
     }
 
@@ -179,6 +183,27 @@ class CheckoutAndroidLibraryPlugin : Plugin<Project> {
             }
 
             tasks.named("check") { dependsOn(apiCheck) }
+        }
+    }
+}
+
+/**
+ * Opt-in checks on the public API, for modules that no longer contain v5 code. Explicit API mode applies to a whole
+ * module, so mixed modules cannot enable it without touching the code that is about to be deleted.
+ */
+abstract class CheckoutApiGuardExtension @Inject constructor(
+    private val project: Project
+) {
+
+    /**
+     * Enables strict explicit API mode, which covers the production code and the test fixtures, but not the tests.
+     *
+     * A function rather than a property, because `explicitApi` is not lazy: it is configured right away instead of
+     * waiting for the module to be evaluated.
+     */
+    fun enable() {
+        project.extensions.configure<KotlinAndroidProjectExtension> {
+            explicitApi()
         }
     }
 }

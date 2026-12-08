@@ -21,7 +21,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun ProgressBar(
+public fun ProgressBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = CheckoutThemeProvider.colors

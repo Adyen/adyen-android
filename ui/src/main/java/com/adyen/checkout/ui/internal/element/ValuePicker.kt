@@ -26,7 +26,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @Composable
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun ValuePicker(
+public fun ValuePicker(
     items: List<ValuePickerItem>,
     onItemClick: (ValuePickerItem) -> Unit,
     modifier: Modifier = Modifier,
@@ -55,7 +55,7 @@ fun ValuePicker(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class ValuePickerItem(
+public data class ValuePickerItem(
     val id: String,
     val title: String,
     val subtitle: String,

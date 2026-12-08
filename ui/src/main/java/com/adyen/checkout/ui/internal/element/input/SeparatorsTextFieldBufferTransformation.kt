@@ -17,12 +17,12 @@ import androidx.compose.foundation.text.input.insert
  * logic and extend it.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class SeparatorsTextFieldBufferTransformation {
+public class SeparatorsTextFieldBufferTransformation {
 
-    fun transformOutput(
+    public fun transformOutput(
         textFieldBuffer: TextFieldBuffer,
         separators: List<TextFieldSeparator>,
-    ) = with(textFieldBuffer) {
+    ): Unit = with(textFieldBuffer) {
         val rawLength = length
 
         if (separators.distinctBy { it.indexInRawString }.size != separators.size) {

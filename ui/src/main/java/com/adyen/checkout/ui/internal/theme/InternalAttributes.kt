@@ -13,7 +13,7 @@ import androidx.compose.runtime.Immutable
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalAttributes(
+public data class InternalAttributes(
     val cornerRadius: Int,
 ) {
 

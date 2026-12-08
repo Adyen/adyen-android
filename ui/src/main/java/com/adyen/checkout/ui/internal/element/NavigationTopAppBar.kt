@@ -44,7 +44,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun NavigationTopAppBar(
+public fun NavigationTopAppBar(
     navigationIcon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,

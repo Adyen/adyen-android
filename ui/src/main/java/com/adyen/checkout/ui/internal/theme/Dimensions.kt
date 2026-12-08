@@ -9,44 +9,45 @@
 package com.adyen.checkout.ui.internal.theme
 
 import androidx.annotation.RestrictTo
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object Dimensions {
+public object Dimensions {
 
-    val MinTouchTarget = 48.dp
+    public val MinTouchTarget: Dp = 48.dp
 
-    val CornerRadius = 4.dp
+    public val CornerRadius: Dp = 4.dp
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    object Spacing {
-        val ExtraSmall = 4.dp
+    public object Spacing {
+        public val ExtraSmall: Dp = 4.dp
 
-        val Small = 8.dp
+        public val Small: Dp = 8.dp
 
-        val Medium = 12.dp
+        public val Medium: Dp = 12.dp
 
-        val Large = 16.dp
+        public val Large: Dp = 16.dp
 
-        val ExtraLarge = 24.dp
+        public val ExtraLarge: Dp = 24.dp
 
-        val DoubleExtraLarge = 32.dp
+        public val DoubleExtraLarge: Dp = 32.dp
 
-        val TripleExtraLarge = 48.dp
+        public val TripleExtraLarge: Dp = 48.dp
     }
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    object IconSize {
-        val small = 16.dp
+    public object IconSize {
+        public val small: Dp = 16.dp
     }
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    object LogoSize {
-        val small = DpSize(width = 24.dp, height = 16.dp)
+    public object LogoSize {
+        public val small: DpSize = DpSize(width = 24.dp, height = 16.dp)
 
-        val medium = DpSize(width = 40.dp, height = 26.dp)
+        public val medium: DpSize = DpSize(width = 40.dp, height = 26.dp)
 
-        val large = DpSize(width = 80.dp, height = 52.dp)
+        public val large: DpSize = DpSize(width = 80.dp, height = 52.dp)
     }
 }

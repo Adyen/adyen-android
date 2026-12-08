@@ -18,6 +18,10 @@ checkoutPublishing {
     description = "UI and styling foundation for Adyen Checkout."
 }
 
+checkoutApiGuard {
+    enable()
+}
+
 android {
     // TODO - change to com.adyen.checkout.ui once we get rid of ui-core
     namespace 'com.adyen.checkout.test'

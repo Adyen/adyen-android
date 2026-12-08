@@ -21,7 +21,7 @@ import com.adyen.checkout.ui.internal.theme.InternalColors
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalElements(
+public data class InternalElements(
     val buttons: InternalButtons,
     val switch: InternalSwitchStyle,
     val textField: InternalTextFieldStyle,
@@ -53,7 +53,7 @@ data class InternalElements(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalButtons(
+public data class InternalButtons(
     val primary: InternalButtonStyle,
     val secondary: InternalButtonStyle,
     val tertiary: InternalButtonStyle,

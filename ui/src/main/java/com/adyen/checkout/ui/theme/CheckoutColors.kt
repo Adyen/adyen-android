@@ -24,7 +24,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 @Immutable
 @JvmInline
-value class CheckoutColor(val value: Long) : Parcelable
+public value class CheckoutColor(public val value: Long) : Parcelable
 
 /**
  * The color palette for the Checkout UI.
@@ -48,7 +48,7 @@ value class CheckoutColor(val value: Long) : Parcelable
  */
 @Immutable
 @Parcelize
-data class CheckoutColors(
+public data class CheckoutColors(
     val background: CheckoutColor,
     val container: CheckoutColor,
     val containerOutline: CheckoutColor,
@@ -64,13 +64,13 @@ data class CheckoutColors(
     val textSecondary: CheckoutColor,
 ) : Parcelable {
 
-    companion object {
+    public companion object {
 
         /**
          * Creates a [CheckoutColors] instance with light theme defaults. Each color can be individually overridden.
          */
         @Suppress("LongParameterList")
-        fun light(
+        public fun light(
             background: CheckoutColor = DefaultColorsLight.BackgroundPrimary,
             container: CheckoutColor = DefaultColorsLight.Container,
             containerOutline: CheckoutColor = DefaultColorsLight.ContainerOutline,
@@ -84,7 +84,7 @@ data class CheckoutColors(
             separator: CheckoutColor = DefaultColorsLight.Separator,
             text: CheckoutColor = DefaultColorsLight.Text,
             textSecondary: CheckoutColor = DefaultColorsLight.TextSecondary,
-        ) = CheckoutColors(
+        ): CheckoutColors = CheckoutColors(
             background = background,
             container = container,
             containerOutline = containerOutline,
@@ -104,7 +104,7 @@ data class CheckoutColors(
          * Creates a [CheckoutColors] instance with dark theme defaults. Each color can be individually overridden.
          */
         @Suppress("LongParameterList")
-        fun dark(
+        public fun dark(
             background: CheckoutColor = DefaultColorsDark.BackgroundPrimary,
             container: CheckoutColor = DefaultColorsDark.Container,
             containerOutline: CheckoutColor = DefaultColorsDark.ContainerOutline,
@@ -118,7 +118,7 @@ data class CheckoutColors(
             separator: CheckoutColor = DefaultColorsDark.Separator,
             text: CheckoutColor = DefaultColorsDark.Text,
             textSecondary: CheckoutColor = DefaultColorsDark.TextSecondary,
-        ) = CheckoutColors(
+        ): CheckoutColors = CheckoutColors(
             background = background,
             container = container,
             containerOutline = containerOutline,
