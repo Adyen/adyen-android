@@ -13,18 +13,18 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class BlikDetails(
+public data class BlikDetails(
     override val type: String,
     override val sdkData: String?,
     val blikCode: String?,
 ) : PaymentMethodDetails() {
 
-    companion object {
-        const val PAYMENT_METHOD_TYPE = PaymentMethodTypes.BLIK
+    public companion object {
+        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.BLIK
         private const val BLIK_CODE = "blikCode"
 
         @JvmField
-        val SERIALIZER: Serializer<BlikDetails> = object : Serializer<BlikDetails> {
+        public val SERIALIZER: Serializer<BlikDetails> = object : Serializer<BlikDetails> {
             override fun serialize(modelObject: BlikDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

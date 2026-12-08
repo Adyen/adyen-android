@@ -17,16 +17,16 @@ import org.json.JSONObject
  * Payment method model for a stored Twint payment method.
  */
 @Parcelize
-data class StoredTwintPaymentMethodResponse(
+public data class StoredTwintPaymentMethodResponse(
     override val type: String,
     override val name: String,
     override val id: String,
     override val supportedShopperInteractions: List<String>,
 ) : StoredPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<StoredTwintPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<StoredTwintPaymentMethodResponse> =
             object : Serializer<StoredTwintPaymentMethodResponse> {
                 override fun serialize(modelObject: StoredTwintPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

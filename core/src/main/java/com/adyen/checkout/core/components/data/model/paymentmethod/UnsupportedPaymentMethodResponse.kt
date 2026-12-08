@@ -18,15 +18,15 @@ import org.json.JSONObject
  * It contains only the base fields.
  */
 @Parcelize
-data class UnsupportedPaymentMethodResponse(
+public data class UnsupportedPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<UnsupportedPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<UnsupportedPaymentMethodResponse> =
             object : Serializer<UnsupportedPaymentMethodResponse> {
                 override fun serialize(modelObject: UnsupportedPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

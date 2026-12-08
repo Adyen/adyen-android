@@ -15,15 +15,15 @@ import org.json.JSONObject
  * Payment method model for BLIK.
  */
 @Parcelize
-data class BLIKPaymentMethodResponse(
+public data class BLIKPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<BLIKPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<BLIKPaymentMethodResponse> =
             object : Serializer<BLIKPaymentMethodResponse> {
                 override fun serialize(modelObject: BLIKPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

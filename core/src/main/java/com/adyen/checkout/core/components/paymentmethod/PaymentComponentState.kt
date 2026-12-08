@@ -14,15 +14,15 @@ import com.adyen.checkout.core.components.data.PaymentComponentData
  * The current state of a PaymentComponent.
  */
 // TODO - Remove PaymentComponentState because we don't want to expose it any longer
-interface PaymentComponentState<PaymentMethodDetailsT : PaymentMethodDetails> {
+public interface PaymentComponentState<PaymentMethodDetailsT : PaymentMethodDetails> {
 
     /**
      * @return The data that was collected by the component.
      */
-    val data: PaymentComponentData<PaymentMethodDetailsT>
+    public val data: PaymentComponentData<PaymentMethodDetailsT>
 
     /**
      * @return If the component UI data is valid.
      */
-    val isValid: Boolean
+    public val isValid: Boolean
 }

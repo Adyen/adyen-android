@@ -14,7 +14,7 @@ package com.adyen.checkout.core.components.paymentmethod
  * Either a [RegularPaymentMethod] or a [StoredPaymentMethod]. More specific types might be added in the future, so
  * always handle unknown subtypes when checking the type of a payment method.
  */
-abstract class PaymentMethod internal constructor() {
+public abstract class PaymentMethod internal constructor() {
 
     /**
      * Identifies this payment method among the other payment methods of the same checkout.
@@ -23,15 +23,15 @@ abstract class PaymentMethod internal constructor() {
      * `/paymentMethods` response. For a [RegularPaymentMethod] it is assigned by the SDK: treat it as an opaque
      * value and do not rely on its format.
      */
-    abstract val id: String
+    public abstract val id: String
 
     /**
      * The type of the payment method, as it appears in the `/paymentMethods` response, e.g. `scheme`.
      */
-    abstract val type: String
+    public abstract val type: String
 
     /**
      * The name of the payment method, as it appears in the `/paymentMethods` response.
      */
-    abstract val name: String
+    public abstract val name: String
 }

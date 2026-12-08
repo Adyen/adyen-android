@@ -19,19 +19,19 @@ import org.json.JSONObject
  * [PaymentMethodDetails.SERIALIZER] can be used to serialize and deserialize the subclasses of [PaymentMethodDetails]
  * without having to know the exact type of the subclass.
  */
-abstract class PaymentMethodDetails
+public abstract class PaymentMethodDetails
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : ModelObject() {
 
-    abstract val type: String
-    abstract val sdkData: String?
+    public abstract val type: String
+    public abstract val sdkData: String?
 
-    companion object {
-        const val TYPE = "type"
-        const val SDK_DATA = "sdkData"
+    public companion object {
+        public const val TYPE: String = "type"
+        public const val SDK_DATA: String = "sdkData"
 
         @JvmField
-        val SERIALIZER: Serializer<PaymentMethodDetails> = object : Serializer<PaymentMethodDetails> {
+        public val SERIALIZER: Serializer<PaymentMethodDetails> = object : Serializer<PaymentMethodDetails> {
             override fun serialize(modelObject: PaymentMethodDetails): JSONObject {
                 // Stored details cannot be resolved by type, since a type can have both a regular and a stored
                 // implementation. Therefore they are handled by their own serializer.

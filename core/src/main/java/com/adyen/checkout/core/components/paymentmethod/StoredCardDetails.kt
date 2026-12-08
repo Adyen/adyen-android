@@ -13,19 +13,19 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class StoredCardDetails(
+public data class StoredCardDetails(
     override val type: String,
     override val sdkData: String?,
     override val storedPaymentMethodId: String?,
     val encryptedSecurityCode: String?,
 ) : StoredPaymentMethodDetails() {
 
-    companion object {
-        const val PAYMENT_METHOD_TYPE = PaymentMethodTypes.SCHEME
+    public companion object {
+        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.SCHEME
         private const val ENCRYPTED_SECURITY_CODE = "encryptedSecurityCode"
 
         @JvmField
-        val SERIALIZER: Serializer<StoredCardDetails> = object : Serializer<StoredCardDetails> {
+        public val SERIALIZER: Serializer<StoredCardDetails> = object : Serializer<StoredCardDetails> {
             override fun serialize(modelObject: StoredCardDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

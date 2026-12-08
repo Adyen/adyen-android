@@ -19,25 +19,26 @@ import org.json.JSONObject
  * Explicitly unsupported payment methods are deserialized as [UnsupportedPaymentMethodResponse],
  * while other unknown types fall back to [GenericPaymentMethodResponse].
  */
-abstract class RegularPaymentMethodResponse
+public abstract class RegularPaymentMethodResponse
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : PaymentMethodResponse() {
 
-    companion object {
+    public companion object {
 
         @JvmField
-        val SERIALIZER: Serializer<RegularPaymentMethodResponse> = object : Serializer<RegularPaymentMethodResponse> {
-            override fun serialize(modelObject: RegularPaymentMethodResponse): JSONObject {
-                val serializer = getChildSerializer(modelObject.type)
-                return serializer.serialize(modelObject)
-            }
+        public val SERIALIZER: Serializer<RegularPaymentMethodResponse> =
+            object : Serializer<RegularPaymentMethodResponse> {
+                override fun serialize(modelObject: RegularPaymentMethodResponse): JSONObject {
+                    val serializer = getChildSerializer(modelObject.type)
+                    return serializer.serialize(modelObject)
+                }
 
-            override fun deserialize(jsonObject: JSONObject): RegularPaymentMethodResponse {
-                val type = jsonObject.getString(TYPE)
-                val serializer = getChildSerializer(type)
-                return serializer.deserialize(jsonObject)
+                override fun deserialize(jsonObject: JSONObject): RegularPaymentMethodResponse {
+                    val type = jsonObject.getString(TYPE)
+                    val serializer = getChildSerializer(type)
+                    return serializer.deserialize(jsonObject)
+                }
             }
-        }
 
         @Suppress("CyclomaticComplexMethod")
         private fun getChildSerializer(paymentMethodType: String): Serializer<RegularPaymentMethodResponse> {

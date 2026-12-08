@@ -13,7 +13,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class CardDetails(
+public data class CardDetails(
     override val type: String,
     override val sdkData: String?,
     val encryptedCardNumber: String?,
@@ -27,8 +27,8 @@ data class CardDetails(
     val fundingSource: String?,
 ) : PaymentMethodDetails() {
 
-    companion object {
-        const val PAYMENT_METHOD_TYPE = PaymentMethodTypes.SCHEME
+    public companion object {
+        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.SCHEME
         private const val ENCRYPTED_CARD_NUMBER = "encryptedCardNumber"
         private const val ENCRYPTED_EXPIRY_MONTH = "encryptedExpiryMonth"
         private const val ENCRYPTED_EXPIRY_YEAR = "encryptedExpiryYear"
@@ -40,7 +40,7 @@ data class CardDetails(
         private const val FUNDING_SOURCE = "fundingSource"
 
         @JvmField
-        val SERIALIZER: Serializer<CardDetails> = object : Serializer<CardDetails> {
+        public val SERIALIZER: Serializer<CardDetails> = object : Serializer<CardDetails> {
             override fun serialize(modelObject: CardDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

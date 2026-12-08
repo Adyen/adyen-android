@@ -18,18 +18,18 @@ import org.json.JSONObject
  * Payment method model for Online Banking.
  */
 @Parcelize
-data class OnlineBankingPaymentMethodResponse(
+public data class OnlineBankingPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
     val issuers: List<Issuer>,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val ISSUERS = "issuers"
 
         @JvmField
-        val SERIALIZER: Serializer<OnlineBankingPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<OnlineBankingPaymentMethodResponse> =
             object : Serializer<OnlineBankingPaymentMethodResponse> {
                 override fun serialize(modelObject: OnlineBankingPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

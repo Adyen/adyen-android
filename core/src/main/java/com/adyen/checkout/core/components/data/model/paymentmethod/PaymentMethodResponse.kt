@@ -15,7 +15,7 @@ import java.util.UUID
 /**
  * Abstract parent class for [RegularPaymentMethodResponse] and [StoredPaymentMethodResponse].
  */
-abstract class PaymentMethodResponse
+public abstract class PaymentMethodResponse
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : ModelObject() {
 
@@ -24,14 +24,14 @@ constructor() : ModelObject() {
      * this is the id from the response. For a regular payment method it is assigned by the SDK when the response is
      * deserialized.
      */
-    abstract val id: String
-    abstract val type: String
-    abstract val name: String
+    public abstract val id: String
+    public abstract val type: String
+    public abstract val name: String
 
-    companion object {
-        const val ID = "id"
-        const val TYPE = "type"
-        const val NAME = "name"
+    public companion object {
+        public const val ID: String = "id"
+        public const val TYPE: String = "type"
+        public const val NAME: String = "name"
     }
 }
 

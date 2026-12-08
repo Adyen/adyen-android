@@ -7,7 +7,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class StoredPayByBankUSPaymentMethodResponse(
+public data class StoredPayByBankUSPaymentMethodResponse(
     override val type: String,
     override val name: String,
     override val id: String,
@@ -15,11 +15,11 @@ data class StoredPayByBankUSPaymentMethodResponse(
     val label: String?,
 ) : StoredPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val LABEL = "label"
 
         @JvmField
-        val SERIALIZER: Serializer<StoredPayByBankUSPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<StoredPayByBankUSPaymentMethodResponse> =
             object : Serializer<StoredPayByBankUSPaymentMethodResponse> {
                 override fun serialize(modelObject: StoredPayByBankUSPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

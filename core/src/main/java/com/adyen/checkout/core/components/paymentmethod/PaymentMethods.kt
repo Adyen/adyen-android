@@ -18,7 +18,7 @@ package com.adyen.checkout.core.components.paymentmethod
  * @property stored The payment methods the shopper has stored before.
  */
 @ConsistentCopyVisibility
-data class PaymentMethods internal constructor(
+public data class PaymentMethods internal constructor(
     val regular: List<RegularPaymentMethod>,
     val stored: List<StoredPaymentMethod>,
 )

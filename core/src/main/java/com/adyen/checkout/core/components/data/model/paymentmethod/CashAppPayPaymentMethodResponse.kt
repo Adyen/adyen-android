@@ -15,7 +15,7 @@ import org.json.JSONObject
  * Payment method model for Cash App Pay.
  */
 @Parcelize
-data class CashAppPayPaymentMethodResponse(
+public data class CashAppPayPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
@@ -23,13 +23,13 @@ data class CashAppPayPaymentMethodResponse(
     val scopeId: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val CONFIGURATION = "configuration"
         private const val CLIENT_ID = "clientId"
         private const val SCOPE_ID = "scopeId"
 
         @JvmField
-        val SERIALIZER: Serializer<CashAppPayPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<CashAppPayPaymentMethodResponse> =
             object : Serializer<CashAppPayPaymentMethodResponse> {
                 override fun serialize(modelObject: CashAppPayPaymentMethodResponse): JSONObject {
                     val configuration = JSONObject().apply {
