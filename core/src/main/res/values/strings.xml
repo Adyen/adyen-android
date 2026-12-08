@@ -136,8 +136,6 @@
     <string name="adyen_checkout_card_holder_name_error" translatable="false">Holder name invalid</string>
     <!-- Card form: label of the toggle that lets the shopper save their card for future payments. -->
     <string name="adyen_checkout_card_store_details_label" translatable="false">Remember my card details for future payments</string>
-    <!-- Card form: title of the selector where the shopper chooses which of the two brands of a co-badged card to pay with. -->
-    <string name="adyen_checkout_card_dual_brand_selector_title" translatable="false">Card Brand</string>
     <!-- Card form: text below the card number field, shown when the card supports two card brands (co-badged card) and the shopper can choose which brand to pay with. -->
     <string name="adyen_checkout_card_dual_brand_selector_description" translatable="false">You can select the card brand you prefer to pay with. This is optional.</string>
     <!-- Card form: label of the field for the shopper's Brazilian tax number. CPF and CNPJ are the names of the Brazilian tax numbers for individuals and companies. Keep them as they are. -->
