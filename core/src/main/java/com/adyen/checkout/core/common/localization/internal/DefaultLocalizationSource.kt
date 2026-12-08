@@ -66,9 +66,6 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN ->
                 R.string.adyen_checkout_address_city_error_empty_city_town
 
-            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL ->
-                R.string.adyen_checkout_address_state_or_province_label
-
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE ->
                 R.string.adyen_checkout_address_state_or_province_label_state
 

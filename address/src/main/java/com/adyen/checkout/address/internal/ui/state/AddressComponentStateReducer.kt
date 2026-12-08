@@ -90,7 +90,7 @@ internal class AddressComponentStateReducer(
     }
 
     private fun TextInputComponentState.withRequirementPolicyOf(spec: AddressSpec, id: AddressFormElementId) =
-        copy(requirementPolicy = spec.getFieldSpec(id).requirementPolicy)
+        copy(requirementPolicy = spec.getRequirementPolicy(id))
 
     /**
      * Keeps the countries in the order of the backend, leaving out the unsupported ones. A failure changes nothing, so

@@ -23,10 +23,10 @@ import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPol
  * postal code is the only field whose format is checked, so it is a [AddressFieldSpec.Formatted] field that always has
  * an error for an invalid value.
  *
- * [order] lists every field, because only the fields in it are shown and validated; a field a country does not use is
- * hidden. Only the countries that have states require [AddressFormElementId.STATE_OR_PROVINCE], as Web's `hasDataset`
- * (`adyen-web` `packages/lib/src/components/internal/Address/constants.ts`), and their states are requested; every
- * other country hides it.
+ * [order] lists every field, because only the fields in it are shown and validated. Only the countries that have
+ * states have a [stateOrProvince] field, as Web's `hasDataset` (`adyen-web`
+ * `packages/lib/src/components/internal/Address/constants.ts`), and their states are requested; every other country has
+ * none, so its [AddressFormElementId.STATE_OR_PROVINCE] entry in [order] is skipped.
  */
 @Suppress("LongParameterList")
 internal enum class AddressSpec(
@@ -36,7 +36,7 @@ internal enum class AddressSpec(
     val houseNumberOrName: AddressFieldSpec.Standard = houseNumberOrName(),
     val postalCode: AddressFieldSpec.Formatted = postalCode(),
     val city: AddressFieldSpec.Standard = city(),
-    val stateOrProvince: AddressFieldSpec.Standard = stateOrProvince(requirementPolicy = RequirementPolicy.Hidden),
+    val stateOrProvince: AddressFieldSpec.Standard? = null,
 ) {
     DEFAULT(
         order = listOf(COUNTRY, STREET, HOUSE_NUMBER_OR_NAME, POSTAL_CODE, CITY, STATE_OR_PROVINCE),
@@ -127,9 +127,10 @@ internal enum class AddressSpec(
     ;
 
     /** Whether the country has states, which are then requested and required. */
-    val hasStates: Boolean = stateOrProvince.requirementPolicy != RequirementPolicy.Hidden
+    val hasStates: Boolean = stateOrProvince != null
 
-    fun getFieldSpec(id: AddressFormElementId): AddressFieldSpec = when (id) {
+    /** The spec of the field, or null when the country does not have it. */
+    fun getFieldSpec(id: AddressFormElementId): AddressFieldSpec? = when (id) {
         COUNTRY -> country
         STREET -> street
         HOUSE_NUMBER_OR_NAME -> houseNumberOrName
@@ -137,6 +138,10 @@ internal enum class AddressSpec(
         CITY -> city
         STATE_OR_PROVINCE -> stateOrProvince
     }
+
+    /** The policy of the field's input state: a field the country does not have is hidden. */
+    fun getRequirementPolicy(id: AddressFormElementId): RequirementPolicy =
+        getFieldSpec(id)?.requirementPolicy ?: RequirementPolicy.Hidden
 
     companion object {
         fun fromCountryCode(countryCode: String?): AddressSpec = entries.find { it.name == countryCode } ?: DEFAULT
@@ -172,7 +177,6 @@ private fun city(
 ) = AddressFieldSpec.Standard(label, emptyError, RequirementPolicy.Required)
 
 private fun stateOrProvince(
-    label: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL,
-    emptyError: CheckoutLocalizationKey = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
-    requirementPolicy: RequirementPolicy = RequirementPolicy.Required,
-) = AddressFieldSpec.Standard(label, emptyError, requirementPolicy)
+    label: CheckoutLocalizationKey,
+    emptyError: CheckoutLocalizationKey,
+) = AddressFieldSpec.Standard(label, emptyError, RequirementPolicy.Required)

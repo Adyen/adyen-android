@@ -62,8 +62,6 @@
     <string name="adyen_checkout_address_city_error_empty" translatable="false">Enter the city</string>
     <!-- Address form: error message below the city field when it is left empty, for addresses in the United Kingdom and Japan, where the field is labeled "City / Town". -->
     <string name="adyen_checkout_address_city_error_empty_city_town" translatable="false">Enter the city / town</string>
-    <!-- Address form: label of the state or province field, and title of the screen where the shopper selects it. -->
-    <string name="adyen_checkout_address_state_or_province_label" translatable="false">State or province</string>
     <!-- Address form: label of the state field for addresses in Australia, Brazil and the United States, and title of the screen where the shopper selects the state. -->
     <string name="adyen_checkout_address_state_or_province_label_state" translatable="false">State</string>
     <!-- Address form: label of the province or territory field for addresses in Canada, and title of the screen where the shopper selects it. -->

@@ -267,7 +267,7 @@ internal class AddressViewStateProducerTest {
             country = PickerInputComponentState(selected = countryCode),
             street = TextInputComponentState(),
             houseNumberOrName = TextInputComponentState(
-                requirementPolicy = spec.getFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME).requirementPolicy,
+                requirementPolicy = spec.getRequirementPolicy(AddressFormElementId.HOUSE_NUMBER_OR_NAME),
             ),
             postalCode = TextInputComponentState(),
             city = TextInputComponentState(),

@@ -31,22 +31,20 @@ internal class AddressViewStateProducer(
         val selectedCountry = state.getSelectedCountry()
         val selectedState = state.getSelectedState()
         return AddressViewState(
-            elements = state.form.elements.map { state.toElement(it.id, selectedCountry, selectedState) },
+            elements = state.form.elements.mapNotNull { state.toElement(it.id, selectedCountry, selectedState) },
             countryPickerViewState = PickerViewState(
                 title = CheckoutLocalizationKey.COUNTRY_PICKER_TITLE,
                 description = CheckoutLocalizationKey.COUNTRY_PICKER_DESCRIPTION,
                 regions = state.countries,
                 selected = selectedCountry,
             ),
-            statePickerViewState = if (state.spec.hasStates) {
+            statePickerViewState = state.spec.stateOrProvince?.let { stateOrProvince ->
                 PickerViewState(
-                    title = state.getLabel(AddressFormElementId.STATE_OR_PROVINCE),
+                    title = stateOrProvince.label,
                     description = null,
                     regions = state.states,
                     selected = selectedState,
                 )
-            } else {
-                null
             },
         )
     }
@@ -55,42 +53,42 @@ internal class AddressViewStateProducer(
         id: AddressFormElementId,
         selectedCountry: AddressRegion?,
         selectedState: AddressRegion?,
-    ): AddressFormElement = when (id) {
+    ): AddressFormElement? = when (id) {
         AddressFormElementId.COUNTRY -> AddressFormElement.Country(
-            label = getLabel(id),
+            label = spec.country.label,
             selected = selectedCountry,
             errorMessage = country.visibleErrorMessage,
         )
 
         AddressFormElementId.STREET -> AddressFormElement.Street(
-            label = getLabel(id),
+            label = spec.street.label,
             textInputViewState = street.toViewState(form, focusRequest, id),
         )
 
         AddressFormElementId.HOUSE_NUMBER_OR_NAME -> AddressFormElement.HouseNumberOrName(
-            label = getLabel(id),
+            label = spec.houseNumberOrName.label,
             textInputViewState = houseNumberOrName.toViewState(form, focusRequest, id),
         )
 
         AddressFormElementId.POSTAL_CODE -> AddressFormElement.PostalCode(
-            label = getLabel(id),
+            label = spec.postalCode.label,
             maxLength = PostalCodeProperties.getMaxLength(country.selected),
             textInputViewState = postalCode.toViewState(form, focusRequest, id),
         )
 
         AddressFormElementId.CITY -> AddressFormElement.City(
-            label = getLabel(id),
+            label = spec.city.label,
             textInputViewState = city.toViewState(form, focusRequest, id),
         )
 
-        AddressFormElementId.STATE_OR_PROVINCE -> AddressFormElement.StateOrProvince(
-            label = getLabel(id),
-            selected = selectedState,
-            errorMessage = stateOrProvince.visibleErrorMessage,
-        )
+        AddressFormElementId.STATE_OR_PROVINCE -> spec.stateOrProvince?.let { stateOrProvinceSpec ->
+            AddressFormElement.StateOrProvince(
+                label = stateOrProvinceSpec.label,
+                selected = selectedState,
+                errorMessage = stateOrProvince.visibleErrorMessage,
+            )
+        }
     }
-
-    private fun AddressComponentState.getLabel(id: AddressFormElementId) = spec.getFieldSpec(id).label
 
     /** The loaded name of the selected country or, while the countries are not loaded, the platform's name for it. */
     private fun AddressComponentState.getSelectedCountry(): AddressRegion? = country.selected?.let { code ->

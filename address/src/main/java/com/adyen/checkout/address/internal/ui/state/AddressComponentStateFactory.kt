@@ -52,5 +52,5 @@ internal class AddressComponentStateFactory(
 /** Creates the text input of [id] with the requirement policy this spec gives it. */
 private fun AddressSpec.createTextInput(id: AddressFormElementId, text: String?) = TextInputComponentState(
     text = text.orEmpty(),
-    requirementPolicy = getFieldSpec(id).requirementPolicy,
+    requirementPolicy = getRequirementPolicy(id),
 )

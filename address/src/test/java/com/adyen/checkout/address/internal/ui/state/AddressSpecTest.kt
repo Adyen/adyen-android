@@ -12,6 +12,7 @@ import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -152,25 +153,20 @@ internal class AddressSpecTest {
 
         // THEN
         assertTrue(spec.hasStates)
-        assertEquals(
-            RequirementPolicy.Required,
-            spec.getFieldSpec(AddressFormElementId.STATE_OR_PROVINCE).requirementPolicy,
-        )
+        assertEquals(RequirementPolicy.Required, spec.getRequirementPolicy(AddressFormElementId.STATE_OR_PROVINCE))
     }
 
     @ParameterizedTest
     @NullSource
     @ValueSource(strings = ["NL", "GB", "DE"])
-    fun `when the country has no states then its state is hidden`(countryCode: String?) {
+    fun `when the country has no states then it has no state field`(countryCode: String?) {
         // WHEN
         val spec = AddressSpec.fromCountryCode(countryCode)
 
         // THEN
         assertFalse(spec.hasStates)
-        assertEquals(
-            RequirementPolicy.Hidden,
-            spec.getFieldSpec(AddressFormElementId.STATE_OR_PROVINCE).requirementPolicy,
-        )
+        assertNull(spec.stateOrProvince)
+        assertEquals(RequirementPolicy.Hidden, spec.getRequirementPolicy(AddressFormElementId.STATE_OR_PROVINCE))
     }
 
     @Test
@@ -179,12 +175,12 @@ internal class AddressSpecTest {
             assertEquals(AddressFormElementId.COUNTRY, spec.order.first(), "$spec should start with the country")
             assertEquals(
                 CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL,
-                spec.getFieldSpec(AddressFormElementId.COUNTRY).label,
+                spec.country.label,
                 "$spec should label the country",
             )
             assertEquals(
                 RequirementPolicy.Required,
-                spec.getFieldSpec(AddressFormElementId.COUNTRY).requirementPolicy,
+                spec.getRequirementPolicy(AddressFormElementId.COUNTRY),
                 "$spec should require the country",
             )
         }
@@ -224,7 +220,7 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             RequirementPolicy.Optional,
-            spec.getFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME).requirementPolicy,
+            spec.getRequirementPolicy(AddressFormElementId.HOUSE_NUMBER_OR_NAME),
         )
     }
 
@@ -237,7 +233,7 @@ internal class AddressSpecTest {
         AddressFormElementId.entries.forEach { id ->
             assertEquals(
                 RequirementPolicy.Required,
-                spec.getFieldSpec(id).requirementPolicy,
+                spec.getRequirementPolicy(id),
                 "$id should be required",
             )
         }
@@ -251,7 +247,7 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL_ZIP_CODE,
-            spec.getFieldSpec(AddressFormElementId.POSTAL_CODE).label,
+            spec.postalCode.label,
         )
     }
 
@@ -266,11 +262,11 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_STREET_LABEL_ADDRESS,
-            spec.getFieldSpec(AddressFormElementId.STREET).label,
+            spec.street.label,
         )
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE,
-            spec.getFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME).label,
+            spec.houseNumberOrName.label,
         )
     }
 
@@ -282,7 +278,7 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN,
-            spec.getFieldSpec(AddressFormElementId.CITY).label,
+            spec.city.label,
         )
     }
 
@@ -295,7 +291,7 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE,
-            spec.getFieldSpec(AddressFormElementId.STATE_OR_PROVINCE).label,
+            spec.stateOrProvince?.label,
         )
     }
 
@@ -307,7 +303,7 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PROVINCE_OR_TERRITORY,
-            spec.getFieldSpec(AddressFormElementId.STATE_OR_PROVINCE).label,
+            spec.stateOrProvince?.label,
         )
     }
 
@@ -319,19 +315,19 @@ internal class AddressSpecTest {
         // THEN
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PREFECTURE,
-            spec.getFieldSpec(AddressFormElementId.STATE_OR_PROVINCE).label,
+            spec.stateOrProvince?.label,
         )
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN,
-            spec.getFieldSpec(AddressFormElementId.CITY).label,
+            spec.city.label,
         )
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_STREET_LABEL_NAME_AND_BLOCK_NUMBER,
-            spec.getFieldSpec(AddressFormElementId.STREET).label,
+            spec.street.label,
         )
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER,
-            spec.getFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME).label,
+            spec.houseNumberOrName.label,
         )
     }
 
@@ -340,7 +336,7 @@ internal class AddressSpecTest {
     fun `when any country is selected then each field has the errors of its label`() {
         AddressSpec.entries.forEach { spec ->
             AddressFormElementId.entries.forEach { id ->
-                val field = spec.getFieldSpec(id)
+                val field = spec.getFieldSpec(id) ?: return@forEach
                 val invalidError = when (field) {
                     is AddressFieldSpec.Formatted -> field.invalidError
                     is AddressFieldSpec.Standard -> null
@@ -356,7 +352,7 @@ internal class AddressSpecTest {
 
     companion object {
         // label to (emptyError, invalidError). The apartment / suite and building name, room number fields are always
-        // optional and the base state or province field is always hidden, so their empty errors are placeholders.
+        // optional, so their empty errors are placeholders.
         private val ERRORS_BY_LABEL = mapOf(
             CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL to (CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR to null),
             CheckoutLocalizationKey.ADDRESS_STREET_LABEL to
@@ -382,8 +378,6 @@ internal class AddressSpecTest {
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL to (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY to null),
             CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN to
                 (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN to null),
-            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL to
-                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE to null),
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE to
                 (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE to null),
             CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PROVINCE_OR_TERRITORY to

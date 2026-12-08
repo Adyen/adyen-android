@@ -21,9 +21,9 @@ internal sealed interface AddressFieldSpec {
     val label: CheckoutLocalizationKey
 
     /** The error of a required field that is left empty, or a required picker with nothing selected. */
-    // TODO - Only required fields should have an empty error: an optional or hidden field can never show it. Until
-    //  then, the optional house number of AU, CA, JP and US uses ADDRESS_HOUSE_NUMBER_ERROR_EMPTY and the hidden
-    //  state of DEFAULT and GB uses ADDRESS_STATE_OR_PROVINCE_ERROR_STATE as placeholders that are never shown.
+    // TODO - Only required fields should have an empty error: an optional field can never show it. Until then, the
+    //  optional house number of AU, CA, JP and US uses ADDRESS_HOUSE_NUMBER_ERROR_EMPTY as a placeholder that is never
+    //  shown.
     val emptyError: CheckoutLocalizationKey
 
     /** Whether the field is required, optional or hidden in the selected country. */

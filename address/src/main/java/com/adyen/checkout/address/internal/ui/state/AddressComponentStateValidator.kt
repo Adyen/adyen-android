@@ -55,12 +55,15 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
         }
     }
 
-    /** A picker the spec requires needs a selection; an optional or hidden one never has an error. */
+    /**
+     * A picker the spec requires needs a selection; an optional one, or one the country does not have, never has an
+     * error.
+     */
     private fun AddressComponentState.validateSelection(
         id: AddressFormElementId,
         picker: PickerInputComponentState<*>,
     ): CheckoutLocalizationKey? {
-        val fieldSpec = spec.getFieldSpec(id)
+        val fieldSpec = spec.getFieldSpec(id) ?: return null
         val isRequired = fieldSpec.requirementPolicy == RequirementPolicy.Required
         return fieldSpec.emptyError.takeIf { isRequired && picker.selected == null }
     }
@@ -83,7 +86,7 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
         id: AddressFormElementId,
         input: TextInputComponentState,
     ): CheckoutLocalizationKey? =
-        spec.getFieldSpec(id).emptyError.takeIf {
+        spec.getFieldSpec(id)?.emptyError?.takeIf {
             input.requiresValidation() && input.text.isBlank()
         }
 }
