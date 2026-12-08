@@ -209,6 +209,7 @@ public fun CheckoutTextField(
     }
 }
 
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
 public fun rememberTextFieldStateWithCurrentValue(currentText: String): TextFieldState {
     // rememberTextFieldState is explicitly not used to prevent storing sensitive data in the saved state
