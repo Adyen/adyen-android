@@ -59,7 +59,7 @@ private fun AddressCityFieldPreview(
         AddressCityField(
             label = CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN,
             cityState = TextInputViewState(
-                supportingText = CheckoutLocalizationKey.GENERAL_FIELD_ERROR,
+                supportingText = CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN,
                 isError = true,
             ),
             onValueChange = {},

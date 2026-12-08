@@ -105,6 +105,60 @@ internal class DefaultLocalizationSourceTest(
                 CheckoutLocalizationKey.CARD_EXPIRY_DATE_HINT,
                 R.string.adyen_checkout_card_expiry_date_hint,
             ),
+            // Each address field has an error per label variant instead of one error formatted with the label. The
+            // variants only differ in their last tokens, so pin each one to its resource to catch a swapped mapping.
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY,
+                R.string.adyen_checkout_address_street_error_empty,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS,
+                R.string.adyen_checkout_address_street_error_empty_address,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_NAME_AND_BLOCK_NUMBER,
+                R.string.adyen_checkout_address_street_error_empty_name_and_block_number,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY,
+                R.string.adyen_checkout_address_house_number_error_empty,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR,
+                R.string.adyen_checkout_address_postal_code_error,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                R.string.adyen_checkout_address_postal_code_error_empty,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY_ZIP_CODE,
+                R.string.adyen_checkout_address_postal_code_error_empty_zip_code,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE,
+                R.string.adyen_checkout_address_postal_code_error_zip_code,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY,
+                R.string.adyen_checkout_address_city_error_empty,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN,
+                R.string.adyen_checkout_address_city_error_empty_city_town,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE,
+                R.string.adyen_checkout_address_state_or_province_error_state,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY,
+                R.string.adyen_checkout_address_state_or_province_error_province_or_territory,
+            ),
+            arguments(
+                CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE,
+                R.string.adyen_checkout_address_state_or_province_error_prefecture,
+            ),
         )
 
         @JvmStatic
