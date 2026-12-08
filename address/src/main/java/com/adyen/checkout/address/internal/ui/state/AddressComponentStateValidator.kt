@@ -46,7 +46,7 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
     private fun AddressComponentState.validatePostalCode(): CheckoutLocalizationKey? {
         val text = postalCode.text.trim()
         val pattern = PostalCodeProperties.getPattern(country.selected)
-        return validateRequired(AddressFormElementId.POSTAL_CODE, isEmpty = postalCode.text.isBlank())
+        return validateRequired(AddressFormElementId.POSTAL_CODE, isEmpty = text.isEmpty())
             ?: spec.postalCode.invalidError.takeIf {
                 text.isNotEmpty() && pattern != null && !pattern.containsMatchIn(text)
             }
