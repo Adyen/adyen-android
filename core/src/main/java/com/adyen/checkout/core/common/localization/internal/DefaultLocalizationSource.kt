@@ -136,9 +136,6 @@ internal class DefaultLocalizationSource {
             CheckoutLocalizationKey.CARD_HOLDER_NAME_LABEL -> R.string.adyen_checkout_card_holder_name_label
             CheckoutLocalizationKey.CARD_HOLDER_NAME_ERROR -> R.string.adyen_checkout_card_holder_name_error
             CheckoutLocalizationKey.CARD_STORE_DETAILS_LABEL -> R.string.adyen_checkout_card_store_details_label
-            CheckoutLocalizationKey.CARD_DUAL_BRAND_SELECTOR_TITLE ->
-                R.string.adyen_checkout_card_dual_brand_selector_title
-
             CheckoutLocalizationKey.CARD_DUAL_BRAND_SELECTOR_DESCRIPTION ->
                 R.string.adyen_checkout_card_dual_brand_selector_description
 
