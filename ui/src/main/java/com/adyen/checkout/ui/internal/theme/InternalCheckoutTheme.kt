@@ -26,7 +26,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun InternalCheckoutTheme(
+public fun InternalCheckoutTheme(
     theme: CheckoutTheme,
     content: @Composable () -> Unit,
 ) {
@@ -46,24 +46,24 @@ fun InternalCheckoutTheme(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CheckoutThemeProvider {
+public object CheckoutThemeProvider {
 
-    val colors: InternalColors
+    public val colors: InternalColors
         @Composable
         @ReadOnlyComposable
         get() = LocalColors.current
 
-    val textStyles: InternalTextStyles
+    internal val textStyles: InternalTextStyles
         @Composable
         @ReadOnlyComposable
         get() = LocalTextStyles.current
 
-    val attributes: InternalAttributes
+    public val attributes: InternalAttributes
         @Composable
         @ReadOnlyComposable
         get() = LocalAttributes.current
 
-    val elements: InternalElements
+    public val elements: InternalElements
         @Composable
         @ReadOnlyComposable
         get() = LocalElements.current

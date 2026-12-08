@@ -8,13 +8,11 @@
 
 package com.adyen.checkout.ui.internal.text
 
-import androidx.annotation.RestrictTo
 import androidx.compose.runtime.Immutable
 import com.adyen.checkout.ui.internal.theme.CheckoutTextStyles
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalTextStyles(
+internal data class InternalTextStyles(
     val title: InternalTextStyle,
     val subtitle: InternalTextStyle,
     val body: InternalTextStyle,
@@ -45,9 +43,8 @@ data class InternalTextStyles(
     }
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalTextStyle(
+internal data class InternalTextStyle(
     val size: Int,
     val weight: Int,
     val lineHeight: Int,

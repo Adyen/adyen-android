@@ -18,9 +18,9 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  * Should be used in combination with [CheckoutThemePreviewWrapper] for all composables.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class ThemePreviewParameterProvider : PreviewParameterProvider<CheckoutTheme> {
+public class ThemePreviewParameterProvider : PreviewParameterProvider<CheckoutTheme> {
 
-    override val values = sequenceOf(
+    override val values: Sequence<CheckoutTheme> = sequenceOf(
         CheckoutTheme(colors = CheckoutColors.light()),
         CheckoutTheme(colors = CheckoutColors.dark()),
     )

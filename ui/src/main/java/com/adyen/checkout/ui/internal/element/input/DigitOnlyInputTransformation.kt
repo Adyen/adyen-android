@@ -15,7 +15,7 @@ import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.ui.text.input.KeyboardType
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class DigitOnlyInputTransformation(
+public class DigitOnlyInputTransformation(
     allowedSeparators: List<Char> = emptyList(),
     maxLengthWithoutSeparators: Int? = null,
 ) : InputTransformation {

@@ -45,7 +45,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun ValuePickerField(
+public fun ValuePickerField(
     value: String,
     label: String,
     onClick: () -> Unit,

@@ -191,12 +191,29 @@ internal class AddressSpecTest {
     }
 
     @Test
-    fun `when any country is selected then its spec lists every address field`() {
+    fun `when any country is selected then the postal code is required`() {
+        AddressSpec.entries.forEach { spec ->
+            assertTrue(
+                spec.postalCode.requirement is AddressFieldRequirement.Required,
+                "$spec should require the postal code",
+            )
+        }
+    }
+
+    // The order is listed separately from the fields, so it has to name every field exactly once: a field listed twice
+    // would show up twice in the form.
+    @Test
+    fun `when any country is selected then its spec lists every address field once`() {
         AddressSpec.entries.forEach { spec ->
             assertEquals(
                 AddressFormElementId.entries.toSet(),
                 spec.order.toSet(),
                 "$spec should list every address field",
+            )
+            assertEquals(
+                AddressFormElementId.entries.size,
+                spec.order.size,
+                "$spec should list each address field only once",
             )
         }
     }
@@ -332,6 +349,66 @@ internal class AddressSpecTest {
         assertEquals(
             CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER,
             spec.getFieldSpec(AddressFormElementId.HOUSE_NUMBER_OR_NAME).label,
+        )
+    }
+
+    // An error names its field in the words of the label, so it has to follow the label variant the shopper sees.
+    @Test
+    fun `when any country is selected then each field has the errors of its label`() {
+        AddressSpec.entries.forEach { spec ->
+            AddressFormElementId.entries.forEach { id ->
+                val field = spec.getFieldSpec(id)
+                val emptyError = when (val requirement = field.requirement) {
+                    is AddressFieldRequirement.Required -> requirement.emptyError
+                    AddressFieldRequirement.Optional,
+                    AddressFieldRequirement.Hidden -> null
+                }
+                val invalidError = when (field) {
+                    is AddressFieldSpec.Formatted -> field.invalidError
+                    is AddressFieldSpec.Standard -> null
+                }
+                assertEquals(
+                    ERRORS_BY_LABEL.getValue(field.label),
+                    emptyError to invalidError,
+                    "$spec $id should have the errors of ${field.label}",
+                )
+            }
+        }
+    }
+
+    companion object {
+        // label to (emptyError, invalidError). Only a required field has an empty error: the apartment / suite and
+        // building name, room number fields are always optional and the base state or province field is always hidden.
+        private val ERRORS_BY_LABEL = mapOf(
+            CheckoutLocalizationKey.ADDRESS_COUNTRY_LABEL to (CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR to null),
+            CheckoutLocalizationKey.ADDRESS_STREET_LABEL to
+                (CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY to null),
+            CheckoutLocalizationKey.ADDRESS_STREET_LABEL_ADDRESS to
+                (CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS to null),
+            CheckoutLocalizationKey.ADDRESS_STREET_LABEL_NAME_AND_BLOCK_NUMBER to
+                (CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_NAME_AND_BLOCK_NUMBER to null),
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL to
+                (CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_ERROR_EMPTY to null),
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_APARTMENT_SUITE to (null to null),
+            CheckoutLocalizationKey.ADDRESS_HOUSE_NUMBER_LABEL_BUILDING_NAME_ROOM_NUMBER to (null to null),
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL to Pair(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR,
+            ),
+            CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_LABEL_ZIP_CODE to Pair(
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_EMPTY_ZIP_CODE,
+                CheckoutLocalizationKey.ADDRESS_POSTAL_CODE_ERROR_ZIP_CODE,
+            ),
+            CheckoutLocalizationKey.ADDRESS_CITY_LABEL to (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY to null),
+            CheckoutLocalizationKey.ADDRESS_CITY_LABEL_CITY_TOWN to
+                (CheckoutLocalizationKey.ADDRESS_CITY_ERROR_EMPTY_CITY_TOWN to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL to (null to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_STATE to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PROVINCE_OR_TERRITORY to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PROVINCE_OR_TERRITORY to null),
+            CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_LABEL_PREFECTURE to
+                (CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_PREFECTURE to null),
         )
     }
 }

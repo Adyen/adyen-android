@@ -13,7 +13,6 @@ import com.adyen.checkout.address.internal.ui.properties.PostalCodeProperties
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.internal.ui.state.ComponentStateValidator
 import com.adyen.checkout.core.components.internal.ui.state.model.PickerInputComponentState
-import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputComponentState
 import com.adyen.checkout.core.components.internal.ui.state.model.requiresValidation
 
@@ -21,68 +20,74 @@ internal class AddressComponentStateValidator : ComponentStateValidator<AddressC
 
     override fun validate(state: AddressComponentState): AddressComponentState = state.copy(
         country = state.country.updateError(
-            state.validateSelection(
-                id = AddressFormElementId.COUNTRY,
-                picker = state.country,
-                error = CheckoutLocalizationKey.ADDRESS_COUNTRY_ERROR,
-            ),
+            state.validateSelection(AddressFormElementId.COUNTRY, state.country),
         ),
-        street = state.street.updateError(validateAddressLine(state.street)),
-        houseNumberOrName = state.houseNumberOrName.updateError(validateAddressLine(state.houseNumberOrName)),
-        postalCode = state.postalCode.updateError(validatePostalCode(state.postalCode, state.country.selected)),
-        city = state.city.updateError(validateAddressLine(state.city)),
+        street = state.street.updateError(
+            state.validateAddressLine(AddressFormElementId.STREET, state.street),
+        ),
+        houseNumberOrName = state.houseNumberOrName.updateError(
+            state.validateAddressLine(AddressFormElementId.HOUSE_NUMBER_OR_NAME, state.houseNumberOrName),
+        ),
+        postalCode = state.postalCode.updateError(state.validatePostalCode()),
+        city = state.city.updateError(
+            state.validateAddressLine(AddressFormElementId.CITY, state.city),
+        ),
         stateOrProvince = state.stateOrProvince.updateError(
-            state.validateSelection(
-                id = AddressFormElementId.STATE_OR_PROVINCE,
-                picker = state.stateOrProvince,
-                error = CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR,
-            ),
+            state.validateSelection(AddressFormElementId.STATE_OR_PROVINCE, state.stateOrProvince),
         ),
     )
 
     override fun isValid(state: AddressComponentState): Boolean = state.form.isFormValid
 
     /**
-     * A blank postal code is invalid. Otherwise it must contain the selected country's pattern, matched unanchored as
-     * on Web; a country without a pattern accepts any value.
+     * A blank postal code gets the empty error. Otherwise it must contain the selected country's pattern, matched
+     * unanchored as on Web, or it gets the invalid error; a country without a pattern accepts any value.
      */
-    private fun validatePostalCode(
-        postalCode: TextInputComponentState,
-        countryCode: String?,
-    ): CheckoutLocalizationKey? {
-        val pattern = PostalCodeProperties.getPattern(countryCode)
-        val isValid = when {
-            !postalCode.requiresValidation() -> true
-            postalCode.text.isBlank() -> false
-            pattern == null -> true
-            else -> pattern.containsMatchIn(postalCode.text.trim())
+    private fun AddressComponentState.validatePostalCode(): CheckoutLocalizationKey? {
+        val text = postalCode.text.trim()
+        val pattern = PostalCodeProperties.getPattern(country.selected)
+        return when {
+            !postalCode.requiresValidation() -> null
+            text.isEmpty() -> getEmptyError(AddressFormElementId.POSTAL_CODE)
+            pattern == null || pattern.containsMatchIn(text) -> null
+            else -> spec.postalCode.invalidError
         }
-        return CheckoutLocalizationKey.GENERAL_FIELD_ERROR.takeUnless { isValid }
     }
 
     /** A picker the spec requires needs a selection; an optional or hidden one never has an error. */
     private fun AddressComponentState.validateSelection(
         id: AddressFormElementId,
         picker: PickerInputComponentState<*>,
-        error: CheckoutLocalizationKey,
-    ): CheckoutLocalizationKey? {
-        val isRequired = spec.getFieldSpec(id).requirementPolicy == RequirementPolicy.Required
-        return error.takeIf { isRequired && picker.selected == null }
-    }
+    ): CheckoutLocalizationKey? = getEmptyError(id).takeIf { picker.selected == null }
 
     /**
-     * The street, the house number and the city: required as their spec says, and free of emoji and control
+     * The street, the house number and the city: required as their input state says, and free of emoji and control
      * characters. An empty value only gets the required error.
      */
-    private fun validateAddressLine(input: TextInputComponentState): CheckoutLocalizationKey? =
-        validateRequiredText(input)
+    private fun AddressComponentState.validateAddressLine(
+        id: AddressFormElementId,
+        input: TextInputComponentState,
+    ): CheckoutLocalizationKey? =
+        validateRequiredText(id, input)
             ?: CheckoutLocalizationKey.ADDRESS_INVALID_CHARACTERS_ERROR.takeIf {
                 AddressCharacters.containsInvalidCharacters(input.text)
             }
 
     /** An optional field is only validated when it has content, so a blank optional field is valid. */
-    private fun validateRequiredText(input: TextInputComponentState): CheckoutLocalizationKey? =
-        CheckoutLocalizationKey.GENERAL_FIELD_ERROR.takeIf {
-            input.requiresValidation() && input.text.isBlank()
+    private fun AddressComponentState.validateRequiredText(
+        id: AddressFormElementId,
+        input: TextInputComponentState,
+    ): CheckoutLocalizationKey? =
+        getEmptyError(id).takeIf { input.requiresValidation() && input.text.isBlank() }
+
+    /**
+     * The error of a required field left empty, or a required picker with nothing selected. An optional or hidden
+     * field is valid when empty, so it has no empty error.
+     */
+    private fun AddressComponentState.getEmptyError(id: AddressFormElementId): CheckoutLocalizationKey? =
+        when (val requirement = spec.getFieldSpec(id).requirement) {
+            is AddressFieldRequirement.Required -> requirement.emptyError
+            AddressFieldRequirement.Optional,
+            AddressFieldRequirement.Hidden -> null
         }
 }

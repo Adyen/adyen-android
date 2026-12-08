@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalButtonStyle(
+public data class InternalButtonStyle(
     val backgroundColor: Color,
     val textColor: Color,
     val loadingBackgroundColor: Color,

@@ -21,6 +21,6 @@ import kotlinx.parcelize.Parcelize
  */
 @Immutable
 @Parcelize
-data class CheckoutTheme(
+public data class CheckoutTheme(
     val colors: CheckoutColors = CheckoutColors.light(),
 ) : Parcelable

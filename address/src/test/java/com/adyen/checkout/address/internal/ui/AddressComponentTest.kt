@@ -383,7 +383,7 @@ internal class AddressComponentTest {
         // THEN
         val state = component.viewState.value.elements.element<AddressFormElement.StateOrProvince>()
         assertNull(state.selected)
-        assertEquals(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR, state.errorMessage)
+        assertEquals(CheckoutLocalizationKey.ADDRESS_STATE_OR_PROVINCE_ERROR_STATE, state.errorMessage)
         assertTrue(events.values.isEmpty())
     }
 
@@ -437,7 +437,10 @@ internal class AddressComponentTest {
 
         // THEN
         val street = component.viewState.value.elements.element<AddressFormElement.Street>()
-        assertEquals(CheckoutLocalizationKey.GENERAL_FIELD_ERROR, street.textInputViewState.supportingText)
+        assertEquals(
+            CheckoutLocalizationKey.ADDRESS_STREET_ERROR_EMPTY_ADDRESS,
+            street.textInputViewState.supportingText,
+        )
         assertTrue(events.values.isEmpty())
         assertFalse(navigation.values.any { it is SecondaryNavigationEvent.Close })
     }

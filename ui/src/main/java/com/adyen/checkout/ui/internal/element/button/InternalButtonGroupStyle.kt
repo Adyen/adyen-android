@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalButtonGroupStyle(
+public data class InternalButtonGroupStyle(
     val checkedContainerColor: Color,
     val checkedTextColor: Color,
     val uncheckedContainerColor: Color,

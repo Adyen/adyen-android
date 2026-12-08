@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.ui.internal.element
 
-import androidx.annotation.RestrictTo
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.delete
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -33,9 +32,8 @@ import com.adyen.checkout.ui.internal.helper.ThemePreviewParameterProvider
 import com.adyen.checkout.ui.internal.theme.CheckoutThemeProvider
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun SearchField(
+internal fun SearchField(
     hint: String,
     modifier: Modifier = Modifier,
     state: TextFieldState = rememberTextFieldState(),

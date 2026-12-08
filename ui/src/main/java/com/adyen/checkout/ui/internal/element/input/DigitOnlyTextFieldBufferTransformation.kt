@@ -17,14 +17,14 @@ import androidx.compose.foundation.text.input.delete
  * logic and extend it.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class DigitOnlyTextFieldBufferTransformation(
+public class DigitOnlyTextFieldBufferTransformation(
     private val allowedSeparators: List<Char> = emptyList(),
     private val maxLengthWithoutSeparators: Int? = null,
 ) {
     /**
      * Returns whether the changes were accepted (true) or rejected (false)
      */
-    fun transformInput(textFieldBuffer: TextFieldBuffer): Boolean = with(textFieldBuffer) {
+    public fun transformInput(textFieldBuffer: TextFieldBuffer): Boolean = with(textFieldBuffer) {
         val text = asCharSequence()
 
         // only allow digits and separators

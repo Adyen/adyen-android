@@ -16,7 +16,7 @@ import com.adyen.checkout.ui.theme.CheckoutColors
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Immutable
-data class InternalColors(
+public data class InternalColors(
     val background: Color,
     val container: Color,
     val containerOutline: Color,
@@ -54,5 +54,4 @@ data class InternalColors(
     }
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutColor.toCompose() = Color(value)
+internal fun CheckoutColor.toCompose() = Color(value)
