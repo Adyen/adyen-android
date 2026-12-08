@@ -1142,27 +1142,6 @@ public final class com/adyen/checkout/core/components/data/model/Configuration :
 public final class com/adyen/checkout/core/components/data/model/Configuration$Companion {
 }
 
-public final class com/adyen/checkout/core/components/data/model/InputDetail : com/adyen/checkout/core/common/internal/model/ModelObject {
-	public static final field $stable I
-	public static final field CREATOR Landroid/os/Parcelable$Creator;
-	public static final field Companion Lcom/adyen/checkout/core/components/data/model/InputDetail$Companion;
-	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> ()V
-	public fun <init> (Ljava/util/List;)V
-	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;)Lcom/adyen/checkout/core/components/data/model/InputDetail;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/InputDetail;Ljava/util/List;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/InputDetail;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getItems ()Ljava/util/List;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-	public final fun writeToParcel (Landroid/os/Parcel;I)V
-}
-
-public final class com/adyen/checkout/core/components/data/model/InputDetail$Companion {
-}
-
 public final class com/adyen/checkout/core/components/data/model/Issuer : com/adyen/checkout/core/common/internal/model/ModelObject {
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
@@ -1185,29 +1164,6 @@ public final class com/adyen/checkout/core/components/data/model/Issuer : com/ad
 }
 
 public final class com/adyen/checkout/core/components/data/model/Issuer$Companion {
-}
-
-public final class com/adyen/checkout/core/components/data/model/Item : com/adyen/checkout/core/common/internal/model/ModelObject {
-	public static final field $stable I
-	public static final field CREATOR Landroid/os/Parcelable$Creator;
-	public static final field Companion Lcom/adyen/checkout/core/components/data/model/Item$Companion;
-	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public fun <init> ()V
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/data/model/Item;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/data/model/Item;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/data/model/Item;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getId ()Ljava/lang/String;
-	public final fun getName ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-	public final fun writeToParcel (Landroid/os/Parcel;I)V
-}
-
-public final class com/adyen/checkout/core/components/data/model/Item$Companion {
 }
 
 public final class com/adyen/checkout/core/components/data/model/paymentmethod/ACHDirectDebitPaymentMethodResponse : com/adyen/checkout/core/components/data/model/paymentmethod/RegularPaymentMethodResponse {
@@ -2082,9 +2038,6 @@ public final class com/adyen/checkout/core/components/internal/data/api/DefaultS
 }
 
 public final class com/adyen/checkout/core/components/internal/data/model/StatusResponse$Companion {
-}
-
-public final class com/adyen/checkout/core/components/internal/data/provider/DefaultSdkDataProvider$Companion {
 }
 
 public final class com/adyen/checkout/core/components/internal/ui/state/model/RequirementPolicy$Hidden : com/adyen/checkout/core/components/internal/ui/state/model/RequirementPolicy {
