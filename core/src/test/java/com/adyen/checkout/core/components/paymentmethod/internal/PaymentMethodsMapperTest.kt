@@ -8,9 +8,17 @@
 
 package com.adyen.checkout.core.components.paymentmethod.internal
 
+import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CardFundingSource
+import com.adyen.checkout.core.components.data.model.paymentmethod.BCMCPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBCMCPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.CardPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.StoredCardPaymentMethod
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -116,9 +124,196 @@ internal class PaymentMethodsMapperTest {
         assertTrue(result.stored.isEmpty())
     }
 
-    private fun storedResponse(id: String) = StoredUnsupportedPaymentMethodResponse(
+    @Test
+    fun `when a card response is mapped then it becomes a card payment method with its brands and funding source`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(
+                CardPaymentMethodResponse(
+                    id = "cards-id",
+                    type = "scheme",
+                    name = "Cards",
+                    brands = listOf("visa", "mc"),
+                    fundingSource = "debit",
+                ),
+            ),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        val expected = CardPaymentMethod(
+            id = "cards-id",
+            type = "scheme",
+            name = "Cards",
+            brands = listOf(CardBrand.VISA, CardBrand.MASTERCARD),
+            fundingSource = CardFundingSource.DEBIT,
+        )
+        assertEquals(expected, result.regular.single())
+    }
+
+    @Test
+    fun `when a bancontact response is mapped then it becomes a card payment method with type bcmc`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(
+                BCMCPaymentMethodResponse(
+                    id = "bcmc-id",
+                    type = "bcmc",
+                    name = "Bancontact card",
+                    brands = listOf("bcmc"),
+                    fundingSource = null,
+                ),
+            ),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        val expected = CardPaymentMethod(
+            id = "bcmc-id",
+            type = "bcmc",
+            name = "Bancontact card",
+            brands = listOf(CardBrand.BCMC),
+            fundingSource = null,
+        )
+        assertEquals(expected, result.regular.single())
+    }
+
+    @Test
+    fun `when card responses share a type then each becomes its own card payment method`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(
+                cardResponse(id = "credit-id", name = "Credit Card", fundingSource = "credit"),
+                cardResponse(id = "debit-id", name = "Debit Card", fundingSource = "debit"),
+            ),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        val cards = result.regular.map { it as CardPaymentMethod }
+        assertEquals(listOf("credit-id", "debit-id"), cards.map { it.id })
+        assertEquals(listOf(CardFundingSource.CREDIT, CardFundingSource.DEBIT), cards.map { it.fundingSource })
+    }
+
+    @Test
+    fun `when a card response has an unknown funding source then it is kept`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(cardResponse(id = "prepaid-id", name = "Prepaid Card", fundingSource = "prepaid")),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        assertEquals(CardFundingSource("prepaid"), (result.regular.single() as CardPaymentMethod).fundingSource)
+    }
+
+    @Test
+    fun `when a stored card response is mapped then it becomes a stored card payment method with its card details`() {
+        val paymentMethods = PaymentMethodsResponse(
+            storedPaymentMethods = listOf(
+                StoredCardPaymentMethodResponse(
+                    type = "scheme",
+                    name = "Visa",
+                    id = "stored-card-id",
+                    supportedShopperInteractions = listOf("Ecommerce"),
+                    brand = "visa",
+                    lastFour = "1234",
+                    expiryMonth = "03",
+                    expiryYear = "2030",
+                    holderName = "Checkout Shopper",
+                    fundingSource = "credit",
+                ),
+            ),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        val expected = StoredCardPaymentMethod(
+            id = "stored-card-id",
+            type = "scheme",
+            name = "Visa",
+            brand = CardBrand.VISA,
+            lastFour = "1234",
+            expiryMonth = "03",
+            expiryYear = "2030",
+        )
+        assertEquals(expected, result.stored.single())
+    }
+
+    @Test
+    fun `when a stored bancontact response is mapped then it becomes a stored card payment method`() {
+        val paymentMethods = PaymentMethodsResponse(
+            storedPaymentMethods = listOf(
+                StoredBCMCPaymentMethodResponse(
+                    type = "bcmc",
+                    name = "Bancontact card",
+                    id = "stored-bcmc-id",
+                    supportedShopperInteractions = listOf("Ecommerce"),
+                    brand = "bcmc",
+                    lastFour = "5678",
+                    expiryMonth = "10",
+                    expiryYear = "2031",
+                    holderName = null,
+                ),
+            ),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        val expected = StoredCardPaymentMethod(
+            id = "stored-bcmc-id",
+            type = "bcmc",
+            name = "Bancontact card",
+            brand = CardBrand.BCMC,
+            lastFour = "5678",
+            expiryMonth = "10",
+            expiryYear = "2031",
+        )
+        assertEquals(expected, result.stored.single())
+    }
+
+    @Test
+    fun `when another response is mapped then it stays a default payment method`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(GenericPaymentMethodResponse(id = "ideal-id", type = "ideal", name = "iDEAL")),
+            storedPaymentMethods = listOf(storedResponse(id = "stored-id")),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        assertEquals(
+            DefaultRegularPaymentMethod(id = "ideal-id", type = "ideal", name = "iDEAL"),
+            result.regular.single(),
+        )
+        assertEquals(
+            DefaultStoredPaymentMethod(id = "stored-id", type = "scheme", name = "Stored card"),
+            result.stored.single(),
+        )
+    }
+
+    @Test
+    fun `when stored responses share an id then only the first is kept`() {
+        val paymentMethods = PaymentMethodsResponse(
+            storedPaymentMethods = listOf(
+                storedResponse(id = "same-id", name = "First"),
+                storedResponse(id = "other-id"),
+                storedResponse(id = "same-id", name = "Second"),
+            ),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        assertEquals(listOf("same-id", "other-id"), result.stored.map { it.id })
+        assertEquals("First", result.stored.first().name)
+    }
+
+    private fun cardResponse(id: String, name: String, fundingSource: String) = CardPaymentMethodResponse(
+        id = id,
         type = "scheme",
-        name = "Stored card",
+        name = name,
+        brands = listOf("visa"),
+        fundingSource = fundingSource,
+    )
+
+    private fun storedResponse(id: String, name: String = "Stored card") = StoredUnsupportedPaymentMethodResponse(
+        type = "scheme",
+        name = name,
         id = id,
         supportedShopperInteractions = emptyList(),
     )

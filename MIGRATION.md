@@ -184,6 +184,9 @@ For a complete card example, see [docs/v6/card-advanced-flow.md](docs/v6/card-ad
 - `CheckoutConfiguration` now refers to the new `com.adyen.checkout.core.components.CheckoutConfiguration` type.
 - `CheckoutContext.Sessions` and `CheckoutContext.Advanced` represent the initialized flow state.
 - `CheckoutContext.paymentMethods.regular` and `.stored` expose the available payment methods across checkout flows, as `RegularPaymentMethod` and `StoredPaymentMethod`.
+  - Cards, including Bancontact, are a `CardPaymentMethod`, with `brands` and `fundingSource`. Check `type` to tell `scheme` from `bcmc`, and `fundingSource` to tell split credit and debit cards apart.
+  - Stored cards, including stored Bancontact cards, are a `StoredCardPaymentMethod`, with `brand`, `lastFour`, `expiryMonth` and `expiryYear`.
+  - Other payment methods only expose `id`, `type` and `name`. More specific types might be added later, so always handle a payment method of a type you don't check for.
 - `CheckoutController(...)` binds a payment method from `CheckoutContext.paymentMethods` and callbacks for rendering.
 - `CheckoutPaymentMethod(...)` and `CheckoutAction(...)` become the Compose rendering entry points, switched by the required `onAction` callback.
 - `SessionComponentCallback.onFinished(SessionPaymentResult)` moves to `SessionCheckoutCallbacks(onComplete = { ... })`, which receives a `SessionCheckoutResult`. `SessionCheckoutResult.sessionResult` is nullable because the `/sessions/{sessionId}/payments` and `/sessions/{sessionId}/paymentDetails` responses can omit it. Check it for `null` before passing it to the `/sessions/{sessionId}` endpoint.

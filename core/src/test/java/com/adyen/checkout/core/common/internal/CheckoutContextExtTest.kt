@@ -134,6 +134,16 @@ internal class CheckoutContextExtTest {
         }
 
         @Test
+        fun `when stored responses share an id then only the first is returned`() {
+            val first = storedPaymentMethodResponse(id = "same-id", name = "First")
+            val other = storedPaymentMethodResponse(id = "other-id", name = "Other")
+            val second = storedPaymentMethodResponse(id = "same-id", name = "Second")
+            val context = advancedContext(PaymentMethodsResponse(storedPaymentMethods = listOf(first, other, second)))
+
+            assertEquals(listOf(first, other), context.storedPaymentMethodResponses)
+        }
+
+        @Test
         fun `when there is no payment methods response or it has no lists then the responses are empty`() {
             val contexts = listOf(
                 sessionsContext(paymentMethods = null),
@@ -318,6 +328,13 @@ internal class CheckoutContextExtTest {
             "paymentMethods",
             JSONArray().put(JSONObject().put("type", "scheme").put("name", "Cards")),
         ),
+    )
+
+    private fun storedPaymentMethodResponse(id: String, name: String) = StoredUnsupportedPaymentMethodResponse(
+        type = "scheme",
+        name = name,
+        id = id,
+        supportedShopperInteractions = emptyList(),
     )
 
     private val checkoutSession = createCheckoutSession(paymentMethods = null)
