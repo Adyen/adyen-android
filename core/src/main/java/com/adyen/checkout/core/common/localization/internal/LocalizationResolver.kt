@@ -16,8 +16,6 @@ import java.util.Locale
 internal class LocalizationResolver(
     private val localizationProvider: CheckoutLocalizationProvider?
 ) {
-    private val defaultLocalizationSource = DefaultLocalizationSource()
-
     fun getLocalizedStringFor(
         context: Context,
         locale: Locale,
@@ -25,7 +23,7 @@ internal class LocalizationResolver(
         formatArgs: Array<out Any>,
     ): String {
         val string = localizationProvider?.getLocalizedString(context, locale, key)
-            ?: defaultLocalizationSource.getString(context, key)
+            ?: context.getString(key.defaultResId)
         return if (formatArgs.isNotEmpty()) {
             @Suppress("SpreadOperator")
             string.format(locale, *formatArgs)
