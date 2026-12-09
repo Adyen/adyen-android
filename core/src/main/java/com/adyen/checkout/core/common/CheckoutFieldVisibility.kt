@@ -11,7 +11,7 @@ package com.adyen.checkout.core.common
 /**
  * Used to show or hide input fields.
  */
-enum class CheckoutFieldVisibility {
+public enum class CheckoutFieldVisibility {
     SHOW,
     HIDE,
 }

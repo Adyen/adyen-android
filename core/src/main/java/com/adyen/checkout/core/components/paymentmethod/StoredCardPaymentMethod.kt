@@ -19,7 +19,7 @@ import com.adyen.checkout.core.common.CardBrand
  * @property expiryYear The expiry year of the card, such as `2030`.
  */
 @ConsistentCopyVisibility
-data class StoredCardPaymentMethod internal constructor(
+public data class StoredCardPaymentMethod internal constructor(
     override val id: String,
     override val type: String,
     override val name: String,
