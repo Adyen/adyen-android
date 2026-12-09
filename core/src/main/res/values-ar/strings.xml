@@ -122,9 +122,9 @@
     <!-- Card form: helper text below the security code field, for cards with a 4-digit code on the front, such as American Express. -->
     <string name="adyen_checkout_card_security_code_hint_four_digits">4 أرقام في الجانب الأمامي من البطاقة</string>
     <!-- Card form: error message below the security code field when it is left empty, for cards with a 3-digit code on the back. -->
-    <string name="adyen_checkout_card_security_code_error_empty_three_digits">أدخل رمز الأمان. 3 أرقام في الجانب الخلفي من البطاقة</string>
+    <string name="adyen_checkout_card_security_code_error_empty_three_digits">يُرجى إدخال رمز الأمان. 3 أرقام في الجانب الخلفي من البطاقة</string>
     <!-- Card form: error message below the security code field when it is left empty, for cards with a 4-digit code on the front, such as American Express. -->
-    <string name="adyen_checkout_card_security_code_error_empty_four_digits">أدخل رمز الأمان. 4 أرقام في الجانب الأمامي من البطاقة</string>
+    <string name="adyen_checkout_card_security_code_error_empty_four_digits">يُرجى إدخال رمز الأمان. 4 أرقام في الجانب الأمامي من البطاقة</string>
     <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 3-digit code on the back. -->
     <string name="adyen_checkout_card_security_code_error_incomplete_three_digits">يُرجى إدخال رمز أمان صحيح. 3 أرقام في الجانب الخلفي من البطاقة</string>
     <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 4-digit code on the front, such as American Express. -->
@@ -136,7 +136,7 @@
     <!-- Card form: label of the toggle that lets the shopper save their card for future payments. -->
     <string name="adyen_checkout_card_store_details_label">حفظ بيانات بطاقتي لعمليات الدفع المستقبلية</string>
     <!-- Card form: text below the card number field, shown when the card supports two card brands (co-badged card) and the shopper can choose which brand to pay with. -->
-    <string name="adyen_checkout_card_dual_brand_selector_description">يمكنك اختيار العلامة التجارية للبطاقة التي تفضل الدفع بها. هذا اختياري.</string>
+    <string name="adyen_checkout_card_dual_brand_selector_description">يمكن اختيار العلامة التجارية المفضّلة للبطاقة للدفع بها. هذا اختياري.</string>
     <!-- Card form: label of the field for the shopper's Brazilian tax number. CPF and CNPJ are the names of the Brazilian tax numbers for individuals and companies. Keep them as they are. -->
     <string name="adyen_checkout_card_social_security_number_label">CPF/CNPJ</string>
     <!-- Card form: error message below the Brazilian tax number (CPF/CNPJ) field when the number is not valid. -->

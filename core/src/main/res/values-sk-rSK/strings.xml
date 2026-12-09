@@ -136,7 +136,7 @@
     <!-- Card form: label of the toggle that lets the shopper save their card for future payments. -->
     <string name="adyen_checkout_card_store_details_label">Zapamätať si údaje o karte na budúce platby</string>
     <!-- Card form: text below the card number field, shown when the card supports two card brands (co-badged card) and the shopper can choose which brand to pay with. -->
-    <string name="adyen_checkout_card_dual_brand_selector_description">Môžete vybrať značku karty, ktorou preferujete platiť. Táto možnosť je nepovinná.</string>
+    <string name="adyen_checkout_card_dual_brand_selector_description">Môžete si vybrať značku karty, ktorú chcete použiť na platbu. Je to voliteľné.</string>
     <!-- Card form: label of the field for the shopper's Brazilian tax number. CPF and CNPJ are the names of the Brazilian tax numbers for individuals and companies. Keep them as they are. -->
     <string name="adyen_checkout_card_social_security_number_label">CPF/CNPJ</string>
     <!-- Card form: error message below the Brazilian tax number (CPF/CNPJ) field when the number is not valid. -->

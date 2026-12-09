@@ -122,9 +122,9 @@
     <!-- Card form: helper text below the security code field, for cards with a 4-digit code on the front, such as American Express. -->
     <string name="adyen_checkout_card_security_code_hint_four_digits">4 chiffres sur le recto de la carte</string>
     <!-- Card form: error message below the security code field when it is left empty, for cards with a 3-digit code on the back. -->
-    <string name="adyen_checkout_card_security_code_error_empty_three_digits">Entrez le code de sécurité. 3 chiffres sur le verso de la carte</string>
+    <string name="adyen_checkout_card_security_code_error_empty_three_digits">Saisissez le code de sécurité. 3 chiffres sur le verso de la carte</string>
     <!-- Card form: error message below the security code field when it is left empty, for cards with a 4-digit code on the front, such as American Express. -->
-    <string name="adyen_checkout_card_security_code_error_empty_four_digits">Entrez le code de sécurité. 4 chiffres sur le recto de la carte</string>
+    <string name="adyen_checkout_card_security_code_error_empty_four_digits">Saisissez le code de sécurité. 4 chiffres sur le recto de la carte</string>
     <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 3-digit code on the back. -->
     <string name="adyen_checkout_card_security_code_error_incomplete_three_digits">Saisissez un code de sécurité valide. 3 chiffres sur le verso de la carte</string>
     <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 4-digit code on the front, such as American Express. -->

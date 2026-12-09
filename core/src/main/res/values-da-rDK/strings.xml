@@ -122,9 +122,9 @@
     <!-- Card form: helper text below the security code field, for cards with a 4-digit code on the front, such as American Express. -->
     <string name="adyen_checkout_card_security_code_hint_four_digits">4 cifre på forsiden af kortet</string>
     <!-- Card form: error message below the security code field when it is left empty, for cards with a 3-digit code on the back. -->
-    <string name="adyen_checkout_card_security_code_error_empty_three_digits">Indtast sikkerhedskoden. 3 cifre på bagsiden af kortet</string>
+    <string name="adyen_checkout_card_security_code_error_empty_three_digits">Angiv sikkerhedskoden. 3 cifre på bagsiden af kortet</string>
     <!-- Card form: error message below the security code field when it is left empty, for cards with a 4-digit code on the front, such as American Express. -->
-    <string name="adyen_checkout_card_security_code_error_empty_four_digits">Indtast sikkerhedskoden. 4 cifre på forsiden af kortet</string>
+    <string name="adyen_checkout_card_security_code_error_empty_four_digits">Angiv sikkerhedskoden. 4 cifre på forsiden af kortet</string>
     <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 3-digit code on the back. -->
     <string name="adyen_checkout_card_security_code_error_incomplete_three_digits">Angiv en gyldig sikkerhedskode. 3 cifre på bagsiden af kortet</string>
     <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 4-digit code on the front, such as American Express. -->
@@ -136,7 +136,7 @@
     <!-- Card form: label of the toggle that lets the shopper save their card for future payments. -->
     <string name="adyen_checkout_card_store_details_label">Husk mine kortoplysninger til fremtidige betalinger</string>
     <!-- Card form: text below the card number field, shown when the card supports two card brands (co-badged card) and the shopper can choose which brand to pay with. -->
-    <string name="adyen_checkout_card_dual_brand_selector_description">Du kan vælge den korttype, du foretrækker at betale med. Dette er valgfrit.</string>
+    <string name="adyen_checkout_card_dual_brand_selector_description">Du kan vælge det kortmærke, du foretrækker at betale med. Dette er valgfrit.</string>
     <!-- Card form: label of the field for the shopper's Brazilian tax number. CPF and CNPJ are the names of the Brazilian tax numbers for individuals and companies. Keep them as they are. -->
     <string name="adyen_checkout_card_social_security_number_label">CPF/CNPJ</string>
     <!-- Card form: error message below the Brazilian tax number (CPF/CNPJ) field when the number is not valid. -->
