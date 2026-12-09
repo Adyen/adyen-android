@@ -19,17 +19,17 @@ import org.json.JSONObject
  * Use [PaymentMethodsResponse.SERIALIZER] to deserialize this class from your JSON response.
  */
 @Parcelize
-data class PaymentMethodsResponse(
+public data class PaymentMethodsResponse(
     val storedPaymentMethods: List<StoredPaymentMethodResponse>? = null,
     val paymentMethods: List<RegularPaymentMethodResponse>? = null,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val STORED_PAYMENT_METHODS = "storedPaymentMethods"
         private const val PAYMENT_METHODS = "paymentMethods"
 
         @JvmField
-        val SERIALIZER: Serializer<PaymentMethodsResponse> = object : Serializer<PaymentMethodsResponse> {
+        public val SERIALIZER: Serializer<PaymentMethodsResponse> = object : Serializer<PaymentMethodsResponse> {
             override fun serialize(modelObject: PaymentMethodsResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(

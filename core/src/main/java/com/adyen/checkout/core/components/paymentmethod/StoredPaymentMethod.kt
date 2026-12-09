@@ -11,4 +11,4 @@ package com.adyen.checkout.core.components.paymentmethod
 /**
  * A payment method the shopper has stored before, such as a saved card.
  */
-abstract class StoredPaymentMethod internal constructor() : PaymentMethod()
+public abstract class StoredPaymentMethod internal constructor() : PaymentMethod()

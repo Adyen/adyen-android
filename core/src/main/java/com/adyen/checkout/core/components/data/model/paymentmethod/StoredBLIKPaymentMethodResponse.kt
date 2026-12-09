@@ -17,16 +17,16 @@ import org.json.JSONObject
  * Payment method model for a stored BLIK payment method.
  */
 @Parcelize
-data class StoredBLIKPaymentMethodResponse(
+public data class StoredBLIKPaymentMethodResponse(
     override val type: String,
     override val name: String,
     override val id: String,
     override val supportedShopperInteractions: List<String>,
 ) : StoredPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<StoredBLIKPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<StoredBLIKPaymentMethodResponse> =
             object : Serializer<StoredBLIKPaymentMethodResponse> {
                 override fun serialize(modelObject: StoredBLIKPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

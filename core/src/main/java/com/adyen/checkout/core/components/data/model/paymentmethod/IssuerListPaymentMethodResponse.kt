@@ -18,18 +18,18 @@ import org.json.JSONObject
  * Payment method model for issuer list payment methods (e.g., iDEAL).
  */
 @Parcelize
-data class IssuerListPaymentMethodResponse(
+public data class IssuerListPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
     val issuers: List<Issuer>,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val ISSUERS = "issuers"
 
         @JvmField
-        val SERIALIZER: Serializer<IssuerListPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<IssuerListPaymentMethodResponse> =
             object : Serializer<IssuerListPaymentMethodResponse> {
                 override fun serialize(modelObject: IssuerListPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

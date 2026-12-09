@@ -15,34 +15,35 @@ import org.json.JSONObject
  * Payment method model for Gift Card.
  */
 @Parcelize
-data class GiftCardPaymentMethodResponse(
+public data class GiftCardPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
     val brand: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val BRAND = "brand"
 
         @JvmField
-        val SERIALIZER: Serializer<GiftCardPaymentMethodResponse> = object : Serializer<GiftCardPaymentMethodResponse> {
-            override fun serialize(modelObject: GiftCardPaymentMethodResponse): JSONObject {
-                return JSONObject().apply {
-                    put(TYPE, modelObject.type)
-                    put(NAME, modelObject.name)
-                    put(BRAND, modelObject.brand)
+        public val SERIALIZER: Serializer<GiftCardPaymentMethodResponse> =
+            object : Serializer<GiftCardPaymentMethodResponse> {
+                override fun serialize(modelObject: GiftCardPaymentMethodResponse): JSONObject {
+                    return JSONObject().apply {
+                        put(TYPE, modelObject.type)
+                        put(NAME, modelObject.name)
+                        put(BRAND, modelObject.brand)
+                    }
+                }
+
+                override fun deserialize(jsonObject: JSONObject): GiftCardPaymentMethodResponse {
+                    return GiftCardPaymentMethodResponse(
+                        id = newPaymentMethodResponseId(),
+                        type = jsonObject.getString(TYPE),
+                        name = jsonObject.getString(NAME),
+                        brand = jsonObject.getString(BRAND),
+                    )
                 }
             }
-
-            override fun deserialize(jsonObject: JSONObject): GiftCardPaymentMethodResponse {
-                return GiftCardPaymentMethodResponse(
-                    id = newPaymentMethodResponseId(),
-                    type = jsonObject.getString(TYPE),
-                    name = jsonObject.getString(NAME),
-                    brand = jsonObject.getString(BRAND),
-                )
-            }
-        }
     }
 }

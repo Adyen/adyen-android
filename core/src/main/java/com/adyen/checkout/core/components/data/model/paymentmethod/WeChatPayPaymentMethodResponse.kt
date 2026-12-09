@@ -15,15 +15,15 @@ import org.json.JSONObject
  * Payment method model for WeChat Pay.
  */
 @Parcelize
-data class WeChatPayPaymentMethodResponse(
+public data class WeChatPayPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<WeChatPayPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<WeChatPayPaymentMethodResponse> =
             object : Serializer<WeChatPayPaymentMethodResponse> {
                 override fun serialize(modelObject: WeChatPayPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

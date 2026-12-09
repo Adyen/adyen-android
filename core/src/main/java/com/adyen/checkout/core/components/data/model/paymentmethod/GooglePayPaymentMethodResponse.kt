@@ -20,7 +20,7 @@ import org.json.JSONObject
  * Payment method model for Google Pay.
  */
 @Parcelize
-data class GooglePayPaymentMethodResponse(
+public data class GooglePayPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
@@ -28,12 +28,12 @@ data class GooglePayPaymentMethodResponse(
     val configuration: Configuration?,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val BRANDS = "brands"
         private const val CONFIGURATION = "configuration"
 
         @JvmField
-        val SERIALIZER: Serializer<GooglePayPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<GooglePayPaymentMethodResponse> =
             object : Serializer<GooglePayPaymentMethodResponse> {
                 override fun serialize(modelObject: GooglePayPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

@@ -12,7 +12,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class GooglePayDetails(
+public data class GooglePayDetails(
     override val type: String,
     override val sdkData: String?,
     val googlePayToken: String?,
@@ -20,13 +20,13 @@ data class GooglePayDetails(
     val threeDS2SdkVersion: String?,
 ) : PaymentMethodDetails() {
 
-    companion object {
+    public companion object {
         private const val GOOGLE_PAY_TOKEN = "googlePayToken"
         private const val GOOGLE_PAY_CARD_NETWORK = "googlePayCardNetwork"
         private const val THREEDS2_SDK_VERSION = "threeDS2SdkVersion"
 
         @JvmField
-        val SERIALIZER: Serializer<GooglePayDetails> = object : Serializer<GooglePayDetails> {
+        public val SERIALIZER: Serializer<GooglePayDetails> = object : Serializer<GooglePayDetails> {
             override fun serialize(modelObject: GooglePayDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

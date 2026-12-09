@@ -11,96 +11,96 @@ package com.adyen.checkout.core.components.paymentmethod
 /**
  * Helper class with a list of all the currently supported Payment Methods on Components and Drop-In.
  */
-object PaymentMethodTypes {
+public object PaymentMethodTypes {
 
     // Placeholder value if the type is not found.
-    const val UNKNOWN = "unknown"
+    public const val UNKNOWN: String = "unknown"
 
     // Type of the payment method as received by the paymentMethods/ API
-    const val ACH = "ach"
-    const val BACS = "directdebit_GB"
-    const val BCMC = "bcmc"
-    const val BLIK = "blik"
-    const val BOLETOBANCARIO = "boletobancario"
-    const val BOLETOBANCARIO_BANCODOBRASIL = "boletobancario_bancodobrasil"
-    const val BOLETOBANCARIO_BRADESCO = "boletobancario_bradesco"
-    const val BOLETOBANCARIO_HSBC = "boletobancario_hsbc"
-    const val BOLETOBANCARIO_ITAU = "boletobancario_itau"
-    const val BOLETOBANCARIO_SANTANDER = "boletobancario_santander"
-    const val BOLETO_PRIMEIRO_PAY = "primeiropay_boleto"
-    const val CASH_APP_PAY = "cashapp"
-    const val DOTPAY = "dotpay"
-    const val ENTERCASH = "entercash"
-    const val EPS = "eps"
-    const val GIFTCARD = "giftcard"
-    const val GOOGLE_PAY = "googlepay"
-    const val GOOGLE_PAY_LEGACY = "paywithgoogle"
-    const val IDEAL = "ideal"
-    const val MB_WAY = "mbway"
-    const val MEAL_VOUCHER_FR_GROUPEUP = "mealVoucher_FR_groupeup"
-    const val MEAL_VOUCHER_FR_NATIXIS = "mealVoucher_FR_natixis"
-    const val MEAL_VOUCHER_FR_SODEXO = "mealVoucher_FR_sodexo"
-    const val MEAL_VOUCHER_FR = "mealVoucher_FR"
-    const val MOLPAY_MALAYSIA = "molpay_ebanking_fpx_MY"
-    const val MOLPAY_THAILAND = "molpay_ebanking_TH"
-    const val MOLPAY_VIETNAM = "molpay_ebanking_VN"
-    const val ONLINE_BANKING_CZ = "onlineBanking_CZ"
-    const val ONLINE_BANKING_PL = "onlineBanking_PL"
-    const val ONLINE_BANKING_SK = "onlineBanking_SK"
-    const val OPEN_BANKING = "openbanking_UK"
-    const val PAY_BY_BANK = "paybybank"
-    const val PAY_BY_BANK_US = "paybybank_AIS_DD"
-    const val PAY_TO = "payto"
-    const val SCHEME = "scheme"
-    const val SEPA = "sepadirectdebit"
-    const val TWINT = "twint"
-    const val UPI = "upi"
-    const val UPI_INTENT = "upi_intent"
-    const val UPI_COLLECT = "upi_collect"
-    const val UPI_QR = "upi_qr"
+    public const val ACH: String = "ach"
+    public const val BACS: String = "directdebit_GB"
+    public const val BCMC: String = "bcmc"
+    public const val BLIK: String = "blik"
+    public const val BOLETOBANCARIO: String = "boletobancario"
+    public const val BOLETOBANCARIO_BANCODOBRASIL: String = "boletobancario_bancodobrasil"
+    public const val BOLETOBANCARIO_BRADESCO: String = "boletobancario_bradesco"
+    public const val BOLETOBANCARIO_HSBC: String = "boletobancario_hsbc"
+    public const val BOLETOBANCARIO_ITAU: String = "boletobancario_itau"
+    public const val BOLETOBANCARIO_SANTANDER: String = "boletobancario_santander"
+    public const val BOLETO_PRIMEIRO_PAY: String = "primeiropay_boleto"
+    public const val CASH_APP_PAY: String = "cashapp"
+    public const val DOTPAY: String = "dotpay"
+    public const val ENTERCASH: String = "entercash"
+    public const val EPS: String = "eps"
+    public const val GIFTCARD: String = "giftcard"
+    public const val GOOGLE_PAY: String = "googlepay"
+    public const val GOOGLE_PAY_LEGACY: String = "paywithgoogle"
+    public const val IDEAL: String = "ideal"
+    public const val MB_WAY: String = "mbway"
+    public const val MEAL_VOUCHER_FR_GROUPEUP: String = "mealVoucher_FR_groupeup"
+    public const val MEAL_VOUCHER_FR_NATIXIS: String = "mealVoucher_FR_natixis"
+    public const val MEAL_VOUCHER_FR_SODEXO: String = "mealVoucher_FR_sodexo"
+    public const val MEAL_VOUCHER_FR: String = "mealVoucher_FR"
+    public const val MOLPAY_MALAYSIA: String = "molpay_ebanking_fpx_MY"
+    public const val MOLPAY_THAILAND: String = "molpay_ebanking_TH"
+    public const val MOLPAY_VIETNAM: String = "molpay_ebanking_VN"
+    public const val ONLINE_BANKING_CZ: String = "onlineBanking_CZ"
+    public const val ONLINE_BANKING_PL: String = "onlineBanking_PL"
+    public const val ONLINE_BANKING_SK: String = "onlineBanking_SK"
+    public const val OPEN_BANKING: String = "openbanking_UK"
+    public const val PAY_BY_BANK: String = "paybybank"
+    public const val PAY_BY_BANK_US: String = "paybybank_AIS_DD"
+    public const val PAY_TO: String = "payto"
+    public const val SCHEME: String = "scheme"
+    public const val SEPA: String = "sepadirectdebit"
+    public const val TWINT: String = "twint"
+    public const val UPI: String = "upi"
+    public const val UPI_INTENT: String = "upi_intent"
+    public const val UPI_COLLECT: String = "upi_collect"
+    public const val UPI_QR: String = "upi_qr"
 
     // Payment methods that do not need a payment component, but only an action component
-    const val DUIT_NOW = "duitnow"
-    const val MULTIBANCO = "multibanco"
-    const val PAYPAL = "paypal"
-    const val PAY_NOW = "paynow"
-    const val PIX = "pix"
-    const val PROMPT_PAY = "promptpay"
-    const val WECHAT_PAY_SDK = "wechatpaySDK"
+    public const val DUIT_NOW: String = "duitnow"
+    public const val MULTIBANCO: String = "multibanco"
+    public const val PAYPAL: String = "paypal"
+    public const val PAY_NOW: String = "paynow"
+    public const val PIX: String = "pix"
+    public const val PROMPT_PAY: String = "promptpay"
+    public const val WECHAT_PAY_SDK: String = "wechatpaySDK"
 
     // Voucher payment methods that are not yet supported
-    const val DOKU = "doku"
-    const val DOKU_ALFMART = "doku_alfamart"
-    const val DOKU_ATM_MANDIRI_VA = "doku_atm_mandiri_va"
-    const val DOKU_BCA_VA = "doku_bca_va"
-    const val DOKU_BNI_VA = "doku_bni_va"
-    const val DOKU_BRI_VA = "doku_bri_va"
-    const val DOKU_CIMB_VA = "doku_cimb_va"
-    const val DOKU_DANAMON_VA = "doku_danamon_va"
-    const val DOKU_INDOMARET = "doku_indomaret"
-    const val DOKU_MANDIRI_VA = "doku_mandiri_va"
-    const val DOKU_PERMATA_LITE_ATM = "doku_permata_lite_atm"
-    const val DOKU_SINARMAS_VA = "doku_sinarmas_va"
-    const val DOKU_WALLET = "doku_wallet"
-    const val DRAGONPAY_EBANKING = "dragonpay_ebanking"
-    const val DRAGONPAY_OTC_BANKING = "dragonpay_otc_banking"
-    const val DRAGONPAY_OTC_NON_BANKING = "dragonpay_otc_non_banking"
-    const val DRAGONPAY_OTC_PHILIPPINES = "dragonpay_otc_philippines"
-    const val ECONTEXT_ATM = "econtext_atm"
-    const val ECONTEXT_ONLINE = "econtext_online"
-    const val ECONTEXT_SEVEN_ELEVEN = "econtext_seven_eleven"
-    const val ECONTEXT_STORES = "econtext_stores"
-    const val OXXO = "oxxo"
+    public const val DOKU: String = "doku"
+    public const val DOKU_ALFMART: String = "doku_alfamart"
+    public const val DOKU_ATM_MANDIRI_VA: String = "doku_atm_mandiri_va"
+    public const val DOKU_BCA_VA: String = "doku_bca_va"
+    public const val DOKU_BNI_VA: String = "doku_bni_va"
+    public const val DOKU_BRI_VA: String = "doku_bri_va"
+    public const val DOKU_CIMB_VA: String = "doku_cimb_va"
+    public const val DOKU_DANAMON_VA: String = "doku_danamon_va"
+    public const val DOKU_INDOMARET: String = "doku_indomaret"
+    public const val DOKU_MANDIRI_VA: String = "doku_mandiri_va"
+    public const val DOKU_PERMATA_LITE_ATM: String = "doku_permata_lite_atm"
+    public const val DOKU_SINARMAS_VA: String = "doku_sinarmas_va"
+    public const val DOKU_WALLET: String = "doku_wallet"
+    public const val DRAGONPAY_EBANKING: String = "dragonpay_ebanking"
+    public const val DRAGONPAY_OTC_BANKING: String = "dragonpay_otc_banking"
+    public const val DRAGONPAY_OTC_NON_BANKING: String = "dragonpay_otc_non_banking"
+    public const val DRAGONPAY_OTC_PHILIPPINES: String = "dragonpay_otc_philippines"
+    public const val ECONTEXT_ATM: String = "econtext_atm"
+    public const val ECONTEXT_ONLINE: String = "econtext_online"
+    public const val ECONTEXT_SEVEN_ELEVEN: String = "econtext_seven_eleven"
+    public const val ECONTEXT_STORES: String = "econtext_stores"
+    public const val OXXO: String = "oxxo"
 
     // Payment methods that might be interpreted as redirect, but are actually not supported
-    const val AFTER_PAY = "afterpay_default"
-    const val BCMC_QR = "bcmc_mobile_QR"
-    const val WECHAT_PAY_MINI_PROGRAM = "wechatpayMiniProgram"
-    const val WECHAT_PAY_QR = "wechatpayQR"
-    const val WECHAT_PAY_WEB = "wechatpayWeb"
+    public const val AFTER_PAY: String = "afterpay_default"
+    public const val BCMC_QR: String = "bcmc_mobile_QR"
+    public const val WECHAT_PAY_MINI_PROGRAM: String = "wechatpayMiniProgram"
+    public const val WECHAT_PAY_QR: String = "wechatpayQR"
+    public const val WECHAT_PAY_WEB: String = "wechatpayWeb"
 
     // List of all payment method types.
-    val SUPPORTED_PAYMENT_METHODS: List<String> = listOf(
+    public val SUPPORTED_PAYMENT_METHODS: List<String> = listOf(
         ACH,
         BACS,
         BCMC,
@@ -154,7 +154,7 @@ object PaymentMethodTypes {
         WECHAT_PAY_SDK,
     )
 
-    val SUPPORTED_STORED_PAYMENT_METHODS: List<String> = listOf(
+    public val SUPPORTED_STORED_PAYMENT_METHODS: List<String> = listOf(
         ACH,
         BLIK,
         CASH_APP_PAY,
@@ -171,7 +171,7 @@ object PaymentMethodTypes {
         This list is no longer relevant nor maintained. To check which payment methods are supported by the 
         InstantPayComponent use InstantPayComponent.PROVIDER.isPaymentMethodSupported.""",
     )
-    val SUPPORTED_ACTION_ONLY_PAYMENT_METHODS: List<String> = listOf(
+    public val SUPPORTED_ACTION_ONLY_PAYMENT_METHODS: List<String> = listOf(
         DUIT_NOW,
         PAY_NOW,
         PIX,
@@ -182,7 +182,7 @@ object PaymentMethodTypes {
     )
 
     // Payment methods that are explicitly unsupported
-    val UNSUPPORTED_PAYMENT_METHODS: List<String> = listOf(
+    public val UNSUPPORTED_PAYMENT_METHODS: List<String> = listOf(
         AFTER_PAY,
         BCMC_QR,
         DOKU,

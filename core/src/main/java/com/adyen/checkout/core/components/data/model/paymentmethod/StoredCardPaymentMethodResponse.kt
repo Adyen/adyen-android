@@ -18,7 +18,7 @@ import org.json.JSONObject
  * Stored payment method model for card (scheme) payments.
  */
 @Parcelize
-data class StoredCardPaymentMethodResponse(
+public data class StoredCardPaymentMethodResponse(
     override val type: String,
     override val name: String,
     override val id: String,
@@ -31,7 +31,7 @@ data class StoredCardPaymentMethodResponse(
     val fundingSource: String?,
 ) : StoredPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val BRAND = "brand"
         private const val LAST_FOUR = "lastFour"
         private const val EXPIRY_MONTH = "expiryMonth"
@@ -40,7 +40,7 @@ data class StoredCardPaymentMethodResponse(
         private const val FUNDING_SOURCE = "fundingSource"
 
         @JvmField
-        val SERIALIZER: Serializer<StoredCardPaymentMethodResponse> =
+        public val SERIALIZER: Serializer<StoredCardPaymentMethodResponse> =
             object : Serializer<StoredCardPaymentMethodResponse> {
                 override fun serialize(modelObject: StoredCardPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {

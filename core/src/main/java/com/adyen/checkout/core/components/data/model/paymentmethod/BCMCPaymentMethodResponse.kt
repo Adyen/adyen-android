@@ -18,7 +18,7 @@ import org.json.JSONObject
  * Payment method model for Bancontact (BCMC).
  */
 @Parcelize
-data class BCMCPaymentMethodResponse(
+public data class BCMCPaymentMethodResponse(
     override val id: String,
     override val type: String,
     override val name: String,
@@ -26,12 +26,12 @@ data class BCMCPaymentMethodResponse(
     val fundingSource: String?,
 ) : RegularPaymentMethodResponse() {
 
-    companion object {
+    public companion object {
         private const val BRANDS = "brands"
         private const val FUNDING_SOURCE = "fundingSource"
 
         @JvmField
-        val SERIALIZER: Serializer<BCMCPaymentMethodResponse> = object : Serializer<BCMCPaymentMethodResponse> {
+        public val SERIALIZER: Serializer<BCMCPaymentMethodResponse> = object : Serializer<BCMCPaymentMethodResponse> {
             override fun serialize(modelObject: BCMCPaymentMethodResponse): JSONObject {
                 return JSONObject().apply {
                     put(TYPE, modelObject.type)
