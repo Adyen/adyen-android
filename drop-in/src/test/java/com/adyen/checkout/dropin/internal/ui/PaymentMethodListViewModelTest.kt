@@ -324,6 +324,15 @@ internal class PaymentMethodListViewModelTest {
     }
 
     @Test
+    fun `when a card has US debit brands, then their logos are not listed`() {
+        val card = CARD.copy(brands = listOf("accel", "visa", "pulse", "mc", "star", "nyce"))
+        val viewModel = createViewModel(listOf(card))
+
+        val brands = viewModel.viewState.value.paymentOptionsSection?.options?.single()?.brands
+        assertEquals(listOf("visa", "mc"), brands)
+    }
+
+    @Test
     fun `when there is no amount, then the list is titled as payment options`() {
         val viewModel = createViewModel(listOf(CARD), amount = null)
 
