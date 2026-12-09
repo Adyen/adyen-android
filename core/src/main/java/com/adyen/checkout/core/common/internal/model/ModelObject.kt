@@ -21,7 +21,7 @@ import org.json.JSONObject
  * The classes extending [ModelObject] are data classes designed to work standalone or in association with JSON
  * libraries like GSON and Moshi.
  */
-abstract class ModelObject
+public abstract class ModelObject
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : Parcelable {
 
@@ -34,14 +34,14 @@ constructor() : Parcelable {
      * JSONObject.
      * @param <T> The class that extends ModelObject to be serialized.
      */
-    interface Serializer<T : ModelObject> {
+    public interface Serializer<T : ModelObject> {
         /**
          * Serialize the [ModelObject] to a [JSONObject].
          * @param modelObject The Model class to be serialized.
          * @return The result JSONObject
          * @throws JSONException if serialization fails.
          */
-        fun serialize(modelObject: T): JSONObject
+        public fun serialize(modelObject: T): JSONObject
 
         /**
          * Deserialize a [JSONObject] to a [ModelObject].
@@ -49,6 +49,6 @@ constructor() : Parcelable {
          * @return The ModelObject parsed with the contents from the JSONObject.
          * @throws JSONException if a required field is missing or has an unexpected type.
          */
-        fun deserialize(jsonObject: JSONObject): T
+        public fun deserialize(jsonObject: JSONObject): T
     }
 }

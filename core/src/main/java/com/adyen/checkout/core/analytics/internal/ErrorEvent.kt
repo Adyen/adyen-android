@@ -12,7 +12,7 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.analytics.internal.AnalyticsEvent.Error.Type
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class ErrorEvent(val errorType: Type, val errorCode: String) {
+public enum class ErrorEvent(internal val errorType: Type, internal val errorCode: String) {
 
     // Redirect
     REDIRECT_FAILED(Type.REDIRECT, "600"),

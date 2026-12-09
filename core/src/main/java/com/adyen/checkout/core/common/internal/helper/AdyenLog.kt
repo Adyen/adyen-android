@@ -12,7 +12,7 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.CheckoutLogLevel
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-inline fun Any.adyenLog(
+public inline fun Any.adyenLog(
     level: CheckoutLogLevel,
     throwable: Throwable? = null,
     log: () -> String,
@@ -23,7 +23,7 @@ inline fun Any.adyenLog(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun adyenLogTag(source: Any): String {
+public fun adyenLogTag(source: Any): String {
     val fullClassName = source.javaClass.name
     val outerClassName = fullClassName.substringBefore('$').substringAfterLast('.')
     return "CO." + if (outerClassName.isEmpty()) {
@@ -37,7 +37,7 @@ fun adyenLogTag(source: Any): String {
  * This is only meant for top level function where we cannot access `this`.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-inline fun adyenLog(
+public inline fun adyenLog(
     level: CheckoutLogLevel,
     tag: String,
     throwable: Throwable? = null,

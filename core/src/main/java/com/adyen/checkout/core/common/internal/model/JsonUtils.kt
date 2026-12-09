@@ -19,27 +19,25 @@ private const val INDENTATION_SPACES = 4
 private const val PARSING_ERROR = "PARSING_ERROR"
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.getStringOrNull(key: String): String? {
+public fun JSONObject.getStringOrNull(key: String): String? {
     return if (!isNull(key)) getString(key) else null
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.getBooleanOrNull(key: String): Boolean? {
+public fun JSONObject.getBooleanOrNull(key: String): Boolean? {
     return if (!isNull(key)) getBoolean(key) else null
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.getIntOrNull(key: String): Int? {
+public fun JSONObject.getIntOrNull(key: String): Int? {
     return if (!isNull(key)) getInt(key) else null
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.getLongOrNull(key: String): Long? {
+internal fun JSONObject.getLongOrNull(key: String): Long? {
     return if (!isNull(key)) getLong(key) else null
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.toStringPretty(): String {
+internal fun JSONObject.toStringPretty(): String {
     @Suppress("SwallowedException")
     return try {
         toString(INDENTATION_SPACES)
@@ -48,24 +46,21 @@ fun JSONObject.toStringPretty(): String {
     }
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.getStringList(key: String): List<String> {
+internal fun JSONObject.getStringList(key: String): List<String> {
     return JsonUtils.parseStringList(getJSONArray(key))
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.optStringList(key: String): List<String>? {
+public fun JSONObject.optStringList(key: String): List<String>? {
     return JsonUtils.parseOptStringList(optJSONArray(key))
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.optIntList(key: String): List<Int>? {
+internal fun JSONObject.optIntList(key: String): List<Int>? {
     return JsonUtils.parseOptIntegerList(optJSONArray(key))
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Throws(JSONException::class)
-fun <T : ModelObject> JSONObject.jsonToMap(
+internal fun <T : ModelObject> JSONObject.jsonToMap(
     modelSerializer: ModelObject.Serializer<T>
 ): Map<String, T?> {
     return keys().asSequence().mapNotNull { key ->
@@ -75,13 +70,11 @@ fun <T : ModelObject> JSONObject.jsonToMap(
     }.toMap()
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONObject.getMapOrNull(key: String): Map<String, String>? {
+internal fun JSONObject.getMapOrNull(key: String): Map<String, String>? {
     return if (!isNull(key)) getJSONObject(key).toMap() else null
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun JSONArray.toStringPretty(): String {
+internal fun JSONArray.toStringPretty(): String {
     @Suppress("SwallowedException")
     return try {
         toString(INDENTATION_SPACES)
@@ -107,7 +100,7 @@ private fun JSONObject.toMap(): Map<String, String> {
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object JsonUtils {
+public object JsonUtils {
 
     /**
      * Parses a [JSONArray] to a list of Strings.
@@ -116,7 +109,7 @@ object JsonUtils {
      * @return A [List] of strings.
      */
     @JvmStatic
-    fun parseStringList(jsonArray: JSONArray): List<String> {
+    internal fun parseStringList(jsonArray: JSONArray): List<String> {
         return (0 until jsonArray.length()).map {
             jsonArray.getString(it)
         }
@@ -129,7 +122,7 @@ object JsonUtils {
      * @return A [List] of strings, or null if the jsonArray was null.
      */
     @JvmStatic
-    fun parseOptStringList(jsonArray: JSONArray?): List<String>? {
+    public fun parseOptStringList(jsonArray: JSONArray?): List<String>? {
         if (jsonArray == null) {
             return null
         }
@@ -150,7 +143,7 @@ object JsonUtils {
      * @return The populated [JSONArray].
      */
     @JvmStatic
-    fun serializeStringList(stringList: List<String>) = JSONArray(stringList)
+    internal fun serializeStringList(stringList: List<String>): JSONArray = JSONArray(stringList)
 
     /**
      * Serializes a List of String to a [JSONArray].
@@ -159,7 +152,7 @@ object JsonUtils {
      * @return The populated [JSONArray]. Could be null.
      */
     @JvmStatic
-    fun serializeOptStringList(stringList: List<String?>?): JSONArray? {
+    public fun serializeOptStringList(stringList: List<String?>?): JSONArray? {
         if (stringList == null) {
             return null
         }
@@ -177,7 +170,7 @@ object JsonUtils {
      * @return A [List] of integers, or null if the jsonArray was null.
      */
     @JvmStatic
-    fun parseOptIntegerList(jsonArray: JSONArray?): List<Int>? {
+    internal fun parseOptIntegerList(jsonArray: JSONArray?): List<Int>? {
         return jsonArray?.let { array ->
             (0 until array.length())
                 .mapNotNull { i -> array.opt(i) as? Int }
@@ -191,7 +184,7 @@ object JsonUtils {
      * @return The populated [JSONArray]. Could be null.
      */
     @JvmStatic
-    fun serializeOptIntegerList(intList: List<Int>?): JSONArray? {
+    public fun serializeOptIntegerList(intList: List<Int>?): JSONArray? {
         return intList?.let { JSONArray(it) }
     }
 }

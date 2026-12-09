@@ -14,10 +14,10 @@ import org.json.JSONObject
 
 @Parcelize
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class EmptyResponse : ModelObject() {
-    companion object {
+public class EmptyResponse : ModelObject() {
+    public companion object {
         @JvmField
-        val SERIALIZER: Serializer<EmptyResponse> = object : Serializer<EmptyResponse> {
+        public val SERIALIZER: Serializer<EmptyResponse> = object : Serializer<EmptyResponse> {
             override fun serialize(modelObject: EmptyResponse) = JSONObject()
 
             override fun deserialize(jsonObject: JSONObject) = EmptyResponse()

@@ -11,11 +11,9 @@ package com.adyen.checkout.core.common.internal.helper
 import android.content.Context
 import android.content.res.Configuration
 import android.os.LocaleList
-import androidx.annotation.RestrictTo
 import java.util.Locale
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun Context.createLocalizedContext(locale: Locale): Context {
+internal fun Context.createLocalizedContext(locale: Locale): Context {
     val configuration = resources.configuration
     val newConfig = Configuration(configuration)
     newConfig.setLocale(locale)
@@ -24,7 +22,6 @@ fun Context.createLocalizedContext(locale: Locale): Context {
     return createConfigurationContext(newConfig) ?: this
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun Context.getLocale(): Locale {
+internal fun Context.getLocale(): Locale {
     return resources.configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
 }

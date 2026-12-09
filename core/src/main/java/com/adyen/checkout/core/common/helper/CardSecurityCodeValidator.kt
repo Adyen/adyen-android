@@ -19,7 +19,7 @@ import com.adyen.checkout.core.common.internal.properties.SecurityCodeProperties
  * Use this when building a custom card UI to validate the security code independently of the
  * built-in card component.
  */
-object CardSecurityCodeValidator {
+public object CardSecurityCodeValidator {
 
     /**
      * Validate security code (CVV/CVC).
@@ -30,7 +30,10 @@ object CardSecurityCodeValidator {
      *
      * @return Validation result.
      */
-    fun validateSecurityCode(securityCode: String, cardBrand: CardBrand? = null): CardSecurityCodeValidationResult {
+    public fun validateSecurityCode(
+        securityCode: String,
+        cardBrand: CardBrand? = null,
+    ): CardSecurityCodeValidationResult {
         val normalizedSecurityCode = StringUtil.normalize(securityCode)
         val length = normalizedSecurityCode.length
         return when {

@@ -16,14 +16,14 @@ import java.util.Date
 import java.util.Locale
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object DateUtils {
+public object DateUtils {
     /**
      * @param date A date string (21/12/31)
      * @param pattern A date format string (e.g. YYMMDD)
      *
      * @return Whether given [date] matches given [pattern]
      */
-    fun matchesFormat(date: String, pattern: String): Boolean {
+    public fun matchesFormat(date: String, pattern: String): Boolean {
         return parseToDate(date, pattern) != null
     }
 
@@ -33,7 +33,7 @@ object DateUtils {
      *
      * @return the parsed date or null if the date does not match the given [pattern]
      */
-    fun parseToDate(date: String, pattern: String): Date? {
+    public fun parseToDate(date: String, pattern: String): Date? {
         val formatter = SimpleDateFormat(pattern, Locale.ROOT).apply {
             isLenient = false
         }
@@ -46,7 +46,7 @@ object DateUtils {
      *
      * @return Whether given [date] matches given formatter's pattern
      */
-    fun matchesFormat(date: String, formatter: SimpleDateFormat): Boolean {
+    public fun matchesFormat(date: String, formatter: SimpleDateFormat): Boolean {
         return parseToDate(date, formatter) != null
     }
 
@@ -56,7 +56,7 @@ object DateUtils {
      *
      * @return the parsed date or null if the date does not match the given formatter's pattern
      */
-    fun parseToDate(date: String, formatter: SimpleDateFormat): Date? {
+    public fun parseToDate(date: String, formatter: SimpleDateFormat): Date? {
         return try {
             formatter.parse(date)
         } catch (_: ParseException) {
@@ -67,7 +67,7 @@ object DateUtils {
         }
     }
 
-    fun getFormatter(pattern: String): SimpleDateFormat {
+    public fun getFormatter(pattern: String): SimpleDateFormat {
         return SimpleDateFormat(pattern, Locale.ROOT).apply {
             isLenient = false
         }

@@ -17,7 +17,7 @@ import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun resolveString(key: CheckoutLocalizationKey, vararg formatArgs: Any): String {
+public fun resolveString(key: CheckoutLocalizationKey, vararg formatArgs: Any): String {
     val localizationResolver = LocalLocalizationResolver.current
     return localizationResolver.getLocalizedStringFor(
         context = currentLocalizedContext,

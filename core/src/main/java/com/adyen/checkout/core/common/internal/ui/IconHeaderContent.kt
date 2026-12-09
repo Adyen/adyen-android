@@ -43,7 +43,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun IconHeaderContent(
+public fun IconHeaderContent(
     logoTxVariant: String,
     title: String,
     description: String,
@@ -79,7 +79,7 @@ fun IconHeaderContent(
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun IconHeaderContent(
+public fun IconHeaderContent(
     icon: Painter,
     title: String,
     description: String,

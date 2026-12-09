@@ -14,7 +14,7 @@ import org.json.JSONObject
 import java.util.Collections
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object ModelUtils {
+public object ModelUtils {
 
     /**
      * Parse a [JSONObject] to a class that extends [ModelObject] using its [ModelObject.Serializer].
@@ -26,7 +26,7 @@ object ModelUtils {
      * @return The parsed object from JSON, null if doesn't exist.
      */
     @JvmStatic
-    fun <T : ModelObject> deserializeOpt(jsonObject: JSONObject?, serializer: ModelObject.Serializer<T>): T? {
+    public fun <T : ModelObject> deserializeOpt(jsonObject: JSONObject?, serializer: ModelObject.Serializer<T>): T? {
         return if (jsonObject == null) null else serializer.deserialize(jsonObject)
     }
 
@@ -40,7 +40,10 @@ object ModelUtils {
      * @return The List of objects from the JSONArray.
      */
     @JvmStatic
-    fun <T : ModelObject> deserializeOptList(jsonArray: JSONArray?, serializer: ModelObject.Serializer<T>): List<T>? {
+    public fun <T : ModelObject> deserializeOptList(
+        jsonArray: JSONArray?,
+        serializer: ModelObject.Serializer<T>,
+    ): List<T>? {
         if (jsonArray == null) {
             return null
         }
@@ -65,7 +68,7 @@ object ModelUtils {
      * @return The Map of objects from the JSONObject, or null.
      */
     @JvmStatic
-    fun <T : ModelObject> deserializeOptMap(
+    internal fun <T : ModelObject> deserializeOptMap(
         jsonObject: JSONObject?,
         serializer: ModelObject.Serializer<T>
     ): Map<String, T?>? {
@@ -86,7 +89,7 @@ object ModelUtils {
      * @return The JSONObject representing the ModelObject.
      */
     @JvmStatic
-    fun <T : ModelObject> serializeOpt(modelObject: T?, serializer: ModelObject.Serializer<T>): JSONObject? {
+    public fun <T : ModelObject> serializeOpt(modelObject: T?, serializer: ModelObject.Serializer<T>): JSONObject? {
         return if (modelObject == null) null else serializer.serialize(modelObject)
     }
 
@@ -99,7 +102,10 @@ object ModelUtils {
      * @return The JSONArray representing the list of ModelObjects.
      */
     @JvmStatic
-    fun <T : ModelObject> serializeOptList(modelList: List<T>?, serializer: ModelObject.Serializer<T>): JSONArray? {
+    public fun <T : ModelObject> serializeOptList(
+        modelList: List<T>?,
+        serializer: ModelObject.Serializer<T>,
+    ): JSONArray? {
         if (modelList == null || modelList.isEmpty()) {
             return null
         }
@@ -119,7 +125,7 @@ object ModelUtils {
      * @return The JSONObject representing the map of ModelObjects.
      */
     @JvmStatic
-    fun <T : ModelObject> serializeOptMap(
+    internal fun <T : ModelObject> serializeOptMap(
         modelMap: Map<String, T?>?,
         serializer: ModelObject.Serializer<T>
     ): JSONObject? {

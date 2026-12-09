@@ -25,4 +25,4 @@ import kotlinx.coroutines.flow.MutableSharedFlow
  * the flow has no observers at the moment the values are emitted.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <T> bufferedChannel(): Channel<T> = Channel(Channel.BUFFERED)
+public fun <T> bufferedChannel(): Channel<T> = Channel(Channel.BUFFERED)

@@ -14,7 +14,7 @@ import okhttp3.OkHttpClient
 import com.adyen.checkout.core.common.internal.api.OkHttpClient as InternalOkHttpClient
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object HttpClientFactory {
+public object HttpClientFactory {
 
     private val defaultHeaders = mapOf(
         "Content-Type" to "application/json"
@@ -22,7 +22,7 @@ object HttpClientFactory {
 
     private val okHttpClient: OkHttpClient by lazy { OkHttpClient() }
 
-    fun getHttpClient(environment: Environment): HttpClient {
+    public fun getHttpClient(environment: Environment): HttpClient {
         return InternalOkHttpClient(
             okHttpClient,
             environment.checkoutShopperBaseUrl.toString(),
@@ -30,7 +30,7 @@ object HttpClientFactory {
         )
     }
 
-    fun getAnalyticsHttpClient(environment: Environment): HttpClient {
+    public fun getAnalyticsHttpClient(environment: Environment): HttpClient {
         return InternalOkHttpClient(
             okHttpClient,
             environment.checkoutAnalyticsBaseUrl.toString(),

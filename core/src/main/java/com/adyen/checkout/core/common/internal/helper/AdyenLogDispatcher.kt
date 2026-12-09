@@ -12,16 +12,16 @@ import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.CheckoutLogLevel
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object AdyenLogDispatcher {
+public object AdyenLogDispatcher {
 
     @Volatile
-    var logLevel: CheckoutLogLevel = CheckoutLogLevel.OFF
+    internal var logLevel: CheckoutLogLevel = CheckoutLogLevel.OFF
 
     @Volatile
-    var writer: LogWriter = LogcatLogger()
+    internal var writer: LogWriter = LogcatLogger()
 
-    fun isLoggable(level: CheckoutLogLevel): Boolean = level != CheckoutLogLevel.OFF && level >= logLevel
+    public fun isLoggable(level: CheckoutLogLevel): Boolean = level != CheckoutLogLevel.OFF && level >= logLevel
 
-    fun write(level: CheckoutLogLevel, tag: String, message: String, throwable: Throwable?) =
+    public fun write(level: CheckoutLogLevel, tag: String, message: String, throwable: Throwable?): Unit =
         writer.write(level, tag, message, throwable)
 }

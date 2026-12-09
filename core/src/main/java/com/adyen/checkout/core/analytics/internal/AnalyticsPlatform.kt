@@ -8,10 +8,7 @@
 
 package com.adyen.checkout.core.analytics.internal
 
-import androidx.annotation.RestrictTo
-
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class AnalyticsPlatform(val value: String) {
+internal enum class AnalyticsPlatform(val value: String) {
     ANDROID("android"),
     FLUTTER("flutter"),
 

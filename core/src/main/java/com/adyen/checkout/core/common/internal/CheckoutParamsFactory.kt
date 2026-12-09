@@ -26,17 +26,17 @@ import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentOptions
 import java.util.Locale
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class CheckoutParamsFactory @VisibleForTesting internal constructor(
+public class CheckoutParamsFactory @VisibleForTesting internal constructor(
     private val deviceLocaleProvider: () -> Locale,
 ) {
 
-    constructor() : this(
+    public constructor() : this(
         deviceLocaleProvider = {
             AppCompatDelegate.getApplicationLocales().takeUnless { it.isEmpty }?.get(0) ?: Locale.getDefault()
         },
     )
 
-    fun create(context: CheckoutContext): CheckoutParams {
+    public fun create(context: CheckoutContext): CheckoutParams {
         return create(
             configuration = context.checkoutConfiguration,
             session = (context as? CheckoutContext.Sessions)?.checkoutSession,
@@ -45,7 +45,7 @@ class CheckoutParamsFactory @VisibleForTesting internal constructor(
         )
     }
 
-    fun create(
+    public fun create(
         configuration: CheckoutConfiguration,
         session: CheckoutSession?,
         publicKey: String?,

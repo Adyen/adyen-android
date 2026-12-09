@@ -18,7 +18,7 @@ import androidx.annotation.RestrictTo
 @Suppress("MagicNumber")
 @Keep
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class CheckoutCurrency(val fractionDigits: Int) {
+public enum class CheckoutCurrency(internal val fractionDigits: Int) {
     AED(2),
     ALL(2),
     AMD(2),
@@ -159,7 +159,7 @@ enum class CheckoutCurrency(val fractionDigits: Int) {
     ZMW(2);
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    companion object {
+    public companion object {
         private val CURRENCIES_HASHMAP: Map<String, CheckoutCurrency> = entries.associateBy { it.name }
 
         /**
@@ -169,7 +169,7 @@ enum class CheckoutCurrency(val fractionDigits: Int) {
          * @return if the currency exists and is supported by Adyen
          */
         @JvmStatic
-        fun isSupported(currency: String?): Boolean {
+        public fun isSupported(currency: String?): Boolean {
             return find(currency.orEmpty()) != null
         }
 
@@ -180,7 +180,7 @@ enum class CheckoutCurrency(val fractionDigits: Int) {
          * @return The CheckoutCurrency instance, or null if the currency is not available.
          */
         @JvmStatic
-        fun find(currency: String): CheckoutCurrency? {
+        public fun find(currency: String): CheckoutCurrency? {
             return CURRENCIES_HASHMAP[currency]
         }
     }

@@ -362,8 +362,6 @@ public final class com/adyen/checkout/core/common/Environment : android/os/Parce
 	public static final field TEST Lcom/adyen/checkout/core/common/Environment;
 	public final fun component1 ()Ljava/net/URL;
 	public final fun component2 ()Ljava/net/URL;
-	public final fun copy (Ljava/net/URL;Ljava/net/URL;)Lcom/adyen/checkout/core/common/Environment;
-	public static synthetic fun copy$default (Lcom/adyen/checkout/core/common/Environment;Ljava/net/URL;Ljava/net/URL;ILjava/lang/Object;)Lcom/adyen/checkout/core/common/Environment;
 	public final fun describeContents ()I
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCheckoutAnalyticsBaseUrl ()Ljava/net/URL;
