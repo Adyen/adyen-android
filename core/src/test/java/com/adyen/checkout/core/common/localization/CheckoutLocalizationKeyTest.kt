@@ -10,10 +10,12 @@ package com.adyen.checkout.core.common.localization
 
 import com.adyen.checkout.core.R
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.MethodSource
+import java.lang.reflect.Modifier
 
 internal class CheckoutLocalizationKeyTest {
 
@@ -22,9 +24,12 @@ internal class CheckoutLocalizationKeyTest {
     // mistake a new key is most likely to introduce.
     @Test
     fun `when every key is checked, then no two keys share a string resource`() {
-        val keysByResource = CheckoutLocalizationKey.entries.groupBy { it.defaultResId }
+        val keys = allKeys()
+        val keyNamesByResource = keys.entries.groupBy({ it.value.defaultResId }, { it.key })
 
-        assertEquals(emptyList<List<CheckoutLocalizationKey>>(), keysByResource.values.filter { it.size > 1 })
+        // Guards against the reflection finding no keys, which would make the check below pass vacuously.
+        assertTrue(keys.isNotEmpty())
+        assertEquals(emptyList<List<String>>(), keyNamesByResource.values.filter { it.size > 1 })
     }
 
     // The security code keys share their canonical names with iOS; pin each one to its exact resource so a
@@ -50,6 +55,16 @@ internal class CheckoutLocalizationKeyTest {
     }
 
     companion object {
+
+        // Every key is a static field of its own type, so reflection finds the keys without a hand-maintained list
+        // that a new key could be missing from. Keyed by field name, since the keys themselves don't print one.
+        private fun allKeys(): Map<String, CheckoutLocalizationKey> =
+            CheckoutLocalizationKey::class.java.declaredFields
+                .filter { Modifier.isStatic(it.modifiers) && it.type == CheckoutLocalizationKey::class.java }
+                .associate { field ->
+                    field.isAccessible = true
+                    field.name to field.get(null) as CheckoutLocalizationKey
+                }
 
         @JvmStatic
         fun ownResourceKeySource() = listOf(
