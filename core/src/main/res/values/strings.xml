@@ -247,7 +247,7 @@
     <!-- Text added after the label of a field that the shopper may leave empty. Example: "Apartment / Suite (Optional)". -->
     <string name="adyen_checkout_general_optional_label" translatable="false">(Optional)</string>
     <!-- Placeholder text of the search field on screens where the shopper selects from a list, for example the country/region selection screen. -->
-    <string name="adyen_checkout_general_search_placeholder" translatable="false">Search...</string>
+    <string name="adyen_checkout_general_search_placeholder" translatable="false">Search…</string>
     <!-- BLIK payment form: label of the field for the BLIK code. BLIK is a Polish payment method: the shopper gets a 6-digit code from their banking app and enters it here. -->
     <string name="adyen_checkout_blik_code_label" translatable="false">Code</string>
     <!-- BLIK payment form: helper text below the BLIK code field. -->
