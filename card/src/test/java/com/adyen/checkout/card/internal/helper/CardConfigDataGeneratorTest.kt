@@ -8,13 +8,13 @@
 
 package com.adyen.checkout.card.internal.helper
 
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentParams
 import com.adyen.checkout.card.internal.ui.model.StoredCVCVisibility
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.components.internal.AnalyticsParams
@@ -53,8 +53,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = listOf(CardBrand("mc"), CardBrand("visa")),
                     showSupportedCardBrandLogos = true,
                     showStorePaymentMethod = true,
-                    socialSecurityNumberVisibility = FieldVisibility.SHOW,
-                    koreanAuthenticationVisibility = FieldVisibility.SHOW,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW,
                     installmentParams = InstallmentParams(showInstallmentAmount = true),
                     billingAddressParams = BillingAddressParams.PostalCode(
                         hideForCardBrands = setOf(CardBrand.VISA, CardBrand.JCB),
@@ -89,8 +89,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = emptyList(),
                     showSupportedCardBrandLogos = false,
                     showStorePaymentMethod = false,
-                    socialSecurityNumberVisibility = FieldVisibility.HIDE,
-                    koreanAuthenticationVisibility = FieldVisibility.HIDE,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
                     installmentParams = InstallmentParams(showInstallmentAmount = false),
                     billingAddressParams = BillingAddressParams.None,
                     cvcVisibility = CVCVisibility.ALWAYS_HIDE,
@@ -123,8 +123,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = emptyList(),
                     showSupportedCardBrandLogos = false,
                     showStorePaymentMethod = false,
-                    socialSecurityNumberVisibility = FieldVisibility.HIDE,
-                    koreanAuthenticationVisibility = FieldVisibility.HIDE,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
                     installmentParams = null,
                     billingAddressParams = BillingAddressParams.None,
                     cvcVisibility = CVCVisibility.HIDE_FIRST,
@@ -156,8 +156,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = emptyList(),
                     showSupportedCardBrandLogos = false,
                     showStorePaymentMethod = false,
-                    socialSecurityNumberVisibility = FieldVisibility.HIDE,
-                    koreanAuthenticationVisibility = FieldVisibility.HIDE,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
                     installmentParams = null,
                     billingAddressParams = BillingAddressParams.None,
                     cvcVisibility = CVCVisibility.ALWAYS_HIDE,
@@ -189,8 +189,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = emptyList(),
                     showSupportedCardBrandLogos = false,
                     showStorePaymentMethod = false,
-                    socialSecurityNumberVisibility = FieldVisibility.HIDE,
-                    koreanAuthenticationVisibility = FieldVisibility.HIDE,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
                     installmentParams = null,
                     billingAddressParams = BillingAddressParams.None,
                     cvcVisibility = CVCVisibility.ALWAYS_SHOW,
@@ -222,8 +222,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = emptyList(),
                     showSupportedCardBrandLogos = false,
                     showStorePaymentMethod = false,
-                    socialSecurityNumberVisibility = FieldVisibility.HIDE,
-                    koreanAuthenticationVisibility = FieldVisibility.HIDE,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
                     installmentParams = null,
                     billingAddressParams = BillingAddressParams.Full(
                         supportedCountryCodes = setOf("NL", "US"),
@@ -259,8 +259,8 @@ internal class CardConfigDataGeneratorTest {
                     supportedCardBrands = emptyList(),
                     showSupportedCardBrandLogos = false,
                     showStorePaymentMethod = false,
-                    socialSecurityNumberVisibility = FieldVisibility.HIDE,
-                    koreanAuthenticationVisibility = FieldVisibility.HIDE,
+                    socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+                    koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
                     installmentParams = null,
                     billingAddressParams = BillingAddressParams.Full(
                         supportedCountryCodes = emptySet(),
@@ -296,8 +296,8 @@ internal class CardConfigDataGeneratorTest {
             supportedCardBrands: List<CardBrand>,
             showSupportedCardBrandLogos: Boolean,
             showStorePaymentMethod: Boolean,
-            socialSecurityNumberVisibility: FieldVisibility,
-            koreanAuthenticationVisibility: FieldVisibility,
+            socialSecurityNumberVisibility: CheckoutFieldVisibility,
+            koreanAuthenticationVisibility: CheckoutFieldVisibility,
             installmentParams: InstallmentParams?,
             billingAddressParams: BillingAddressParams,
             cvcVisibility: CVCVisibility,

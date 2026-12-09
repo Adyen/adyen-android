@@ -11,8 +11,8 @@ package com.adyen.checkout.card.internal.ui.model
 import androidx.annotation.VisibleForTesting
 import com.adyen.checkout.card.BillingAddressMode
 import com.adyen.checkout.card.CardConfiguration
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.internal.AdditionalSessionParams
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.internal.helper.adyenLog
@@ -34,9 +34,9 @@ internal class CardComponentParamsMapper {
             showStorePaymentMethod = getStorePaymentFieldVisible(params.additionalSessionParams, cardConfiguration),
             showSupportedCardBrandLogos = cardConfiguration?.showSupportedCardBrandLogos ?: true,
             socialSecurityNumberVisibility = cardConfiguration?.socialSecurityNumberVisibility
-                ?: FieldVisibility.HIDE,
+                ?: CheckoutFieldVisibility.HIDE,
             koreanAuthenticationVisibility = cardConfiguration?.koreanAuthenticationVisibility
-                ?: FieldVisibility.HIDE,
+                ?: CheckoutFieldVisibility.HIDE,
             billingAddressParams = cardConfiguration?.billingAddressMode.toBillingAddressParams(),
             cvcVisibility = if (cardConfiguration?.showSecurityCode == false) {
                 CVCVisibility.ALWAYS_HIDE

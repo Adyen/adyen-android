@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.card.internal.ui.state
 
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
@@ -18,6 +17,7 @@ import com.adyen.checkout.card.internal.ui.model.InstallmentParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentPlan
 import com.adyen.checkout.card.internal.ui.model.StoredCVCVisibility
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -85,14 +85,14 @@ internal class CardComponentStateFactoryTest {
     // region socialSecurityNumber
     @Test
     fun `when socialSecurityNumberVisibility is SHOW, then socialSecurityNumber is Required`() {
-        val state = createFactory(socialSecurityNumberVisibility = FieldVisibility.SHOW).createInitialState()
+        val state = createFactory(socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW).createInitialState()
 
         assertEquals(RequirementPolicy.Required, state.socialSecurityNumber.requirementPolicy)
     }
 
     @Test
     fun `when socialSecurityNumberVisibility is HIDE, then socialSecurityNumber is Hidden`() {
-        val state = createFactory(socialSecurityNumberVisibility = FieldVisibility.HIDE).createInitialState()
+        val state = createFactory(socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE).createInitialState()
 
         assertEquals(RequirementPolicy.Hidden, state.socialSecurityNumber.requirementPolicy)
     }
@@ -101,7 +101,7 @@ internal class CardComponentStateFactoryTest {
     // region koreanAuthentication
     @Test
     fun `when koreanAuthenticationVisibility is SHOW, then kcp fields are Required`() {
-        val state = createFactory(koreanAuthenticationVisibility = FieldVisibility.SHOW).createInitialState()
+        val state = createFactory(koreanAuthenticationVisibility = CheckoutFieldVisibility.SHOW).createInitialState()
 
         assertEquals(RequirementPolicy.Required, state.kcpBirthDateOrTaxNumber.requirementPolicy)
         assertEquals(RequirementPolicy.Required, state.kcpCardPassword.requirementPolicy)
@@ -109,7 +109,7 @@ internal class CardComponentStateFactoryTest {
 
     @Test
     fun `when koreanAuthenticationVisibility is HIDE, then kcp fields are Hidden`() {
-        val state = createFactory(koreanAuthenticationVisibility = FieldVisibility.HIDE).createInitialState()
+        val state = createFactory(koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE).createInitialState()
 
         assertEquals(RequirementPolicy.Hidden, state.kcpBirthDateOrTaxNumber.requirementPolicy)
         assertEquals(RequirementPolicy.Hidden, state.kcpCardPassword.requirementPolicy)
@@ -271,8 +271,8 @@ internal class CardComponentStateFactoryTest {
         supportedCardBrands: List<CardBrand> = emptyList(),
         showStorePaymentMethod: Boolean = false,
         showSupportedCardBrandLogos: Boolean = true,
-        socialSecurityNumberVisibility: FieldVisibility = FieldVisibility.HIDE,
-        koreanAuthenticationVisibility: FieldVisibility = FieldVisibility.HIDE,
+        socialSecurityNumberVisibility: CheckoutFieldVisibility = CheckoutFieldVisibility.HIDE,
+        koreanAuthenticationVisibility: CheckoutFieldVisibility = CheckoutFieldVisibility.HIDE,
         billingAddressParams: BillingAddressParams = BillingAddressParams.None,
         cvcVisibility: CVCVisibility = CVCVisibility.ALWAYS_SHOW,
         installmentParams: InstallmentParams = InstallmentParams(),

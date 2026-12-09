@@ -8,13 +8,13 @@
 
 package com.adyen.checkout.card.internal.ui.state
 
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentModel
 import com.adyen.checkout.card.internal.ui.model.getPostalCodeRequirementPolicy
 import com.adyen.checkout.card.internal.ui.model.isBillingAddressVisible
 import com.adyen.checkout.card.internal.ui.model.mapToInstallmentModels
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.components.internal.ui.state.ComponentStateFactory
 import com.adyen.checkout.core.components.internal.ui.state.model.PickerInputComponentState
 import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
@@ -84,20 +84,20 @@ internal class CardComponentStateFactory(
 
     private fun getSocialSecurityNumberRequirementPolicy(): RequirementPolicy =
         when (componentParams.socialSecurityNumberVisibility) {
-            FieldVisibility.SHOW -> RequirementPolicy.Required
-            FieldVisibility.HIDE -> RequirementPolicy.Hidden
+            CheckoutFieldVisibility.SHOW -> RequirementPolicy.Required
+            CheckoutFieldVisibility.HIDE -> RequirementPolicy.Hidden
         }
 
     private fun getKcpBirthDateOrTaxNumberRequirementPolicy(): RequirementPolicy =
         when (componentParams.koreanAuthenticationVisibility) {
-            FieldVisibility.SHOW -> RequirementPolicy.Required
-            FieldVisibility.HIDE -> RequirementPolicy.Hidden
+            CheckoutFieldVisibility.SHOW -> RequirementPolicy.Required
+            CheckoutFieldVisibility.HIDE -> RequirementPolicy.Hidden
         }
 
     private fun getKcpCardPasswordRequirementPolicy(): RequirementPolicy =
         when (componentParams.koreanAuthenticationVisibility) {
-            FieldVisibility.SHOW -> RequirementPolicy.Required
-            FieldVisibility.HIDE -> RequirementPolicy.Hidden
+            CheckoutFieldVisibility.SHOW -> RequirementPolicy.Required
+            CheckoutFieldVisibility.HIDE -> RequirementPolicy.Hidden
         }
 
     private fun getPreselectedInstallment(installmentOptions: List<InstallmentModel>): InstallmentModel? {

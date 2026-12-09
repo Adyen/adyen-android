@@ -8,13 +8,13 @@
 
 package com.adyen.checkout.card.internal.ui.state
 
-import com.adyen.checkout.card.FieldVisibility
 import com.adyen.checkout.card.internal.data.model.Brand
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
 import com.adyen.checkout.card.internal.ui.model.StoredCVCVisibility
 import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.ui.state.model.RequirementPolicy
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -192,8 +192,8 @@ internal class StoredCardComponentStateFactoryTest {
             supportedCardBrands = emptyList(),
             showStorePaymentMethod = false,
             showSupportedCardBrandLogos = true,
-            socialSecurityNumberVisibility = FieldVisibility.HIDE,
-            koreanAuthenticationVisibility = FieldVisibility.HIDE,
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+            koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
             billingAddressParams = BillingAddressParams.None,
             cvcVisibility = CVCVisibility.ALWAYS_SHOW,
             storedCVCVisibility = storedCVCVisibility,
