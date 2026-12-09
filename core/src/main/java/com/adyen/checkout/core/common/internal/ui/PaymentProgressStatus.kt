@@ -34,7 +34,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun PaymentProgressStatus(
+public fun PaymentProgressStatus(
     title: String,
     modifier: Modifier = Modifier,
 ) {

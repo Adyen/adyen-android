@@ -16,7 +16,7 @@ import androidx.annotation.RestrictTo
  * - Amex, 4 digits
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object SecurityCodeProperties {
-    const val SECURITY_CODE_MAX_LENGTH_DEFAULT = 3
-    const val SECURITY_CODE_MAX_LENGTH_AMEX = 4
+public object SecurityCodeProperties {
+    public const val SECURITY_CODE_MAX_LENGTH_DEFAULT: Int = 3
+    public const val SECURITY_CODE_MAX_LENGTH_AMEX: Int = 4
 }

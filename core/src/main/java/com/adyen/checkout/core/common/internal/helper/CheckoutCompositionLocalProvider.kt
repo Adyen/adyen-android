@@ -14,6 +14,7 @@ import android.content.Context
 import androidx.annotation.RestrictTo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
@@ -31,7 +32,7 @@ import java.util.Locale
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun CheckoutCompositionLocalProvider(
+public fun CheckoutCompositionLocalProvider(
     theme: CheckoutTheme?,
     locale: Locale,
     localizationProvider: CheckoutLocalizationProvider?,
@@ -61,7 +62,7 @@ fun CheckoutCompositionLocalProvider(
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-val LocalLocale = staticCompositionLocalOf<Locale> { Locale.getDefault() }
+public val LocalLocale: ProvidableCompositionLocal<Locale> = staticCompositionLocalOf<Locale> { Locale.getDefault() }
 
 internal val LocalEnvironment = staticCompositionLocalOf { Environment.TEST }
 

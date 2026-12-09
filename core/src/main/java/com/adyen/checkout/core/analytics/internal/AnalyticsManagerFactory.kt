@@ -23,12 +23,12 @@ import com.adyen.checkout.core.components.internal.ApplicationContextHolder
 import kotlinx.coroutines.CoroutineScope
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class AnalyticsManagerFactory {
+public class AnalyticsManagerFactory {
 
     /**
      * Creates an [AnalyticsManager], which makes its setup call right away.
      */
-    fun provide(
+    public fun provide(
         params: CheckoutParams,
         source: AnalyticsSource,
         coroutineScope: CoroutineScope,

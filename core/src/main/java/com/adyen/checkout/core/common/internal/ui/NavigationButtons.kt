@@ -22,7 +22,7 @@ import com.adyen.checkout.ui.internal.theme.CheckoutThemeProvider
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun NavigationBackButton(
+public fun NavigationBackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -36,7 +36,7 @@ fun NavigationBackButton(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun NavigationCloseButton(
+public fun NavigationCloseButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {

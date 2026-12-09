@@ -14,7 +14,7 @@ import androidx.annotation.RestrictTo
  * This field is formatted as such 03/30
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object ExpiryDateProperties {
-    const val EXPIRY_DATE_MAX_LENGTH_NO_SEPARATORS = 4
-    const val EXPIRY_DATE_SEPARATOR = '/'
+public object ExpiryDateProperties {
+    public const val EXPIRY_DATE_MAX_LENGTH_NO_SEPARATORS: Int = 4
+    public const val EXPIRY_DATE_SEPARATOR: Char = '/'
 }

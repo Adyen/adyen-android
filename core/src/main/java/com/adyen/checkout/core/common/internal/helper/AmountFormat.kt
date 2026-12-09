@@ -15,7 +15,7 @@ import java.util.Currency
 import java.util.Locale
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object AmountFormat {
+public object AmountFormat {
 
     /**
      * Convert an [Amount] to its corresponding [BigDecimal] value.
@@ -24,7 +24,7 @@ object AmountFormat {
      * @return A [BigDecimal] representation of the [Amount].
      */
     @JvmStatic
-    fun toBigDecimal(amount: Amount): BigDecimal {
+    public fun toBigDecimal(amount: Amount): BigDecimal {
         return toBigDecimal(amount.value, amount.currency)
     }
 

@@ -20,7 +20,7 @@ import java.util.regex.Pattern
  * match a card number that is still being typed.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CardBrandDetector {
+public object CardBrandDetector {
 
     private val WHITESPACE_REGEX = "\\s".toRegex()
 
@@ -81,7 +81,7 @@ object CardBrandDetector {
      * @return All matching [CardBrands][CardBrand] if the number was valid, otherwise an empty [List].
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    fun estimate(cardNumber: String): List<CardBrand> {
+    public fun estimate(cardNumber: String): List<CardBrand> {
         val normalizedCardNumber = cardNumber.replace(WHITESPACE_REGEX, "")
         return REGEXES.filterValues { it.isEstimateFor(normalizedCardNumber) }.keys.toList()
     }

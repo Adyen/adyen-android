@@ -16,7 +16,7 @@ import com.adyen.checkout.core.components.internal.Configuration
 import java.util.Locale
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class CheckoutParams(
+public data class CheckoutParams(
     val shopperLocale: Locale,
     val environment: Environment,
     val clientKey: String,
@@ -30,7 +30,7 @@ data class CheckoutParams(
 ) {
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    inline fun <reified T : Configuration> getConfiguration(): T? {
+    public inline fun <reified T : Configuration> getConfiguration(): T? {
         return additionalConfigurations[T::class.java.name] as? T
     }
 }

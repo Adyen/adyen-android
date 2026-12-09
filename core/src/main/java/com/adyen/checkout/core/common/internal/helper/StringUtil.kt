@@ -8,10 +8,7 @@
 
 package com.adyen.checkout.core.common.internal.helper
 
-import androidx.annotation.RestrictTo
-
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object StringUtil {
+internal object StringUtil {
     /**
      * Removes empty spaces and any additional specified characters.
      *

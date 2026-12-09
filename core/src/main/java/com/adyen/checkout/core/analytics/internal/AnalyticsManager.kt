@@ -11,7 +11,7 @@ package com.adyen.checkout.core.analytics.internal
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface AnalyticsManager {
+public interface AnalyticsManager {
 
-    fun trackEvent(event: AnalyticsEvent)
+    public fun trackEvent(event: AnalyticsEvent)
 }

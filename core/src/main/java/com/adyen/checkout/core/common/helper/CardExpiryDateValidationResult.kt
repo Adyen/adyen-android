@@ -11,11 +11,11 @@ package com.adyen.checkout.core.common.helper
 /**
  * Possible validation results for expiry date validation. (@see [CardExpiryDateValidator.validateExpiryDate]
  */
-sealed interface CardExpiryDateValidationResult {
-    class Valid : CardExpiryDateValidationResult
-    interface Invalid : CardExpiryDateValidationResult {
-        class TooFarInTheFuture : Invalid
-        class TooOld : Invalid
-        class NonParseableDate : Invalid
+public sealed interface CardExpiryDateValidationResult {
+    public class Valid : CardExpiryDateValidationResult
+    public interface Invalid : CardExpiryDateValidationResult {
+        public class TooFarInTheFuture : Invalid
+        public class TooOld : Invalid
+        public class NonParseableDate : Invalid
     }
 }

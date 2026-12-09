@@ -14,7 +14,7 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class ErrorResponseBody(
+public data class ErrorResponseBody(
     val status: Int?,
     val errorCode: String?,
     val message: String?,
@@ -22,7 +22,7 @@ data class ErrorResponseBody(
     val pspReference: String?,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
 
         private const val STATUS = "status"
         private const val ERROR_CODE = "errorCode"
@@ -31,7 +31,7 @@ data class ErrorResponseBody(
         private const val PSP_REFERENCE = "pspReference"
 
         @JvmField
-        val SERIALIZER: Serializer<ErrorResponseBody> = object : Serializer<ErrorResponseBody> {
+        public val SERIALIZER: Serializer<ErrorResponseBody> = object : Serializer<ErrorResponseBody> {
             override fun serialize(modelObject: ErrorResponseBody): JSONObject {
                 return JSONObject().apply {
                     putOpt(STATUS, modelObject.status)

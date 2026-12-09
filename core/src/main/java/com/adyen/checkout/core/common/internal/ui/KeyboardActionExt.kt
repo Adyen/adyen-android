@@ -19,7 +19,7 @@ import com.adyen.checkout.core.components.internal.ui.state.form.KeyboardAction
  * here rather than on [KeyboardAction] itself.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun KeyboardAction.toImeAction(): ImeAction = when (this) {
+public fun KeyboardAction.toImeAction(): ImeAction = when (this) {
     KeyboardAction.NEXT -> ImeAction.Next
     KeyboardAction.DONE -> ImeAction.Done
 }

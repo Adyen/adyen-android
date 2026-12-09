@@ -29,7 +29,7 @@ import com.adyen.checkout.ui.internal.element.input.CheckoutTextFieldErrorIcon
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun CheckoutTextFieldTrailingIcon(
+public fun CheckoutTextFieldTrailingIcon(
     trailingIcon: TrailingIcon,
     content: @Composable (TrailingIcon) -> Unit = {},
 ) {

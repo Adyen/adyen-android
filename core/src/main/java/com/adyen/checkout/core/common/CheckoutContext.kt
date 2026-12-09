@@ -26,19 +26,19 @@ import kotlinx.parcelize.Parcelize
  * An instance is created by one of the [Checkout.setup] functions and then passed to a
  * [CheckoutController] to drive the payment. Each subtype represents a specific integration flow.
  */
-sealed interface CheckoutContext : Parcelable {
+public sealed interface CheckoutContext : Parcelable {
 
     /**
      * The [CheckoutConfiguration] used to set up this checkout.
      */
-    val checkoutConfiguration: CheckoutConfiguration
+    public val checkoutConfiguration: CheckoutConfiguration
 
     /**
      * The payment methods available in this checkout.
      *
      * Empty for an [ActionOnly] checkout, which only handles an action.
      */
-    val paymentMethods: PaymentMethods
+    public val paymentMethods: PaymentMethods
 
     /**
      * Checkout context for the sessions flow, created from a session response returned by the
@@ -46,7 +46,7 @@ sealed interface CheckoutContext : Parcelable {
      */
     @Parcelize
     @ConsistentCopyVisibility
-    data class Sessions internal constructor(
+    public data class Sessions internal constructor(
         val checkoutSession: CheckoutSession,
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,
@@ -63,7 +63,7 @@ sealed interface CheckoutContext : Parcelable {
      */
     @Parcelize
     @ConsistentCopyVisibility
-    data class Advanced internal constructor(
+    public data class Advanced internal constructor(
         internal val paymentMethodsResponse: PaymentMethodsResponse,
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,
@@ -80,7 +80,7 @@ sealed interface CheckoutContext : Parcelable {
      */
     @Parcelize
     @ConsistentCopyVisibility
-    data class ActionOnly internal constructor(
+    public data class ActionOnly internal constructor(
         internal val action: Action,
         override val checkoutConfiguration: CheckoutConfiguration,
         internal val checkoutAttemptId: String,

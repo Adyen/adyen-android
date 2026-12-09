@@ -13,7 +13,7 @@ import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.components.CheckoutLogLevel
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-inline fun <R> runCompileOnly(block: () -> R): CompileOnlyResult<R> {
+public inline fun <R> runCompileOnly(block: () -> R): CompileOnlyResult<R> {
     try {
         return CompileOnlyResult.Available(block())
     } catch (e: ClassNotFoundException) {

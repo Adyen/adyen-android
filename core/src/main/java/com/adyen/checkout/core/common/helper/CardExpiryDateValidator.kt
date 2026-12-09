@@ -19,14 +19,14 @@ import java.util.GregorianCalendar
  * Use this when building a custom card UI to validate the expiry date independently of the built-in
  * card component.
  */
-object CardExpiryDateValidator {
+public object CardExpiryDateValidator {
     /**
      * Expiry date.
      *
      * @param expiryMonth 2-digit month value. Valid values are [01-12], 01 being January and 12 being December.
      * @param expiryYear 2-digit year valid. Valid values are [00-99], 00 being 2000 and 99 being 2099.
      */
-    fun validateExpiryDate(
+    public fun validateExpiryDate(
         expiryMonth: String,
         expiryYear: String,
     ): CardExpiryDateValidationResult {

@@ -13,7 +13,7 @@ import kotlinx.coroutines.CancellationException
 
 @Suppress("TooGenericExceptionCaught")
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-inline fun <T, R> T.runSuspendCatching(block: T.() -> R): Result<R> {
+public inline fun <T, R> T.runSuspendCatching(block: T.() -> R): Result<R> {
     return try {
         Result.success(block())
     } catch (e: CancellationException) {

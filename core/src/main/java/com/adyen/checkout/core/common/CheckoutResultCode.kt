@@ -23,45 +23,45 @@ import kotlinx.parcelize.Parcelize
  * @property value The raw result code string as returned by the backend.
  */
 @Parcelize
-data class CheckoutResultCode(val value: String) : Parcelable {
-    companion object {
+public data class CheckoutResultCode(val value: String) : Parcelable {
+    public companion object {
         @JvmField
-        val AUTHENTICATION_NOT_REQUIRED = CheckoutResultCode("AuthenticationNotRequired")
+        public val AUTHENTICATION_NOT_REQUIRED: CheckoutResultCode = CheckoutResultCode("AuthenticationNotRequired")
 
         @JvmField
-        val AUTHENTICATION_FINISHED = CheckoutResultCode("AuthenticationFinished")
+        public val AUTHENTICATION_FINISHED: CheckoutResultCode = CheckoutResultCode("AuthenticationFinished")
 
         @JvmField
-        val CHALLENGE_SHOPPER = CheckoutResultCode("ChallengeShopper")
+        public val CHALLENGE_SHOPPER: CheckoutResultCode = CheckoutResultCode("ChallengeShopper")
 
         @JvmField
-        val IDENTIFY_SHOPPER = CheckoutResultCode("IdentifyShopper")
+        public val IDENTIFY_SHOPPER: CheckoutResultCode = CheckoutResultCode("IdentifyShopper")
 
         @JvmField
-        val REDIRECT_SHOPPER = CheckoutResultCode("RedirectShopper")
+        public val REDIRECT_SHOPPER: CheckoutResultCode = CheckoutResultCode("RedirectShopper")
 
         @JvmField
-        val RECEIVED = CheckoutResultCode("Received")
+        public val RECEIVED: CheckoutResultCode = CheckoutResultCode("Received")
 
         @JvmField
-        val PENDING = CheckoutResultCode("Pending")
+        public val PENDING: CheckoutResultCode = CheckoutResultCode("Pending")
 
         @JvmField
-        val PRESENT_TO_SHOPPER = CheckoutResultCode("PresentToShopper")
+        public val PRESENT_TO_SHOPPER: CheckoutResultCode = CheckoutResultCode("PresentToShopper")
 
         @JvmField
-        val PARTIALLY_AUTHORISED = CheckoutResultCode("PartiallyAuthorised")
+        public val PARTIALLY_AUTHORISED: CheckoutResultCode = CheckoutResultCode("PartiallyAuthorised")
 
         @JvmField
-        val AUTHORISED = CheckoutResultCode("Authorised")
+        public val AUTHORISED: CheckoutResultCode = CheckoutResultCode("Authorised")
 
         @JvmField
-        val CANCELLED = CheckoutResultCode("Cancelled")
+        public val CANCELLED: CheckoutResultCode = CheckoutResultCode("Cancelled")
 
         @JvmField
-        val ERROR = CheckoutResultCode("Error")
+        public val ERROR: CheckoutResultCode = CheckoutResultCode("Error")
 
         @JvmField
-        val REFUSED = CheckoutResultCode("Refused")
+        public val REFUSED: CheckoutResultCode = CheckoutResultCode("Refused")
     }
 }

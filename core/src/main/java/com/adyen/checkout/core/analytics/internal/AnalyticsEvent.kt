@@ -13,15 +13,15 @@ import java.util.Date
 import java.util.UUID
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed interface AnalyticsEvent {
+public sealed interface AnalyticsEvent {
 
-    val id: String
-    val timestamp: Long
-    val shouldForceSend: Boolean
-    val component: String
+    public val id: String
+    public val timestamp: Long
+    public val shouldForceSend: Boolean
+    public val component: String
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Info @DirectAnalyticsEventCreation constructor(
+    public data class Info @DirectAnalyticsEventCreation constructor(
         override val id: String = UUID.randomUUID().toString(),
         override val timestamp: Long = Date().time,
         override val shouldForceSend: Boolean = false,
@@ -37,7 +37,7 @@ sealed interface AnalyticsEvent {
     ) : AnalyticsEvent {
 
         @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-        enum class Type(val value: String) {
+        public enum class Type(public val value: String) {
             CLICKED("clicked"),
             DISPLAYED("displayed"),
             DOWNLOAD("download"),
@@ -51,7 +51,7 @@ sealed interface AnalyticsEvent {
     }
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Log @DirectAnalyticsEventCreation constructor(
+    public data class Log @DirectAnalyticsEventCreation constructor(
         override val id: String = UUID.randomUUID().toString(),
         override val timestamp: Long = Date().time,
         override val shouldForceSend: Boolean = true,
@@ -64,7 +64,7 @@ sealed interface AnalyticsEvent {
     ) : AnalyticsEvent {
 
         @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-        enum class Type(val value: String) {
+        public enum class Type(public val value: String) {
             ACTION("action"),
             CARD_SCANNER("CardScanner"),
             SUBMIT("submit"),
@@ -74,7 +74,7 @@ sealed interface AnalyticsEvent {
     }
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Error @DirectAnalyticsEventCreation constructor(
+    public data class Error @DirectAnalyticsEventCreation constructor(
         override val id: String = UUID.randomUUID().toString(),
         override val timestamp: Long = Date().time,
         override val shouldForceSend: Boolean = true,
@@ -86,7 +86,7 @@ sealed interface AnalyticsEvent {
     ) : AnalyticsEvent {
 
         @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-        enum class Type(val value: String) {
+        public enum class Type(public val value: String) {
             REDIRECT("Redirect"),
             INTERNAL("Internal"),
             THIRD_PARTY("ThirdParty"),

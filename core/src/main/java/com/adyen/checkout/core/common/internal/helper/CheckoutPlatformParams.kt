@@ -13,16 +13,16 @@ import com.adyen.checkout.core.BuildConfig
 import org.jetbrains.annotations.VisibleForTesting
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CheckoutPlatformParams {
+public object CheckoutPlatformParams {
 
-    var platform = CheckoutPlatform.ANDROID
+    public var platform: CheckoutPlatform = CheckoutPlatform.ANDROID
         private set
 
-    var version = BuildConfig.CHECKOUT_VERSION
+    public var version: String = BuildConfig.CHECKOUT_VERSION
         private set
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    fun overrideForCrossPlatform(
+    public fun overrideForCrossPlatform(
         platform: CheckoutPlatform,
         version: String,
     ) {
@@ -31,14 +31,14 @@ object CheckoutPlatformParams {
     }
 
     @VisibleForTesting
-    fun resetDefaults() {
+    public fun resetDefaults() {
         platform = CheckoutPlatform.ANDROID
         version = BuildConfig.CHECKOUT_VERSION
     }
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class CheckoutPlatform {
+public enum class CheckoutPlatform {
     ANDROID,
     FLUTTER,
     REACT_NATIVE,

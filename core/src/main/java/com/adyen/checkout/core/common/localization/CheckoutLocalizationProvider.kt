@@ -17,7 +17,7 @@ import java.util.Locale
  * Provide your own implementation to fully control the strings displayed to the shopper, or use
  * [StringResourceLocalizationProvider] to map keys to Android string resources.
  */
-interface CheckoutLocalizationProvider {
+public interface CheckoutLocalizationProvider {
     /**
      * Returns the localized string for the given [key], or `null` to fall back to the default text.
      *
@@ -26,7 +26,7 @@ interface CheckoutLocalizationProvider {
      * @param key The [CheckoutLocalizationKey] identifying the text to resolve.
      * @return The localized string, or `null` if no override is provided for this key.
      */
-    fun getLocalizedString(context: Context, locale: Locale, key: CheckoutLocalizationKey): String?
+    public fun getLocalizedString(context: Context, locale: Locale, key: CheckoutLocalizationKey): String?
 }
 
 /**
@@ -36,7 +36,7 @@ interface CheckoutLocalizationProvider {
  * @param localizations A map from localization keys to their corresponding string resource IDs.
  * Keys that are not present in the map fall back to the default text.
  */
-class StringResourceLocalizationProvider(
+public class StringResourceLocalizationProvider(
     private val localizations: Map<CheckoutLocalizationKey, Int>,
 ) : CheckoutLocalizationProvider {
     override fun getLocalizedString(
