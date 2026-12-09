@@ -30,11 +30,11 @@ public object DispatcherProvider {
         mainFactory = { dispatcher }
     }
 
-    public fun overrideIO(dispatcher: CoroutineDispatcher) {
+    internal fun overrideIO(dispatcher: CoroutineDispatcher) {
         ioFactory = { dispatcher }
     }
 
-    public fun overrideDefault(dispatcher: CoroutineDispatcher) {
+    internal fun overrideDefault(dispatcher: CoroutineDispatcher) {
         defaultFactory = { dispatcher }
     }
 
@@ -50,7 +50,7 @@ public object DispatcherProvider {
         defaultFactory = { Dispatchers.Default }
     }
 
-    public fun resetAll() {
+    internal fun resetAll() {
         resetMain()
         resetIO()
         resetDefault()
