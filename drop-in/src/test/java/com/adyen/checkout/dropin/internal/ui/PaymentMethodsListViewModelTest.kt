@@ -12,6 +12,7 @@ import android.app.Application
 import app.cash.turbine.test
 import com.adyen.checkout.components.core.Amount
 import com.adyen.checkout.components.core.CheckoutConfiguration
+import com.adyen.checkout.components.core.Configuration
 import com.adyen.checkout.components.core.PaymentMethod
 import com.adyen.checkout.components.core.StoredPaymentMethod
 import com.adyen.checkout.components.core.internal.ui.model.DropInOverrideParams
@@ -22,6 +23,7 @@ import com.adyen.checkout.dropin.internal.Helpers.mapToStoredPaymentMethodsModel
 import com.adyen.checkout.dropin.internal.ui.model.DropInParamsMapper
 import com.adyen.checkout.dropin.internal.ui.model.GiftCardPaymentMethodModel
 import com.adyen.checkout.dropin.internal.ui.model.OrderModel
+import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodDisclaimerModel
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodHeader
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodModel
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodNote
@@ -30,6 +32,7 @@ import com.adyen.checkout.test.TestDispatcherExtension
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
@@ -180,7 +183,37 @@ internal class PaymentMethodsListViewModelTest(
                 }
             }
         }
+
+        @Test
+        fun `payment method has a disclaimer, then the payment method model has the disclaimer`() = runTest {
+            val paymentMethod = PaymentMethod(type = "test", name = "Test pm", configuration = disclaimerConfiguration)
+            viewModel = createViewModel(paymentMethods = listOf(paymentMethod))
+
+            viewModel.paymentMethodsFlow.test {
+                val expected = PaymentMethodDisclaimerModel(
+                    text = "Es gelten die AGB.",
+                    link = PaymentMethodDisclaimerModel.Link(url = "https://www.adyen.com/terms", start = 14, end = 17),
+                )
+                val actual = expectMostRecentItem().filterIsInstance<PaymentMethodModel>().single().disclaimer
+                assertEquals(expected, actual)
+            }
+        }
+
+        @Test
+        fun `payment method has no disclaimer, then the payment method model has no disclaimer`() = runTest {
+            viewModel = createViewModel(paymentMethods = listOf(PaymentMethod(type = "test", name = "Test pm")))
+
+            viewModel.paymentMethodsFlow.test {
+                assertNull(expectMostRecentItem().filterIsInstance<PaymentMethodModel>().single().disclaimer)
+            }
+        }
     }
+
+    private val disclaimerConfiguration = Configuration(
+        disclaimerMessage = "Es gelten die %{linkText}.",
+        disclaimerLinkText = "AGB",
+        disclaimerLink = "https://www.adyen.com/terms",
+    )
 
     private fun createViewModel(
         checkoutConfiguration: CheckoutConfiguration = ConfigurationProvider.getCheckoutConfiguration(),
