@@ -24,7 +24,7 @@ public data class PayByBankPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<PayByBankPaymentMethodResponse> =
-            object : Serializer<PayByBankPaymentMethodResponse> {
+            object : Serializer<PayByBankPaymentMethodResponse>() {
                 override fun serialize(modelObject: PayByBankPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

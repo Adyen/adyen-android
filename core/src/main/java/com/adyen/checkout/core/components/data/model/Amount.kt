@@ -31,7 +31,7 @@ public data class Amount(
         private const val VALUE = "value"
 
         @JvmField
-        public val SERIALIZER: Serializer<Amount> = object : Serializer<Amount> {
+        public val SERIALIZER: Serializer<Amount> = object : Serializer<Amount>() {
             override fun serialize(modelObject: Amount): JSONObject {
                 return JSONObject().apply {
                     put(CURRENCY, modelObject.currency)

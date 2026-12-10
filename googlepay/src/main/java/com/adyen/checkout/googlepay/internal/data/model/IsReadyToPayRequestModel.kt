@@ -31,7 +31,7 @@ internal data class IsReadyToPayRequestModel(
         private const val EXISTING_PAYMENT_METHOD_REQUIRED = "existingPaymentMethodRequired"
 
         @JvmField
-        val SERIALIZER: Serializer<IsReadyToPayRequestModel> = object : Serializer<IsReadyToPayRequestModel> {
+        val SERIALIZER: Serializer<IsReadyToPayRequestModel> = object : Serializer<IsReadyToPayRequestModel>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: IsReadyToPayRequestModel): JSONObject {
                 return try {

@@ -28,7 +28,7 @@ internal data class AddressItem(
         private const val NAME = "name"
 
         @JvmField
-        val SERIALIZER: Serializer<AddressItem> = object : Serializer<AddressItem> {
+        val SERIALIZER: Serializer<AddressItem> = object : Serializer<AddressItem>() {
             override fun serialize(modelObject: AddressItem): JSONObject {
                 return JSONObject().apply {
                     putOpt(ID, modelObject.id)

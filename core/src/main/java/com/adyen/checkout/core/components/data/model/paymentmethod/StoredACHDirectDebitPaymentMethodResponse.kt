@@ -19,7 +19,7 @@ public data class StoredACHDirectDebitPaymentMethodResponse(
 
         @JvmField
         public val SERIALIZER: Serializer<StoredACHDirectDebitPaymentMethodResponse> =
-            object : Serializer<StoredACHDirectDebitPaymentMethodResponse> {
+            object : Serializer<StoredACHDirectDebitPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredACHDirectDebitPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

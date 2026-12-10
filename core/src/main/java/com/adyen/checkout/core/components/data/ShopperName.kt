@@ -28,7 +28,7 @@ public data class ShopperName(
         private const val GENDER = "gender"
 
         @JvmField
-        public val SERIALIZER: Serializer<ShopperName> = object : Serializer<ShopperName> {
+        public val SERIALIZER: Serializer<ShopperName> = object : Serializer<ShopperName>() {
             override fun serialize(modelObject: ShopperName): JSONObject {
                 return JSONObject().apply {
                     putOpt(FIRST_NAME, modelObject.firstName)

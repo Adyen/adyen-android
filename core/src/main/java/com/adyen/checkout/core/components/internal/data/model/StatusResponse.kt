@@ -27,7 +27,7 @@ public data class StatusResponse(
         public const val RESULT_CODE: String = "resultCode"
 
         @JvmField
-        public val SERIALIZER: Serializer<StatusResponse> = object : Serializer<StatusResponse> {
+        public val SERIALIZER: Serializer<StatusResponse> = object : Serializer<StatusResponse>() {
             override fun serialize(modelObject: StatusResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

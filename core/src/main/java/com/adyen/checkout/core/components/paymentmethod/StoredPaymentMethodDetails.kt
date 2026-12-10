@@ -22,7 +22,7 @@ public abstract class StoredPaymentMethodDetails : PaymentMethodDetails() {
 
         @JvmField
         public val SERIALIZER: Serializer<StoredPaymentMethodDetails> =
-            object : Serializer<StoredPaymentMethodDetails> {
+            object : Serializer<StoredPaymentMethodDetails>() {
 
                 override fun serialize(modelObject: StoredPaymentMethodDetails): JSONObject {
                     val serializer = getChildSerializer(modelObject.type)

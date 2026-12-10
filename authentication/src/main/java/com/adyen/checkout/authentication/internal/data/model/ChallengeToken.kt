@@ -31,7 +31,7 @@ internal data class ChallengeToken(
         private const val THREEDS_SERVER_TRANS_ID = "threeDSServerTransID"
 
         @JvmField
-        val SERIALIZER: Serializer<ChallengeToken> = object : Serializer<ChallengeToken> {
+        val SERIALIZER: Serializer<ChallengeToken> = object : Serializer<ChallengeToken>() {
             override fun serialize(modelObject: ChallengeToken): JSONObject {
                 return JSONObject().apply {
                     putOpt(ACS_REFERENCE_NUMBER, modelObject.acsReferenceNumber)

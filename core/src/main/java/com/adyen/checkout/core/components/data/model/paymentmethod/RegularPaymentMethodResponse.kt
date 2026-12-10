@@ -27,7 +27,7 @@ constructor() : PaymentMethodResponse() {
 
         @JvmField
         public val SERIALIZER: Serializer<RegularPaymentMethodResponse> =
-            object : Serializer<RegularPaymentMethodResponse> {
+            object : Serializer<RegularPaymentMethodResponse>() {
                 override fun serialize(modelObject: RegularPaymentMethodResponse): JSONObject {
                     val serializer = getChildSerializer(modelObject.type)
                     return serializer.serialize(modelObject)

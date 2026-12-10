@@ -29,7 +29,7 @@ constructor() : PaymentMethodResponse() {
         @Suppress("TooGenericExceptionThrown")
         @JvmField
         public val SERIALIZER: Serializer<StoredPaymentMethodResponse> =
-            object : Serializer<StoredPaymentMethodResponse> {
+            object : Serializer<StoredPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredPaymentMethodResponse): JSONObject {
                     val serializer = getChildSerializer(modelObject.type)
                     return serializer.serialize(modelObject)

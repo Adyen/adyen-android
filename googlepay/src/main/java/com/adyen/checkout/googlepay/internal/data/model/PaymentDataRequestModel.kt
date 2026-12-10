@@ -43,7 +43,7 @@ internal data class PaymentDataRequestModel(
         private const val SHIPPING_ADDRESS_PARAMETERS = "shippingAddressParameters"
 
         @JvmField
-        val SERIALIZER: Serializer<PaymentDataRequestModel> = object : Serializer<PaymentDataRequestModel> {
+        val SERIALIZER: Serializer<PaymentDataRequestModel> = object : Serializer<PaymentDataRequestModel>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: PaymentDataRequestModel): JSONObject {
                 return try {

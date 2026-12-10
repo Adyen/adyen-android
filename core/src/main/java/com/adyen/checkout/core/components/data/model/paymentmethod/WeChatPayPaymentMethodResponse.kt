@@ -24,7 +24,7 @@ public data class WeChatPayPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<WeChatPayPaymentMethodResponse> =
-            object : Serializer<WeChatPayPaymentMethodResponse> {
+            object : Serializer<WeChatPayPaymentMethodResponse>() {
                 override fun serialize(modelObject: WeChatPayPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

@@ -24,7 +24,7 @@ public data class ACHDirectDebitPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<ACHDirectDebitPaymentMethodResponse> =
-            object : Serializer<ACHDirectDebitPaymentMethodResponse> {
+            object : Serializer<ACHDirectDebitPaymentMethodResponse>() {
                 override fun serialize(modelObject: ACHDirectDebitPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

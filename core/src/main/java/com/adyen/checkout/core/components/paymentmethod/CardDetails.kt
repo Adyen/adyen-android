@@ -40,7 +40,7 @@ public data class CardDetails(
         private const val FUNDING_SOURCE = "fundingSource"
 
         @JvmField
-        public val SERIALIZER: Serializer<CardDetails> = object : Serializer<CardDetails> {
+        public val SERIALIZER: Serializer<CardDetails> = object : Serializer<CardDetails>() {
             override fun serialize(modelObject: CardDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

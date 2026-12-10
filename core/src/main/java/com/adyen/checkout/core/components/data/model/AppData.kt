@@ -23,7 +23,7 @@ public data class AppData(
         private const val NAME = "name"
 
         @JvmField
-        public val SERIALIZER: Serializer<AppData> = object : Serializer<AppData> {
+        public val SERIALIZER: Serializer<AppData> = object : Serializer<AppData>() {
             override fun serialize(modelObject: AppData): JSONObject {
                 return JSONObject().apply {
                     put(ID, modelObject.id)

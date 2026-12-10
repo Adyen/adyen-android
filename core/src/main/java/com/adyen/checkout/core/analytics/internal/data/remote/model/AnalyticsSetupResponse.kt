@@ -23,7 +23,7 @@ internal data class AnalyticsSetupResponse(
 
         @JvmField
         val SERIALIZER: Serializer<AnalyticsSetupResponse> = object :
-            Serializer<AnalyticsSetupResponse> {
+            Serializer<AnalyticsSetupResponse>() {
             override fun serialize(modelObject: AnalyticsSetupResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(CHECKOUT_ATTEMPT_ID, modelObject.checkoutAttemptId)

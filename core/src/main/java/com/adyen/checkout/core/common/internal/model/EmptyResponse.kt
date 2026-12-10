@@ -17,7 +17,7 @@ import org.json.JSONObject
 public class EmptyResponse : ModelObject() {
     public companion object {
         @JvmField
-        public val SERIALIZER: Serializer<EmptyResponse> = object : Serializer<EmptyResponse> {
+        public val SERIALIZER: Serializer<EmptyResponse> = object : Serializer<EmptyResponse>() {
             override fun serialize(modelObject: EmptyResponse) = JSONObject()
 
             override fun deserialize(jsonObject: JSONObject) = EmptyResponse()

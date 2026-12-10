@@ -25,7 +25,7 @@ public data class Issuer(
         private const val DISABLED = "disabled"
 
         @JvmField
-        public val SERIALIZER: Serializer<Issuer> = object : Serializer<Issuer> {
+        public val SERIALIZER: Serializer<Issuer> = object : Serializer<Issuer>() {
             override fun serialize(modelObject: Issuer): JSONObject {
                 return JSONObject().apply {
                     put(ID, modelObject.id)

@@ -24,7 +24,7 @@ public data class Installments(
         private const val VALUE = "value"
 
         @JvmField
-        public val SERIALIZER: Serializer<Installments> = object : Serializer<Installments> {
+        public val SERIALIZER: Serializer<Installments> = object : Serializer<Installments>() {
             override fun serialize(modelObject: Installments): JSONObject {
                 return JSONObject().apply {
                     putOpt(PLAN, modelObject.plan)

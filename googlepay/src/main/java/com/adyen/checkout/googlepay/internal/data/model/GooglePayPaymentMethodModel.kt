@@ -28,7 +28,7 @@ internal data class GooglePayPaymentMethodModel(
         private const val TOKENIZATION_SPECIFICATION = "tokenizationSpecification"
 
         @JvmField
-        val SERIALIZER: Serializer<GooglePayPaymentMethodModel> = object : Serializer<GooglePayPaymentMethodModel> {
+        val SERIALIZER: Serializer<GooglePayPaymentMethodModel> = object : Serializer<GooglePayPaymentMethodModel>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: GooglePayPaymentMethodModel): JSONObject {
                 return try {

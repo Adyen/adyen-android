@@ -30,7 +30,7 @@ public data class OnlineBankingPaymentMethodResponse(
 
         @JvmField
         public val SERIALIZER: Serializer<OnlineBankingPaymentMethodResponse> =
-            object : Serializer<OnlineBankingPaymentMethodResponse> {
+            object : Serializer<OnlineBankingPaymentMethodResponse>() {
                 override fun serialize(modelObject: OnlineBankingPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)
