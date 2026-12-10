@@ -18,6 +18,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -195,6 +196,8 @@ internal class PaymentMethodAdapter @JvmOverloads constructor(
         private val binding: PaymentMethodsListItemBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        private var disclaimerLinkActionId = View.NO_ID
+
         @SuppressLint("ClickableViewAccessibility")
         fun bind(
             model: PaymentMethodModel,
@@ -205,6 +208,7 @@ internal class PaymentMethodAdapter @JvmOverloads constructor(
             textViewDisclaimer.text = model.disclaimer?.let { createDisclaimerText(it) }
             textViewDisclaimer.isVisible = model.disclaimer != null
             textViewDisclaimer.setOnTouchListener(ClickableSpanTouchListener)
+            bindDisclaimerLinkAction(model.disclaimer)
 
             imageViewLogo.borderEnabled = model.drawIconBorder
             imageViewLogo.loadLogo(
@@ -238,6 +242,16 @@ internal class PaymentMethodAdapter @JvmOverloads constructor(
             val isLaunched = CustomTabsLauncher.launchCustomTab(context, url.toUri())
             if (!isLaunched) {
                 adyenLog(AdyenLogLevel.ERROR) { "Couldn't open disclaimer link in custom tab" }
+            }
+        }
+
+        private fun bindDisclaimerLinkAction(disclaimer: PaymentMethodDisclaimerModel?) {
+            ViewCompat.removeAccessibilityAction(itemView, disclaimerLinkActionId)
+            val link = disclaimer?.link ?: return
+            val linkText = disclaimer.text.substring(link.start, link.end)
+            disclaimerLinkActionId = ViewCompat.addAccessibilityAction(itemView, linkText) { view, _ ->
+                openDisclaimerLink(view.context, link.url)
+                true
             }
         }
 
