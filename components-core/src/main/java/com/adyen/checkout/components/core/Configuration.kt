@@ -22,6 +22,9 @@ data class Configuration(
     var koreanAuthenticationRequired: String? = null,
     var clientId: String? = null,
     var scopeId: String? = null,
+    var disclaimerMessage: String? = null,
+    var disclaimerLinkText: String? = null,
+    var disclaimerLink: String? = null,
 ) : ModelObject() {
 
     companion object {
@@ -40,6 +43,11 @@ data class Configuration(
         private const val CLIENT_ID = "clientId"
         private const val SCOPE_ID = "scopeId"
 
+        // Disclaimer
+        private const val DISCLAIMER_MESSAGE = "disclaimerMessage"
+        private const val DISCLAIMER_LINK_TEXT = "disclaimerLinkText"
+        private const val DISCLAIMER_LINK = "disclaimerLink"
+
         @JvmField
         val SERIALIZER: Serializer<Configuration> = object : Serializer<Configuration> {
             override fun serialize(modelObject: Configuration): JSONObject {
@@ -51,6 +59,9 @@ data class Configuration(
                         putOpt(KOREAN_AUTHENTICATION_REQUIRED, modelObject.koreanAuthenticationRequired)
                         putOpt(CLIENT_ID, modelObject.clientId)
                         putOpt(SCOPE_ID, modelObject.scopeId)
+                        putOpt(DISCLAIMER_MESSAGE, modelObject.disclaimerMessage)
+                        putOpt(DISCLAIMER_LINK_TEXT, modelObject.disclaimerLinkText)
+                        putOpt(DISCLAIMER_LINK, modelObject.disclaimerLink)
                     }
                 } catch (e: JSONException) {
                     throw ModelSerializationException(PaymentMethod::class.java, e)
@@ -65,6 +76,9 @@ data class Configuration(
                     koreanAuthenticationRequired = jsonObject.getStringOrNull(KOREAN_AUTHENTICATION_REQUIRED),
                     clientId = jsonObject.getStringOrNull(CLIENT_ID),
                     scopeId = jsonObject.getStringOrNull(SCOPE_ID),
+                    disclaimerMessage = jsonObject.getStringOrNull(DISCLAIMER_MESSAGE),
+                    disclaimerLinkText = jsonObject.getStringOrNull(DISCLAIMER_LINK_TEXT),
+                    disclaimerLink = jsonObject.getStringOrNull(DISCLAIMER_LINK),
                 )
             }
         }
