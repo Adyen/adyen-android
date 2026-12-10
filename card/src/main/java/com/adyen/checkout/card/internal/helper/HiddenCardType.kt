@@ -8,6 +8,9 @@
 
 package com.adyen.checkout.card.internal.helper
 
+import androidx.annotation.RestrictTo
+
 private val HIDDEN_BRANDS = setOf("accel", "pulse", "star", "nyce")
 
-internal fun isHiddenCardType(brand: String) = brand in HIDDEN_BRANDS
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+public fun isHiddenCardType(brand: String): Boolean = brand in HIDDEN_BRANDS
