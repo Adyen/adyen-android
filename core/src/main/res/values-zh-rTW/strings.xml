@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2025 Adyen N.V.
+  ~
+  ~ This file is open source and available under the MIT license. See the LICENSE file for more info.
+  ~
+  ~ Created by ararat on 17/9/2025.
+  -->
+<!-- Describe each string in a comment on the line directly above it. Smartling shows it to translators. -->
+<!-- smartling.instruction_comments_enabled = on -->
+<resources>
+    <!-- Address form: screen title. -->
+    <string name="adyen_checkout_address_title">地址</string>
+    <!-- Address form: description below the screen title. -->
+    <string name="adyen_checkout_address_description">請輸入您的地址</string>
+    <!-- Address form: label of the main button that saves the entered address. -->
+    <string name="adyen_checkout_address_save_label">儲存地址</string>
+    <!-- Label of the field that shows the shopper's address and opens the address form, for example in the billing address section of the card form. -->
+    <string name="adyen_checkout_address_label">地址</string>
+    <!-- Address form: label of the country/region field. -->
+    <string name="adyen_checkout_address_country_label">國家／地區</string>
+    <!-- Address form: error message below the country/region field when no country or region is selected. -->
+    <string name="adyen_checkout_address_country_error">請選擇國家／地區</string>
+    <!-- Address form: label of the street field. -->
+    <string name="adyen_checkout_address_street_label">街道</string>
+    <!-- Address form: label of the street field for addresses in Australia, Canada and the United States, where it holds the street address. -->
+    <string name="adyen_checkout_address_street_label_address">地址</string>
+    <!-- Address form: label of the street field for addresses in Japan. -->
+    <string name="adyen_checkout_address_street_label_name_and_block_number">街道名稱與街區號碼</string>
+    <!-- Address form: error message below the street field when it is left empty. -->
+    <string name="adyen_checkout_address_street_error_empty">請輸入街道</string>
+    <!-- Address form: error message below the street field when it is left empty, for addresses in Australia, Canada and the United States, where the field is labeled "Address" and holds the street address. -->
+    <string name="adyen_checkout_address_street_error_empty_address">請輸入地址</string>
+    <!-- Address form: error message below the street field when it is left empty, for addresses in Japan, where the field is labeled "Street name and block number". -->
+    <string name="adyen_checkout_address_street_error_empty_name_and_block_number">請輸入街道名稱與街區號碼</string>
+    <!-- Address form: label of the house number field. -->
+    <string name="adyen_checkout_address_house_number_label">門牌號</string>
+    <!-- Address form: label of the house number field for addresses in Australia, Canada and the United States, where it holds the apartment or suite number. -->
+    <string name="adyen_checkout_address_house_number_label_apartment_suite">公寓／套房</string>
+    <!-- Address form: label of the house number field for addresses in Japan, where it holds the building name and room number. -->
+    <string name="adyen_checkout_address_house_number_label_building_name_room_number">大樓名稱、房號</string>
+    <!-- Address form: error message below the house number field when it is left empty. -->
+    <string name="adyen_checkout_address_house_number_error_empty">請輸入門牌號碼</string>
+    <!-- Address form: label of the postal code field. -->
+    <string name="adyen_checkout_address_postal_code_label">郵遞區號</string>
+    <!-- Address form: label of the postal code field for addresses in the United States. -->
+    <string name="adyen_checkout_address_postal_code_label_zip_code">郵遞區號</string>
+    <!-- Address form: error message below the postal code field when the postal code does not have the format of the selected country. -->
+    <string name="adyen_checkout_address_postal_code_error">請輸入有效的郵遞區號</string>
+    <!-- Address form: error message below the postal code field when it is left empty. -->
+    <string name="adyen_checkout_address_postal_code_error_empty">請輸入郵遞區號</string>
+    <!-- Address form: error message below the postal code field when it is left empty, for addresses in the United States, where the field is labeled "Zip code". -->
+    <string name="adyen_checkout_address_postal_code_error_empty_zip_code">請輸入郵遞區號</string>
+    <!-- Address form: error message below the postal code field when the zip code does not have the United States format, for addresses in the United States, where the field is labeled "Zip code". -->
+    <string name="adyen_checkout_address_postal_code_error_zip_code">請輸入有效的郵遞區號</string>
+    <!-- Address form: label of the city field. -->
+    <string name="adyen_checkout_address_city_label">城市</string>
+    <!-- Address form: label of the city field for addresses in the United Kingdom and Japan. -->
+    <string name="adyen_checkout_address_city_label_city_town">市／鎮</string>
+    <!-- Address form: error message below the city field when it is left empty. -->
+    <string name="adyen_checkout_address_city_error_empty">請輸入城市</string>
+    <!-- Address form: error message below the city field when it is left empty, for addresses in the United Kingdom and Japan, where the field is labeled "City / Town". -->
+    <string name="adyen_checkout_address_city_error_empty_city_town">請輸入市／鎮</string>
+    <!-- Address form: label of the state or province field, and title of the screen where the shopper selects it. -->
+    <string name="adyen_checkout_address_state_or_province_label">州或省</string>
+    <!-- Address form: label of the state field for addresses in Australia, Brazil and the United States, and title of the screen where the shopper selects the state. -->
+    <string name="adyen_checkout_address_state_or_province_label_state">州</string>
+    <!-- Address form: label of the province or territory field for addresses in Canada, and title of the screen where the shopper selects it. -->
+    <string name="adyen_checkout_address_state_or_province_label_province_or_territory">省或地區</string>
+    <!-- Address form: label of the prefecture field for addresses in Japan, and title of the screen where the shopper selects the prefecture. -->
+    <string name="adyen_checkout_address_state_or_province_label_prefecture">都道府縣</string>
+    <!-- Address form: error message below the state field when no state is selected, for addresses in Australia, Brazil and the United States. -->
+    <string name="adyen_checkout_address_state_or_province_error_state">請選擇州</string>
+    <!-- Address form: error message below the province or territory field when nothing is selected, for addresses in Canada. -->
+    <string name="adyen_checkout_address_state_or_province_error_province_or_territory">請選擇省或地區</string>
+    <!-- Address form: error message below the prefecture field when no prefecture is selected, for addresses in Japan. -->
+    <string name="adyen_checkout_address_state_or_province_error_prefecture">請選擇都道府縣</string>
+    <!-- Address form: error message below the street, house number or city field when the text contains characters that are not allowed, such as emoji. -->
+    <string name="adyen_checkout_address_invalid_characters_error">不允許使用部分特殊字元</string>
+    <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): screen title. -->
+    <string name="adyen_checkout_authentication_title">安全驗證</string>
+    <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): description below the screen title. -->
+    <string name="adyen_checkout_authentication_description">系統將引導您前往安全環境進行安全性驗證</string>
+    <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): status text below the loading indicator. -->
+    <string name="adyen_checkout_authentication_status">正在啟動驗證…</string>
+    <!-- Waiting screen shown while the shopper completes the payment outside the checkout, in the payment provider's app or website: screen title. -->
+    <string name="adyen_checkout_await_title">等待中</string>
+    <!-- Waiting screen shown while the shopper completes the payment outside the checkout, in the payment provider's app or website: description below the screen title. -->
+    <string name="adyen_checkout_await_description">請在提供商的應用程式或網站中完成付款。</string>
+    <!-- Waiting screen shown while the shopper completes the payment outside the checkout, in the payment provider's app or website: status text below the loading indicator. -->
+    <string name="adyen_checkout_await_status">正在等待完成…</string>
+    <!-- MB WAY payment form: label of the field for the shopper's mobile phone number, entered without the country calling code. -->
+    <string name="adyen_checkout_mbway_phone_number_label">電話號碼</string>
+    <!-- MB WAY payment form: error message below the phone number field when the number is not valid. -->
+    <string name="adyen_checkout_mbway_phone_number_error">電話號碼無效</string>
+    <!-- MB WAY payment form: label of the field that shows the selected country calling code, for example "+351". -->
+    <string name="adyen_checkout_mbway_country_code_label">國碼</string>
+    <!-- Title of the screen where the shopper selects the country calling code of their phone number. -->
+    <string name="adyen_checkout_mbway_country_code_picker_title">國碼</string>
+    <!-- Country calling code selection screen: description below the screen title. -->
+    <string name="adyen_checkout_mbway_country_code_picker_description">選擇您的國家／地區國碼。</string>
+    <!-- Card form: label of the card number field. -->
+    <string name="adyen_checkout_card_number_label">卡號</string>
+    <!-- Card form: error message below the card number field when the number is not valid. -->
+    <string name="adyen_checkout_card_number_error">請輸入有效的卡號</string>
+    <!-- Card form: error message below the card number field when the card brand, for example Visa or Mastercard, is not accepted for this payment. -->
+    <string name="adyen_checkout_card_number_error_unsupported_brand">系統不支援所輸入的卡片品牌</string>
+    <!-- Card form: label of the expiry date field. -->
+    <string name="adyen_checkout_card_expiry_date_label">有效期限</string>
+    <!-- Card form: error message below the expiry date field when the date is missing or not valid. MM is the two-digit month, YY is the two-digit year. -->
+    <string name="adyen_checkout_card_expiry_date_error">輸入有效的到期日。位於卡片正面，格式為 MM/YY</string>
+    <!-- Card form: error message below the expiry date field when the entered date is too far in the past, meaning the card has expired. -->
+    <string name="adyen_checkout_card_expiry_date_error_too_old">卡片已過期</string>
+    <!-- Card form: error message below the expiry date field when the entered date is too many years ahead to be a real expiry date. -->
+    <string name="adyen_checkout_card_expiry_date_error_too_far_in_future">有效期限距今過遠</string>
+    <!-- Card form: helper text below the expiry date field. It tells the shopper where to find the date on the card and the input format: MM is the two-digit month, YY is the two-digit year. -->
+    <string name="adyen_checkout_card_expiry_date_hint">位於卡片正面，格式為 MM/YY</string>
+    <!-- Card form: label of the field for the card security code (CVC/CVV). -->
+    <string name="adyen_checkout_card_security_code_label">安全碼</string>
+    <!-- Card form: helper text below the security code field, for cards with a 3-digit code on the back. -->
+    <string name="adyen_checkout_card_security_code_hint_three_digits">卡片背面的 3 位數字</string>
+    <!-- Card form: helper text below the security code field, for cards with a 4-digit code on the front, such as American Express. -->
+    <string name="adyen_checkout_card_security_code_hint_four_digits">卡片正面的 4 位數字</string>
+    <!-- Card form: error message below the security code field when it is left empty, for cards with a 3-digit code on the back. -->
+    <string name="adyen_checkout_card_security_code_error_empty_three_digits">請輸入安全碼。卡片背面的 3 位數字</string>
+    <!-- Card form: error message below the security code field when it is left empty, for cards with a 4-digit code on the front, such as American Express. -->
+    <string name="adyen_checkout_card_security_code_error_empty_four_digits">請輸入安全碼。卡片正面的 4 位數字</string>
+    <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 3-digit code on the back. -->
+    <string name="adyen_checkout_card_security_code_error_incomplete_three_digits">請輸入有效的安全碼。卡片背面的 3 位數字</string>
+    <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 4-digit code on the front, such as American Express. -->
+    <string name="adyen_checkout_card_security_code_error_incomplete_four_digits">請輸入有效的安全碼。卡片正面的 4 位數字</string>
+    <!-- Card form: label of the field for the cardholder name as printed on the card. -->
+    <string name="adyen_checkout_card_holder_name_label">持卡人姓名</string>
+    <!-- Card form: error message below the cardholder name field when it is left empty. -->
+    <string name="adyen_checkout_card_holder_name_error">持卡人姓名無效</string>
+    <!-- Card form: label of the toggle that lets the shopper save their card for future payments. -->
+    <string name="adyen_checkout_card_store_details_label">記住我的卡片資訊，供日後付款使用</string>
+    <!-- Card form: text below the card number field, shown when the card supports two card brands (co-badged card) and the shopper can choose which brand to pay with. -->
+    <string name="adyen_checkout_card_dual_brand_selector_description">您可以選擇偏好的卡片品牌付款，也可以不選。</string>
+    <!-- Card form: label of the field for the shopper's Brazilian tax number. CPF and CNPJ are the names of the Brazilian tax numbers for individuals and companies. Keep them as they are. -->
+    <string name="adyen_checkout_card_social_security_number_label">CPF/CNPJ</string>
+    <!-- Card form: error message below the Brazilian tax number (CPF/CNPJ) field when the number is not valid. -->
+    <string name="adyen_checkout_card_social_security_number_error">輸入無效</string>
+    <!-- Card form for Korean cards: label of the field where the shopper enters the cardholder's date of birth or, for a corporate card, the corporate registration number. YYMMDD is the date format: two-digit year, month and day. -->
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_label">持卡人生日（YYMMDD）或公司註冊號碼（10 位數）</string>
+    <!-- Card form for Korean cards: label of the date of birth or corporate registration number field, shown once the shopper has entered more digits than a date of birth has. -->
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_label_tax_number">公司註冊號碼（10 位數）</string>
+    <!-- Card form for Korean cards: error message below the date of birth or corporate registration number field when the value is not valid. -->
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_error">持卡人生日或公司註冊號碼無效</string>
+    <!-- Card form for Korean cards: label of the field where the shopper enters the first two digits of their card password. -->
+    <string name="adyen_checkout_card_kcp_password_label">卡密碼的前 2 位數字</string>
+    <!-- Card form for Korean cards: error message below the card password field when the value is not valid. -->
+    <string name="adyen_checkout_card_kcp_password_error">密碼無效</string>
+    <!-- Card form: label of the postal code field, shown when only the postal code of the billing address is requested. -->
+    <string name="adyen_checkout_card_postal_code_label">郵遞區號</string>
+    <!-- Card form: error message below the postal code field when it is left empty or is too long. -->
+    <string name="adyen_checkout_card_postal_code_error">郵遞區號無效</string>
+    <!-- Card form: header of the billing address section. -->
+    <string name="adyen_checkout_card_billing_address_title">帳單地址</string>
+    <!-- Card form: error message below the address field of the billing address section when no address has been entered. -->
+    <string name="adyen_checkout_card_billing_address_error">請輸入有效的地址</string>
+    <!-- Card form: header of the section that contains the installments field. -->
+    <string name="adyen_checkout_card_installments_title">付款方案</string>
+    <!-- Installments: name of the option to pay the full amount at once. Shown in the list of options and as the selected value of the installments field. -->
+    <string name="adyen_checkout_card_installments_one_time_label">一次性付款</string>
+    <!-- Installments: name of the revolving payment option, where the shopper pays a fixed amount each month. Shown in the list of options and as the selected value of the installments field. -->
+    <string name="adyen_checkout_card_installments_revolving_label">循環付款</string>
+    <!-- Installments: name of an option to pay in a fixed number of installments. %s is replaced with the number of installments, for example "3 Installments". Shown in the list of options and as the selected value of the installments field. -->
+    <string name="adyen_checkout_card_installments_regular_label">%1$s 期分期付款</string>
+    <!-- Card form: label of the installments field, and title of the screen where the shopper selects how to pay: at once, as a revolving payment, or in installments. -->
+    <string name="adyen_checkout_card_installments_picker_title">分期付款</string>
+    <!-- Installments selection screen: description below the screen title. -->
+    <string name="adyen_checkout_card_installments_picker_description">將總金額改為按月分期付款，而非在今天支付全額。</string>
+    <!-- Installments: description of the option to pay the full amount at once. Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_one_time_description">今日支付全額</string>
+    <!-- Installments: description of the revolving payment option. Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_revolving_description">每月固定金額</string>
+    <!-- Installments: description of an option to pay in installments, used when the amount of each payment is not shown. %s is replaced with the number of monthly payments, for example "3 monthly payments". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_regular_description">分 %1$s 期按月付款</string>
+    <!-- Installments: description of an option to pay in installments. %1$s is replaced with the number of monthly payments. %2$s is replaced with the formatted amount of each payment including the currency. Example: "3 monthly payments of $33.95". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_regular_description_with_price">分 %1$s 期，每月 %2$s</string>
+    <!-- Title of the screen where the shopper selects their country or region, opened from the country/region field of the address form. -->
+    <string name="adyen_checkout_country_picker_title">國家或地區</string>
+    <!-- Country/region selection screen: description below the screen title. The screen has a search field and a list of countries and regions. -->
+    <string name="adyen_checkout_country_picker_description">搜尋並選取您的國家／地區。</string>
+    <!-- Loading screen shown after the shopper selects a payment method that needs no further input, for example one that continues on another website or app: description below the payment method name. -->
+    <string name="adyen_checkout_dropin_generic_payment_method_description">系統將引導您進行下一個步驟。</string>
+    <!-- Loading screen shown after the shopper selects a payment method that needs no further input: status text below the loading indicator. -->
+    <string name="adyen_checkout_dropin_generic_payment_method_progress_status">處理中…</string>
+    <!-- Title of the screen where the shopper views and removes their saved payment methods. Verb. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_title">管理</string>
+    <!-- Saved payment methods management screen: description below the screen title. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_description">管理您常用的付款方式</string>
+    <!-- Saved payment methods management screen: header of the section that lists the saved cards. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_cards_section_title">卡片</string>
+    <!-- Saved payment methods management screen: header of the section that lists the saved payment methods that are not cards. "Other" refers to payment methods. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_others_section_title">其他</string>
+    <!-- Saved payment methods management screen: label of the button next to each saved payment method that removes it. Keep it short. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_remove_label">移除</string>
+    <!-- Saved payment methods management screen: label of the button that confirms removing a saved payment method. %s is replaced with the saved payment method, for example "Visa •••• 3432" or "PayPal". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_remove_confirmation_label">移除 %1$s</string>
+    <!-- Saved payment methods management screen: error message shown when removing a saved payment method failed. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_removal_error">我們無法移除您的付款方式，請稍後再試。</string>
+    <!-- Saved payment methods management screen: title shown when the shopper has no saved payment methods left. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_empty_title">目前沒有任何內容</string>
+    <!-- Saved payment methods management screen: message below the title when the shopper has no saved payment methods left. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_empty_description">您沒有已儲存的付款方式。</string>
+    <!-- Saved payment methods management screen: label of the button shown when the shopper has no saved payment methods left. It takes the shopper to the list of payment methods. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label">付款方式</string>
+    <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the secondary button that opens the list of all payment methods. Keep it short. -->
+    <string name="adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label">其他付款方式</string>
+    <!-- Payment method list screen: screen title, shown when the amount is unknown. When the amount is known, the amount is shown as the title instead. -->
+    <string name="adyen_checkout_dropin_payment_method_list_title_payment_options">付款方式</string>
+    <!-- Payment method list screen: screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
+    <string name="adyen_checkout_dropin_payment_method_list_title_save_details">儲存付款資料</string>
+    <!-- Payment method list screen: description below the screen title, shown when the shopper is making a payment. -->
+    <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment">選擇您偏好的付款方式並完成付款</string>
+    <!-- Payment method list screen: description below the screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
+    <string name="adyen_checkout_dropin_payment_method_list_description_save_details">選擇您偏好的付款方式並儲存付款資料，以便日後付款</string>
+    <!-- Payment method list screen: button next to the header of the section with saved payment methods ("Favorites"). It opens the screen where the shopper removes saved payment methods. Verb. Keep it short. -->
+    <string name="adyen_checkout_dropin_payment_method_list_favorites_section_action_label">管理</string>
+    <!-- Payment method list screen: header of the section that lists the shopper's saved payment methods. -->
+    <string name="adyen_checkout_dropin_payment_method_list_favorites_section_title">常用</string>
+    <!-- Payment method list screen: header of the section that lists the available payment methods, shown when the shopper has no saved payment methods. -->
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title">付款方式</string>
+    <!-- Payment method list screen: header of the section that lists the other available payment methods, shown below the section with the shopper's saved payment methods. "Others" refers to payment methods. -->
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title_with_favorites">其他</string>
+    <!-- Card payment screen: description below the screen title. %s is replaced with the formatted amount including the currency, for example "$140.98". -->
+    <string name="adyen_checkout_dropin_payment_method_card_description">使用您的信用卡或簽帳金融卡完成 %1$s 的付款。</string>
+    <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the main button that continues with that payment method. %s is replaced with the payment method name, for example "Visa". Keep it short. -->
+    <string name="adyen_checkout_dropin_preselected_payment_method_button_label">使用 %1$s</string>
+    <!-- Saved payment method screen: text below the saved payment method, shown when the amount is unknown. %s is replaced with the payment method name, for example "Visa" or "PayPal". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_description">使用 %1$s 付款</string>
+    <!-- Saved payment method screen: text below the saved payment method, shown when the amount is zero: the shopper is not charged and only saves their payment details. %s is replaced with the payment method name, for example "Visa" or "PayPal". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_description_save_details">使用 %1$s 儲存付款資料</string>
+    <!-- Saved payment method screen: text below the saved payment method. %1$s is replaced with the payment method name, for example "Visa" or "PayPal". %2$s is replaced with the formatted amount including the currency, for example "$140.98". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_description_with_amount">使用 %1$s 支付 %2$s</string>
+    <!-- Status shown below a saved card that has expired, in the payment method list and on the saved payment methods management screen. "Expired" refers to the card. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_status_expired">已過期</string>
+    <!-- Accessibility label of the back button at the top of a screen. Screen readers read it aloud; it is not visible on screen. -->
+    <string name="adyen_checkout_general_back_accessibility">返回</string>
+    <!-- Label of a button that cancels the current action, for example in the confirmation shown before a saved payment method is removed. -->
+    <string name="adyen_checkout_general_cancel_label">取消</string>
+    <!-- Accessibility label of the close button at the top of a screen. Screen readers read it aloud; it is not visible on screen. -->
+    <string name="adyen_checkout_general_close_accessibility">關閉</string>
+    <!-- Text added after the label of a field that the shopper may leave empty. Example: "Apartment / Suite (Optional)". -->
+    <string name="adyen_checkout_general_optional_label">（選填）</string>
+    <!-- Placeholder text of the search field on screens where the shopper selects from a list, for example the country/region selection screen. -->
+    <string name="adyen_checkout_general_search_placeholder">搜尋…</string>
+    <!-- BLIK payment form: label of the field for the BLIK code. BLIK is a Polish payment method: the shopper gets a 6-digit code from their banking app and enters it here. -->
+    <string name="adyen_checkout_blik_code_label">代碼</string>
+    <!-- BLIK payment form: helper text below the BLIK code field. -->
+    <string name="adyen_checkout_blik_code_hint">6 位數代碼</string>
+    <!-- BLIK payment form: error message below the BLIK code field when the code does not have 6 digits. -->
+    <string name="adyen_checkout_blik_code_error">請輸入 6 位數字</string>
+    <!-- BLIK payment form: instruction shown above the BLIK code field. -->
+    <string name="adyen_checkout_blik_description">請從銀行應用程式取得代碼。</string>
+    <!-- Label of the main pay button when the amount is unknown. Keep it short. -->
+    <string name="adyen_checkout_pay_button_label">支付</string>
+    <!-- Label of the main pay button when the amount is zero: the shopper is not charged and only saves their payment details for future payments. Keep it short. -->
+    <string name="adyen_checkout_pay_button_label_zero_amount">儲存付款資料</string>
+    <!-- Label of the main pay button. %s is replaced with the formatted amount including the currency. Example: "Pay $140.98". Keep it short. -->
+    <string name="adyen_checkout_pay_button_label_with_amount">支付 %1$s</string>
+    <!-- Loading screen shown while the shopper is sent to another website or app to complete the payment: screen title. -->
+    <string name="adyen_checkout_redirect_title">正在重新導向</string>
+    <!-- Loading screen shown while the shopper is sent to another website or app to complete the payment: description below the screen title. -->
+    <string name="adyen_checkout_redirect_description">正在引導您進行下一個步驟。</string>
+    <!-- Loading screen shown while the shopper is sent to another website or app to complete the payment: status text below the loading indicator. -->
+    <string name="adyen_checkout_redirect_status">處理中…</string>
+    <!-- Payment forms other than the card form: label of the toggle that lets the shopper save their payment details for future payments. -->
+    <string name="adyen_checkout_store_details_label">記住付款資料，供下次使用</string>
+</resources>

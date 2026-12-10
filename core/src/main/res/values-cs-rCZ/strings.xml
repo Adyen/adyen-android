@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2025 Adyen N.V.
+  ~
+  ~ This file is open source and available under the MIT license. See the LICENSE file for more info.
+  ~
+  ~ Created by ararat on 17/9/2025.
+  -->
+<!-- Describe each string in a comment on the line directly above it. Smartling shows it to translators. -->
+<!-- smartling.instruction_comments_enabled = on -->
+<resources>
+    <!-- Address form: screen title. -->
+    <string name="adyen_checkout_address_title">Adresa</string>
+    <!-- Address form: description below the screen title. -->
+    <string name="adyen_checkout_address_description">Zadejte svou adresu</string>
+    <!-- Address form: label of the main button that saves the entered address. -->
+    <string name="adyen_checkout_address_save_label">Uložit adresu</string>
+    <!-- Label of the field that shows the shopper's address and opens the address form, for example in the billing address section of the card form. -->
+    <string name="adyen_checkout_address_label">Adresa</string>
+    <!-- Address form: label of the country/region field. -->
+    <string name="adyen_checkout_address_country_label">Země/region</string>
+    <!-- Address form: error message below the country/region field when no country or region is selected. -->
+    <string name="adyen_checkout_address_country_error">Vyberte zemi/region</string>
+    <!-- Address form: label of the street field. -->
+    <string name="adyen_checkout_address_street_label">Ulice</string>
+    <!-- Address form: label of the street field for addresses in Australia, Canada and the United States, where it holds the street address. -->
+    <string name="adyen_checkout_address_street_label_address">Adresa</string>
+    <!-- Address form: label of the street field for addresses in Japan. -->
+    <string name="adyen_checkout_address_street_label_name_and_block_number">Název ulice a číslo bloku</string>
+    <!-- Address form: error message below the street field when it is left empty. -->
+    <string name="adyen_checkout_address_street_error_empty">Zadejte ulici</string>
+    <!-- Address form: error message below the street field when it is left empty, for addresses in Australia, Canada and the United States, where the field is labeled "Address" and holds the street address. -->
+    <string name="adyen_checkout_address_street_error_empty_address">Zadejte adresu</string>
+    <!-- Address form: error message below the street field when it is left empty, for addresses in Japan, where the field is labeled "Street name and block number". -->
+    <string name="adyen_checkout_address_street_error_empty_name_and_block_number">Zadejte název ulice a číslo bloku</string>
+    <!-- Address form: label of the house number field. -->
+    <string name="adyen_checkout_address_house_number_label">Číslo popisné</string>
+    <!-- Address form: label of the house number field for addresses in Australia, Canada and the United States, where it holds the apartment or suite number. -->
+    <string name="adyen_checkout_address_house_number_label_apartment_suite">Byt / kancelář</string>
+    <!-- Address form: label of the house number field for addresses in Japan, where it holds the building name and room number. -->
+    <string name="adyen_checkout_address_house_number_label_building_name_room_number">Název budovy, číslo místnosti</string>
+    <!-- Address form: error message below the house number field when it is left empty. -->
+    <string name="adyen_checkout_address_house_number_error_empty">Zadejte číslo domu</string>
+    <!-- Address form: label of the postal code field. -->
+    <string name="adyen_checkout_address_postal_code_label">PSČ</string>
+    <!-- Address form: label of the postal code field for addresses in the United States. -->
+    <string name="adyen_checkout_address_postal_code_label_zip_code">PSČ</string>
+    <!-- Address form: error message below the postal code field when the postal code does not have the format of the selected country. -->
+    <string name="adyen_checkout_address_postal_code_error">Zadejte platné PSČ</string>
+    <!-- Address form: error message below the postal code field when it is left empty. -->
+    <string name="adyen_checkout_address_postal_code_error_empty">Zadejte PSČ</string>
+    <!-- Address form: error message below the postal code field when it is left empty, for addresses in the United States, where the field is labeled "Zip code". -->
+    <string name="adyen_checkout_address_postal_code_error_empty_zip_code">Zadejte poštovní směrovací číslo</string>
+    <!-- Address form: error message below the postal code field when the zip code does not have the United States format, for addresses in the United States, where the field is labeled "Zip code". -->
+    <string name="adyen_checkout_address_postal_code_error_zip_code">Zadejte platné poštovní směrovací číslo</string>
+    <!-- Address form: label of the city field. -->
+    <string name="adyen_checkout_address_city_label">Město</string>
+    <!-- Address form: label of the city field for addresses in the United Kingdom and Japan. -->
+    <string name="adyen_checkout_address_city_label_city_town">Město nebo obec</string>
+    <!-- Address form: error message below the city field when it is left empty. -->
+    <string name="adyen_checkout_address_city_error_empty">Zadejte město</string>
+    <!-- Address form: error message below the city field when it is left empty, for addresses in the United Kingdom and Japan, where the field is labeled "City / Town". -->
+    <string name="adyen_checkout_address_city_error_empty_city_town">Zadejte město / obec</string>
+    <!-- Address form: label of the state or province field, and title of the screen where the shopper selects it. -->
+    <string name="adyen_checkout_address_state_or_province_label">Stát nebo provincie</string>
+    <!-- Address form: label of the state field for addresses in Australia, Brazil and the United States, and title of the screen where the shopper selects the state. -->
+    <string name="adyen_checkout_address_state_or_province_label_state">Stát</string>
+    <!-- Address form: label of the province or territory field for addresses in Canada, and title of the screen where the shopper selects it. -->
+    <string name="adyen_checkout_address_state_or_province_label_province_or_territory">Provincie nebo teritorium</string>
+    <!-- Address form: label of the prefecture field for addresses in Japan, and title of the screen where the shopper selects the prefecture. -->
+    <string name="adyen_checkout_address_state_or_province_label_prefecture">Prefektura</string>
+    <!-- Address form: error message below the state field when no state is selected, for addresses in Australia, Brazil and the United States. -->
+    <string name="adyen_checkout_address_state_or_province_error_state">Vyberte stát</string>
+    <!-- Address form: error message below the province or territory field when nothing is selected, for addresses in Canada. -->
+    <string name="adyen_checkout_address_state_or_province_error_province_or_territory">Vyberte provincii nebo teritorium</string>
+    <!-- Address form: error message below the prefecture field when no prefecture is selected, for addresses in Japan. -->
+    <string name="adyen_checkout_address_state_or_province_error_prefecture">Vyberte prefekturu</string>
+    <!-- Address form: error message below the street, house number or city field when the text contains characters that are not allowed, such as emoji. -->
+    <string name="adyen_checkout_address_invalid_characters_error">Některé speciální znaky nejsou povoleny</string>
+    <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): screen title. -->
+    <string name="adyen_checkout_authentication_title">Bezpečnostní ověření</string>
+    <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): description below the screen title. -->
+    <string name="adyen_checkout_authentication_description">Budete přesměrováni do zabezpečeného prostředí k provedení bezpečnostního ověření</string>
+    <!-- Loading screen shown before the shopper is asked to verify the payment with their bank (3D Secure authentication): status text below the loading indicator. -->
+    <string name="adyen_checkout_authentication_status">Spouštění ověření…</string>
+    <!-- Waiting screen shown while the shopper completes the payment outside the checkout, in the payment provider's app or website: screen title. -->
+    <string name="adyen_checkout_await_title">Čeká se</string>
+    <!-- Waiting screen shown while the shopper completes the payment outside the checkout, in the payment provider's app or website: description below the screen title. -->
+    <string name="adyen_checkout_await_description">Dokončete platbu v aplikaci nebo na webu poskytovatele.</string>
+    <!-- Waiting screen shown while the shopper completes the payment outside the checkout, in the payment provider's app or website: status text below the loading indicator. -->
+    <string name="adyen_checkout_await_status">Čeká se na dokončení…</string>
+    <!-- MB WAY payment form: label of the field for the shopper's mobile phone number, entered without the country calling code. -->
+    <string name="adyen_checkout_mbway_phone_number_label">Telefonní číslo</string>
+    <!-- MB WAY payment form: error message below the phone number field when the number is not valid. -->
+    <string name="adyen_checkout_mbway_phone_number_error">Neplatné telefonní číslo</string>
+    <!-- MB WAY payment form: label of the field that shows the selected country calling code, for example "+351". -->
+    <string name="adyen_checkout_mbway_country_code_label">Předvolba</string>
+    <!-- Title of the screen where the shopper selects the country calling code of their phone number. -->
+    <string name="adyen_checkout_mbway_country_code_picker_title">Předvolba</string>
+    <!-- Country calling code selection screen: description below the screen title. -->
+    <string name="adyen_checkout_mbway_country_code_picker_description">Vyberte předvolbu své země/regionu.</string>
+    <!-- Card form: label of the card number field. -->
+    <string name="adyen_checkout_card_number_label">Číslo karty</string>
+    <!-- Card form: error message below the card number field when the number is not valid. -->
+    <string name="adyen_checkout_card_number_error">Zadejte platné číslo karty</string>
+    <!-- Card form: error message below the card number field when the card brand, for example Visa or Mastercard, is not accepted for this payment. -->
+    <string name="adyen_checkout_card_number_error_unsupported_brand">Zadaná značka karty není podporována</string>
+    <!-- Card form: label of the expiry date field. -->
+    <string name="adyen_checkout_card_expiry_date_label">Konec platnosti</string>
+    <!-- Card form: error message below the expiry date field when the date is missing or not valid. MM is the two-digit month, YY is the two-digit year. -->
+    <string name="adyen_checkout_card_expiry_date_error">Zadejte platné datum vypršení platnosti. Přední strana karty ve formátu MM/RR</string>
+    <!-- Card form: error message below the expiry date field when the entered date is too far in the past, meaning the card has expired. -->
+    <string name="adyen_checkout_card_expiry_date_error_too_old">Platnost karty vypršela</string>
+    <!-- Card form: error message below the expiry date field when the entered date is too many years ahead to be a real expiry date. -->
+    <string name="adyen_checkout_card_expiry_date_error_too_far_in_future">Datum konce platnosti je příliš daleko v budoucnosti</string>
+    <!-- Card form: helper text below the expiry date field. It tells the shopper where to find the date on the card and the input format: MM is the two-digit month, YY is the two-digit year. -->
+    <string name="adyen_checkout_card_expiry_date_hint">Přední strana karty ve formátu MM/RR</string>
+    <!-- Card form: label of the field for the card security code (CVC/CVV). -->
+    <string name="adyen_checkout_card_security_code_label">Bezpečnostní kód</string>
+    <!-- Card form: helper text below the security code field, for cards with a 3-digit code on the back. -->
+    <string name="adyen_checkout_card_security_code_hint_three_digits">3 číslice na zadní straně karty</string>
+    <!-- Card form: helper text below the security code field, for cards with a 4-digit code on the front, such as American Express. -->
+    <string name="adyen_checkout_card_security_code_hint_four_digits">4 číslice na přední straně karty</string>
+    <!-- Card form: error message below the security code field when it is left empty, for cards with a 3-digit code on the back. -->
+    <string name="adyen_checkout_card_security_code_error_empty_three_digits">Zadejte bezpečnostní kód. 3 číslice na zadní straně karty</string>
+    <!-- Card form: error message below the security code field when it is left empty, for cards with a 4-digit code on the front, such as American Express. -->
+    <string name="adyen_checkout_card_security_code_error_empty_four_digits">Zadejte bezpečnostní kód. 4 číslice na přední straně karty</string>
+    <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 3-digit code on the back. -->
+    <string name="adyen_checkout_card_security_code_error_incomplete_three_digits">Zadejte platný bezpečnostní kód. 3 číslice na zadní straně karty</string>
+    <!-- Card form: error message below the security code field when the entered code is incomplete, for cards with a 4-digit code on the front, such as American Express. -->
+    <string name="adyen_checkout_card_security_code_error_incomplete_four_digits">Zadejte platný bezpečnostní kód. 4 číslice na přední straně karty</string>
+    <!-- Card form: label of the field for the cardholder name as printed on the card. -->
+    <string name="adyen_checkout_card_holder_name_label">Jméno na kartě</string>
+    <!-- Card form: error message below the cardholder name field when it is left empty. -->
+    <string name="adyen_checkout_card_holder_name_error">Neplatné jméno držitele</string>
+    <!-- Card form: label of the toggle that lets the shopper save their card for future payments. -->
+    <string name="adyen_checkout_card_store_details_label">Zapamatovat si údaje o kartě pro příští platby</string>
+    <!-- Card form: text below the card number field, shown when the card supports two card brands (co-badged card) and the shopper can choose which brand to pay with. -->
+    <string name="adyen_checkout_card_dual_brand_selector_description">Můžete si vybrat značku karty, kterou chcete použít k platbě. Je to volitelné.</string>
+    <!-- Card form: label of the field for the shopper's Brazilian tax number. CPF and CNPJ are the names of the Brazilian tax numbers for individuals and companies. Keep them as they are. -->
+    <string name="adyen_checkout_card_social_security_number_label">CPF/CNPJ</string>
+    <!-- Card form: error message below the Brazilian tax number (CPF/CNPJ) field when the number is not valid. -->
+    <string name="adyen_checkout_card_social_security_number_error">Neplatný údaj</string>
+    <!-- Card form for Korean cards: label of the field where the shopper enters the cardholder's date of birth or, for a corporate card, the corporate registration number. YYMMDD is the date format: two-digit year, month and day. -->
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_label">Datum narození držitele karty (RRMMDD) nebo registrační číslo společnosti (10 číslic)</string>
+    <!-- Card form for Korean cards: label of the date of birth or corporate registration number field, shown once the shopper has entered more digits than a date of birth has. -->
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_label_tax_number">Registrační číslo společnosti (10 číslic)</string>
+    <!-- Card form for Korean cards: error message below the date of birth or corporate registration number field when the value is not valid. -->
+    <string name="adyen_checkout_card_kcp_birth_date_or_tax_number_error">Neplatné datum narození držitele karty nebo registrační číslo společnosti</string>
+    <!-- Card form for Korean cards: label of the field where the shopper enters the first two digits of their card password. -->
+    <string name="adyen_checkout_card_kcp_password_label">První 2 číslice hesla karty</string>
+    <!-- Card form for Korean cards: error message below the card password field when the value is not valid. -->
+    <string name="adyen_checkout_card_kcp_password_error">Neplatné heslo</string>
+    <!-- Card form: label of the postal code field, shown when only the postal code of the billing address is requested. -->
+    <string name="adyen_checkout_card_postal_code_label">PSČ</string>
+    <!-- Card form: error message below the postal code field when it is left empty or is too long. -->
+    <string name="adyen_checkout_card_postal_code_error">Neplatné PSČ</string>
+    <!-- Card form: header of the billing address section. -->
+    <string name="adyen_checkout_card_billing_address_title">Fakturační adresa</string>
+    <!-- Card form: error message below the address field of the billing address section when no address has been entered. -->
+    <string name="adyen_checkout_card_billing_address_error">Zadejte platnou adresu</string>
+    <!-- Card form: header of the section that contains the installments field. -->
+    <string name="adyen_checkout_card_installments_title">Splátkový plán</string>
+    <!-- Installments: name of the option to pay the full amount at once. Shown in the list of options and as the selected value of the installments field. -->
+    <string name="adyen_checkout_card_installments_one_time_label">Jednorázová platba</string>
+    <!-- Installments: name of the revolving payment option, where the shopper pays a fixed amount each month. Shown in the list of options and as the selected value of the installments field. -->
+    <string name="adyen_checkout_card_installments_revolving_label">Revolvingová platba</string>
+    <!-- Installments: name of an option to pay in a fixed number of installments. %s is replaced with the number of installments, for example "3 Installments". Shown in the list of options and as the selected value of the installments field. -->
+    <string name="adyen_checkout_card_installments_regular_label">Splátky: %1$s</string>
+    <!-- Card form: label of the installments field, and title of the screen where the shopper selects how to pay: at once, as a revolving payment, or in installments. -->
+    <string name="adyen_checkout_card_installments_picker_title">Splátky</string>
+    <!-- Installments selection screen: description below the screen title. -->
+    <string name="adyen_checkout_card_installments_picker_description">Rozdělte si celkovou cenu na měsíční platby, místo abyste dnes platili celou částku.</string>
+    <!-- Installments: description of the option to pay the full amount at once. Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_one_time_description">Zaplatit celou částku dnes</string>
+    <!-- Installments: description of the revolving payment option. Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_revolving_description">Předem stanovená částka každý měsíc</string>
+    <!-- Installments: description of an option to pay in installments, used when the amount of each payment is not shown. %s is replaced with the number of monthly payments, for example "3 monthly payments". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_regular_description">Měsíční platby: %1$s</string>
+    <!-- Installments: description of an option to pay in installments. %1$s is replaced with the number of monthly payments. %2$s is replaced with the formatted amount of each payment including the currency. Example: "3 monthly payments of $33.95". Shown below the option name in the list of options, and below the installments field when the option is selected. -->
+    <string name="adyen_checkout_card_installments_regular_description_with_price">Měsíční platby: %1$s × %2$s</string>
+    <!-- Title of the screen where the shopper selects their country or region, opened from the country/region field of the address form. -->
+    <string name="adyen_checkout_country_picker_title">Země nebo region</string>
+    <!-- Country/region selection screen: description below the screen title. The screen has a search field and a list of countries and regions. -->
+    <string name="adyen_checkout_country_picker_description">Vyhledejte a vyberte svou zemi/region.</string>
+    <!-- Loading screen shown after the shopper selects a payment method that needs no further input, for example one that continues on another website or app: description below the payment method name. -->
+    <string name="adyen_checkout_dropin_generic_payment_method_description">Budete provedeni dalším krokem procesu.</string>
+    <!-- Loading screen shown after the shopper selects a payment method that needs no further input: status text below the loading indicator. -->
+    <string name="adyen_checkout_dropin_generic_payment_method_progress_status">Zpracování…</string>
+    <!-- Title of the screen where the shopper views and removes their saved payment methods. Verb. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_title">Spravovat</string>
+    <!-- Saved payment methods management screen: description below the screen title. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_description">Spravujte své oblíbené způsoby platby</string>
+    <!-- Saved payment methods management screen: header of the section that lists the saved cards. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_cards_section_title">Karty</string>
+    <!-- Saved payment methods management screen: header of the section that lists the saved payment methods that are not cards. "Other" refers to payment methods. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_others_section_title">Ostatní</string>
+    <!-- Saved payment methods management screen: label of the button next to each saved payment method that removes it. Keep it short. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_remove_label">Odebrat</string>
+    <!-- Saved payment methods management screen: label of the button that confirms removing a saved payment method. %s is replaced with the saved payment method, for example "Visa •••• 3432" or "PayPal". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_remove_confirmation_label">Odebrat %1$s</string>
+    <!-- Saved payment methods management screen: error message shown when removing a saved payment method failed. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_removal_error">Nepodařilo se nám odebrat váš způsob platby, zkuste to znovu později.</string>
+    <!-- Saved payment methods management screen: title shown when the shopper has no saved payment methods left. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_empty_title">Tady nic není!</string>
+    <!-- Saved payment methods management screen: message below the title when the shopper has no saved payment methods left. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_empty_description">Nemáte žádné uložené způsoby platby.</string>
+    <!-- Saved payment methods management screen: label of the button shown when the shopper has no saved payment methods left. It takes the shopper to the list of payment methods. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label">Způsoby platby</string>
+    <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the secondary button that opens the list of all payment methods. Keep it short. -->
+    <string name="adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label">Další způsoby platby</string>
+    <!-- Payment method list screen: screen title, shown when the amount is unknown. When the amount is known, the amount is shown as the title instead. -->
+    <string name="adyen_checkout_dropin_payment_method_list_title_payment_options">Způsoby platby</string>
+    <!-- Payment method list screen: screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
+    <string name="adyen_checkout_dropin_payment_method_list_title_save_details">Uložit údaje</string>
+    <!-- Payment method list screen: description below the screen title, shown when the shopper is making a payment. -->
+    <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment">Vyberte si preferovaný způsob platby a dokončete platbu</string>
+    <!-- Payment method list screen: description below the screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
+    <string name="adyen_checkout_dropin_payment_method_list_description_save_details">Vyberte si preferovaný způsob platby a uložte si údaje pro budoucí transakce</string>
+    <!-- Payment method list screen: button next to the header of the section with saved payment methods ("Favorites"). It opens the screen where the shopper removes saved payment methods. Verb. Keep it short. -->
+    <string name="adyen_checkout_dropin_payment_method_list_favorites_section_action_label">Spravovat</string>
+    <!-- Payment method list screen: header of the section that lists the shopper's saved payment methods. -->
+    <string name="adyen_checkout_dropin_payment_method_list_favorites_section_title">Oblíbené</string>
+    <!-- Payment method list screen: header of the section that lists the available payment methods, shown when the shopper has no saved payment methods. -->
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title">Způsoby platby</string>
+    <!-- Payment method list screen: header of the section that lists the other available payment methods, shown below the section with the shopper's saved payment methods. "Others" refers to payment methods. -->
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title_with_favorites">Ostatní</string>
+    <!-- Card payment screen: description below the screen title. %s is replaced with the formatted amount including the currency, for example "$140.98". -->
+    <string name="adyen_checkout_dropin_payment_method_card_description">K dokončení platby ve výši %1$s použijte svou kreditní nebo debetní kartu.</string>
+    <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the main button that continues with that payment method. %s is replaced with the payment method name, for example "Visa". Keep it short. -->
+    <string name="adyen_checkout_dropin_preselected_payment_method_button_label">Použít %1$s</string>
+    <!-- Saved payment method screen: text below the saved payment method, shown when the amount is unknown. %s is replaced with the payment method name, for example "Visa" or "PayPal". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_description">K platbě použijte %1$s</string>
+    <!-- Saved payment method screen: text below the saved payment method, shown when the amount is zero: the shopper is not charged and only saves their payment details. %s is replaced with the payment method name, for example "Visa" or "PayPal". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_description_save_details">K uložení údajů použijte %1$s</string>
+    <!-- Saved payment method screen: text below the saved payment method. %1$s is replaced with the payment method name, for example "Visa" or "PayPal". %2$s is replaced with the formatted amount including the currency, for example "$140.98". -->
+    <string name="adyen_checkout_dropin_stored_payment_method_description_with_amount">Použijte %1$s k zaplacení %2$s</string>
+    <!-- Status shown below a saved card that has expired, in the payment method list and on the saved payment methods management screen. "Expired" refers to the card. -->
+    <string name="adyen_checkout_dropin_stored_payment_method_status_expired">Platnost vypršela</string>
+    <!-- Accessibility label of the back button at the top of a screen. Screen readers read it aloud; it is not visible on screen. -->
+    <string name="adyen_checkout_general_back_accessibility">Zpět</string>
+    <!-- Label of a button that cancels the current action, for example in the confirmation shown before a saved payment method is removed. -->
+    <string name="adyen_checkout_general_cancel_label">Zrušit</string>
+    <!-- Accessibility label of the close button at the top of a screen. Screen readers read it aloud; it is not visible on screen. -->
+    <string name="adyen_checkout_general_close_accessibility">Zavřít</string>
+    <!-- Text added after the label of a field that the shopper may leave empty. Example: "Apartment / Suite (Optional)". -->
+    <string name="adyen_checkout_general_optional_label">(nepovinné)</string>
+    <!-- Placeholder text of the search field on screens where the shopper selects from a list, for example the country/region selection screen. -->
+    <string name="adyen_checkout_general_search_placeholder">Hledat…</string>
+    <!-- BLIK payment form: label of the field for the BLIK code. BLIK is a Polish payment method: the shopper gets a 6-digit code from their banking app and enters it here. -->
+    <string name="adyen_checkout_blik_code_label">Kód</string>
+    <!-- BLIK payment form: helper text below the BLIK code field. -->
+    <string name="adyen_checkout_blik_code_hint">6místný kód</string>
+    <!-- BLIK payment form: error message below the BLIK code field when the code does not have 6 digits. -->
+    <string name="adyen_checkout_blik_code_error">Zadejte 6 číslic</string>
+    <!-- BLIK payment form: instruction shown above the BLIK code field. -->
+    <string name="adyen_checkout_blik_description">Získejte kód z bankovní aplikace.</string>
+    <!-- Label of the main pay button when the amount is unknown. Keep it short. -->
+    <string name="adyen_checkout_pay_button_label">Zaplatit</string>
+    <!-- Label of the main pay button when the amount is zero: the shopper is not charged and only saves their payment details for future payments. Keep it short. -->
+    <string name="adyen_checkout_pay_button_label_zero_amount">Uložit údaje</string>
+    <!-- Label of the main pay button. %s is replaced with the formatted amount including the currency. Example: "Pay $140.98". Keep it short. -->
+    <string name="adyen_checkout_pay_button_label_with_amount">Zaplatit %1$s</string>
+    <!-- Loading screen shown while the shopper is sent to another website or app to complete the payment: screen title. -->
+    <string name="adyen_checkout_redirect_title">Přesměrování</string>
+    <!-- Loading screen shown while the shopper is sent to another website or app to complete the payment: description below the screen title. -->
+    <string name="adyen_checkout_redirect_description">Budete přesměrováni na další krok procesu.</string>
+    <!-- Loading screen shown while the shopper is sent to another website or app to complete the payment: status text below the loading indicator. -->
+    <string name="adyen_checkout_redirect_status">Zpracování…</string>
+    <!-- Payment forms other than the card form: label of the toggle that lets the shopper save their payment details for future payments. -->
+    <string name="adyen_checkout_store_details_label">Zapamatovat si pro příště</string>
+</resources>
