@@ -13,7 +13,6 @@ public abstract class com/adyen/checkout/core/action/data/Action : com/adyen/che
 	public static final field PAYMENT_METHOD_TYPE Ljava/lang/String;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> ()V
 	public abstract fun getPaymentData ()Ljava/lang/String;
 	public abstract fun getPaymentMethodType ()Ljava/lang/String;
 	public abstract fun getType ()Ljava/lang/String;
@@ -1604,16 +1603,9 @@ public final class com/adyen/checkout/core/components/data/model/paymentmethod/P
 
 public abstract class com/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodResponse : com/adyen/checkout/core/common/internal/model/ModelObject {
 	public static final field $stable I
-	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodResponse$Companion;
-	public static final field ID Ljava/lang/String;
-	public static final field NAME Ljava/lang/String;
-	public static final field TYPE Ljava/lang/String;
 	public abstract fun getId ()Ljava/lang/String;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getType ()Ljava/lang/String;
-}
-
-public final class com/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodResponse$Companion {
 }
 
 public final class com/adyen/checkout/core/components/data/model/paymentmethod/PaymentMethodsResponse : com/adyen/checkout/core/common/internal/model/ModelObject {
@@ -1880,7 +1872,6 @@ public abstract class com/adyen/checkout/core/components/data/model/paymentmetho
 	public static final field $stable I
 	public static final field Companion Lcom/adyen/checkout/core/components/data/model/paymentmethod/StoredPaymentMethodResponse$Companion;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
-	public static final field SUPPORTED_SHOPPER_INTERACTIONS Ljava/lang/String;
 	public abstract fun getSupportedShopperInteractions ()Ljava/util/List;
 }
 
@@ -2416,6 +2407,11 @@ public final class com/adyen/checkout/core/components/paymentmethod/StoredCardPa
 
 public abstract class com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethod : com/adyen/checkout/core/components/paymentmethod/PaymentMethod {
 	public static final field $stable I
+}
+
+public abstract class com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethodDetails : com/adyen/checkout/core/components/paymentmethod/PaymentMethodDetails {
+	public static final field $stable I
+	public abstract fun getStoredPaymentMethodId ()Ljava/lang/String;
 }
 
 public final class com/adyen/checkout/core/error/CheckoutError {

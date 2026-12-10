@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.components.data.model.paymentmethod
 
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import org.json.JSONObject
 
@@ -19,9 +18,7 @@ import org.json.JSONObject
  * Explicitly unsupported payment methods are deserialized as [UnsupportedPaymentMethodResponse],
  * while other unknown types fall back to [GenericPaymentMethodResponse].
  */
-public abstract class RegularPaymentMethodResponse
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-constructor() : PaymentMethodResponse() {
+public abstract class RegularPaymentMethodResponse internal constructor() : PaymentMethodResponse() {
 
     public companion object {
 

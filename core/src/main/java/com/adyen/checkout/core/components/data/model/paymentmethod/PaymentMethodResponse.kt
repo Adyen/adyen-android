@@ -8,16 +8,13 @@
 
 package com.adyen.checkout.core.components.data.model.paymentmethod
 
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.internal.model.ModelObject
 import java.util.UUID
 
 /**
  * Abstract parent class for [RegularPaymentMethodResponse] and [StoredPaymentMethodResponse].
  */
-public abstract class PaymentMethodResponse
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-constructor() : ModelObject() {
+public abstract class PaymentMethodResponse internal constructor() : ModelObject() {
 
     /**
      * Identifies this payment method among the other payment methods of the same response. For a stored payment method
@@ -28,10 +25,10 @@ constructor() : ModelObject() {
     public abstract val type: String
     public abstract val name: String
 
-    public companion object {
-        public const val ID: String = "id"
-        public const val TYPE: String = "type"
-        public const val NAME: String = "name"
+    internal companion object {
+        internal const val ID: String = "id"
+        internal const val TYPE: String = "type"
+        internal const val NAME: String = "name"
     }
 }
 
