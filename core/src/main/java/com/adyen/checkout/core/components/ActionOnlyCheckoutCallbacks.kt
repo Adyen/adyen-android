@@ -10,6 +10,8 @@ package com.adyen.checkout.core.components
 
 import com.adyen.checkout.core.action.data.ActionComponentData
 import com.adyen.checkout.core.error.CheckoutError
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 /**
  * Callbacks used when only handling an action, without collecting payment details first.
@@ -21,6 +23,10 @@ import com.adyen.checkout.core.error.CheckoutError
  * @param onComplete Called when the payment is completed.
  * @param additionalCallbacksBlock An optional block to register payment-method-specific [CheckoutAdditionalCallback]s.
  */
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = "Holds callbacks, which only compare by identity.",
+    reason = ExemptionReason.API_DESIGN,
+)
 public class ActionOnlyCheckoutCallbacks(
     internal val onAdditionalDetails: suspend (data: ActionComponentData) -> AdditionalDetailsResult,
     internal val onFailure: (CheckoutError) -> Unit,

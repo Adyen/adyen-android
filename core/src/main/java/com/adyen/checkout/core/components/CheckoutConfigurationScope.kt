@@ -11,12 +11,18 @@ package com.adyen.checkout.core.components
 import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.internal.helper.CheckoutConfigurationMarker
 import com.adyen.checkout.core.components.internal.Configuration
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 /**
  * The receiver of the [CheckoutConfiguration] block. Use it to add drop-in or payment method specific configurations,
  * such as `dropIn(...)` or `card(...)`.
  */
 @CheckoutConfigurationMarker
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = "DSL receiver that only lives for the duration of the configuration block.",
+    reason = ExemptionReason.API_DESIGN,
+)
 public class CheckoutConfigurationScope internal constructor() {
 
     private val configurations = mutableMapOf<String, Configuration>()
