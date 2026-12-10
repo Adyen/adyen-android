@@ -59,6 +59,15 @@
             android:maxHeight="@dimen/logo_width"
             android:textSize="12sp"
             tools:text="Test" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textView_disclaimer"
+            style="@style/AdyenCheckout.DropIn.PaymentMethodDisclaimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:text="Achtung! Kreditaufnahme kostet Geld. Es gelten die AGB."
+            tools:visibility="visible" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

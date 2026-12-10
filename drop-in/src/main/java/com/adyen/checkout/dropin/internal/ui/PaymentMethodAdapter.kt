@@ -190,6 +190,8 @@ internal class PaymentMethodAdapter @JvmOverloads constructor(
         ) = with(binding) {
             textViewTitle.text = model.name
             textViewDetail.isVisible = false
+            textViewDisclaimer.text = model.disclaimer?.text
+            textViewDisclaimer.isVisible = model.disclaimer != null
 
             imageViewLogo.borderEnabled = model.drawIconBorder
             imageViewLogo.loadLogo(
