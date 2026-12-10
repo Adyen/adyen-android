@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components
 
 import androidx.annotation.RestrictTo
+import com.adyen.checkout.core.components.internal.CheckoutAdditionalCallbackExtension
 
 /**
  * Base class for the callbacks used to interact with a [CheckoutController].
@@ -18,14 +19,13 @@ import androidx.annotation.RestrictTo
  *
  * @param additionalCallbacksBlock An optional block to register payment-method-specific [CheckoutAdditionalCallback]s.
  */
-public abstract class CheckoutCallbacks(
+public abstract class CheckoutCallbacks internal constructor(
     additionalCallbacksBlock: CheckoutCallbacks.() -> Unit,
 ) {
 
     private val _additionalCallbacks = mutableSetOf<CheckoutAdditionalCallback>()
 
-    @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    public val additionalCallbacks: Set<CheckoutAdditionalCallback>
+    internal val additionalCallbacks: Set<CheckoutAdditionalCallback>
         get() = _additionalCallbacks
 
     init {
@@ -52,4 +52,5 @@ public inline fun <reified T : CheckoutAdditionalCallback> Set<CheckoutAdditiona
 /**
  * Marker interface for payment-method-specific callbacks that can be registered through [CheckoutCallbacks].
  */
+@SubclassOptInRequired(CheckoutAdditionalCallbackExtension::class)
 public interface CheckoutAdditionalCallback
