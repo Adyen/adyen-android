@@ -30,7 +30,7 @@ public sealed interface BeforeSubmitResult {
      * @param data The shopper data to continue with.
      * @param sessionData The session data returned by your server after patching the session, if any.
      */
-    public class Proceed(
+    public data class Proceed(
         public val data: BeforeSubmitData,
         public val sessionData: String? = null,
     ) : BeforeSubmitResult
