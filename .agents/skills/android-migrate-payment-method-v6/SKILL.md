@@ -148,7 +148,6 @@ Use the `android-branch-create` skill to create a `chore/` branch (base `main` d
 ### 12. Final verification & PR
 
 - Run `android-check` for the module and `:core` (compile, lint, unit tests, `apiCheck`).
-- If the module no longer contains any v5 code (no `old/` package left), enable explicit API mode with `checkoutApiGuard { enable() }` in its `build.gradle`, like `core` and `ui`. Fix what the compiler reports by narrowing to `internal` wherever other modules do not need the declaration, and adding `public` only to what they do. It cannot be enabled earlier: explicit API mode applies to the whole module, so it would force modifiers onto the v5 code that is about to be deleted.
 - Open or finalize the draft PR(s) via the `android-pr-create` skill, following the cadence agreed during planning (earlier phase groups may already have open PRs). Use a checklist covering: serializer registration, tests per layer, v5 preserved under `old/`, public API reviewed, styles/strings, stored variant + secondary screen (if applicable), example wiring, and the device checks from step 7.
 
 ## Important
@@ -159,5 +158,4 @@ Use the `android-branch-create` skill to create a `chore/` branch (base `main` d
 - **Small commits; PRs at an agreed cadence.** One logical change per commit via `android-commit`. When review feedback lands on a lower layer, fix it on that branch and rebase the layers above.
 - **Don't skip serializer registration** in `PaymentMethodDetails.getChildSerializer`.
 - **Default to `internal`.** Only the configuration/DSL is public. Discuss any breaking change before proceeding.
-- **Enable `checkoutApiGuard` once `old/` is gone.** A fully v6 module turns on explicit API mode; see step 12.
 - **Adapt per method.** Confirm which collaborators and optional capabilities — params/mapper, input fields, stored variant, secondary screen — your method actually needs rather than copying all of them.

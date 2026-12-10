@@ -15,7 +15,7 @@ Invoke this skill when creating a new module (for example a new payment method o
 
 ### 1. Decide whether the module is published
 
-- **Published** — anything merchants integrate, such as a new payment method. It uses the `checkout.android.library` convention plugin plus a `checkoutPublishing { id, name, description }` block, and gets an `api/<module>.api` dump file. Compare with `card/build.gradle`.
+- **Published** — anything merchants integrate, such as a new payment method. It uses the `checkout.android.library` convention plugin plus a `checkoutPublishing { id, name, description }` block, and gets an `api/<module>.api` dump file. A module with no v5 code also enables explicit API mode with `checkoutApiGuard { enable() }`, like `core` and `ui`. Compare with `card/build.gradle`.
 - **Not published** — internal tooling and test support. These skip both: `test-core` uses the plain `android.library` plugin, and `lint` is a Kotlin JVM module.
 
 Copy the Gradle setup from the existing module closest to what you are adding, then diff the two files and account for every difference. Add the module to `settings.gradle`, keeping the list alphabetical.
