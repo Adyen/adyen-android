@@ -37,7 +37,11 @@ internal object CardValidationUtils {
         isUnsupportedBrand: Boolean
     ): CardNumberValidation {
         if (!cardNumber.requiresValidation()) return CardNumberValidation.VALID
-        val validation = CardNumberValidator.validateCardNumber(cardNumber.text, enableLuhnCheck ?: true)
+        val validation = if (enableLuhnCheck ?: true) {
+            CardNumberValidator.validateCardNumber(cardNumber.text)
+        } else {
+            CardNumberValidator.validateCardNumberWithoutLuhnCheck(cardNumber.text)
+        }
         return validateCardNumber(validation, isUnsupportedBrand)
     }
 

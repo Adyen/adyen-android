@@ -443,7 +443,8 @@ public final class com/adyen/checkout/core/common/helper/CardNumberValidationRes
 public final class com/adyen/checkout/core/common/helper/CardNumberValidator {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/adyen/checkout/core/common/helper/CardNumberValidator;
-	public final fun validateCardNumber (Ljava/lang/String;Z)Lcom/adyen/checkout/core/common/helper/CardNumberValidationResult;
+	public final fun validateCardNumber (Ljava/lang/String;)Lcom/adyen/checkout/core/common/helper/CardNumberValidationResult;
+	public final fun validateCardNumberWithoutLuhnCheck (Ljava/lang/String;)Lcom/adyen/checkout/core/common/helper/CardNumberValidationResult;
 }
 
 public abstract class com/adyen/checkout/core/common/helper/CardSecurityCodeValidationResult {
