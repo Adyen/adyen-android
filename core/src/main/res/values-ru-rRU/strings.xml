@@ -225,8 +225,6 @@
     <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title">Способы оплаты</string>
     <!-- Payment method list screen: header of the section that lists the other available payment methods, shown below the section with the shopper's saved payment methods. "Others" refers to payment methods. -->
     <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title_with_favorites">Прочие</string>
-    <!-- Card payment screen: description below the screen title. %s is replaced with the formatted amount including the currency, for example "$140.98". -->
-    <string name="adyen_checkout_dropin_payment_method_card_description">Используйте кредитную или дебетовую карту для завершения оплаты на сумму %1$s.</string>
     <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the main button that continues with that payment method. %s is replaced with the payment method name, for example "Visa". Keep it short. -->
     <string name="adyen_checkout_dropin_preselected_payment_method_button_label">Использовать %1$s</string>
     <!-- Saved payment method screen: text below the saved payment method, shown when the amount is unknown. %s is replaced with the payment method name, for example "Visa" or "PayPal". -->

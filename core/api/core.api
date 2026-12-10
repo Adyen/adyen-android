@@ -573,7 +573,6 @@ public final class com/adyen/checkout/core/common/localization/CheckoutLocalizat
 	public final fun getCOUNTRY_PICKER_TITLE ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public final fun getDROPIN_GENERIC_PAYMENT_METHOD_DESCRIPTION ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public final fun getDROPIN_GENERIC_PAYMENT_METHOD_PROGRESS_STATUS ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
-	public final fun getDROPIN_PAYMENT_METHOD_CARD_DESCRIPTION ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public final fun getDROPIN_PAYMENT_METHOD_LIST_DESCRIPTION_COMPLETE_PAYMENT ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public final fun getDROPIN_PAYMENT_METHOD_LIST_DESCRIPTION_SAVE_DETAILS ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;
 	public final fun getDROPIN_PAYMENT_METHOD_LIST_FAVORITES_SECTION_ACTION_LABEL ()Lcom/adyen/checkout/core/common/localization/CheckoutLocalizationKey;

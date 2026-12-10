@@ -13,13 +13,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.adyen.checkout.core.common.internal.CheckoutParams
-import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.CheckoutController
-import com.adyen.checkout.core.components.data.model.format
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodFormatter
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodFormatter
@@ -89,7 +86,6 @@ internal class PaymentMethodViewModel(
 
     private fun createPaymentMethodViewState(): PaymentMethodViewState {
         val isStored = paymentFlowType is DropInPaymentFlowType.StoredPaymentMethod
-        val formattedAmount = checkoutParams.amount?.format(checkoutParams.shopperLocale).orEmpty()
 
         return when {
             isStored -> PaymentMethodViewState.Stored(
@@ -100,8 +96,6 @@ internal class PaymentMethodViewModel(
 
             controller.requiresUserInteraction() -> PaymentMethodViewState.Regular(
                 paymentMethodName = paymentMethod.name,
-                description = paymentMethod.getDescription(),
-                formattedAmount = formattedAmount,
             )
 
             else -> PaymentMethodViewState.Progress(
@@ -130,15 +124,6 @@ internal class PaymentMethodViewModel(
         is StoredPaymentMethodResponse -> StoredPaymentMethodFormatter.getIcon(this)
         is RegularPaymentMethodResponse -> PaymentMethodFormatter.getIcon(this)
         else -> type
-    }
-
-    // TODO - Update this method once payment method refactor is done.
-    //  Verify the localization for stored payment methods.
-    private fun PaymentMethodResponse.getDescription(): CheckoutLocalizationKey? {
-        return when (type) {
-            PaymentMethodTypes.SCHEME -> CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION
-            else -> null
-        }
     }
 
     class Factory(

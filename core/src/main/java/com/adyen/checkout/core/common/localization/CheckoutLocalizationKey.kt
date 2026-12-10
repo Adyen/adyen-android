@@ -388,10 +388,6 @@ public class CheckoutLocalizationKey private constructor(
                 R.string.adyen_checkout_dropin_payment_method_list_payment_options_section_title_with_favorites,
             )
 
-        public val DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION: CheckoutLocalizationKey = CheckoutLocalizationKey(
-            R.string.adyen_checkout_dropin_payment_method_card_description,
-        )
-
         public val DROPIN_PRESELECTED_PAYMENT_METHOD_BUTTON_LABEL: CheckoutLocalizationKey = CheckoutLocalizationKey(
             R.string.adyen_checkout_dropin_preselected_payment_method_button_label,
         )
