@@ -8,6 +8,13 @@
 
 package com.adyen.checkout.core.components
 
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
+
+@IntentionallyExhaustive(
+    description = "This is considered input only.",
+    reason = ExemptionReason.API_DESIGN,
+)
 public sealed interface AdditionalDetailsResult {
 
     /** Indicates the additional-details exchange has completed and carries a final `resultCode`. */

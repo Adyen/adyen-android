@@ -8,6 +8,9 @@
 
 package com.adyen.checkout.core.error
 
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
+
 /**
  * Exception thrown when a checkout error occurs that cannot be delivered via callback.
  *
@@ -16,6 +19,10 @@ package com.adyen.checkout.core.error
  *
  * @param error The [CheckoutError] containing details about what went wrong.
  */
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = "Exceptions compare by identity, Throwable provides toString, compare error for structural equality.",
+    reason = ExemptionReason.API_DESIGN,
+)
 public class CheckoutException(
     public val error: CheckoutError
 ) : RuntimeException(error.message, error.cause)

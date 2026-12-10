@@ -17,6 +17,8 @@ import com.adyen.checkout.core.components.internal.CheckoutFlow
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import java.util.Locale
 
 /**
@@ -33,10 +35,10 @@ import java.util.Locale
  * @return A [CheckoutController] instance.
  */
 public fun CheckoutController(
-    paymentMethod: PaymentMethod,
     context: CheckoutContext.Advanced,
     callbacks: AdvancedCheckoutCallbacks,
     coroutineScope: CoroutineScope,
+    paymentMethod: PaymentMethod,
 ): CheckoutController {
     return CheckoutControllerFactory().create(
         paymentMethod = paymentMethod,
@@ -60,10 +62,10 @@ public fun CheckoutController(
  * @return A [CheckoutController] instance.
  */
 public fun CheckoutController(
-    paymentMethod: PaymentMethod,
     context: CheckoutContext.Sessions,
     callbacks: SessionCheckoutCallbacks,
     coroutineScope: CoroutineScope,
+    paymentMethod: PaymentMethod,
 ): CheckoutController {
     return CheckoutControllerFactory().create(
         paymentMethod = paymentMethod,
@@ -99,6 +101,10 @@ public fun CheckoutController(
  * Create an instance using one of the [CheckoutController] factory functions, then drive the flow through
  * [submit] and [handleReturn].
  */
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = "Controls a running checkout flow, so instances compare by identity.",
+    reason = ExemptionReason.API_DESIGN,
+)
 public class CheckoutController internal constructor(
     private val flow: CheckoutFlow,
     internal val environment: Environment,

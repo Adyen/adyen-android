@@ -8,6 +8,8 @@
 
 package com.adyen.checkout.core.analytics.internal
 
+import androidx.annotation.RestrictTo
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -15,6 +17,8 @@ import org.junit.jupiter.api.fail
 import org.mockito.internal.matchers.apachecommons.ReflectionEquals
 
 @Suppress("TooManyFunctions")
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+@IntentionallyWithoutEqualsHashCodeOrToString(description = "Not necessary for testing purposes")
 public class TestAnalyticsManager : AnalyticsManager {
 
     private var checkoutAttemptId: String = CHECKOUT_ATTEMPT_ID_NOT_FETCHED

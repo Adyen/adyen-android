@@ -10,6 +10,7 @@ package com.adyen.checkout.core.common.localization
 
 import androidx.annotation.StringRes
 import com.adyen.checkout.core.R
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 /**
  * Identifies a piece of user-facing text displayed by the checkout UI.
@@ -20,6 +21,9 @@ import com.adyen.checkout.core.R
  * The keys are provided as constants in the [companion object][CheckoutLocalizationKey.Companion]. New keys can be
  * added in future versions, so include an `else` branch when you match on a key in a `when` expression.
  */
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = "Every key is a unique instance, so identity is the right equality.",
+)
 public class CheckoutLocalizationKey private constructor(
     @StringRes internal val defaultResId: Int,
 ) {

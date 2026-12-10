@@ -8,13 +8,17 @@
 
 package com.adyen.checkout.core.components.internal.data.provider
 
+import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.internal.data.model.sdkData.PaymentMethodBehavior
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import org.junit.jupiter.api.Assertions
 
 /**
  * Test implementation of [SdkDataProvider] that allows controlling the returned SDK data
  * and verifying the parameters passed to [createEncodedSdkData].
  */
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+@IntentionallyWithoutEqualsHashCodeOrToString(description = "Not necessary for testing purposes")
 public class TestSdkDataProvider : SdkDataProvider {
 
     private var sdkData: String? = TEST_SDK_DATA

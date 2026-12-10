@@ -16,12 +16,14 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlin.coroutines.CoroutineContext
 
 /**
  * Collects the values of a flow into a list.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+@IntentionallyWithoutEqualsHashCodeOrToString(description = "Not necessary for testing purposes")
 public class TestFlow<T> internal constructor(flow: Flow<T>, testScheduler: TestCoroutineScheduler) : CoroutineScope {
 
     private val coroutineJob: Job = Job()
