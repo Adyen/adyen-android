@@ -16,6 +16,7 @@ import com.adyen.checkout.core.components.internal.ui.state.form.FormElementId
 import com.adyen.checkout.core.components.internal.ui.state.form.FormState
 import com.adyen.checkout.core.components.internal.ui.state.form.KeyboardAction
 import com.adyen.checkout.core.components.internal.ui.state.form.keyboardActionFor
+import kotlinx.library.watchdog.IntentionallyExposedInternalApiForBackwardsCompatibility
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 public data class TextInputViewState(
@@ -69,5 +70,6 @@ public fun <Id : FormElementId> TextInputComponentState.toViewState(
 
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @VisibleForTesting
+@IntentionallyExposedInternalApiForBackwardsCompatibility
 public val TextInputComponentState.isErrorVisible: Boolean
     get() = error?.isVisible == true

@@ -12,11 +12,13 @@ import android.os.Parcelable
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.data.Order
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
+import kotlinx.library.watchdog.IntentionallyExposedInternalApiForBackwardsCompatibility
 import kotlinx.parcelize.Parcelize
 
 // TODO - KDocs
 @Parcelize
 public data class CheckoutSession(
+    @IntentionallyExposedInternalApiForBackwardsCompatibility
     val sessionSetupResponse: SessionSetupResponse,
     val order: Order?,
     val environment: Environment,
