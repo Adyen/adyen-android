@@ -55,6 +55,7 @@ internal class CardComponentParamsMapper {
                 amount = params.amount,
                 paymentMethod = paymentMethod,
             ),
+            prefillParams = cardConfiguration?.prefillData?.let { CardPrefillParams(holderName = it.holderName) },
         )
     }
 

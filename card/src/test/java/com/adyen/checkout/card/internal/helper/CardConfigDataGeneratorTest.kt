@@ -11,6 +11,7 @@ package com.adyen.checkout.card.internal.helper
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
+import com.adyen.checkout.card.internal.ui.model.CardPrefillParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentParams
 import com.adyen.checkout.card.internal.ui.model.StoredCVCVisibility
 import com.adyen.checkout.core.common.CardBrand
@@ -303,6 +304,7 @@ internal class CardConfigDataGeneratorTest {
             cvcVisibility: CVCVisibility,
             storedCVCVisibility: StoredCVCVisibility,
             showCardScanner: Boolean,
+            prefillParams: CardPrefillParams? = null,
         ) = CardComponentParams(
             showCardholderName = showCardholderName,
             supportedCardBrands = supportedCardBrands,
@@ -315,6 +317,7 @@ internal class CardConfigDataGeneratorTest {
             cvcVisibility = cvcVisibility,
             storedCVCVisibility = storedCVCVisibility,
             showCardScanner = showCardScanner,
+            prefillParams = prefillParams,
         )
 
         private fun createCheckoutParams(
