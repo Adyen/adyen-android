@@ -138,12 +138,14 @@ private fun StoredPaymentMethodList(
         if (viewState.showRemovalError) removalError()
 
         section(
+            key = CARDS_SECTION_KEY,
             title = CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_CARDS_SECTION_TITLE,
             storedPaymentMethods = viewState.cards,
             onItemClick = onItemClick,
         )
 
         section(
+            key = OTHERS_SECTION_KEY,
             title = CheckoutLocalizationKey.DROPIN_STORED_PAYMENT_METHOD_MANAGEMENT_OTHERS_SECTION_TITLE
                 .takeIf { viewState.showOthersSectionTitle },
             storedPaymentMethods = viewState.others,
@@ -231,13 +233,17 @@ private fun LazyListScope.removalError() {
     }
 }
 
+private const val CARDS_SECTION_KEY = "section_cards"
+private const val OTHERS_SECTION_KEY = "section_others"
+
 private fun LazyListScope.section(
+    key: String,
     title: CheckoutLocalizationKey?,
     storedPaymentMethods: List<StoredPaymentMethodManagementViewState.ListItem>,
     onItemClick: (StoredPaymentMethodManagementViewState.ListItem) -> Unit,
 ) {
     if (title != null && storedPaymentMethods.isNotEmpty()) {
-        item(key = title) {
+        item(key = key) {
             SubHeadlineEmphasized(
                 text = resolveString(title),
                 modifier = Modifier
