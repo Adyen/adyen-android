@@ -108,6 +108,24 @@ internal class CheckoutConfigurationTest {
         assertEquals(configuration, actual)
     }
 
+    @Test
+    fun `when parcelized with prefill data, then the prefill data is restored`() {
+        val configuration = CheckoutConfiguration(
+            environment = Environment.TEST,
+            clientKey = TEST_CLIENT_KEY,
+            prefillData = PrefillData(
+                shopperEmail = "jane@example.com",
+                phoneNumber = PrefillData.PhoneNumber(callingCode = "+351", number = "912345678"),
+            ),
+        )
+
+        val actual = configuration.parcelize().prefillData
+
+        assertEquals("jane@example.com", actual?.shopperEmail)
+        assertEquals("+351", actual?.phoneNumber?.callingCode)
+        assertEquals("912345678", actual?.phoneNumber?.number)
+    }
+
     // Creates every value again on each call, so equality can't rely on shared instances.
     private fun createConfiguration() = CheckoutConfiguration(
         environment = Environment.LIVE_UNITED_STATES,
