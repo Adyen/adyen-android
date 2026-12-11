@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Assertions
  * Test implementation of [SdkDataProvider] that allows controlling the returned SDK data
  * and verifying the parameters passed to [createEncodedSdkData].
  */
-class TestSdkDataProvider : SdkDataProvider {
+public class TestSdkDataProvider : SdkDataProvider {
 
     private var sdkData: String? = TEST_SDK_DATA
     private var lastThreeDS2SdkVersion: String? = null
@@ -33,18 +33,18 @@ class TestSdkDataProvider : SdkDataProvider {
     /**
      * Asserts that the last call to [createEncodedSdkData] was made with the expected threeDS2SdkVersion.
      */
-    fun assertThreeDS2SdkVersionEquals(expected: String?) {
+    public fun assertThreeDS2SdkVersionEquals(expected: String?) {
         Assertions.assertEquals(expected, lastThreeDS2SdkVersion)
     }
 
     /**
      * Asserts that the last call to [createEncodedSdkData] was made with the expected paymentMethodBehavior.
      */
-    fun assertPaymentMethodBehaviorEquals(expected: PaymentMethodBehavior?) {
+    public fun assertPaymentMethodBehaviorEquals(expected: PaymentMethodBehavior?) {
         Assertions.assertEquals(expected, lastPaymentMethodBehavior)
     }
 
-    companion object {
-        const val TEST_SDK_DATA = "test_sdk_data"
+    public companion object {
+        public const val TEST_SDK_DATA: String = "test_sdk_data"
     }
 }

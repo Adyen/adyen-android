@@ -17,7 +17,7 @@ import androidx.annotation.RestrictTo
  * @param cause The underlying cause of this error, if any.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class PaymentMethodUnavailableError(
+public class PaymentMethodUnavailableError(
     message: String,
     cause: Throwable? = null,
 ) : InternalCheckoutError(message, cause)

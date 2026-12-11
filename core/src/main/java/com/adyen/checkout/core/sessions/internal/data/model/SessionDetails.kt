@@ -9,7 +9,6 @@
 package com.adyen.checkout.core.sessions.internal.data.model
 
 import android.os.Parcelable
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.sessions.CheckoutSession
@@ -17,9 +16,8 @@ import com.adyen.checkout.core.sessions.SessionResponse
 import com.adyen.checkout.core.sessions.SessionSetupConfiguration
 import kotlinx.parcelize.Parcelize
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class SessionDetails(
+internal data class SessionDetails(
     val id: String,
     val sessionData: String,
     val amount: Amount?,
@@ -31,8 +29,7 @@ data class SessionDetails(
     val clientKey: String,
 ) : Parcelable
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutSession.mapToDetails(): SessionDetails {
+internal fun CheckoutSession.mapToDetails(): SessionDetails {
     return SessionDetails(
         environment = environment,
         clientKey = clientKey,
@@ -46,8 +43,7 @@ fun CheckoutSession.mapToDetails(): SessionDetails {
     )
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun SessionDetails.mapToSessionResponse(): SessionResponse {
+internal fun SessionDetails.mapToSessionResponse(): SessionResponse {
     return SessionResponse(
         id = id,
         sessionData = sessionData,

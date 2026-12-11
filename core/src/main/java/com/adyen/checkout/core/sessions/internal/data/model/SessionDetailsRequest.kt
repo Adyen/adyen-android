@@ -18,19 +18,19 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class SessionDetailsRequest(
+public data class SessionDetailsRequest(
     val sessionData: String,
     val paymentData: String?,
     val details: @WriteWith<JSONObjectParceler> JSONObject?
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val SESSION_DATA = "sessionData"
         private const val PAYMENT_DATA = "paymentData"
         private const val DETAILS = "details"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionDetailsRequest> = object : Serializer<SessionDetailsRequest> {
+        public val SERIALIZER: Serializer<SessionDetailsRequest> = object : Serializer<SessionDetailsRequest> {
             override fun serialize(modelObject: SessionDetailsRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(SESSION_DATA, modelObject.sessionData)

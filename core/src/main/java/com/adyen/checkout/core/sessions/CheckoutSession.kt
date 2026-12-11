@@ -16,7 +16,7 @@ import kotlinx.parcelize.Parcelize
 
 // TODO - KDocs
 @Parcelize
-data class CheckoutSession(
+public data class CheckoutSession(
     val sessionSetupResponse: SessionSetupResponse,
     val order: Order?,
     val environment: Environment,

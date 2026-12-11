@@ -24,7 +24,7 @@ import org.json.JSONObject
 import java.lang.ref.WeakReference
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class DefaultRedirectHandler : RedirectHandler {
+public class DefaultRedirectHandler : RedirectHandler {
 
     private var onRedirectListener: WeakReference<(() -> Unit)>? = null
 
@@ -203,7 +203,7 @@ class DefaultRedirectHandler : RedirectHandler {
         onRedirectListener = null
     }
 
-    companion object {
+    public companion object {
         private const val PAYLOAD_PARAMETER = "payload"
         private const val REDIRECT_RESULT_PARAMETER = "redirectResult"
         private const val PAYMENT_RESULT_PARAMETER = "PaRes"

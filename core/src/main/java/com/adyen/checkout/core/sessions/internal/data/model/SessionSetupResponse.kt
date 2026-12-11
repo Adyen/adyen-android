@@ -20,7 +20,7 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class SessionSetupResponse(
+public data class SessionSetupResponse(
     val id: String,
     val sessionData: String,
     val amount: Amount?,
@@ -31,7 +31,7 @@ data class SessionSetupResponse(
     val shopperLocale: String?,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val ID = "id"
         private const val SESSION_DATA = "sessionData"
         private const val AMOUNT = "amount"
@@ -42,7 +42,7 @@ data class SessionSetupResponse(
         private const val SHOPPER_LOCALE = "shopperLocale"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionSetupResponse> = object : Serializer<SessionSetupResponse> {
+        public val SERIALIZER: Serializer<SessionSetupResponse> = object : Serializer<SessionSetupResponse> {
             override fun serialize(modelObject: SessionSetupResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(ID, modelObject.id)

@@ -23,7 +23,7 @@ import org.junit.jupiter.api.extension.ExtensionContext
  */
 @Suppress("NotDispatcherProvider")
 @OptIn(ExperimentalCoroutinesApi::class)
-class TestDispatcherExtension : BeforeEachCallback, AfterEachCallback {
+public class TestDispatcherExtension : BeforeEachCallback, AfterEachCallback {
 
     override fun beforeEach(context: ExtensionContext) {
         val testDispatcher = UnconfinedTestDispatcher()

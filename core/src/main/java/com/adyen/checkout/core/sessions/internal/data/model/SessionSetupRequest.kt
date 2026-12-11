@@ -18,17 +18,17 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class SessionSetupRequest(
+public data class SessionSetupRequest(
     val sessionData: String,
     val order: OrderRequest?,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val SESSION_DATA = "sessionData"
         private const val ORDER = "order"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionSetupRequest> = object : Serializer<SessionSetupRequest> {
+        public val SERIALIZER: Serializer<SessionSetupRequest> = object : Serializer<SessionSetupRequest> {
             override fun serialize(modelObject: SessionSetupRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(SESSION_DATA, modelObject.sessionData)

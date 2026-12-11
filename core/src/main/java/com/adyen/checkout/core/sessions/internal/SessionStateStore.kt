@@ -24,14 +24,14 @@ import java.util.concurrent.ConcurrentHashMap
  * at the same time, both send the same value and the response that arrives last is kept.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface SessionStateStore {
+public interface SessionStateStore {
 
     /**
      * @return The latest `sessionData` of [checkoutSession], or the one from its setup if none was set in this process.
      */
-    fun getSessionData(checkoutSession: CheckoutSession): String
+    public fun getSessionData(checkoutSession: CheckoutSession): String
 
-    fun setSessionData(sessionId: String, sessionData: String)
+    public fun setSessionData(sessionId: String, sessionData: String)
 }
 
 /**
@@ -41,7 +41,7 @@ interface SessionStateStore {
 //  restore theirs is still open.
 // TODO - Remove the state of finished or expired sessions, once it is decided how the state is restored.
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object DefaultSessionStateStore : SessionStateStore by InMemorySessionStateStore()
+public object DefaultSessionStateStore : SessionStateStore by InMemorySessionStateStore()
 
 internal class InMemorySessionStateStore : SessionStateStore {
 

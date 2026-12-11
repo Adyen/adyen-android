@@ -12,19 +12,19 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class AwaitAction(
+public data class AwaitAction(
     override val type: String,
     override val paymentData: String?,
     override val paymentMethodType: String?,
     val url: String?,
 ) : Action() {
 
-    companion object {
-        const val ACTION_TYPE = ActionTypes.AWAIT
+    public companion object {
+        public const val ACTION_TYPE: String = ActionTypes.AWAIT
         private const val URL = "url"
 
         @JvmField
-        val SERIALIZER: Serializer<AwaitAction> = object : Serializer<AwaitAction> {
+        public val SERIALIZER: Serializer<AwaitAction> = object : Serializer<AwaitAction> {
             override fun serialize(modelObject: AwaitAction): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

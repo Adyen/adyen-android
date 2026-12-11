@@ -14,6 +14,6 @@ package com.adyen.checkout.core.action.data
  * @param type The type of the action, as returned by the `/payments` endpoint of the Checkout API. For example
  * `redirect`, `nativeRedirect`, `threeDS2`, `sdk`, `qrCode`, `await` or `voucher`.
  */
-data class ActionData(
+public data class ActionData(
     val type: String,
 )

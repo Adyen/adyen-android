@@ -22,7 +22,7 @@ import kotlinx.coroutines.flow.Flow
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun RedirectEventEffect(
+public fun RedirectEventEffect(
     redirectHandler: RedirectHandler,
     viewEventFlow: Flow<RedirectViewEvent>,
     onError: (InternalCheckoutError) -> Unit,

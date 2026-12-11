@@ -15,7 +15,7 @@ import org.junit.jupiter.api.fail
 import org.mockito.internal.matchers.apachecommons.ReflectionEquals
 
 @Suppress("TooManyFunctions")
-class TestAnalyticsManager : AnalyticsManager {
+public class TestAnalyticsManager : AnalyticsManager {
 
     private var checkoutAttemptId: String = CHECKOUT_ATTEMPT_ID_NOT_FETCHED
     private val events: MutableList<AnalyticsEvent> = mutableListOf()
@@ -24,21 +24,21 @@ class TestAnalyticsManager : AnalyticsManager {
         events.add(event)
     }
 
-    fun assertHasEventEquals(expected: AnalyticsEvent) {
+    public fun assertHasEventEquals(expected: AnalyticsEvent) {
         assertTrue(events.any { event -> areEventsEqual(expected, event) })
     }
 
-    fun assertLastEventEquals(expected: AnalyticsEvent) {
+    public fun assertLastEventEquals(expected: AnalyticsEvent) {
         if (events.isEmpty()) fail("The events list is empty")
         assertTrue(areEventsEqual(expected, events.last()))
     }
 
-    fun assertLastEventNotEquals(expected: AnalyticsEvent) {
+    public fun assertLastEventNotEquals(expected: AnalyticsEvent) {
         if (events.isEmpty()) return
         assertFalse(areEventsEqual(expected, events.last()))
     }
 
-    fun assertEventCount(expectedCount: Int, event: AnalyticsEvent) {
+    public fun assertEventCount(expectedCount: Int, event: AnalyticsEvent) {
         val actualCount = events.count { areEventsEqual(event, it) }
         assertEquals(expectedCount, actualCount)
     }
@@ -55,11 +55,11 @@ class TestAnalyticsManager : AnalyticsManager {
         return re.matches(actual)
     }
 
-    fun setCheckoutAttemptId(checkoutAttemptId: String) {
+    public fun setCheckoutAttemptId(checkoutAttemptId: String) {
         this.checkoutAttemptId = checkoutAttemptId
     }
 
-    companion object {
-        const val CHECKOUT_ATTEMPT_ID_NOT_FETCHED = "not-fetched"
+    public companion object {
+        public const val CHECKOUT_ATTEMPT_ID_NOT_FETCHED: String = "not-fetched"
     }
 }

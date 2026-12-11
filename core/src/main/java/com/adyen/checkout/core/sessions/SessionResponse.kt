@@ -18,17 +18,17 @@ import org.json.JSONObject
  * Use [PaymentMethodsApiResponse.SERIALIZER] to deserialize this class from your JSON response.
  */
 @Parcelize
-data class SessionResponse(
+public data class SessionResponse(
     val id: String,
     val sessionData: String?
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val ID = "id"
         private const val SESSION_DATA = "sessionData"
 
         @JvmField
-        val SERIALIZER: Serializer<SessionResponse> = object : Serializer<SessionResponse> {
+        public val SERIALIZER: Serializer<SessionResponse> = object : Serializer<SessionResponse> {
             override fun serialize(modelObject: SessionResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(ID, modelObject.id)

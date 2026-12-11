@@ -15,7 +15,7 @@ import org.junit.jupiter.api.extension.AfterAllCallback
 import org.junit.jupiter.api.extension.BeforeAllCallback
 import org.junit.jupiter.api.extension.ExtensionContext
 
-class LoggingExtension : BeforeAllCallback, AfterAllCallback {
+public class LoggingExtension : BeforeAllCallback, AfterAllCallback {
 
     override fun beforeAll(context: ExtensionContext) {
         context.getStore(NAMESPACE).put(KEY, LoggingState(AdyenLogDispatcher.writer, AdyenLogDispatcher.logLevel))
@@ -34,7 +34,7 @@ class LoggingExtension : BeforeAllCallback, AfterAllCallback {
         val logLevel: CheckoutLogLevel,
     )
 
-    companion object {
+    public companion object {
         private val NAMESPACE = ExtensionContext.Namespace.create(LoggingExtension::class.java)
         private const val KEY = "loggingState"
     }

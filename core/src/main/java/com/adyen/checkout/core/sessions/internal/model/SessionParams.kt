@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.sessions.internal.model
 
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.data.model.Amount
 import java.util.Locale
@@ -21,8 +20,7 @@ import java.util.Locale
  * Only for some specific cases, if they do not cause server error, client side configurations can have higher priority
  * than [SessionParams] values.
  */
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class SessionParams(
+internal data class SessionParams(
     val environment: Environment,
     val clientKey: String,
     val enableStoreDetails: Boolean?,
