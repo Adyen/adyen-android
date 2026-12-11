@@ -62,6 +62,7 @@ internal class CardComponentParamsMapperTest {
                     billingAddressMode = null,
                     showCardScanner = null,
                     installmentConfiguration = null,
+                    prefillData = null,
                 ),
             ),
             paymentMethod = null,
@@ -564,6 +565,7 @@ internal class CardComponentParamsMapperTest {
                         defaultOptions = createInstallmentOptions(values = listOf(2, 3, 6)),
                         showInstallmentAmount = true,
                     ),
+                    prefillData = null,
                 ),
             ),
             paymentMethod = null,
@@ -661,6 +663,7 @@ internal class CardComponentParamsMapperTest {
         billingAddressMode = billingAddressMode,
         showCardScanner = showCardScanner,
         installmentConfiguration = installmentConfiguration,
+        prefillData = null,
     )
 
     private fun createCardPaymentMethod(
@@ -699,6 +702,7 @@ internal class CardComponentParamsMapperTest {
         storedCVCVisibility = storedCVCVisibility,
         showCardScanner = showCardScanner,
         installmentParams = installmentParams,
+        prefillParams = null,
     )
 
     private fun createInstallmentConfiguration(

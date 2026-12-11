@@ -11,6 +11,7 @@ package com.adyen.checkout.card.internal.helper
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
+import com.adyen.checkout.card.internal.ui.model.CardPrefillParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentParams
 import com.adyen.checkout.card.internal.ui.model.StoredCVCVisibility
 import com.adyen.checkout.core.common.CardBrand
@@ -20,6 +21,8 @@ import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.MethodSource
@@ -40,6 +43,28 @@ internal class CardConfigDataGeneratorTest {
         val result = cardConfigDataGenerator.generate(configuration, isStored)
 
         assertEquals(expected, result)
+    }
+
+    @Test
+    fun `when a holder name is prefilled, then it is not part of the generated data`() {
+        val params = createCardComponentParams(
+            showCardholderName = true,
+            supportedCardBrands = emptyList(),
+            showSupportedCardBrandLogos = true,
+            showStorePaymentMethod = true,
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+            koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
+            installmentParams = null,
+            billingAddressParams = BillingAddressParams.None,
+            cvcVisibility = CVCVisibility.ALWAYS_SHOW,
+            storedCVCVisibility = StoredCVCVisibility.SHOW,
+            showCardScanner = true,
+            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+        )
+
+        val result = CardConfigDataGenerator(createCheckoutParams(showSubmitButton = true)).generate(params, false)
+
+        assertFalse(result.values.any { it.contains("J. Smith") })
     }
 
     companion object {
@@ -303,6 +328,7 @@ internal class CardConfigDataGeneratorTest {
             cvcVisibility: CVCVisibility,
             storedCVCVisibility: StoredCVCVisibility,
             showCardScanner: Boolean,
+            prefillParams: CardPrefillParams? = null,
         ) = CardComponentParams(
             showCardholderName = showCardholderName,
             supportedCardBrands = supportedCardBrands,
@@ -315,6 +341,7 @@ internal class CardConfigDataGeneratorTest {
             cvcVisibility = cvcVisibility,
             storedCVCVisibility = storedCVCVisibility,
             showCardScanner = showCardScanner,
+            prefillParams = prefillParams,
         )
 
         private fun createCheckoutParams(

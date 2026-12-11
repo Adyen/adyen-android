@@ -11,6 +11,7 @@ package com.adyen.checkout.card.internal.ui.state
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
+import com.adyen.checkout.card.internal.ui.model.CardPrefillParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentModel
 import com.adyen.checkout.card.internal.ui.model.InstallmentOptionsParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentParams
@@ -79,6 +80,33 @@ internal class CardComponentStateFactoryTest {
         val state = createFactory(showCardholderName = false).createInitialState()
 
         assertEquals(RequirementPolicy.Hidden, state.holderName.requirementPolicy)
+    }
+
+    @Test
+    fun `when a holder name is prefilled and the field is shown, then holderName has the prefilled text`() {
+        val state = createFactory(
+            showCardholderName = true,
+            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+        ).createInitialState()
+
+        assertEquals("J. Smith", state.holderName.text)
+    }
+
+    @Test
+    fun `when a holder name is prefilled and the field is hidden, then holderName is empty`() {
+        val state = createFactory(
+            showCardholderName = false,
+            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+        ).createInitialState()
+
+        assertEquals("", state.holderName.text)
+    }
+
+    @Test
+    fun `when no holder name is prefilled, then holderName is empty`() {
+        val state = createFactory(showCardholderName = true, prefillParams = null).createInitialState()
+
+        assertEquals("", state.holderName.text)
     }
     // endregion
 
@@ -276,6 +304,7 @@ internal class CardComponentStateFactoryTest {
         billingAddressParams: BillingAddressParams = BillingAddressParams.None,
         cvcVisibility: CVCVisibility = CVCVisibility.ALWAYS_SHOW,
         installmentParams: InstallmentParams = InstallmentParams(),
+        prefillParams: CardPrefillParams? = null,
     ) = CardComponentStateFactory(
         componentParams = CardComponentParams(
             showCardholderName = showCardholderName,
@@ -289,6 +318,7 @@ internal class CardComponentStateFactoryTest {
             storedCVCVisibility = StoredCVCVisibility.SHOW,
             showCardScanner = true,
             installmentParams = installmentParams,
+            prefillParams = prefillParams,
         ),
     )
 }

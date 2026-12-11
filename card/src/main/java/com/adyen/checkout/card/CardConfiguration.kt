@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.card
 
+import android.os.Parcelable
 import com.adyen.checkout.core.common.CardBrand
 import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.components.CheckoutConfiguration
@@ -33,7 +34,20 @@ data class CardConfiguration internal constructor(
     val supportedCardBrands: List<CardBrand>?,
     val showCardScanner: Boolean?,
     val installmentConfiguration: InstallmentConfiguration?,
-) : Configuration
+    val prefillData: PrefillData?,
+) : Configuration {
+
+    /**
+     * Data that is used to prefill the input fields of the card payment method. The shopper can still edit the
+     * prefilled values.
+     *
+     * @property holderName The cardholder name. It is only prefilled when the cardholder name field is shown.
+     */
+    @Parcelize
+    class PrefillData(
+        val holderName: String,
+    ) : Parcelable
+}
 
 /**
  * Adds a [CardConfiguration] to the [CheckoutConfiguration] to configure the card payment method.
@@ -55,6 +69,8 @@ data class CardConfiguration internal constructor(
  * @param showCardScanner Whether the card scanner should be shown.
  * @param installmentConfiguration The configuration of the installment options shown to the shopper. Not applicable
  * for the sessions flow.
+ * @param prefillData The data used to prefill the input fields of the card payment method, such as the cardholder
+ * name.
  */
 @Suppress("LongParameterList")
 @JvmOverloads
@@ -70,6 +86,7 @@ fun CheckoutConfigurationScope.card(
     supportedCardBrands: List<CardBrand>? = null,
     showCardScanner: Boolean? = null,
     installmentConfiguration: InstallmentConfiguration? = null,
+    prefillData: CardConfiguration.PrefillData? = null,
 ) {
     val config = CardConfiguration(
         billingAddressMode = billingAddressMode,
@@ -83,6 +100,7 @@ fun CheckoutConfigurationScope.card(
         supportedCardBrands = supportedCardBrands,
         showCardScanner = showCardScanner,
         installmentConfiguration = installmentConfiguration,
+        prefillData = prefillData,
     )
     addConfiguration(config)
 }

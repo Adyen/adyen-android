@@ -23,4 +23,5 @@ internal data class CardComponentParams(
     val storedCVCVisibility: StoredCVCVisibility,
     val showCardScanner: Boolean,
     val installmentParams: InstallmentParams?,
+    val prefillParams: CardPrefillParams?,
 )
