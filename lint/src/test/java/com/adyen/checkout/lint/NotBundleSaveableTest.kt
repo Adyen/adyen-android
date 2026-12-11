@@ -141,6 +141,41 @@ internal class NotBundleSaveableTest {
     }
 
     @Test
+    fun whenConcreteCollectionContainsNotSaveable_thenIssueIsDetected() {
+        check(
+            """
+            package test
+
+            import androidx.compose.foundation.lazy.LazyListScope
+            import java.util.ArrayList
+            import java.util.HashMap
+
+            class PlainKey
+            class Keys : ArrayList<PlainKey>()
+
+            fun LazyListScope.content(list: ArrayList<PlainKey>, map: HashMap<String, PlainKey>, keys: Keys) {
+                item(key = list) {}
+                item(key = map) {}
+                item(key = keys) {}
+            }
+            """,
+        ).expect(
+            """
+            src/test/Test.kt:11: Error: Key of type ArrayList<PlainKey> can't be saved in a Bundle, use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                item(key = list) {}
+                           ~~~~
+            src/test/Test.kt:12: Error: Key of type HashMap<String, PlainKey> can't be saved in a Bundle, use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                item(key = map) {}
+                           ~~~
+            src/test/Test.kt:13: Error: Key of type Keys can't be saved in a Bundle, use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                item(key = keys) {}
+                           ~~~~
+            3 errors, 0 warnings
+            """,
+        )
+    }
+
+    @Test
     fun whenKeysAreSaveable_thenNoIssueIsDetected() {
         check(
             """
@@ -150,13 +185,25 @@ internal class NotBundleSaveableTest {
             import androidx.compose.foundation.lazy.LazyListScope
             import androidx.compose.foundation.lazy.items
             import java.io.Serializable
+            import java.util.ArrayList
+            import java.util.HashMap
 
             enum class EnumKey { A }
             class ParcelableKey : Parcelable
             class SerializableKey : Serializable
             class Item(val id: String, val parcelableKey: ParcelableKey?)
+            class Ids : ArrayList<String>()
 
-            fun LazyListScope.content(list: List<Item>, nullableId: Long?) {
+            fun LazyListScope.content(
+                list: List<Item>,
+                nullableId: Long?,
+                strings: ArrayList<String>,
+                map: HashMap<String, Long>,
+                ids: Ids,
+            ) {
+                item(key = strings) {}
+                item(key = map) {}
+                item(key = ids) {}
                 item(key = "header") {}
                 item(key = 1) {}
                 item(key = nullableId) {}

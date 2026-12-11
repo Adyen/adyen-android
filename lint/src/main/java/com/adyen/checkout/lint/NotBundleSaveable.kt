@@ -146,9 +146,19 @@ internal class NotBundleSaveableDetector : Detector(), SourceCodeScanner {
         val psiClass = type.resolve() ?: return null
         val qualifiedName = psiClass.qualifiedName
         val evaluator = context.evaluator
+        // A Serializable collection still fails to save when its elements can't be, so the elements decide. They are
+        // resolved as seen from the collection interface, which also covers subclasses that fix the element type.
+        val collection = COLLECTION_TYPE_PARAMETERS.entries.firstOrNull { (collectionName, _) ->
+            evaluator.inheritsFrom(psiClass, collectionName, false)
+        }
         return when {
             psiClass is PsiTypeParameter || qualifiedName == OBJECT -> null
-            qualifiedName in COLLECTIONS -> type.parameters.map { isSaveable(context, it) }.combine()
+            collection != null -> collection.value
+                .map { index ->
+                    PsiUtil.substituteTypeParameter(type, collection.key, index, false)?.let { isSaveable(context, it) }
+                }
+                .combine()
+
             qualifiedName == CHAR_SEQUENCE || psiClass.isEnum -> true
             SAVEABLE_SUPERTYPES.any { evaluator.inheritsFrom(psiClass, it, false) } -> true
             else -> false
@@ -171,7 +181,10 @@ internal class NotBundleSaveableDetector : Detector(), SourceCodeScanner {
         private const val KEY_PARAMETER = "key"
         private const val OBJECT = "java.lang.Object"
         private const val CHAR_SEQUENCE = "java.lang.CharSequence"
-        private val COLLECTIONS = setOf("java.util.List", "java.util.Set", "java.util.Map", "java.util.Collection")
+        private val COLLECTION_TYPE_PARAMETERS = mapOf(
+            "java.util.Collection" to listOf(0),
+            "java.util.Map" to listOf(0, 1),
+        )
         private val SAVEABLE_SUPERTYPES = listOf("android.os.Parcelable", "java.io.Serializable")
     }
 }
