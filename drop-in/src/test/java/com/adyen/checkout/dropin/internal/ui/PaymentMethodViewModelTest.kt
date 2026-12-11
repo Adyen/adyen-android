@@ -125,8 +125,6 @@ internal class PaymentMethodViewModelTest {
 
         val input = assertInstanceOf<PaymentMethodViewState.Regular>(viewModel.paymentMethodViewState)
         assertEquals("Cards", input.paymentMethodName)
-        assertEquals(CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION, input.description)
-        assertEquals("$9.99", input.formattedAmount)
     }
 
     @Test

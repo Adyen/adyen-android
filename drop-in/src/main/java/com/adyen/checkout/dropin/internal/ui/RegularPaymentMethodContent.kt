@@ -20,14 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.lifecycle.SavedStateHandle
-import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
-import com.adyen.checkout.core.common.localization.internal.helper.resolveString
 import com.adyen.checkout.dropin.internal.helper.SavedStateBackStackPersister
 import com.adyen.checkout.ui.internal.element.button.PrimaryButton
 import com.adyen.checkout.ui.internal.helper.CheckoutThemePreviewWrapper
 import com.adyen.checkout.ui.internal.helper.ThemePreviewParameterProvider
-import com.adyen.checkout.ui.internal.text.Body
-import com.adyen.checkout.ui.internal.theme.CheckoutThemeProvider
 import com.adyen.checkout.ui.internal.theme.Dimensions
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
@@ -51,19 +47,6 @@ internal fun RegularPaymentMethodContent(
                 .imePadding()
                 .verticalScroll(rememberScrollState()),
         ) {
-            viewState.description?.let {
-                Body(
-                    text = resolveString(it, viewState.formattedAmount),
-                    color = CheckoutThemeProvider.colors.textSecondary,
-                    modifier = Modifier.padding(
-                        start = Dimensions.Spacing.Large,
-                        top = Dimensions.Spacing.ExtraSmall,
-                        end = Dimensions.Spacing.Large,
-                        bottom = Dimensions.Spacing.Medium,
-                    ),
-                )
-            }
-
             Column(modifier = Modifier.padding(Dimensions.Spacing.Large)) {
                 content()
             }
@@ -81,8 +64,6 @@ private fun RegularPaymentMethodContentPreview(
             navigator = DropInNavigator(SavedStateBackStackPersister(SavedStateHandle())),
             viewState = PaymentMethodViewState.Regular(
                 paymentMethodName = "Cards",
-                description = CheckoutLocalizationKey.DROPIN_PAYMENT_METHOD_CARD_DESCRIPTION,
-                formattedAmount = "$140.98",
             ),
             // Stands in for the payment method component, which cannot be built without a controller.
             content = {
