@@ -758,18 +758,20 @@ public abstract class com/adyen/checkout/core/components/CheckoutCallbacks {
 public final class com/adyen/checkout/core/components/CheckoutConfiguration : android/os/Parcelable {
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
-	public fun <init> (Lcom/adyen/checkout/core/common/Environment;Ljava/lang/String;Ljava/util/Locale;Lcom/adyen/checkout/core/components/AnalyticsConfiguration;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;)V
-	public synthetic fun <init> (Lcom/adyen/checkout/core/common/Environment;Ljava/lang/String;Ljava/util/Locale;Lcom/adyen/checkout/core/components/AnalyticsConfiguration;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/adyen/checkout/core/common/Environment;Ljava/lang/String;Ljava/util/Locale;Lcom/adyen/checkout/core/components/AnalyticsConfiguration;Ljava/lang/Boolean;Lcom/adyen/checkout/core/components/PrefillData;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lcom/adyen/checkout/core/common/Environment;Ljava/lang/String;Ljava/util/Locale;Lcom/adyen/checkout/core/components/AnalyticsConfiguration;Ljava/lang/Boolean;Lcom/adyen/checkout/core/components/PrefillData;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lcom/adyen/checkout/core/common/Environment;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/util/Locale;
 	public final fun component4 ()Lcom/adyen/checkout/core/components/AnalyticsConfiguration;
 	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Lcom/adyen/checkout/core/components/PrefillData;
 	public final fun describeContents ()I
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAnalyticsConfiguration ()Lcom/adyen/checkout/core/components/AnalyticsConfiguration;
 	public final fun getClientKey ()Ljava/lang/String;
 	public final fun getEnvironment ()Lcom/adyen/checkout/core/common/Environment;
+	public final fun getPrefillData ()Lcom/adyen/checkout/core/components/PrefillData;
 	public final fun getShopperLocale ()Ljava/util/Locale;
 	public final fun getShowSubmitButton ()Ljava/lang/Boolean;
 	public fun hashCode ()I
