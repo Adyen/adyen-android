@@ -25,13 +25,15 @@ import kotlinx.parcelize.Parcelize
  * @property socialSecurityNumber The social security number of the shopper, for example the CPF or CNPJ in Brazil.
  */
 @Parcelize
-public class PrefillData @JvmOverloads constructor(
+public data class PrefillData @JvmOverloads constructor(
     public val shopperName: ShopperName? = null,
     public val shopperEmail: String? = null,
     public val phoneNumber: PhoneNumber? = null,
     public val billingAddress: Address? = null,
     public val socialSecurityNumber: String? = null,
 ) : Parcelable {
+
+    override fun toString(): String = "PrefillData(...)"
 
     /**
      * The name of the shopper.
@@ -40,10 +42,13 @@ public class PrefillData @JvmOverloads constructor(
      * @property lastName The last name of the shopper.
      */
     @Parcelize
-    public class ShopperName(
+    public data class ShopperName(
         public val firstName: String,
         public val lastName: String,
-    ) : Parcelable
+    ) : Parcelable {
+
+        override fun toString(): String = "ShopperName(...)"
+    }
 
     /**
      * A phone number split into the country calling code and the number.
@@ -52,10 +57,13 @@ public class PrefillData @JvmOverloads constructor(
      * @property number The phone number without the calling code.
      */
     @Parcelize
-    public class PhoneNumber(
+    public data class PhoneNumber(
         public val callingCode: String,
         public val number: String,
-    ) : Parcelable
+    ) : Parcelable {
+
+        override fun toString(): String = "PhoneNumber(...)"
+    }
 
     /**
      * An address of the shopper. Every value is optional, so that a part of an address can be prefilled.
@@ -68,12 +76,15 @@ public class PrefillData @JvmOverloads constructor(
      * @property country The ISO 3166-1 alpha-2 code of the country, for example `NL`.
      */
     @Parcelize
-    public class Address @JvmOverloads constructor(
+    public data class Address @JvmOverloads constructor(
         public val street: String? = null,
         public val houseNumberOrName: String? = null,
         public val postalCode: String? = null,
         public val city: String? = null,
         public val stateOrProvince: String? = null,
         public val country: String? = null,
-    ) : Parcelable
+    ) : Parcelable {
+
+        override fun toString(): String = "Address(...)"
+    }
 }

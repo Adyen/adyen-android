@@ -821,12 +821,22 @@ public final class com/adyen/checkout/core/components/PrefillData : android/os/P
 	public fun <init> (Lcom/adyen/checkout/core/components/PrefillData$ShopperName;Ljava/lang/String;Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;Lcom/adyen/checkout/core/components/PrefillData$Address;)V
 	public fun <init> (Lcom/adyen/checkout/core/components/PrefillData$ShopperName;Ljava/lang/String;Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;Lcom/adyen/checkout/core/components/PrefillData$Address;Ljava/lang/String;)V
 	public synthetic fun <init> (Lcom/adyen/checkout/core/components/PrefillData$ShopperName;Ljava/lang/String;Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;Lcom/adyen/checkout/core/components/PrefillData$Address;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/adyen/checkout/core/components/PrefillData$ShopperName;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;
+	public final fun component4 ()Lcom/adyen/checkout/core/components/PrefillData$Address;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Lcom/adyen/checkout/core/components/PrefillData$ShopperName;Ljava/lang/String;Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;Lcom/adyen/checkout/core/components/PrefillData$Address;Ljava/lang/String;)Lcom/adyen/checkout/core/components/PrefillData;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/PrefillData;Lcom/adyen/checkout/core/components/PrefillData$ShopperName;Ljava/lang/String;Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;Lcom/adyen/checkout/core/components/PrefillData$Address;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/PrefillData;
 	public final fun describeContents ()I
+	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBillingAddress ()Lcom/adyen/checkout/core/components/PrefillData$Address;
 	public final fun getPhoneNumber ()Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;
 	public final fun getShopperEmail ()Ljava/lang/String;
 	public final fun getShopperName ()Lcom/adyen/checkout/core/components/PrefillData$ShopperName;
 	public final fun getSocialSecurityNumber ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
@@ -841,13 +851,24 @@ public final class com/adyen/checkout/core/components/PrefillData$Address : andr
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/PrefillData$Address;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/PrefillData$Address;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/PrefillData$Address;
 	public final fun describeContents ()I
+	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCity ()Ljava/lang/String;
 	public final fun getCountry ()Ljava/lang/String;
 	public final fun getHouseNumberOrName ()Ljava/lang/String;
 	public final fun getPostalCode ()Ljava/lang/String;
 	public final fun getStateOrProvince ()Ljava/lang/String;
 	public final fun getStreet ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
@@ -855,9 +876,16 @@ public final class com/adyen/checkout/core/components/PrefillData$PhoneNumber : 
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/PrefillData$PhoneNumber;
 	public final fun describeContents ()I
+	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCallingCode ()Ljava/lang/String;
 	public final fun getNumber ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
@@ -865,9 +893,16 @@ public final class com/adyen/checkout/core/components/PrefillData$ShopperName : 
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/adyen/checkout/core/components/PrefillData$ShopperName;
+	public static synthetic fun copy$default (Lcom/adyen/checkout/core/components/PrefillData$ShopperName;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/adyen/checkout/core/components/PrefillData$ShopperName;
 	public final fun describeContents ()I
+	public fun equals (Ljava/lang/Object;)Z
 	public final fun getFirstName ()Ljava/lang/String;
 	public final fun getLastName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 	public final fun writeToParcel (Landroid/os/Parcel;I)V
 }
 
