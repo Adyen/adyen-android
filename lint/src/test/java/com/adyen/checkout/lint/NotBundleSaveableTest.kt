@@ -208,6 +208,102 @@ internal class NotBundleSaveableTest {
         ).expectClean()
     }
 
+    @Test
+    fun whenRememberSaveableValueIsNotSaveable_thenIssueIsDetected() {
+        check(
+            """
+            package test
+
+            import androidx.compose.runtime.getValue
+            import androidx.compose.runtime.mutableStateOf
+            import androidx.compose.runtime.saveable.rememberSaveable
+            import androidx.compose.runtime.setValue
+
+            class PlainValue
+
+            fun content() {
+                val plain = rememberSaveable { PlainValue() }
+                val state = rememberSaveable { mutableStateOf(PlainValue()) }
+                var delegated by rememberSaveable { mutableStateOf<PlainValue?>(null) }
+            }
+            """,
+        ).expect(
+            """
+            src/test/Test.kt:11: Error: Value of type PlainValue can't be saved in a Bundle, pass a saver or use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                val plain = rememberSaveable { PlainValue() }
+                            ~~~~~~~~~~~~~~~~
+            src/test/Test.kt:12: Error: Value of type PlainValue can't be saved in a Bundle, pass a saver or use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                val state = rememberSaveable { mutableStateOf(PlainValue()) }
+                            ~~~~~~~~~~~~~~~~
+            src/test/Test.kt:13: Error: Value of type PlainValue can't be saved in a Bundle, pass a saver or use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                var delegated by rememberSaveable { mutableStateOf<PlainValue?>(null) }
+                                 ~~~~~~~~~~~~~~~~
+            3 errors, 0 warnings
+            """,
+        )
+    }
+
+    @Test
+    fun whenRememberSaveableValueIsSaveable_thenNoIssueIsDetected() {
+        check(
+            """
+            package test
+
+            import androidx.compose.runtime.getValue
+            import androidx.compose.runtime.mutableIntStateOf
+            import androidx.compose.runtime.mutableStateOf
+            import androidx.compose.runtime.saveable.rememberSaveable
+            import androidx.compose.runtime.setValue
+
+            class PlainValue
+
+            fun content(input: PlainValue) {
+                val text = rememberSaveable { "text" }
+                var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+                var count by rememberSaveable { mutableIntStateOf(0) }
+                var backStack by rememberSaveable(input) { mutableStateOf(emptyList<String>()) }
+            }
+            """,
+        ).expectClean()
+    }
+
+    @Test
+    fun whenRememberSaveableHasSaver_thenNoIssueIsDetected() {
+        check(
+            """
+            package test
+
+            import androidx.compose.runtime.mutableStateOf
+            import androidx.compose.runtime.saveable.Saver
+            import androidx.compose.runtime.saveable.rememberSaveable
+
+            class PlainValue
+
+            fun content(saver: Saver<PlainValue, Any>) {
+                val plain = rememberSaveable(saver = saver) { PlainValue() }
+                val state = rememberSaveable(stateSaver = saver) { mutableStateOf(PlainValue()) }
+            }
+            """,
+        ).expectClean()
+    }
+
+    @Test
+    fun whenLookAlikeRememberSaveableIsCalled_thenNoIssueIsDetected() {
+        check(
+            """
+            package test
+
+            class PlainValue
+
+            fun <T> rememberSaveable(init: () -> T): T = init()
+
+            fun content() {
+                val plain = rememberSaveable { PlainValue() }
+            }
+            """,
+        ).expectClean()
+    }
+
     private fun check(source: String): TestLintResult = lint()
         .files(*STUBS, kotlin("src/test/Test.kt", source).indented())
         .issues(NOT_BUNDLE_SAVEABLE_ISSUE)
@@ -263,6 +359,56 @@ internal class NotBundleSaveableTest {
                 fun HorizontalPager(state: Any, key: ((index: Int) -> Any)? = null, pageContent: (Int) -> Unit) = Unit
 
                 fun VerticalPager(state: Any, key: ((index: Int) -> Any)? = null, pageContent: (Int) -> Unit) = Unit
+                """,
+            ).indented(),
+            kotlin(
+                """
+                package androidx.compose.runtime
+
+                import kotlin.reflect.KProperty
+
+                interface State<T> {
+                    val value: T
+                }
+
+                interface MutableState<T> : State<T> {
+                    override var value: T
+                }
+
+                interface MutableIntState : MutableState<Int>
+
+                fun <T> mutableStateOf(value: T): MutableState<T> = TODO()
+
+                fun mutableIntStateOf(value: Int): MutableIntState = TODO()
+
+                operator fun <T> State<T>.getValue(thisObj: Any?, property: KProperty<*>): T = value
+
+                operator fun <T> MutableState<T>.setValue(thisObj: Any?, property: KProperty<*>, value: T) = Unit
+                """,
+            ).indented(),
+            kotlin(
+                """
+                package androidx.compose.runtime.saveable
+
+                import androidx.compose.runtime.MutableState
+
+                interface Saver<Original, Saveable : Any>
+
+                fun <T> autoSaver(): Saver<T, Any> = TODO()
+
+                fun <T : Any> rememberSaveable(
+                    vararg inputs: Any?,
+                    saver: Saver<T, out Any> = autoSaver(),
+                    key: String? = null,
+                    init: () -> T,
+                ): T = init()
+
+                fun <T> rememberSaveable(
+                    vararg inputs: Any?,
+                    stateSaver: Saver<T, out Any>,
+                    key: String? = null,
+                    init: () -> MutableState<T>,
+                ): MutableState<T> = init()
                 """,
             ).indented(),
         )

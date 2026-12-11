@@ -23,6 +23,7 @@ import com.intellij.psi.PsiPrimitiveType
 import com.intellij.psi.PsiType
 import com.intellij.psi.PsiTypeParameter
 import com.intellij.psi.PsiWildcardType
+import com.intellij.psi.util.PsiUtil
 import org.jetbrains.uast.UCallExpression
 import org.jetbrains.uast.UCallableReferenceExpression
 import org.jetbrains.uast.UExpression
@@ -35,9 +36,9 @@ internal val NOT_BUNDLE_SAVEABLE_ISSUE = Issue.create(
     id = "NotBundleSaveable",
     briefDescription = "Value can't be saved in a Bundle",
     explanation = """
-        Lazy layout and pager keys are saved in a Bundle to restore the scroll position, so they have to be a type a
-         Bundle supports, such as a String, primitive, enum, Parcelable or Serializable. Otherwise saving the state
-         crashes.
+        Lazy layout and pager keys, and rememberSaveable values without a custom saver, are saved in a Bundle, so they
+         have to be a type a Bundle supports, such as a String, primitive, enum, Parcelable or Serializable. Otherwise
+         saving the state crashes.
     """.trimIndent().replace(Regex("(\n*)\n"), "$1"),
     implementation = Implementation(NotBundleSaveableDetector::class.java, Scope.JAVA_FILE_SCOPE),
     category = Category.CORRECTNESS,
@@ -54,18 +55,45 @@ internal class NotBundleSaveableDetector : Detector(), SourceCodeScanner {
         "stickyHeader",
         "HorizontalPager",
         "VerticalPager",
+        REMEMBER_SAVEABLE,
     )
 
     override fun visitMethodCall(context: JavaContext, node: UCallExpression, method: PsiMethod) {
         val packageName = context.evaluator.getPackage(method)?.qualifiedName ?: return
-        if (!packageName.startsWith(LAZY_PACKAGE) && packageName != PAGER_PACKAGE) return
-
-        val key = context.evaluator.computeArgumentMapping(node, method)
+        val argumentsByName = context.evaluator.computeArgumentMapping(node, method)
             .entries
-            .firstOrNull { (_, parameter) -> parameter.name == KEY_PARAMETER }
-            ?.key
-            ?: return
+            .associate { (argument, parameter) -> parameter.name to argument }
 
+        when {
+            method.name == REMEMBER_SAVEABLE && packageName == SAVEABLE_PACKAGE ->
+                checkRememberSaveable(context, node, argumentsByName)
+
+            packageName.startsWith(LAZY_PACKAGE) || packageName == PAGER_PACKAGE ->
+                argumentsByName[KEY_PARAMETER]?.let { checkKey(context, it) }
+        }
+    }
+
+    // Without a saver the value goes through autoSaver, which saves the value of a MutableState rather than the state.
+    private fun checkRememberSaveable(
+        context: JavaContext,
+        node: UCallExpression,
+        argumentsByName: Map<String, UExpression>,
+    ) {
+        if (SAVER_PARAMETERS.any { it in argumentsByName }) return
+        val returnType = node.getExpressionType() ?: return
+        val type = PsiUtil.substituteTypeParameter(returnType, MUTABLE_STATE, 0, false) ?: returnType
+        if (isSaveable(context, type) == false) {
+            context.report(
+                NOT_BUNDLE_SAVEABLE_ISSUE,
+                node,
+                context.getCallLocation(node, includeReceiver = false, includeArguments = false),
+                "Value of type ${type.presentableText} can't be saved in a Bundle, pass a saver or use a String, " +
+                    "primitive, enum, Parcelable or Serializable",
+            )
+        }
+    }
+
+    private fun checkKey(context: JavaContext, key: UExpression) {
         keyValues(key).forEach { value ->
             val type = value.getExpressionType() ?: return@forEach
             if (isSaveable(context, type) == false) {
@@ -136,6 +164,10 @@ internal class NotBundleSaveableDetector : Detector(), SourceCodeScanner {
     companion object {
         private const val LAZY_PACKAGE = "androidx.compose.foundation.lazy"
         private const val PAGER_PACKAGE = "androidx.compose.foundation.pager"
+        private const val SAVEABLE_PACKAGE = "androidx.compose.runtime.saveable"
+        private const val REMEMBER_SAVEABLE = "rememberSaveable"
+        private const val MUTABLE_STATE = "androidx.compose.runtime.MutableState"
+        private val SAVER_PARAMETERS = listOf("saver", "stateSaver")
         private const val KEY_PARAMETER = "key"
         private const val OBJECT = "java.lang.Object"
         private const val CHAR_SEQUENCE = "java.lang.CharSequence"
