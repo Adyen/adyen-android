@@ -21,6 +21,8 @@ import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.MethodSource
@@ -41,6 +43,28 @@ internal class CardConfigDataGeneratorTest {
         val result = cardConfigDataGenerator.generate(configuration, isStored)
 
         assertEquals(expected, result)
+    }
+
+    @Test
+    fun `when a holder name is prefilled, then it is not part of the generated data`() {
+        val params = createCardComponentParams(
+            showCardholderName = true,
+            supportedCardBrands = emptyList(),
+            showSupportedCardBrandLogos = true,
+            showStorePaymentMethod = true,
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+            koreanAuthenticationVisibility = CheckoutFieldVisibility.HIDE,
+            installmentParams = null,
+            billingAddressParams = BillingAddressParams.None,
+            cvcVisibility = CVCVisibility.ALWAYS_SHOW,
+            storedCVCVisibility = StoredCVCVisibility.SHOW,
+            showCardScanner = true,
+            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+        )
+
+        val result = CardConfigDataGenerator(createCheckoutParams(showSubmitButton = true)).generate(params, false)
+
+        assertFalse(result.values.any { it.contains("J. Smith") })
     }
 
     companion object {
