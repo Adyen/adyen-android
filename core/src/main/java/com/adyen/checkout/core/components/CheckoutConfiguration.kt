@@ -38,6 +38,7 @@ import java.util.Locale
  * @property analyticsConfiguration A configuration for the internal analytics of the library.
  * @property showSubmitButton Determines if the submit button should be visible or not. For drop-in this will be
  * ignored.
+ * @property prefillData Data about the shopper that is used to prefill the input fields of the payment methods.
  */
 @Parcelize
 @ConsistentCopyVisibility
@@ -47,6 +48,7 @@ public data class CheckoutConfiguration internal constructor(
     val shopperLocale: Locale?,
     val analyticsConfiguration: AnalyticsConfiguration?,
     val showSubmitButton: Boolean?,
+    val prefillData: PrefillData?,
     private val availableConfigurations: Map<String, Configuration>,
 ) : Parcelable {
 
@@ -61,6 +63,7 @@ public data class CheckoutConfiguration internal constructor(
         shopperLocale: Locale? = null,
         analyticsConfiguration: AnalyticsConfiguration? = null,
         showSubmitButton: Boolean? = null,
+        prefillData: PrefillData? = null,
         configurationBlock: CheckoutConfigurationScope.() -> Unit = {},
     ) : this(
         environment = environment,
@@ -68,6 +71,7 @@ public data class CheckoutConfiguration internal constructor(
         shopperLocale = shopperLocale,
         analyticsConfiguration = analyticsConfiguration,
         showSubmitButton = showSubmitButton,
+        prefillData = prefillData,
         availableConfigurations = CheckoutConfigurationScope().apply(configurationBlock).getConfigurations(),
     )
 
