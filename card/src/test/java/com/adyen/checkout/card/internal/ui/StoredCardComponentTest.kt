@@ -345,6 +345,7 @@ internal class StoredCardComponentTest(
         storedCVCVisibility = storedCVCVisibility,
         showCardScanner = false,
         installmentParams = null,
+        prefillParams = null,
     )
 
     companion object {

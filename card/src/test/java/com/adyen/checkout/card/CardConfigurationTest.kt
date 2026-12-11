@@ -59,5 +59,6 @@ internal class CardConfigurationTest {
             ),
             showInstallmentAmount = true,
         ),
+        prefillData = null,
     )
 }
