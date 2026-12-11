@@ -26,6 +26,8 @@ v6 is rooted in exactly two modules: **`core`** (`com.adyen.checkout.core`) and 
 - It is annotated **`@Deprecated("Deprecated. This will be removed in a future release.")`**.
 - It uses **v5 patterns**: `XComponentProvider` / `PROVIDER` and `XDelegate` to wire components, `AdyenComponentView` with XML layouts under `res/layout`, or `Configuration.Builder`.
 
+When the last v5 code leaves a module, enable `checkoutApiGuard { enable() }` in its `build.gradle`. Explicit API mode applies to the whole module, so it cannot be turned on while v5 code remains.
+
 `cse`, `card-scanning`, `test-core` and `lint` are shared infrastructure serving both generations — they are not going away.
 
 To move a v5 payment method to v6, use the `android-migrate-payment-method-v6` skill.

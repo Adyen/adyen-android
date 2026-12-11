@@ -16,10 +16,10 @@ package com.adyen.checkout.core.common
  * @param value The funding source, for example `credit` or `debit`.
  */
 @JvmInline
-value class CardFundingSource(val value: String) {
+public value class CardFundingSource(public val value: String) {
 
-    companion object {
-        val CREDIT = CardFundingSource("credit")
-        val DEBIT = CardFundingSource("debit")
+    public companion object {
+        public val CREDIT: CardFundingSource = CardFundingSource("credit")
+        public val DEBIT: CardFundingSource = CardFundingSource("debit")
     }
 }

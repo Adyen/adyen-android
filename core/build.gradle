@@ -17,6 +17,10 @@ checkoutPublishing {
     description = "Adyen Checkout Core module."
 }
 
+checkoutApiGuard {
+    enable()
+}
+
 android {
     // TODO fix the namespace since we're already using this
     namespace 'com.adyen.checkout.core'

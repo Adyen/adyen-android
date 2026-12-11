@@ -21,7 +21,7 @@ import com.adyen.checkout.core.common.CardFundingSource
  * [CardFundingSource.DEBIT], when the response splits cards by funding source. `null` otherwise.
  */
 @ConsistentCopyVisibility
-data class CardPaymentMethod internal constructor(
+public data class CardPaymentMethod internal constructor(
     override val id: String,
     override val type: String,
     override val name: String,
