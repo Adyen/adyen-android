@@ -13,17 +13,17 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class AppData(
+public data class AppData(
     val id: String,
     val name: String,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val ID = "id"
         private const val NAME = "name"
 
         @JvmField
-        val SERIALIZER: Serializer<AppData> = object : Serializer<AppData> {
+        public val SERIALIZER: Serializer<AppData> = object : Serializer<AppData> {
             override fun serialize(modelObject: AppData): JSONObject {
                 return JSONObject().apply {
                     put(ID, modelObject.id)

@@ -13,7 +13,7 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class Configuration(
+public data class Configuration(
     val merchantId: String? = null,
     val gatewayMerchantId: String? = null,
     val intent: String? = null,
@@ -22,7 +22,7 @@ data class Configuration(
     val scopeId: String? = null,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
 
         // Google Pay
         private const val MERCHANT_ID = "merchantId"
@@ -39,7 +39,7 @@ data class Configuration(
         private const val SCOPE_ID = "scopeId"
 
         @JvmField
-        val SERIALIZER: Serializer<Configuration> = object : Serializer<Configuration> {
+        public val SERIALIZER: Serializer<Configuration> = object : Serializer<Configuration> {
             override fun serialize(modelObject: Configuration): JSONObject {
                 return JSONObject().apply {
                     putOpt(MERCHANT_ID, modelObject.merchantId)

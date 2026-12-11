@@ -33,7 +33,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 
 @Suppress("LongParameterList")
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class GenericStoredPaymentComponent(
+public class GenericStoredPaymentComponent(
     private val storedPaymentMethod: StoredPaymentMethodResponse,
     private val analyticsManager: AnalyticsManager,
     private val sdkDataProvider: SdkDataProvider,
@@ -110,5 +110,5 @@ class GenericStoredPaymentComponent(
         componentState.handleIntent(GenericIntent.UpdateLoading(isLoading))
     }
 
-    override fun onCleared() = Unit
+    override fun onCleared(): Unit = Unit
 }

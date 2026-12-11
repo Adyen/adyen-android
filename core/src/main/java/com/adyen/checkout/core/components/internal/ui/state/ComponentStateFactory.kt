@@ -11,7 +11,7 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ComponentStateFactory<S : ComponentState> {
+public interface ComponentStateFactory<S : ComponentState> {
 
-    fun createInitialState(): S
+    public fun createInitialState(): S
 }

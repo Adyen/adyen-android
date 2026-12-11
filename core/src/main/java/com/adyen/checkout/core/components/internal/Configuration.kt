@@ -12,4 +12,4 @@ import android.os.Parcelable
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface Configuration : Parcelable
+public interface Configuration : Parcelable

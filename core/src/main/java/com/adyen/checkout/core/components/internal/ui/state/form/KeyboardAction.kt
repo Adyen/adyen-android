@@ -17,7 +17,7 @@ import androidx.annotation.RestrictTo
  * tested on the JVM. The view layer maps it to an `ImeAction`.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class KeyboardAction {
+public enum class KeyboardAction {
 
     /**
      * Moves focus to the next text input.

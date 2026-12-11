@@ -19,7 +19,7 @@ import androidx.annotation.RestrictTo
  * Only visible items are added to the list.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class FormState<Id : FormElementId>(
+public data class FormState<Id : FormElementId>(
     val elements: List<FormElementState<Id>>,
 ) {
 
@@ -33,7 +33,7 @@ data class FormState<Id : FormElementId>(
      *
      * A hidden element does not exist in the list and therefore returns false here.
      */
-    fun isElementVisibleAndValid(id: Id): Boolean {
+    public fun isElementVisibleAndValid(id: Id): Boolean {
         return elements.any { it.id == id && it.isValid }
     }
 }

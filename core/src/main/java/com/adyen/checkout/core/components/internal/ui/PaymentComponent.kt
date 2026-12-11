@@ -14,16 +14,16 @@ import androidx.compose.ui.Modifier
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface PaymentComponent : EventComponent<PaymentComponentEvent> {
+public interface PaymentComponent : EventComponent<PaymentComponentEvent> {
 
     @Composable
-    fun Content(modifier: Modifier)
+    public fun Content(modifier: Modifier)
 
-    fun submit()
+    public fun submit()
 
-    fun requiresUserInteraction(): Boolean
+    public fun requiresUserInteraction(): Boolean
 
-    fun setLoading(isLoading: Boolean)
+    public fun setLoading(isLoading: Boolean)
 
-    fun onCleared()
+    public fun onCleared()
 }

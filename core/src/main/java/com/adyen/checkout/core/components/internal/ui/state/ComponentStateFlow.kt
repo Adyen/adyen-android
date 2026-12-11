@@ -22,12 +22,12 @@ import kotlinx.coroutines.flow.update
 @Suppress("UnnecessaryOptInAnnotation")
 @OptIn(ExperimentalForInheritanceCoroutinesApi::class)
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ComponentStateFlow<C : ComponentState, I : ComponentStateIntent> : StateFlow<C> {
-    fun handleIntent(intent: I)
+public interface ComponentStateFlow<C : ComponentState, I : ComponentStateIntent> : StateFlow<C> {
+    public fun handleIntent(intent: I)
 }
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <C : ComponentState, I : ComponentStateIntent> ComponentStateFlow(
+public fun <C : ComponentState, I : ComponentStateIntent> ComponentStateFlow(
     initialState: C,
     reducer: ComponentStateReducer<C, I>,
     validator: ComponentStateValidator<C>,
@@ -90,7 +90,7 @@ private class ComponentStateFlowImplementation<C : ComponentState, I : Component
 private const val SUBSCRIBE_TIMEOUT_MS = 5_000L
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <C : ComponentState, V : ViewState> ComponentStateFlow<C, *>.viewState(
+public fun <C : ComponentState, V : ViewState> ComponentStateFlow<C, *>.viewState(
     producer: ViewStateProducer<C, V>,
     coroutineScope: CoroutineScope,
 ): StateFlow<V> {

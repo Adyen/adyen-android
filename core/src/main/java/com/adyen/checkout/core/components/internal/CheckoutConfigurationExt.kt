@@ -19,6 +19,6 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
  * modules go through this function.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun CheckoutConfiguration.withShowSubmitButton(showSubmitButton: Boolean?): CheckoutConfiguration {
+public fun CheckoutConfiguration.withShowSubmitButton(showSubmitButton: Boolean?): CheckoutConfiguration {
     return copy(showSubmitButton = showSubmitButton)
 }

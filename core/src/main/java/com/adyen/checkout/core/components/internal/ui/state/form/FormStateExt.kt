@@ -15,7 +15,7 @@ import androidx.annotation.RestrictTo
  * If [afterElementId] is null or absent from the form, the search starts at the first element.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <Id : FormElementId> FormState<Id>.requestFocusOnFirstInvalidTextInput(
+public fun <Id : FormElementId> FormState<Id>.requestFocusOnFirstInvalidTextInput(
     showErrorIfPresent: Boolean,
     afterElementId: Id? = null,
 ): FocusRequest<Id>? {
@@ -33,7 +33,7 @@ fun <Id : FormElementId> FormState<Id>.requestFocusOnFirstInvalidTextInput(
  * Returns DONE for the last text input and NEXT for every other element.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <Id : FormElementId> FormState<Id>.keyboardActionFor(id: Id): KeyboardAction {
+public fun <Id : FormElementId> FormState<Id>.keyboardActionFor(id: Id): KeyboardAction {
     val lastTextInputId = elements.lastOrNull { it.id.isTextInput }?.id
     return if (id == lastTextInputId) KeyboardAction.DONE else KeyboardAction.NEXT
 }

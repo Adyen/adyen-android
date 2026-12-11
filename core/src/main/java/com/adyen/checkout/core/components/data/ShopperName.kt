@@ -14,21 +14,21 @@ import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
 @Parcelize
-data class ShopperName(
+public data class ShopperName(
     var firstName: String? = null,
     var infix: String? = null,
     var lastName: String? = null,
     var gender: String? = null,
 ) : ModelObject() {
 
-    companion object {
+    public companion object {
         private const val FIRST_NAME = "firstName"
         private const val INFIX = "infix"
         private const val LAST_NAME = "lastName"
         private const val GENDER = "gender"
 
         @JvmField
-        val SERIALIZER: Serializer<ShopperName> = object : Serializer<ShopperName> {
+        public val SERIALIZER: Serializer<ShopperName> = object : Serializer<ShopperName> {
             override fun serialize(modelObject: ShopperName): JSONObject {
                 return JSONObject().apply {
                     putOpt(FIRST_NAME, modelObject.firstName)

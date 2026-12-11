@@ -20,9 +20,9 @@ import kotlinx.coroutines.CoroutineScope
  * Factory interface for creating stored payment method components.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface StoredPaymentComponentFactory<T : PaymentComponent> : ComponentFactory {
+public interface StoredPaymentComponentFactory<T : PaymentComponent> : ComponentFactory {
 
-    fun create(
+    public fun create(
         storedPaymentMethod: StoredPaymentMethodResponse,
         coroutineScope: CoroutineScope,
         analyticsManager: AnalyticsManager,

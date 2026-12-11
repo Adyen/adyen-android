@@ -21,10 +21,10 @@ import kotlinx.coroutines.CoroutineScope
  * Factory interface for creating payment method components.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface PaymentComponentFactory<T : PaymentComponent> : ComponentFactory {
+public interface PaymentComponentFactory<T : PaymentComponent> : ComponentFactory {
 
     @Suppress("LongParameterList")
-    fun create(
+    public fun create(
         paymentMethod: RegularPaymentMethodResponse,
         coroutineScope: CoroutineScope,
         analyticsManager: AnalyticsManager,

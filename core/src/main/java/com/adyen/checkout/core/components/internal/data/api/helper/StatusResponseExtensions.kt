@@ -13,4 +13,4 @@ import com.adyen.checkout.core.components.internal.data.model.StatusResponse
 private const val RESULT_PENDING = "pending"
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun StatusResponse.isFinalResult() = RESULT_PENDING != resultCode
+public fun StatusResponse.isFinalResult(): Boolean = RESULT_PENDING != resultCode

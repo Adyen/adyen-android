@@ -88,7 +88,7 @@ public object GenericEvents {
     // This might move to the Input fields itself and not be bound to any component. But we should find a way to
     // define targets. We could create an enum for target per module
     @Suppress("Unused")
-    internal fun unfocus(
+    public fun unfocus(
         component: String,
         target: String,
     ): AnalyticsEvent.Info = AnalyticsEvent.Info(

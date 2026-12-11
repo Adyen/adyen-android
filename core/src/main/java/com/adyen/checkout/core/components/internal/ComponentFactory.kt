@@ -14,4 +14,4 @@ import androidx.annotation.RestrictTo
  * Marker interface for [PaymentComponentFactory] and [StoredPaymentComponentFactory].
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ComponentFactory
+public interface ComponentFactory

@@ -13,7 +13,7 @@ package com.adyen.checkout.core.components
  *
  * [OFF] disables logging entirely.
  */
-enum class CheckoutLogLevel {
+public enum class CheckoutLogLevel {
     VERBOSE,
     DEBUG,
     INFO,

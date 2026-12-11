@@ -11,12 +11,12 @@ package com.adyen.checkout.core.components.internal
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class AnalyticsParams(
+public data class AnalyticsParams(
     val level: AnalyticsParamsLevel,
 )
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-enum class AnalyticsParamsLevel(val priority: Int) {
+public enum class AnalyticsParamsLevel(internal val priority: Int) {
     INITIAL(1),
     ALL(2),
 }

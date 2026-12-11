@@ -32,7 +32,7 @@ import java.util.Locale
  * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
  * @return A [CheckoutController] instance.
  */
-fun CheckoutController(
+public fun CheckoutController(
     paymentMethod: PaymentMethod,
     context: CheckoutContext.Advanced,
     callbacks: AdvancedCheckoutCallbacks,
@@ -59,7 +59,7 @@ fun CheckoutController(
  * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
  * @return A [CheckoutController] instance.
  */
-fun CheckoutController(
+public fun CheckoutController(
     paymentMethod: PaymentMethod,
     context: CheckoutContext.Sessions,
     callbacks: SessionCheckoutCallbacks,
@@ -81,7 +81,7 @@ fun CheckoutController(
  * @param coroutineScope The [CoroutineScope] tied to the lifecycle that owns this controller.
  * @return A [CheckoutController] instance.
  */
-fun CheckoutController(
+public fun CheckoutController(
     context: CheckoutContext.ActionOnly,
     callbacks: ActionOnlyCheckoutCallbacks,
     coroutineScope: CoroutineScope,
@@ -99,7 +99,7 @@ fun CheckoutController(
  * Create an instance using one of the [CheckoutController] factory functions, then drive the flow through
  * [submit] and [handleReturn].
  */
-class CheckoutController internal constructor(
+public class CheckoutController internal constructor(
     private val flow: CheckoutFlow,
     internal val environment: Environment,
     internal val shopperLocale: Locale,
@@ -120,7 +120,7 @@ class CheckoutController internal constructor(
      * When [requiresUserInteraction] returns `false`, this can be called directly without waiting for
      * user input.
      */
-    fun submit() {
+    public fun submit() {
         flow.submit()
     }
 
@@ -135,7 +135,7 @@ class CheckoutController internal constructor(
      *
      * @return `true` if user interaction is needed, `false` otherwise.
      */
-    fun requiresUserInteraction(): Boolean = flow.requiresUserInteraction()
+    public fun requiresUserInteraction(): Boolean = flow.requiresUserInteraction()
 
     /**
      * Handles the return from an external redirect (e.g. a browser or third-party app).
@@ -145,7 +145,7 @@ class CheckoutController internal constructor(
      *
      * @param intent The [Intent] received by the app upon returning from the external redirect.
      */
-    fun handleReturn(intent: Intent) {
+    public fun handleReturn(intent: Intent) {
         flow.handleReturn(intent)
     }
 }

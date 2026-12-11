@@ -11,7 +11,7 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class GenericComponentStateValidator : ComponentStateValidator<GenericComponentState> {
+public class GenericComponentStateValidator : ComponentStateValidator<GenericComponentState> {
 
     override fun validate(state: GenericComponentState): GenericComponentState {
         return state

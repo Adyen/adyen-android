@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.internal.ui.state.form.FocusRequest
 import com.adyen.checkout.core.components.internal.ui.state.form.FormElementId
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class TextInputComponentState(
+public data class TextInputComponentState(
     val text: String = "",
     val description: CheckoutLocalizationKey? = null,
     val error: InputError? = null,
@@ -26,19 +26,19 @@ data class TextInputComponentState(
      * does not have.
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class InputError(
+    public data class InputError(
         val message: CheckoutLocalizationKey,
         val isVisible: Boolean = false,
     )
 
     /** Typing hides the error, so the shopper is not corrected while fixing the thing they were corrected about. */
-    fun updateText(text: String) = copy(text = text).hideErrorIfPresent()
+    public fun updateText(text: String): TextInputComponentState = copy(text = text).hideErrorIfPresent()
 
     /**
      * Replaces the error, keeping whether it is currently visible. Use this from a validator: it runs on every pass,
      * and replacing a message must not hide an error the shopper is already reading.
      */
-    fun updateError(message: CheckoutLocalizationKey?): TextInputComponentState {
+    public fun updateError(message: CheckoutLocalizationKey?): TextInputComponentState {
         return when {
             message == null -> copy(error = null)
             error == null -> copy(error = InputError(message, isVisible = false))
@@ -46,9 +46,9 @@ data class TextInputComponentState(
         }
     }
 
-    fun showErrorIfPresent() = copy(error = error?.copy(isVisible = true))
+    public fun showErrorIfPresent(): TextInputComponentState = copy(error = error?.copy(isVisible = true))
 
-    fun hideErrorIfPresent() = copy(error = error?.copy(isVisible = false))
+    internal fun hideErrorIfPresent(): TextInputComponentState = copy(error = error?.copy(isVisible = false))
 }
 
 /**
@@ -57,7 +57,7 @@ data class TextInputComponentState(
  * focus shows the error.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-fun <Id : FormElementId> TextInputComponentState.updateErrorVisibility(
+public fun <Id : FormElementId> TextInputComponentState.updateErrorVisibility(
     focusRequest: FocusRequest<Id>?,
     id: Id,
     hasFocus: Boolean,

@@ -21,7 +21,7 @@ package com.adyen.checkout.core.components.data
  * @property shopperName The name of the shopper.
  * @property shopperEmail The email address of the shopper.
  */
-data class BeforeSubmitData(
+public data class BeforeSubmitData(
     val billingAddress: Address? = null,
     val deliveryAddress: Address? = null,
     val shopperName: ShopperName? = null,

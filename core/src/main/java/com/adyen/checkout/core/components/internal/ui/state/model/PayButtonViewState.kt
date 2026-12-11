@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.data.model.Amount
 
 @Immutable
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class PayButtonViewState(
+public data class PayButtonViewState(
     val amount: Amount?,
     val isLoading: Boolean,
 )

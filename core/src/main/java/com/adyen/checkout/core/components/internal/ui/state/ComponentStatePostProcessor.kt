@@ -16,11 +16,11 @@ import androidx.annotation.RestrictTo
  * Must not have side effects. The state update it runs in can be executed more than once.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ComponentStatePostProcessor<C : ComponentState, I : ComponentStateIntent> {
+public interface ComponentStatePostProcessor<C : ComponentState, I : ComponentStateIntent> {
 
-    fun processInitialState(state: C): C
+    public fun processInitialState(state: C): C
 
-    fun process(previousState: C, currentState: C, intent: I): C
+    public fun process(previousState: C, currentState: C, intent: I): C
 }
 
 internal class NoPostProcessing<C : ComponentState, I : ComponentStateIntent> :

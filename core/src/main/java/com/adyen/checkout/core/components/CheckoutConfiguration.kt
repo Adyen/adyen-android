@@ -41,7 +41,7 @@ import java.util.Locale
  */
 @Parcelize
 @ConsistentCopyVisibility
-data class CheckoutConfiguration internal constructor(
+public data class CheckoutConfiguration internal constructor(
     val environment: Environment,
     val clientKey: String,
     val shopperLocale: Locale?,
@@ -55,7 +55,7 @@ data class CheckoutConfiguration internal constructor(
      *
      * @param configurationBlock A block that allows adding drop-in or payment method specific configurations.
      */
-    constructor(
+    public constructor(
         environment: Environment,
         clientKey: String,
         shopperLocale: Locale? = null,

@@ -15,7 +15,7 @@ import com.adyen.checkout.core.components.internal.data.model.sdkData.PaymentMet
  * A provider that creates SDK data with the necessary information.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface SdkDataProvider {
+public interface SdkDataProvider {
 
     /**
      * Creates the encoded SDK data.
@@ -24,7 +24,7 @@ interface SdkDataProvider {
      * @param paymentMethodBehavior Indicates the behavior in which the SDK handles the given payment method.
      * @return The created encoded [String] from SDK data object.
      */
-    fun createEncodedSdkData(
+    public fun createEncodedSdkData(
         threeDS2SdkVersion: String? = null,
         paymentMethodBehavior: PaymentMethodBehavior = PaymentMethodBehavior.NATIVE,
     ): String?

@@ -11,6 +11,6 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class GenericComponentState(
+public data class GenericComponentState(
     val isLoading: Boolean,
 ) : ComponentState

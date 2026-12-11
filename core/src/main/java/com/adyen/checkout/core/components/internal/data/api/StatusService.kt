@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.internal.data.model.StatusRequest
 import com.adyen.checkout.core.components.internal.data.model.StatusResponse
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class StatusService(
+public class StatusService(
     private val httpClient: HttpClient,
 ) {
 

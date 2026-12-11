@@ -30,7 +30,7 @@ import com.adyen.checkout.ui.theme.CheckoutTheme
  * @param localizationProvider An optional [CheckoutLocalizationProvider] to override the displayed strings.
  */
 @Composable
-fun CheckoutPaymentMethod(
+public fun CheckoutPaymentMethod(
     controller: CheckoutController,
     modifier: Modifier = Modifier,
     theme: CheckoutTheme? = null,

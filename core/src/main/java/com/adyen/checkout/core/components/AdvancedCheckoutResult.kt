@@ -15,6 +15,6 @@ import com.adyen.checkout.core.common.CheckoutResultCode
  *
  * @property resultCode The result code of the payment.
  */
-data class AdvancedCheckoutResult(
+public data class AdvancedCheckoutResult(
     val resultCode: CheckoutResultCode,
 )

@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.components.internal.data.provider
 
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.analytics.internal.AnalyticsPlatformParams
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.components.CheckoutLogLevel
@@ -20,18 +19,15 @@ import com.adyen.checkout.core.components.internal.data.model.sdkData.SdkData
 import org.json.JSONException
 import java.util.Date
 import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 
 /**
  * Default implementation of [SdkDataProvider] that creates an [SdkData] object with the necessary information.
  */
 @OptIn(DirectSdkDataCreation::class)
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-class DefaultSdkDataProvider(
+internal class DefaultSdkDataProvider(
     private val checkoutAttemptId: String,
 ) : SdkDataProvider {
 
-    @OptIn(ExperimentalEncodingApi::class)
     override fun createEncodedSdkData(
         threeDS2SdkVersion: String?,
         paymentMethodBehavior: PaymentMethodBehavior,
@@ -72,7 +68,7 @@ class DefaultSdkDataProvider(
         )
     }
 
-    companion object {
+    private companion object {
         private const val SCHEMA_VERSION = 1
     }
 }

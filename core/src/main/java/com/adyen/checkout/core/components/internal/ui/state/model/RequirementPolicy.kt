@@ -11,8 +11,8 @@ package com.adyen.checkout.core.components.internal.ui.state.model
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed class RequirementPolicy {
-    data object Required : RequirementPolicy()
-    data object Optional : RequirementPolicy()
-    data object Hidden : RequirementPolicy()
+public sealed class RequirementPolicy {
+    public data object Required : RequirementPolicy()
+    public data object Optional : RequirementPolicy()
+    public data object Hidden : RequirementPolicy()
 }

@@ -15,19 +15,19 @@ import org.json.JSONObject
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
-data class StatusResponse(
+public data class StatusResponse(
     var type: String? = null,
     var payload: String? = null,
     var resultCode: String? = null,
 ) : ModelObject() {
 
-    companion object {
-        const val TYPE = "type"
-        const val PAYLOAD = "payload"
-        const val RESULT_CODE = "resultCode"
+    public companion object {
+        public const val TYPE: String = "type"
+        public const val PAYLOAD: String = "payload"
+        public const val RESULT_CODE: String = "resultCode"
 
         @JvmField
-        val SERIALIZER: Serializer<StatusResponse> = object : Serializer<StatusResponse> {
+        public val SERIALIZER: Serializer<StatusResponse> = object : Serializer<StatusResponse> {
             override fun serialize(modelObject: StatusResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

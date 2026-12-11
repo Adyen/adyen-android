@@ -11,14 +11,14 @@ package com.adyen.checkout.core.components.internal.ui
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-sealed interface SecondaryNavigationEvent {
+public sealed interface SecondaryNavigationEvent {
 
     /**
      * Pushes the screen with [key] onto the back stack. Opening the screen that is already on top is ignored, so a
      * double tap opens it once. Only the top of the back stack is checked.
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Open(
+    public data class Open(
         val key: String,
     ) : SecondaryNavigationEvent
 
@@ -27,7 +27,7 @@ sealed interface SecondaryNavigationEvent {
      * the screen once.
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    data class Close(
+    public data class Close(
         val key: String,
     ) : SecondaryNavigationEvent
 }

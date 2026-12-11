@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.components.internal
 
-import androidx.annotation.RestrictTo
 import androidx.annotation.VisibleForTesting
 import com.adyen.checkout.core.analytics.internal.data.remote.api.AnalyticsService
 import com.adyen.checkout.core.analytics.internal.data.remote.model.AnalyticsSetupRequest
@@ -26,8 +25,7 @@ import com.adyen.checkout.core.sessions.internal.data.api.SessionService
 import kotlinx.coroutines.async
 import kotlinx.coroutines.supervisorScope
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-object CheckoutInitializer {
+internal object CheckoutInitializer {
 
     @VisibleForTesting
     internal const val FAILED_CHECKOUT_ATTEMPT_ID = "fetch-checkoutAttemptId-failed"
@@ -102,8 +100,7 @@ object CheckoutInitializer {
     }
 }
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class InitializationData(
+internal data class InitializationData(
     val checkoutSession: CheckoutSession?,
     val publicKey: String?,
     val checkoutAttemptId: String,

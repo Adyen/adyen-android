@@ -16,7 +16,7 @@ import com.adyen.checkout.core.components.data.BeforeSubmitData
  * Return [Proceed] to continue the session submission, or [Abort] to stop it. Aborting the submission does not trigger
  * the error callback.
  */
-sealed interface BeforeSubmitResult {
+public sealed interface BeforeSubmitResult {
 
     /**
      * Continue the submission flow with the provided data.
@@ -30,9 +30,9 @@ sealed interface BeforeSubmitResult {
      * @param data The shopper data to continue with.
      * @param sessionData The session data returned by your server after patching the session, if any.
      */
-    class Proceed(
-        val data: BeforeSubmitData,
-        val sessionData: String? = null,
+    public class Proceed(
+        public val data: BeforeSubmitData,
+        public val sessionData: String? = null,
     ) : BeforeSubmitResult
 
     /**
@@ -40,5 +40,5 @@ sealed interface BeforeSubmitResult {
      *
      * This does not call the error callback.
      */
-    class Abort : BeforeSubmitResult
+    public class Abort : BeforeSubmitResult
 }

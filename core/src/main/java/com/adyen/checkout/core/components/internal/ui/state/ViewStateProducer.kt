@@ -11,7 +11,7 @@ package com.adyen.checkout.core.components.internal.ui.state
 import androidx.annotation.RestrictTo
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface ViewStateProducer<C : ComponentState, V : ViewState> {
+public interface ViewStateProducer<C : ComponentState, V : ViewState> {
 
-    fun produce(state: C): V
+    public fun produce(state: C): V
 }

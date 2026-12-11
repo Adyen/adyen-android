@@ -16,7 +16,7 @@ import androidx.annotation.RestrictTo
  * @param showErrorIfPresent A focus request hides a shown error by default. Pass true to show it instead.
  */
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-data class FocusRequest<Id : FormElementId>(
+public data class FocusRequest<Id : FormElementId>(
     val id: Id,
     val showErrorIfPresent: Boolean = false,
 )

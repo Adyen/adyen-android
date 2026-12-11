@@ -26,9 +26,8 @@ import com.adyen.checkout.ui.internal.helper.CheckoutThemePreviewWrapper
 import com.adyen.checkout.ui.internal.helper.ThemePreviewParameterProvider
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun PayButton(
+internal fun PayButton(
     payButtonViewState: PayButtonViewState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -88,7 +87,7 @@ private fun PayButtonPreview(
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
-fun payButtonAsComponentScaffoldFooter(
+public fun payButtonAsComponentScaffoldFooter(
     payButtonViewState: PayButtonViewState?,
     onSubmitClick: () -> Unit
 ): (@Composable () -> Unit)? {

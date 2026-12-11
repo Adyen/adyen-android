@@ -12,7 +12,7 @@ import androidx.annotation.RestrictTo
 import kotlinx.coroutines.flow.Flow
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-interface EventComponent<T> {
+public interface EventComponent<T> {
 
-    val eventFlow: Flow<T>
+    public val eventFlow: Flow<T>
 }

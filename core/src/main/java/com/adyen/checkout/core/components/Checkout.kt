@@ -31,7 +31,7 @@ import com.adyen.checkout.core.sessions.SessionResponse
  * Use one of the [setup] methods to initialize the SDK for a specific integration flow and obtain a
  * [CheckoutContext] that can then be passed to a [CheckoutController].
  */
-object Checkout {
+public object Checkout {
 
     /**
      * Sets up a checkout using the sessions flow.
@@ -43,7 +43,7 @@ object Checkout {
      * @param configuration The [CheckoutConfiguration] to use for this checkout.
      * @return A [Result.Success] with a [CheckoutContext.Sessions] on success, or a [Result.Error] on failure.
      */
-    suspend fun setup(
+    public suspend fun setup(
         sessionResponse: SessionResponse,
         configuration: CheckoutConfiguration,
     ): Result<CheckoutContext.Sessions> {
@@ -85,7 +85,7 @@ object Checkout {
      * @param configuration The [CheckoutConfiguration] to use for this checkout.
      * @return A [Result.Success] with a [CheckoutContext.Advanced] on success, or a [Result.Error] on failure.
      */
-    suspend fun setup(
+    public suspend fun setup(
         paymentMethods: PaymentMethodsResponse,
         configuration: CheckoutConfiguration,
     ): Result<CheckoutContext.Advanced> {
@@ -115,7 +115,7 @@ object Checkout {
      * @param configuration The [CheckoutConfiguration] to use for this checkout.
      * @return A [Result.Success] with a [CheckoutContext.ActionOnly] on success, or a [Result.Error] on failure.
      */
-    suspend fun setup(
+    public suspend fun setup(
         action: Action,
         configuration: CheckoutConfiguration,
     ): Result<CheckoutContext.ActionOnly> {
@@ -154,7 +154,7 @@ object Checkout {
      * @param context The [CheckoutContext] created by one of the [setup] methods.
      * @return `true` when the payment method can be used, `false` otherwise.
      */
-    suspend fun isPaymentMethodAvailable(
+    public suspend fun isPaymentMethodAvailable(
         paymentMethod: PaymentMethod,
         context: CheckoutContext,
     ): Boolean {
@@ -180,26 +180,26 @@ object Checkout {
      * @param level The minimum level to be logged.
      */
     @JvmStatic
-    fun setLogLevel(level: CheckoutLogLevel) {
+    public fun setLogLevel(level: CheckoutLogLevel) {
         AdyenLogDispatcher.logLevel = level
     }
 
     /**
      * The result of a [setup] call.
      */
-    sealed interface Result<T : CheckoutContext> {
+    public sealed interface Result<T : CheckoutContext> {
         /**
          * The setup succeeded.
          *
          * @param checkoutContext The resulting [CheckoutContext] to pass to a [CheckoutController].
          */
-        data class Success<T : CheckoutContext>(val checkoutContext: T) : Result<T>
+        public data class Success<T : CheckoutContext>(val checkoutContext: T) : Result<T>
 
         /**
          * The setup failed.
          *
          * @param error The [CheckoutError] describing what went wrong.
          */
-        data class Error<T : CheckoutContext>(val error: CheckoutError) : Result<T>
+        public data class Error<T : CheckoutContext>(val error: CheckoutError) : Result<T>
     }
 }
