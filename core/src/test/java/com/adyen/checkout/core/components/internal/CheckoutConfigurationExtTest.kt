@@ -12,8 +12,10 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.PrefillData
 import kotlinx.parcelize.Parcelize
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.util.Locale
@@ -56,13 +58,27 @@ internal class CheckoutConfigurationExtTest {
         assertTrue(configuration !== actual)
     }
 
+    @Test
+    fun `when submit button visibility is replaced then the prefill data is kept`() {
+        val prefillData = PrefillData(shopperEmail = "jane@example.com")
+        val configuration = createConfiguration(showSubmitButton = false, prefillData = prefillData)
+
+        val actual = configuration.withShowSubmitButton(true)
+
+        assertSame(prefillData, actual.prefillData)
+    }
+
     // Creates every value again on each call, so equality can't rely on shared instances.
-    private fun createConfiguration(showSubmitButton: Boolean?) = CheckoutConfiguration(
+    private fun createConfiguration(
+        showSubmitButton: Boolean?,
+        prefillData: PrefillData? = null,
+    ) = CheckoutConfiguration(
         environment = Environment.LIVE_UNITED_STATES,
         clientKey = TEST_CLIENT_KEY,
         shopperLocale = Locale.FRANCE,
         analyticsConfiguration = AnalyticsConfiguration(AnalyticsLevel.NONE),
         showSubmitButton = showSubmitButton,
+        prefillData = prefillData,
     ) {
         addConfiguration(TestConfiguration("test_value"))
     }

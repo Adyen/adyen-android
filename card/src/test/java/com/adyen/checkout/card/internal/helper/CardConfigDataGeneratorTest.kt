@@ -330,6 +330,7 @@ internal class CardConfigDataGeneratorTest {
             publicKey = null,
             additionalConfigurations = emptyMap(),
             additionalSessionParams = null,
+            prefillData = null,
         )
     }
 }

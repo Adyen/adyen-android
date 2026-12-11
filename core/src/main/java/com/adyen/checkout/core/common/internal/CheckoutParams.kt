@@ -10,6 +10,7 @@ package com.adyen.checkout.core.common.internal
 
 import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.Configuration
@@ -27,6 +28,7 @@ public data class CheckoutParams(
     val checkoutAttemptId: String,
     val additionalConfigurations: Map<String, Configuration>,
     val additionalSessionParams: AdditionalSessionParams?,
+    val prefillData: PrefillData?,
 ) {
 
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
