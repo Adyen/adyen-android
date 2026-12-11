@@ -13,6 +13,7 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
@@ -25,6 +26,7 @@ import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentConfigu
 import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentOptionsParams
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -96,6 +98,29 @@ internal class CheckoutParamsFactoryTest {
             val result = createParams(configuration, session, null)
 
             assertEquals(Locale.forLanguageTag("nl-NL"), result.shopperLocale)
+        }
+    }
+
+    @Nested
+    inner class PrefillDataTest {
+
+        @Test
+        fun `when configuration has prefillData, then use configuration prefillData`() {
+            val prefillData = PrefillData(shopperEmail = "jane@example.com")
+            val configuration = createConfiguration(prefillData = prefillData)
+
+            val result = createParams(configuration, session = null, publicKey = null)
+
+            assertSame(prefillData, result.prefillData)
+        }
+
+        @Test
+        fun `when configuration has no prefillData, then prefillData is null`() {
+            val configuration = createConfiguration(prefillData = null)
+
+            val result = createParams(configuration, session = null, publicKey = null)
+
+            assertNull(result.prefillData)
         }
     }
 
@@ -404,12 +429,14 @@ internal class CheckoutParamsFactoryTest {
         shopperLocale: Locale? = null,
         analyticsConfiguration: AnalyticsConfiguration? = null,
         showSubmitButton: Boolean? = null,
+        prefillData: PrefillData? = null,
     ) = CheckoutConfiguration(
         environment = environment,
         clientKey = clientKey,
         shopperLocale = shopperLocale,
         analyticsConfiguration = analyticsConfiguration,
         showSubmitButton = showSubmitButton,
+        prefillData = prefillData,
     )
 
     @Suppress("LongParameterList")
