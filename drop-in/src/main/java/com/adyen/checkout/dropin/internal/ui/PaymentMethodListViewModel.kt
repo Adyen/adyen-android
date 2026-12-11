@@ -26,7 +26,6 @@ import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodFormatter
-import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodExpiryCheck
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodFormatter
 import com.adyen.checkout.dropin.internal.ui.PaymentMethodListViewState.PaymentMethodItem
@@ -47,7 +46,6 @@ internal class PaymentMethodListViewModel(
     private val checkoutParams: CheckoutParams,
     private val dropInParams: DropInParams,
     private val paymentMethodRepository: PaymentMethodRepository,
-    private val paymentMethodSupportCheck: PaymentMethodSupportCheck,
     private val expiryCheck: StoredPaymentMethodExpiryCheck,
     private val availabilityCheck: PaymentMethodAvailabilityCheck,
     private val navigator: DropInNavigator,
@@ -84,7 +82,6 @@ internal class PaymentMethodListViewModel(
             .firstOrNull { it.type in INSTANT_PAYMENT_METHOD_TYPES }
         val candidates = paymentMethodRepository.paymentMethods
             .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
-            .filter { paymentMethodSupportCheck.isSupported(it.response()) }
 
         viewModelScope.launch {
             if (instantPaymentMethod != null) {
@@ -140,7 +137,6 @@ internal class PaymentMethodListViewModel(
         }
 
         val storedPaymentMethodSection = visibleStoredPaymentMethods
-            .filter { paymentMethodSupportCheck.isSupported(it) }
             .takeIf { it.isNotEmpty() }
             ?.map { it.toPaymentMethodItem() }
             ?.let { paymentMethods ->
@@ -156,7 +152,6 @@ internal class PaymentMethodListViewModel(
             // Every instant type is filtered, otherwise both Google Pay types would render one as a button and the
             // other as a list item. After personalize integration, we will get a different flag to use for filtering.
             .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
-            .filter { paymentMethodSupportCheck.isSupported(it.response()) }
             .filterNot { it.id in unavailableIds }
             .takeIf { it.isNotEmpty() }
             ?.map { it.toPaymentMethodItem() }
@@ -254,7 +249,6 @@ internal class PaymentMethodListViewModel(
                 checkoutParams = checkoutParams,
                 dropInParams = dropInParams,
                 paymentMethodRepository = paymentMethodRepository,
-                paymentMethodSupportCheck = PaymentMethodSupportCheck(),
                 expiryCheck = StoredPaymentMethodExpiryCheck(),
                 availabilityCheck = PaymentMethodProvider,
                 navigator = navigator,

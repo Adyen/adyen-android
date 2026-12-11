@@ -37,6 +37,7 @@ import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.data.StoredPaymentMethodRemover
 import com.adyen.checkout.dropin.internal.data.api.DisableTokenRepository
 import com.adyen.checkout.dropin.internal.data.api.DisableTokenService
+import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.helper.RedirectConfigurationChecker
 import com.adyen.checkout.dropin.internal.helper.SavedStateBackStackPersister
 import com.adyen.checkout.dropin.internal.service.DropInServiceManager
@@ -65,6 +66,7 @@ internal class DropInViewModel(
     private val dropInServiceManager: DropInServiceManager,
     private val storedPaymentMethodRemover: StoredPaymentMethodRemover,
     val analyticsManager: AnalyticsManager,
+    private val paymentMethodSupportCheck: PaymentMethodSupportCheck,
     coroutineScope: CoroutineScope,
 ) : ViewModel(coroutineScope) {
 
@@ -105,6 +107,7 @@ internal class DropInViewModel(
         paymentMethodRepository = DefaultPaymentMethodRepository(
             checkoutContext = input.checkoutContext,
             storedPaymentMethodRemover = storedPaymentMethodRemover,
+            paymentMethodSupportCheck = paymentMethodSupportCheck,
             // Removals outlive the management screen, so that leaving it can't cancel one halfway through.
             coroutineScope = viewModelScope,
         )
@@ -197,6 +200,7 @@ internal class DropInViewModel(
                 dropInServiceManager = dropInServiceManager,
                 storedPaymentMethodRemover = createStoredPaymentMethodRemover(input.checkoutContext, checkoutParams),
                 analyticsManager = analyticsManager,
+                paymentMethodSupportCheck = PaymentMethodSupportCheck(),
                 coroutineScope = coroutineScope,
             )
         }

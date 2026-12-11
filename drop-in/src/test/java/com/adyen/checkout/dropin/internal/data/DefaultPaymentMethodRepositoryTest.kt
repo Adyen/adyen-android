@@ -16,6 +16,8 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -68,6 +70,47 @@ internal class DefaultPaymentMethodRepositoryTest {
         val result = repository.paymentMethods.map { repository.findPaymentMethodResponse(it) }
 
         assertEquals(listOf(givex, svs), result)
+    }
+
+    @Test
+    fun `when a regular payment method is not supported, then it is not exposed`() {
+        val card = GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")
+        val unsupported = GenericPaymentMethodResponse(
+            id = "unsupported-id",
+            type = PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS.first(),
+            name = "Unsupported",
+        )
+        val repository = createRepository(paymentMethods = listOf(card, unsupported))
+
+        assertEquals(listOf("cards-id"), repository.paymentMethods.map { it.id })
+    }
+
+    @Test
+    fun `when a stored payment method does not support Ecommerce, then it is not exposed`() = runTest {
+        val repository = createRepository(
+            storedPaymentMethods = listOf(
+                storedCard("1"),
+                storedCard("2", supportedShopperInteractions = listOf("ContAuth")),
+            ),
+        )
+
+        assertEquals(listOf(storedCard("1")), repository.storedPaymentMethods.first())
+    }
+
+    @Test
+    fun `when a stored payment method type is not supported, then it is not exposed`() = runTest {
+        val repository = createRepository(
+            storedPaymentMethods = listOf(storedCard("1"), storedCard("2", type = "unknown_type")),
+        )
+
+        assertEquals(listOf(storedCard("1")), repository.storedPaymentMethods.first())
+    }
+
+    @Test
+    fun `when a stored payment method has no id, then it is not exposed`() = runTest {
+        val repository = createRepository(storedPaymentMethods = listOf(storedCard("1"), storedCard("")))
+
+        assertEquals(listOf(storedCard("1")), repository.storedPaymentMethods.first())
     }
 
     @Test
@@ -326,14 +369,19 @@ internal class DefaultPaymentMethodRepositoryTest {
             checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
         ),
         storedPaymentMethodRemover = remover,
+        paymentMethodSupportCheck = PaymentMethodSupportCheck(),
         coroutineScope = coroutineScope,
     )
 
-    private fun storedCard(id: String) = StoredCardPaymentMethodResponse(
-        type = "scheme",
+    private fun storedCard(
+        id: String,
+        type: String = "scheme",
+        supportedShopperInteractions: List<String> = listOf("Ecommerce"),
+    ) = StoredCardPaymentMethodResponse(
+        type = type,
         id = id,
         name = "MasterCard",
-        supportedShopperInteractions = emptyList(),
+        supportedShopperInteractions = supportedShopperInteractions,
         brand = "mc",
         lastFour = "1234",
         expiryMonth = "01",
