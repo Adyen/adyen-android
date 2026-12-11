@@ -43,6 +43,7 @@ internal class PreselectedPaymentMethodViewModelTest {
         publicKey = null,
         additionalConfigurations = emptyMap(),
         additionalSessionParams = null,
+        prefillData = null,
     )
 
     private val storedPaymentMethod = StoredCardPaymentMethodResponse(

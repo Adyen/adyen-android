@@ -446,5 +446,6 @@ internal class PaymentMethodProviderTest {
         publicKey = "test_publicKey",
         additionalConfigurations = emptyMap(),
         additionalSessionParams = null,
+        prefillData = null,
     )
 }

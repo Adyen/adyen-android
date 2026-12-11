@@ -60,6 +60,7 @@ internal class PaymentMethodViewModelTest {
         publicKey = null,
         additionalConfigurations = emptyMap(),
         additionalSessionParams = null,
+        prefillData = null,
     )
 
     private var requiresUserInteraction: Boolean = true
