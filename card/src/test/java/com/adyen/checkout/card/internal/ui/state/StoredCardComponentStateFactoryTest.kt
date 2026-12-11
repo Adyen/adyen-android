@@ -199,6 +199,7 @@ internal class StoredCardComponentStateFactoryTest {
             storedCVCVisibility = storedCVCVisibility,
             showCardScanner = true,
             installmentParams = null,
+            prefillParams = null,
         ),
     )
 }

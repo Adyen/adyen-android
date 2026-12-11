@@ -11,6 +11,7 @@ package com.adyen.checkout.card.internal.ui.state
 import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
+import com.adyen.checkout.card.internal.ui.model.CardPrefillParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentModel
 import com.adyen.checkout.card.internal.ui.model.InstallmentOptionsParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentParams
@@ -276,6 +277,7 @@ internal class CardComponentStateFactoryTest {
         billingAddressParams: BillingAddressParams = BillingAddressParams.None,
         cvcVisibility: CVCVisibility = CVCVisibility.ALWAYS_SHOW,
         installmentParams: InstallmentParams = InstallmentParams(),
+        prefillParams: CardPrefillParams? = null,
     ) = CardComponentStateFactory(
         componentParams = CardComponentParams(
             showCardholderName = showCardholderName,
@@ -289,6 +291,7 @@ internal class CardComponentStateFactoryTest {
             storedCVCVisibility = StoredCVCVisibility.SHOW,
             showCardScanner = true,
             installmentParams = installmentParams,
+            prefillParams = prefillParams,
         ),
     )
 }
