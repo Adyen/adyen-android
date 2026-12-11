@@ -146,21 +146,23 @@ internal class NotBundleSaveableDetector : Detector(), SourceCodeScanner {
         val psiClass = type.resolve() ?: return null
         val qualifiedName = psiClass.qualifiedName
         val evaluator = context.evaluator
-        // A Serializable collection still fails to save when its elements can't be, so the elements decide. They are
-        // resolved as seen from the collection interface, which also covers subclasses that fix the element type.
+        val isSaveableClass = SAVEABLE_SUPERTYPES.any { evaluator.inheritsFrom(psiClass, it, false) }
+        // A Serializable collection still fails to save when its elements can't be, so the elements decide too. They
+        // are resolved as seen from the collection interface, which also covers subclasses that fix the element type.
         val collection = COLLECTION_TYPE_PARAMETERS.entries.firstOrNull { (collectionName, _) ->
             evaluator.inheritsFrom(psiClass, collectionName, false)
         }
         return when {
             psiClass is PsiTypeParameter || qualifiedName == OBJECT -> null
-            collection != null -> collection.value
+            // The implementation behind a collection interface is unknown, and in practice a Serializable stdlib one.
+            collection != null && (psiClass.isInterface || isSaveableClass) -> collection.value
                 .map { index ->
                     PsiUtil.substituteTypeParameter(type, collection.key, index, false)?.let { isSaveable(context, it) }
                 }
                 .combine()
 
             qualifiedName == CHAR_SEQUENCE || psiClass.isEnum -> true
-            SAVEABLE_SUPERTYPES.any { evaluator.inheritsFrom(psiClass, it, false) } -> true
+            collection == null && isSaveableClass -> true
             else -> false
         }
     }

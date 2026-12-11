@@ -176,6 +176,35 @@ internal class NotBundleSaveableTest {
     }
 
     @Test
+    fun whenCollectionClassIsNotSaveable_thenIssueIsDetected() {
+        check(
+            """
+            package test
+
+            import androidx.compose.foundation.lazy.LazyListScope
+
+            abstract class PlainList : List<String>
+            abstract class PlainMap : Map<String, String>
+
+            fun LazyListScope.content(list: PlainList, map: PlainMap) {
+                item(key = list) {}
+                item(key = map) {}
+            }
+            """,
+        ).expect(
+            """
+            src/test/Test.kt:9: Error: Key of type PlainList can't be saved in a Bundle, use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                item(key = list) {}
+                           ~~~~
+            src/test/Test.kt:10: Error: Key of type PlainMap can't be saved in a Bundle, use a String, primitive, enum, Parcelable or Serializable [NotBundleSaveable]
+                item(key = map) {}
+                           ~~~
+            2 errors, 0 warnings
+            """,
+        )
+    }
+
+    @Test
     fun whenKeysAreSaveable_thenNoIssueIsDetected() {
         check(
             """
@@ -200,7 +229,11 @@ internal class NotBundleSaveableTest {
                 strings: ArrayList<String>,
                 map: HashMap<String, Long>,
                 ids: Ids,
+                names: List<String>,
+                namesById: Map<String, String>,
             ) {
+                item(key = names) {}
+                item(key = namesById) {}
                 item(key = strings) {}
                 item(key = map) {}
                 item(key = ids) {}
