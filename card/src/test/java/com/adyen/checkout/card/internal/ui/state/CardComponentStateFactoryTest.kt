@@ -81,6 +81,33 @@ internal class CardComponentStateFactoryTest {
 
         assertEquals(RequirementPolicy.Hidden, state.holderName.requirementPolicy)
     }
+
+    @Test
+    fun `when a holder name is prefilled and the field is shown, then holderName has the prefilled text`() {
+        val state = createFactory(
+            showCardholderName = true,
+            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+        ).createInitialState()
+
+        assertEquals("J. Smith", state.holderName.text)
+    }
+
+    @Test
+    fun `when a holder name is prefilled and the field is hidden, then holderName is empty`() {
+        val state = createFactory(
+            showCardholderName = false,
+            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+        ).createInitialState()
+
+        assertEquals("", state.holderName.text)
+    }
+
+    @Test
+    fun `when no holder name is prefilled, then holderName is empty`() {
+        val state = createFactory(showCardholderName = true, prefillParams = null).createInitialState()
+
+        assertEquals("", state.holderName.text)
+    }
     // endregion
 
     // region socialSecurityNumber
