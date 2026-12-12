@@ -8,11 +8,10 @@
 
 package com.adyen.checkout.dropin.internal.helper
 
-import android.os.Parcel
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
-import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.UnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -43,7 +42,11 @@ internal class PaymentMethodSupportCheckTest {
     @Test
     fun `when payment method type is unsupported, then isSupported returns false`() {
         // GIVEN
-        val paymentMethod = UnsupportedPaymentMethodResponse()
+        val paymentMethod = UnsupportedPaymentMethodResponse(
+            id = "unknown",
+            type = PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS.first(),
+            name = "Unknown",
+        )
 
         // WHEN
         val isSupported = paymentMethodSupportCheck.isSupported(paymentMethod)
@@ -101,7 +104,10 @@ internal class PaymentMethodSupportCheckTest {
     @Test
     fun `when stored payment method type is not supported, then isSupported returns false`() {
         // GIVEN
-        val storedPaymentMethod = UnsupportedStoredPaymentMethodResponse(
+        val storedPaymentMethod = StoredUnsupportedPaymentMethodResponse(
+            type = "unknown_type",
+            name = "Unknown",
+            id = "unknown",
             supportedShopperInteractions = listOf("Ecommerce"),
         )
 
@@ -133,23 +139,5 @@ internal class PaymentMethodSupportCheckTest {
 
         // THEN
         assertFalse(isSupported)
-    }
-
-    private class UnsupportedPaymentMethodResponse : RegularPaymentMethodResponse() {
-        override val type: String = PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS.first()
-        override val name: String = "Unknown"
-        override val id: String = "unknown"
-
-        override fun writeToParcel(p0: Parcel, p1: Int) = Unit
-    }
-
-    private class UnsupportedStoredPaymentMethodResponse(
-        override val supportedShopperInteractions: List<String> = emptyList()
-    ) : StoredPaymentMethodResponse() {
-        override val type: String = "unknown_type"
-        override val name: String = "Unknown"
-        override val id: String = "unknown"
-
-        override fun writeToParcel(p0: Parcel, p1: Int) = Unit
     }
 }

@@ -11,12 +11,12 @@ package com.adyen.checkout.core.common.helper
 /**
  * Possible validation results for card number validation. (@see [CardNumberValidator.validateCardNumber]
  */
-public sealed interface CardNumberValidationResult {
-    public class Valid : CardNumberValidationResult
-    public interface Invalid : CardNumberValidationResult {
-        public class IllegalCharacters : Invalid
-        public class TooLong : Invalid
-        public class TooShort : Invalid
-        public class LuhnCheck : Invalid
+public abstract class CardNumberValidationResult internal constructor() {
+    public class Valid : CardNumberValidationResult()
+    public abstract class Invalid internal constructor() : CardNumberValidationResult() {
+        public class IllegalCharacters : Invalid()
+        public class TooLong : Invalid()
+        public class TooShort : Invalid()
+        public class LuhnCheck : Invalid()
     }
 }

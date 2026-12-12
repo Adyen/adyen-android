@@ -37,7 +37,11 @@ internal object CardValidationUtils {
         isUnsupportedBrand: Boolean
     ): CardNumberValidation {
         if (!cardNumber.requiresValidation()) return CardNumberValidation.VALID
-        val validation = CardNumberValidator.validateCardNumber(cardNumber.text, enableLuhnCheck ?: true)
+        val validation = if (enableLuhnCheck ?: true) {
+            CardNumberValidator.validateCardNumber(cardNumber.text)
+        } else {
+            CardNumberValidator.validateCardNumberWithoutLuhnCheck(cardNumber.text)
+        }
         return validateCardNumber(validation, isUnsupportedBrand)
     }
 
@@ -47,24 +51,16 @@ internal object CardValidationUtils {
         isUnsupportedBrand: Boolean
     ): CardNumberValidation {
         return when (validationResult) {
-            is CardNumberValidationResult.Invalid -> {
-                when (validationResult) {
-                    is CardNumberValidationResult.Invalid.IllegalCharacters ->
-                        CardNumberValidation.INVALID_ILLEGAL_CHARACTERS
-
-                    is CardNumberValidationResult.Invalid.TooLong -> CardNumberValidation.INVALID_TOO_LONG
-                    is CardNumberValidationResult.Invalid.TooShort -> CardNumberValidation.INVALID_TOO_SHORT
-                    is CardNumberValidationResult.Invalid.LuhnCheck -> CardNumberValidation.INVALID_LUHN_CHECK
-                    else -> {
-                        CardNumberValidation.INVALID_OTHER_REASON
-                    }
-                }
-            }
-
+            is CardNumberValidationResult.Invalid.IllegalCharacters -> CardNumberValidation.INVALID_ILLEGAL_CHARACTERS
+            is CardNumberValidationResult.Invalid.TooLong -> CardNumberValidation.INVALID_TOO_LONG
+            is CardNumberValidationResult.Invalid.TooShort -> CardNumberValidation.INVALID_TOO_SHORT
+            is CardNumberValidationResult.Invalid.LuhnCheck -> CardNumberValidation.INVALID_LUHN_CHECK
             is CardNumberValidationResult.Valid -> when {
                 isUnsupportedBrand -> CardNumberValidation.INVALID_UNSUPPORTED_BRAND
                 else -> CardNumberValidation.VALID
             }
+
+            else -> CardNumberValidation.INVALID_OTHER_REASON
         }
     }
 
@@ -129,6 +125,8 @@ internal object CardValidationUtils {
                 }
 
             is CardSecurityCodeValidationResult.Valid -> CardSecurityCodeValidation.VALID
+
+            else -> CardSecurityCodeValidation.INVALID_INCOMPLETE
         }
     }
 
