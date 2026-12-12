@@ -21,7 +21,7 @@ public data class GenericStoredDetails(
 
     public companion object {
         @JvmField
-        public val SERIALIZER: Serializer<GenericStoredDetails> = object : Serializer<GenericStoredDetails> {
+        public val SERIALIZER: Serializer<GenericStoredDetails> = object : Serializer<GenericStoredDetails>() {
             override fun serialize(modelObject: GenericStoredDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

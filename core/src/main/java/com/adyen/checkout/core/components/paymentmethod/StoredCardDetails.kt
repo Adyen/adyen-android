@@ -25,7 +25,7 @@ public data class StoredCardDetails(
         private const val ENCRYPTED_SECURITY_CODE = "encryptedSecurityCode"
 
         @JvmField
-        public val SERIALIZER: Serializer<StoredCardDetails> = object : Serializer<StoredCardDetails> {
+        public val SERIALIZER: Serializer<StoredCardDetails> = object : Serializer<StoredCardDetails>() {
             override fun serialize(modelObject: StoredCardDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

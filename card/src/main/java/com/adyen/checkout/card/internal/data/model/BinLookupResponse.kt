@@ -27,7 +27,7 @@ internal data class BinLookupResponse(
         private const val REQUEST_ID = "requestId"
 
         @JvmField
-        val SERIALIZER: Serializer<BinLookupResponse> = object : Serializer<BinLookupResponse> {
+        val SERIALIZER: Serializer<BinLookupResponse> = object : Serializer<BinLookupResponse>() {
             override fun serialize(modelObject: BinLookupResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(BRANDS, ModelUtils.serializeOptList(modelObject.brands, Brand.SERIALIZER))

@@ -28,7 +28,7 @@ internal data class SubmitFingerprintResponse(
         private const val DETAILS = "details"
 
         @JvmField
-        val SERIALIZER: Serializer<SubmitFingerprintResponse> = object : Serializer<SubmitFingerprintResponse> {
+        val SERIALIZER: Serializer<SubmitFingerprintResponse> = object : Serializer<SubmitFingerprintResponse>() {
             override fun serialize(modelObject: SubmitFingerprintResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(ACTION, modelObject.action)

@@ -20,6 +20,7 @@ compose-rules = "0.6.8"
 detekt = "1.23.8"
 kover = "0.9.11"
 ktlint = "1.8.0"
+library-api-watchdog = "0.3.1"
 sonarqube = "7.5.0.8588"
 binary-compatibility-validator = "0.18.2"
 
@@ -180,6 +181,7 @@ detekt-gradle-plugin = { group = "io.gitlab.arturbosch.detekt", name = "io.gitla
 dokka-gradle-plugin = { group = "org.jetbrains.dokka", name = "dokka-gradle-plugin", version.ref = "dokka" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 kover-gradle-plugin = { group = "org.jetbrains.kotlinx", name = "kover-gradle-plugin", version.ref = "kover" }
+library-api-watchdog-plugin = { group = "org.jetbrains.kotlin.library.api-watchdog", name = "org.jetbrains.kotlin.library.api-watchdog.gradle.plugin", version.ref = "library-api-watchdog" }
 sonarqube-gradle-plugin = { group = "org.sonarqube", name = "org.sonarqube.gradle.plugin", version.ref = "sonarqube" }
 binary-compatibility-validator-gradle-plugin = { group = "org.jetbrains.kotlinx", name = "binary-compatibility-validator", version.ref = "binary-compatibility-validator" }
 
@@ -211,6 +213,7 @@ hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-parcelize = { id = "kotlin-parcelize" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+library-api-watchdog = { id = "org.jetbrains.kotlin.library.api-watchdog", version.ref = "library-api-watchdog" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }

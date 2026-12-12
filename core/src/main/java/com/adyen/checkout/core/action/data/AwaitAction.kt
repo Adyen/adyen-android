@@ -24,7 +24,7 @@ public data class AwaitAction(
         private const val URL = "url"
 
         @JvmField
-        public val SERIALIZER: Serializer<AwaitAction> = object : Serializer<AwaitAction> {
+        public val SERIALIZER: Serializer<AwaitAction> = object : Serializer<AwaitAction>() {
             override fun serialize(modelObject: AwaitAction): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

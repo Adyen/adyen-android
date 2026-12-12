@@ -29,7 +29,7 @@ data class SoftwareInfo(
         private const val SOFTWARE_VERSION = "version"
 
         @JvmField
-        val SERIALIZER: Serializer<SoftwareInfo> = object : Serializer<SoftwareInfo> {
+        val SERIALIZER: Serializer<SoftwareInfo> = object : Serializer<SoftwareInfo>() {
             override fun serialize(modelObject: SoftwareInfo): JSONObject {
                 return JSONObject().apply {
                     put(SOFTWARE_ID, modelObject.id)

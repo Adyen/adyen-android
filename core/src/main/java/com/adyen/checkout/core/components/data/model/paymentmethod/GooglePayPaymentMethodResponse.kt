@@ -34,7 +34,7 @@ public data class GooglePayPaymentMethodResponse(
 
         @JvmField
         public val SERIALIZER: Serializer<GooglePayPaymentMethodResponse> =
-            object : Serializer<GooglePayPaymentMethodResponse> {
+            object : Serializer<GooglePayPaymentMethodResponse>() {
                 override fun serialize(modelObject: GooglePayPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

@@ -474,7 +474,8 @@ public abstract class com/adyen/checkout/core/common/internal/model/ModelObject 
 	public fun describeContents ()I
 }
 
-public abstract interface class com/adyen/checkout/core/common/internal/model/ModelObject$Serializer {
+public abstract class com/adyen/checkout/core/common/internal/model/ModelObject$Serializer {
+	public static final field $stable I
 	public abstract fun deserialize (Lorg/json/JSONObject;)Lcom/adyen/checkout/core/common/internal/model/ModelObject;
 	public abstract fun serialize (Lcom/adyen/checkout/core/common/internal/model/ModelObject;)Lorg/json/JSONObject;
 }

@@ -30,7 +30,7 @@ internal data class BinLookupRequest(
         private const val TYPE = "type"
 
         @JvmField
-        val SERIALIZER: Serializer<BinLookupRequest> = object : Serializer<BinLookupRequest> {
+        val SERIALIZER: Serializer<BinLookupRequest> = object : Serializer<BinLookupRequest>() {
             override fun serialize(modelObject: BinLookupRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(ENCRYPTED_BIN, modelObject.encryptedBin)

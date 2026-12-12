@@ -22,7 +22,7 @@ internal data class DisableTokenResponse(
         private const val SESSION_DATA = "sessionData"
 
         @JvmField
-        val SERIALIZER: Serializer<DisableTokenResponse> = object : Serializer<DisableTokenResponse> {
+        val SERIALIZER: Serializer<DisableTokenResponse> = object : Serializer<DisableTokenResponse>() {
             override fun serialize(modelObject: DisableTokenResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(SESSION_DATA, modelObject.sessionData)

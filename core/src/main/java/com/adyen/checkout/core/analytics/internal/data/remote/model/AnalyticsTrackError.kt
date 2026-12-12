@@ -35,7 +35,7 @@ internal data class AnalyticsTrackError(
         private const val MESSAGE = "message"
 
         @JvmField
-        val SERIALIZER: Serializer<AnalyticsTrackError> = object : Serializer<AnalyticsTrackError> {
+        val SERIALIZER: Serializer<AnalyticsTrackError> = object : Serializer<AnalyticsTrackError>() {
             override fun serialize(modelObject: AnalyticsTrackError): JSONObject {
                 return JSONObject().apply {
                     put(ID, modelObject.id)

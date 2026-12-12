@@ -9,6 +9,8 @@
 import com.adyen.checkout.CHECKOUT_GROUP_ID
 import com.adyen.checkout.libs
 import com.android.build.api.dsl.LibraryExtension
+import kotlinx.library.watchdog.WatchdogGradleExtension
+import kotlinx.library.watchdog.WatchdogSeverity
 import kotlinx.validation.ApiValidationExtension
 import kotlinx.validation.KotlinApiBuildTask
 import kotlinx.validation.KotlinApiCompareTask
@@ -36,6 +38,7 @@ class CheckoutAndroidLibraryPlugin : Plugin<Project> {
             apply(plugin = "checkout.ktlint")
             apply(plugin = "checkout.publish")
             apply(plugin = "checkout.sonar")
+            apply(plugin = libs.plugins.library.api.watchdog.get().pluginId)
 
             // Required by Android Lint to enforce @RestrictTo(LIBRARY_GROUP): without it every module falls back to
             // Gradle's default group, making the SDK and the example app indistinguishable to the RestrictedApi check.
@@ -67,6 +70,19 @@ class CheckoutAndroidLibraryPlugin : Plugin<Project> {
 
             configureBcvWorkaround()
             configureComposeCompiler()
+
+            // TODO - Both explicit api mode and Library API Watchdog should be enabled by default once the v5 code is
+            //  removed.
+            extensions.configure<WatchdogGradleExtension> {
+                enabled.set(false)
+                // Abi validation is blocked, see `configureBcvWorkaround` for more details
+                suggestAbiValidation.set(false)
+                dataClassPublicApi.set(WatchdogSeverity.WARNING)
+
+                javaInterop {
+                    enabled.set(false)
+                }
+            }
             extensions.create<CheckoutApiGuardExtension>("checkoutApiGuard", this)
         }
     }

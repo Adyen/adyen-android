@@ -31,7 +31,7 @@ public data class ErrorResponseBody(
         private const val PSP_REFERENCE = "pspReference"
 
         @JvmField
-        public val SERIALIZER: Serializer<ErrorResponseBody> = object : Serializer<ErrorResponseBody> {
+        public val SERIALIZER: Serializer<ErrorResponseBody> = object : Serializer<ErrorResponseBody>() {
             override fun serialize(modelObject: ErrorResponseBody): JSONObject {
                 return JSONObject().apply {
                     putOpt(STATUS, modelObject.status)

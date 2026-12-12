@@ -31,25 +31,26 @@ public data class BCMCPaymentMethodResponse(
         private const val FUNDING_SOURCE = "fundingSource"
 
         @JvmField
-        public val SERIALIZER: Serializer<BCMCPaymentMethodResponse> = object : Serializer<BCMCPaymentMethodResponse> {
-            override fun serialize(modelObject: BCMCPaymentMethodResponse): JSONObject {
-                return JSONObject().apply {
-                    put(TYPE, modelObject.type)
-                    put(NAME, modelObject.name)
-                    putOpt(BRANDS, serializeOptStringList(modelObject.brands))
-                    putOpt(FUNDING_SOURCE, modelObject.fundingSource)
+        public val SERIALIZER: Serializer<BCMCPaymentMethodResponse> =
+            object : Serializer<BCMCPaymentMethodResponse>() {
+                override fun serialize(modelObject: BCMCPaymentMethodResponse): JSONObject {
+                    return JSONObject().apply {
+                        put(TYPE, modelObject.type)
+                        put(NAME, modelObject.name)
+                        putOpt(BRANDS, serializeOptStringList(modelObject.brands))
+                        putOpt(FUNDING_SOURCE, modelObject.fundingSource)
+                    }
+                }
+
+                override fun deserialize(jsonObject: JSONObject): BCMCPaymentMethodResponse {
+                    return BCMCPaymentMethodResponse(
+                        id = newPaymentMethodResponseId(),
+                        type = jsonObject.getString(TYPE),
+                        name = jsonObject.getString(NAME),
+                        brands = parseOptStringList(jsonObject.optJSONArray(BRANDS)) ?: emptyList(),
+                        fundingSource = jsonObject.getStringOrNull(FUNDING_SOURCE),
+                    )
                 }
             }
-
-            override fun deserialize(jsonObject: JSONObject): BCMCPaymentMethodResponse {
-                return BCMCPaymentMethodResponse(
-                    id = newPaymentMethodResponseId(),
-                    type = jsonObject.getString(TYPE),
-                    name = jsonObject.getString(NAME),
-                    brands = parseOptStringList(jsonObject.optJSONArray(BRANDS)) ?: emptyList(),
-                    fundingSource = jsonObject.getStringOrNull(FUNDING_SOURCE),
-                )
-            }
-        }
     }
 }

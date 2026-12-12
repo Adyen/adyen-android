@@ -10,6 +10,7 @@ package com.adyen.checkout.core.common.internal.model
 
 import android.os.Parcelable
 import androidx.annotation.RestrictTo
+import kotlinx.library.watchdog.IntentionallyOpen
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -21,6 +22,7 @@ import org.json.JSONObject
  * The classes extending [ModelObject] are data classes designed to work standalone or in association with JSON
  * libraries like GSON and Moshi.
  */
+@IntentionallyOpen(description = "The RestrictTo on the constructor is to limit subclassing")
 public abstract class ModelObject
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : Parcelable {
@@ -34,14 +36,17 @@ constructor() : Parcelable {
      * JSONObject.
      * @param <T> The class that extends ModelObject to be serialized.
      */
-    public interface Serializer<T : ModelObject> {
+    @IntentionallyOpen(description = "The RestrictTo on the constructor is to limit subclassing")
+    public abstract class Serializer<T : ModelObject>
+    @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+    constructor() {
         /**
          * Serialize the [ModelObject] to a [JSONObject].
          * @param modelObject The Model class to be serialized.
          * @return The result JSONObject
          * @throws JSONException if serialization fails.
          */
-        public fun serialize(modelObject: T): JSONObject
+        public abstract fun serialize(modelObject: T): JSONObject
 
         /**
          * Deserialize a [JSONObject] to a [ModelObject].
@@ -49,6 +54,6 @@ constructor() : Parcelable {
          * @return The ModelObject parsed with the contents from the JSONObject.
          * @throws JSONException if a required field is missing or has an unexpected type.
          */
-        public fun deserialize(jsonObject: JSONObject): T
+        public abstract fun deserialize(jsonObject: JSONObject): T
     }
 }

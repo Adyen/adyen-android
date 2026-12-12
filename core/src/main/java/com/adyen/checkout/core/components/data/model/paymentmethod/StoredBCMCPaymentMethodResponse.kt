@@ -28,7 +28,7 @@ public data class StoredBCMCPaymentMethodResponse(
 
         @JvmField
         public val SERIALIZER: Serializer<StoredBCMCPaymentMethodResponse> =
-            object : Serializer<StoredBCMCPaymentMethodResponse> {
+            object : Serializer<StoredBCMCPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredBCMCPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

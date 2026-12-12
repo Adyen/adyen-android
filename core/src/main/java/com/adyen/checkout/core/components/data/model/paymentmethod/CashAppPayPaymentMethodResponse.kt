@@ -30,7 +30,7 @@ public data class CashAppPayPaymentMethodResponse(
 
         @JvmField
         public val SERIALIZER: Serializer<CashAppPayPaymentMethodResponse> =
-            object : Serializer<CashAppPayPaymentMethodResponse> {
+            object : Serializer<CashAppPayPaymentMethodResponse>() {
                 override fun serialize(modelObject: CashAppPayPaymentMethodResponse): JSONObject {
                     val configuration = JSONObject().apply {
                         put(CLIENT_ID, modelObject.clientId)

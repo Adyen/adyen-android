@@ -29,7 +29,7 @@ public data class ActionComponentData(
         private const val DETAILS = "details"
 
         @JvmField
-        public val SERIALIZER: Serializer<ActionComponentData> = object : Serializer<ActionComponentData> {
+        public val SERIALIZER: Serializer<ActionComponentData> = object : Serializer<ActionComponentData>() {
             override fun serialize(modelObject: ActionComponentData): JSONObject {
                 return JSONObject().apply {
                     putOpt(PAYMENT_DATA, modelObject.paymentData)

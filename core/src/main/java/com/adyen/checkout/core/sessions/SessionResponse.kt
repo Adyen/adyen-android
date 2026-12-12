@@ -28,7 +28,7 @@ public data class SessionResponse(
         private const val SESSION_DATA = "sessionData"
 
         @JvmField
-        public val SERIALIZER: Serializer<SessionResponse> = object : Serializer<SessionResponse> {
+        public val SERIALIZER: Serializer<SessionResponse> = object : Serializer<SessionResponse>() {
             override fun serialize(modelObject: SessionResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(ID, modelObject.id)

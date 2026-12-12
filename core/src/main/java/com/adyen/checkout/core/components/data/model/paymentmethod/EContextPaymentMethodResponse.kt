@@ -24,7 +24,7 @@ public data class EContextPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<EContextPaymentMethodResponse> =
-            object : Serializer<EContextPaymentMethodResponse> {
+            object : Serializer<EContextPaymentMethodResponse>() {
                 override fun serialize(modelObject: EContextPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)
