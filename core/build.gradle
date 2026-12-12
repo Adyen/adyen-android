@@ -54,7 +54,7 @@ dependencies {
     testImplementation libs.robolectric
 
     testFixturesImplementation libs.bundles.androidx.lifecycle
-    testFixturesImplementation libs.bundles.junit
-    testFixturesImplementation libs.bundles.kotlin.coroutines.test
+    testFixturesApi libs.bundles.junit
+    testFixturesApi libs.bundles.kotlin.coroutines.test
     testFixturesImplementation libs.bundles.mockito
 }

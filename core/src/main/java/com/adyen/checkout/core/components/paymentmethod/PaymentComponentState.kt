@@ -8,12 +8,14 @@
 
 package com.adyen.checkout.core.components.paymentmethod
 
+import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.data.PaymentComponentData
 
 /**
  * The current state of a PaymentComponent.
  */
 // TODO - Remove PaymentComponentState because we don't want to expose it any longer
+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 public interface PaymentComponentState<PaymentMethodDetailsT : PaymentMethodDetails> {
 
     /**

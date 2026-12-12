@@ -9,6 +9,8 @@
 package com.adyen.checkout.core.common.localization
 
 import android.content.Context
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyOpen
 import java.util.Locale
 
 /**
@@ -17,6 +19,7 @@ import java.util.Locale
  * Provide your own implementation to fully control the strings displayed to the shopper, or use
  * [StringResourceLocalizationProvider] to map keys to Android string resources.
  */
+@IntentionallyOpen(reason = ExemptionReason.API_DESIGN)
 public interface CheckoutLocalizationProvider {
     /**
      * Returns the localized string for the given [key], or `null` to fall back to the default text.
@@ -37,8 +40,11 @@ public interface CheckoutLocalizationProvider {
  * Keys that are not present in the map fall back to the default text.
  */
 public class StringResourceLocalizationProvider(
-    private val localizations: Map<CheckoutLocalizationKey, Int>,
+    localizations: Map<CheckoutLocalizationKey, Int>,
 ) : CheckoutLocalizationProvider {
+
+    private val localizations: Map<CheckoutLocalizationKey, Int> = localizations.toMap()
+
     override fun getLocalizedString(
         context: Context,
         locale: Locale,
@@ -49,4 +55,11 @@ public class StringResourceLocalizationProvider(
             context.getString(resourceId)
         }
     }
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is StringResourceLocalizationProvider && localizations == other.localizations)
+
+    override fun hashCode(): Int = localizations.hashCode()
+
+    override fun toString(): String = "StringResourceLocalizationProvider(localizations=$localizations)"
 }

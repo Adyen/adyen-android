@@ -8,9 +8,12 @@
 
 package com.adyen.checkout.core.common
 
+import kotlinx.library.watchdog.IntentionallyExhaustive
+
 /**
  * Used to show or hide input fields.
  */
+@IntentionallyExhaustive(description = "This is considered as input only")
 public enum class CheckoutFieldVisibility {
     SHOW,
     HIDE,

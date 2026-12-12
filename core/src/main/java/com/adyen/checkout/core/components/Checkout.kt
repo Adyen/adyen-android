@@ -24,6 +24,8 @@ import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.core.sessions.SessionResponse
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 
 /**
  * Entry point to set up a checkout and to configure SDK-wide settings such as logging.
@@ -187,6 +189,10 @@ public object Checkout {
     /**
      * The result of a [setup] call.
      */
+    @IntentionallyExhaustive(
+        description = "This is not expected to get more subtypes in the future.",
+        reason = ExemptionReason.API_DESIGN
+    )
     public sealed interface Result<T : CheckoutContext> {
         /**
          * The setup succeeded.
