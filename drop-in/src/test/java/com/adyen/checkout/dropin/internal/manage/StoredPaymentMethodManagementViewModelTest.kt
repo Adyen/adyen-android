@@ -308,7 +308,6 @@ internal class StoredPaymentMethodManagementViewModelTest {
         analyticsManager: AnalyticsManager = TestAnalyticsManager(),
     ) = StoredPaymentMethodManagementViewModel(
         paymentMethodRepository = repository,
-        paymentMethodSupportCheck = PaymentMethodSupportCheck(),
         expiryCheck = StoredPaymentMethodExpiryCheck { GregorianCalendar(2026, Calendar.OCTOBER, 22) },
         analyticsManager = analyticsManager,
     )
@@ -323,6 +322,7 @@ internal class StoredPaymentMethodManagementViewModelTest {
             checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
         ),
         storedPaymentMethodRemover = remover,
+        paymentMethodSupportCheck = PaymentMethodSupportCheck(),
         coroutineScope = coroutineScope,
     )
 

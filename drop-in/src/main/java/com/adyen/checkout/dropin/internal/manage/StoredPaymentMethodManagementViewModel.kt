@@ -17,7 +17,6 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayment
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.dropin.internal.analytics.StoredPaymentMethodManagementEvents
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
-import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodExpiryCheck
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +30,6 @@ import kotlinx.coroutines.launch
 
 internal class StoredPaymentMethodManagementViewModel(
     private val paymentMethodRepository: PaymentMethodRepository,
-    private val paymentMethodSupportCheck: PaymentMethodSupportCheck,
     private val expiryCheck: StoredPaymentMethodExpiryCheck,
     private val analyticsManager: AnalyticsManager,
 ) : ViewModel() {
@@ -67,7 +65,6 @@ internal class StoredPaymentMethodManagementViewModel(
         showRemovalError: Boolean,
     ): StoredPaymentMethodManagementViewState {
         val (cards, others) = storedPaymentMethods
-            .filter { paymentMethodSupportCheck.isSupported(it) }
             // TODO - List stored Bancontact with the cards once it is supported, like iOS
             .partition { it.type == PaymentMethodTypes.SCHEME }
 
@@ -112,7 +109,6 @@ internal class StoredPaymentMethodManagementViewModel(
         override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
             return StoredPaymentMethodManagementViewModel(
                 paymentMethodRepository = paymentMethodRepository,
-                paymentMethodSupportCheck = PaymentMethodSupportCheck(),
                 expiryCheck = StoredPaymentMethodExpiryCheck(),
                 analyticsManager = analyticsManager,
             ) as T

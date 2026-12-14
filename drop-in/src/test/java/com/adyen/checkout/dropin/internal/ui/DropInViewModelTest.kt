@@ -35,6 +35,7 @@ import com.adyen.checkout.dropin.dropIn
 import com.adyen.checkout.dropin.internal.DropInResultContract
 import com.adyen.checkout.dropin.internal.helper.BackStackPersister
 import com.adyen.checkout.dropin.internal.helper.InMemoryBackStackPersister
+import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.service.DropInServiceManager
 import com.adyen.checkout.test.LoggingExtension
 import com.adyen.checkout.test.TestDispatcherExtension
@@ -75,6 +76,32 @@ internal class DropInViewModelTest {
             listOf(EmptyNavKey, PreselectedPaymentMethodNavKey(STORED_ID)),
             viewModel.navigator.backStack,
         )
+    }
+
+    @Test
+    fun `when the first stored payment method is not supported, then the first supported one is preselected`() {
+        val viewModel = createViewModel(
+            storedPaymentMethods = listOf(
+                storedPaymentMethod("contauth-id", supportedShopperInteractions = listOf("ContAuth")),
+                storedPaymentMethod(STORED_ID),
+            ),
+        )
+
+        assertEquals(
+            listOf(EmptyNavKey, PreselectedPaymentMethodNavKey(STORED_ID)),
+            viewModel.navigator.backStack,
+        )
+    }
+
+    @Test
+    fun `when no stored payment method is supported, then the payment method list is the starting point`() {
+        val viewModel = createViewModel(
+            storedPaymentMethods = listOf(
+                storedPaymentMethod(STORED_ID, supportedShopperInteractions = listOf("ContAuth")),
+            ),
+        )
+
+        assertEquals(listOf(EmptyNavKey, PaymentMethodListNavKey), viewModel.navigator.backStack)
     }
 
     @Test
@@ -327,15 +354,19 @@ internal class DropInViewModelTest {
             dropInServiceManager = dropInServiceManager,
             storedPaymentMethodRemover = { Result.success(Unit) },
             analyticsManager = TestAnalyticsManager(),
+            paymentMethodSupportCheck = PaymentMethodSupportCheck(),
             coroutineScope = CoroutineScope(Dispatchers.Main),
         )
     }
 
-    private fun storedPaymentMethod(id: String) = StoredCardPaymentMethodResponse(
+    private fun storedPaymentMethod(
+        id: String,
+        supportedShopperInteractions: List<String> = listOf("Ecommerce"),
+    ) = StoredCardPaymentMethodResponse(
         type = PaymentMethodTypes.SCHEME,
         name = "Visa",
         id = id,
-        supportedShopperInteractions = listOf("Ecommerce"),
+        supportedShopperInteractions = supportedShopperInteractions,
         brand = "visa",
         lastFour = "1234",
         expiryMonth = "01",

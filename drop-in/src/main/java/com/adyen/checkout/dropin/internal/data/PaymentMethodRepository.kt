@@ -17,6 +17,7 @@ import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
+import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -30,6 +31,10 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
+/**
+ * Drop-in's view of the payment methods in the checkout context. Only the payment methods that Drop-in supports are
+ * exposed, so screens don't have to filter them themselves.
+ */
 internal interface PaymentMethodRepository {
 
     val paymentMethods: List<RegularPaymentMethod>
@@ -62,12 +67,18 @@ internal interface PaymentMethodRepository {
 internal class DefaultPaymentMethodRepository(
     private val checkoutContext: CheckoutContext,
     private val storedPaymentMethodRemover: StoredPaymentMethodRemover,
+    private val paymentMethodSupportCheck: PaymentMethodSupportCheck,
     private val coroutineScope: CoroutineScope,
 ) : PaymentMethodRepository {
 
     override val paymentMethods: List<RegularPaymentMethod> = checkoutContext.paymentMethods.regular
+        .filter { paymentMethod ->
+            findPaymentMethodResponse(paymentMethod)?.let { paymentMethodSupportCheck.isSupported(it) } == true
+        }
 
-    private val _storedPaymentMethods = MutableStateFlow(checkoutContext.storedPaymentMethodResponses)
+    private val _storedPaymentMethods = MutableStateFlow(
+        checkoutContext.storedPaymentMethodResponses.filter { paymentMethodSupportCheck.isSupported(it) },
+    )
     override val storedPaymentMethods: StateFlow<List<StoredPaymentMethodResponse>> =
         _storedPaymentMethods.asStateFlow()
 
