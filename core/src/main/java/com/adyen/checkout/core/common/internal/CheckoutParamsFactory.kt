@@ -18,8 +18,10 @@ import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutLogLevel
+import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
+import com.adyen.checkout.core.components.internal.PrefillParams
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentConfiguration
 import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentOptionsParams
@@ -64,9 +66,30 @@ public class CheckoutParamsFactory @VisibleForTesting internal constructor(
             checkoutAttemptId = checkoutAttemptId,
             additionalConfigurations = configuration.getAvailableConfigurations(),
             additionalSessionParams = session?.createAdditionalSessionParams(),
-            prefillData = configuration.prefillData,
+            prefillParams = configuration.prefillData?.toPrefillParams(),
         )
     }
+
+    private fun PrefillData.toPrefillParams() = PrefillParams(
+        shopperName = shopperName?.let {
+            PrefillParams.ShopperName(firstName = it.firstName, lastName = it.lastName)
+        },
+        shopperEmail = shopperEmail,
+        phoneNumber = phoneNumber?.let {
+            PrefillParams.PhoneNumber(callingCode = it.callingCode, number = it.number)
+        },
+        billingAddress = billingAddress?.let {
+            PrefillParams.Address(
+                street = it.street,
+                houseNumberOrName = it.houseNumberOrName,
+                postalCode = it.postalCode,
+                city = it.city,
+                stateOrProvince = it.stateOrProvince,
+                country = it.country,
+            )
+        },
+        socialSecurityNumber = socialSecurityNumber,
+    )
 
     private fun CheckoutSession.getShopperLocale(): Locale? {
         val shopperLocaleString = sessionSetupResponse.shopperLocale ?: return null

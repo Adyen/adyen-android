@@ -142,7 +142,7 @@ internal class DropInParamsMapperTest {
             dropInConfiguration?.let { this[DropInConfiguration::class.java.name] = it }
         },
         additionalSessionParams = additionalSessionParams,
-        prefillData = null,
+        prefillParams = null,
     )
 
     private companion object {

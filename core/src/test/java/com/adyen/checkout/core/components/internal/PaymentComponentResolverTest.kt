@@ -154,7 +154,7 @@ internal class PaymentComponentResolverTest {
         publicKey = "test_publicKey",
         additionalConfigurations = emptyMap(),
         additionalSessionParams = null,
-        prefillData = null,
+        prefillParams = null,
     )
 
     private fun registerFactory(type: String, component: PaymentComponent) {
