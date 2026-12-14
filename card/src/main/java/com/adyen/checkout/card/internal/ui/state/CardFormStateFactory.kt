@@ -63,12 +63,12 @@ internal class CardFormStateFactory(
             CardFormElementId.EXPIRY_DATE,
             CardFormElementId.SECURITY_CODE,
             CardFormElementId.HOLDER_NAME,
+            CardFormElementId.STORE_PAYMENT_METHOD,
             CardFormElementId.SOCIAL_SECURITY_NUMBER,
             CardFormElementId.KCP_BIRTH_DATE_OR_TAX_NUMBER,
             CardFormElementId.KCP_CARD_PASSWORD,
             CardFormElementId.POSTAL_CODE,
             CardFormElementId.BILLING_ADDRESS,
-            CardFormElementId.STORE_PAYMENT_METHOD,
             CardFormElementId.INSTALLMENTS,
         )
     }
