@@ -48,6 +48,7 @@ A diff hides most of what matters. For every non-trivial change:
 - Read the whole file, not just the hunks.
 - Find the callers of changed functions and the other paths that do the same job. A check enforced in one path (e.g. a factory) and skipped in another (e.g. a reducer) is a common bug.
 - Find the closest precedent in the codebase. The change should match it, not introduce a second way of doing the same thing.
+- When the change adds a field, parameter, or branch to an existing structure (a data class, a factory, a mapper, a `when`), compare it with its siblings in the same place: how are the neighboring values derived, validated, or mapped? A new entry that is handled differently from its siblings needs a reason.
 - Search for the same logic elsewhere. If it now exists in a third place, suggest moving it to a shared place (a follow-up is fine).
 - Check `ADR/` for decisions that apply to the area.
 
