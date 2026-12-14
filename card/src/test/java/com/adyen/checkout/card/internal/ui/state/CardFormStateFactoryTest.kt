@@ -199,10 +199,10 @@ internal class CardFormStateFactoryTest {
         }
 
         @Test
-        fun `when the store payment switch follows the last text input, then that field still closes the keyboard`() {
-            val state = createState(postalCode = required(), isStorePaymentFieldVisible = true)
+        fun `when the store payment switch is in between text inputs, then the one before should focus on the next`() {
+            val state = createState(holderName = required(), postalCode = required(), isStorePaymentFieldVisible = true)
 
-            assertEquals(KeyboardAction.DONE, state.form.keyboardActionFor(CardFormElementId.POSTAL_CODE))
+            assertEquals(KeyboardAction.NEXT, state.form.keyboardActionFor(CardFormElementId.HOLDER_NAME))
         }
 
         @Test
