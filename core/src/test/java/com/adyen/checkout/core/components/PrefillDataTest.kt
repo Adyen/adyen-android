@@ -11,6 +11,7 @@ package com.adyen.checkout.core.components
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 internal class PrefillDataTest {
@@ -19,11 +20,11 @@ internal class PrefillDataTest {
     fun `when prefill data is created without values, then every value is null`() {
         val prefillData = PrefillData()
 
-        assertEquals(null, prefillData.shopperName)
-        assertEquals(null, prefillData.shopperEmail)
-        assertEquals(null, prefillData.phoneNumber)
-        assertEquals(null, prefillData.billingAddress)
-        assertEquals(null, prefillData.socialSecurityNumber)
+        assertNull(prefillData.shopperName)
+        assertNull(prefillData.shopperEmail)
+        assertNull(prefillData.phoneNumber)
+        assertNull(prefillData.billingAddress)
+        assertNull(prefillData.socialSecurityNumber)
     }
 
     @Test
