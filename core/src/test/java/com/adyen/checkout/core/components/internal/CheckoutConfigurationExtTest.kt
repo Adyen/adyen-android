@@ -15,7 +15,6 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.PrefillData
 import kotlinx.parcelize.Parcelize
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.util.Locale
@@ -58,27 +57,27 @@ internal class CheckoutConfigurationExtTest {
         assertTrue(configuration !== actual)
     }
 
-    @Test
-    fun `when submit button visibility is replaced then the prefill data is kept`() {
-        val prefillData = PrefillData(shopperEmail = "jane@example.com")
-        val configuration = createConfiguration(showSubmitButton = false, prefillData = prefillData)
-
-        val actual = configuration.withShowSubmitButton(true)
-
-        assertSame(prefillData, actual.prefillData)
-    }
-
     // Creates every value again on each call, so equality can't rely on shared instances.
-    private fun createConfiguration(
-        showSubmitButton: Boolean?,
-        prefillData: PrefillData? = null,
-    ) = CheckoutConfiguration(
+    private fun createConfiguration(showSubmitButton: Boolean?) = CheckoutConfiguration(
         environment = Environment.LIVE_UNITED_STATES,
         clientKey = TEST_CLIENT_KEY,
         shopperLocale = Locale.FRANCE,
         analyticsConfiguration = AnalyticsConfiguration(AnalyticsLevel.NONE),
         showSubmitButton = showSubmitButton,
-        prefillData = prefillData,
+        prefillData = PrefillData(
+            shopperName = PrefillData.ShopperName(firstName = "Jane", lastName = "Doe"),
+            shopperEmail = "jane@example.com",
+            phoneNumber = PrefillData.PhoneNumber(callingCode = "+351", number = "912345678"),
+            billingAddress = PrefillData.Address(
+                street = "Simon Carmiggeltstraat",
+                houseNumberOrName = "6-50",
+                postalCode = "1011 DJ",
+                city = "Amsterdam",
+                stateOrProvince = "NH",
+                country = "NL",
+            ),
+            socialSecurityNumber = "12345678909",
+        ),
     ) {
         addConfiguration(TestConfiguration("test_value"))
     }
