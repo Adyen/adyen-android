@@ -19,7 +19,8 @@ internal data class PaymentMethodModel(
     val drawIconBorder: Boolean,
     // We need the environment to load the logo
     val environment: Environment,
-    val brandList: List<LogoTextItem>
+    val brandList: List<LogoTextItem>,
+    val disclaimer: PaymentMethodDisclaimerModel? = null,
 ) : PaymentMethodListItem {
     override fun getViewType(): Int = PaymentMethodListItem.PAYMENT_METHOD
 }

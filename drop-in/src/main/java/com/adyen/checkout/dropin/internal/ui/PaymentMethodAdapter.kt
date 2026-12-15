@@ -8,23 +8,34 @@
 
 package com.adyen.checkout.dropin.internal.ui
 
+import android.annotation.SuppressLint
+import android.content.Context
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.URLSpan
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.INVALID_TYPE
 import com.adyen.checkout.components.core.internal.util.CurrencyUtils
+import com.adyen.checkout.core.AdyenLogLevel
 import com.adyen.checkout.core.Environment
 import com.adyen.checkout.core.exception.CheckoutException
+import com.adyen.checkout.core.internal.util.adyenLog
 import com.adyen.checkout.dropin.R
 import com.adyen.checkout.dropin.databinding.PaymentMethodsListHeaderBinding
 import com.adyen.checkout.dropin.databinding.PaymentMethodsListItemBinding
 import com.adyen.checkout.dropin.databinding.PaymentMethodsListNoteBinding
 import com.adyen.checkout.dropin.databinding.RemovablePaymentMethodsListItemBinding
 import com.adyen.checkout.dropin.internal.ui.model.GiftCardPaymentMethodModel
+import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodDisclaimerModel
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodHeader
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodListItem
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodModel
@@ -34,6 +45,7 @@ import com.adyen.checkout.dropin.internal.ui.model.mapToStoredPaymentMethodItem
 import com.adyen.checkout.ui.core.internal.ui.loadLogo
 import com.adyen.checkout.ui.core.internal.ui.view.AdyenSwipeToRevealLayout
 import com.adyen.checkout.ui.core.internal.ui.view.LogoTextAdapter
+import com.adyen.checkout.ui.core.internal.util.CustomTabsLauncher
 
 internal class PaymentMethodAdapter @JvmOverloads constructor(
     private val onPaymentMethodSelectedCallback: OnPaymentMethodSelectedCallback? = null,
@@ -184,12 +196,19 @@ internal class PaymentMethodAdapter @JvmOverloads constructor(
         private val binding: PaymentMethodsListItemBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        private var disclaimerLinkActionId = View.NO_ID
+
+        @SuppressLint("ClickableViewAccessibility")
         fun bind(
             model: PaymentMethodModel,
             onPaymentMethodSelectedCallback: OnPaymentMethodSelectedCallback?
         ) = with(binding) {
             textViewTitle.text = model.name
             textViewDetail.isVisible = false
+            textViewDisclaimer.text = model.disclaimer?.let { createDisclaimerText(it) }
+            textViewDisclaimer.isVisible = model.disclaimer != null
+            textViewDisclaimer.setOnTouchListener(ClickableSpanTouchListener)
+            bindDisclaimerLinkAction(model.disclaimer)
 
             imageViewLogo.borderEnabled = model.drawIconBorder
             imageViewLogo.loadLogo(
@@ -207,6 +226,33 @@ internal class PaymentMethodAdapter @JvmOverloads constructor(
             val adapter = LogoTextAdapter(binding.root.context)
             recyclerViewBrandList.adapter = adapter
             adapter.submitList(model.brandList)
+        }
+
+        private fun createDisclaimerText(disclaimer: PaymentMethodDisclaimerModel): CharSequence {
+            val link = disclaimer.link ?: return disclaimer.text
+            val linkSpan = object : URLSpan(link.url) {
+                override fun onClick(widget: View) = openDisclaimerLink(widget.context, url)
+            }
+            return SpannableString(disclaimer.text).apply {
+                setSpan(linkSpan, link.start, link.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+
+        private fun openDisclaimerLink(context: Context, url: String) {
+            val isLaunched = CustomTabsLauncher.launchCustomTab(context, url.toUri())
+            if (!isLaunched) {
+                adyenLog(AdyenLogLevel.ERROR) { "Couldn't open disclaimer link in custom tab" }
+            }
+        }
+
+        private fun bindDisclaimerLinkAction(disclaimer: PaymentMethodDisclaimerModel?) {
+            ViewCompat.removeAccessibilityAction(itemView, disclaimerLinkActionId)
+            val link = disclaimer?.link ?: return
+            val linkText = disclaimer.text.substring(link.start, link.end)
+            disclaimerLinkActionId = ViewCompat.addAccessibilityAction(itemView, linkText) { view, _ ->
+                openDisclaimerLink(view.context, link.url)
+                true
+            }
         }
 
         fun unbind() {
