@@ -9,6 +9,8 @@
 package com.adyen.checkout.dropin.internal.util
 
 import com.adyen.checkout.components.core.Configuration
+import com.adyen.checkout.core.AdyenLogLevel
+import com.adyen.checkout.core.internal.util.adyenLog
 import com.adyen.checkout.dropin.internal.ui.model.PaymentMethodDisclaimerModel
 import java.net.URI
 import java.net.URISyntaxException
@@ -31,14 +33,21 @@ internal fun Configuration.mapToDisclaimerModel(): PaymentMethodDisclaimerModel?
     } else {
         PaymentMethodDisclaimerModel(
             text = text,
-            link = mapToLink(placeholderStart, linkText, disclaimerLink?.takeIf { isWebUrl(it) }),
+            link = mapToLink(placeholderStart, linkText, disclaimerLink),
         )
     }
 }
 
 private fun mapToLink(start: Int?, linkText: String?, url: String?): PaymentMethodDisclaimerModel.Link? {
-    if (start == null || linkText == null || url == null) return null
-    return PaymentMethodDisclaimerModel.Link(url = url, start = start, end = start + linkText.length)
+    if (start == null || linkText == null) return null
+    return if (url != null && isWebUrl(url)) {
+        PaymentMethodDisclaimerModel.Link(url = url, start = start, end = start + linkText.length)
+    } else {
+        adyenLog(AdyenLogLevel.WARN, "mapToDisclaimerModel") {
+            "Disclaimer link is missing or not an http(s) URL, showing the link text as plain text: $url"
+        }
+        null
+    }
 }
 
 private fun isWebUrl(url: String): Boolean {
