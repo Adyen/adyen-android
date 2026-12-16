@@ -41,12 +41,16 @@ import com.adyen.checkout.core.common.localization.StringResourceLocalizationPro
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationProvider
 import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
+import com.adyen.checkout.core.components.BeforeSubmitResult
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutAction
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.CheckoutPaymentMethod
+import com.adyen.checkout.core.components.SessionCheckoutCallbacks
+import com.adyen.checkout.core.common.CheckoutResultCode
+import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.ui.theme.CheckoutTheme
 import java.util.Locale
 import kotlinx.coroutines.launch
@@ -162,6 +166,75 @@ onAction = {
 ```
 
 The action does not progress until you render `CheckoutAction(...)`, because that composable hosts the launcher an action needs. Secondary screens of a payment method, such as pickers, are drawn on top of `CheckoutPaymentMethod(...)` without any extra handling.
+
+## Handling the result
+
+`SessionCheckoutCallbacks(...)` reports how the payment ends through `onComplete` or `onFailure`:
+
+```kotlin
+val callbacks = SessionCheckoutCallbacks(
+    onAction = { isHandlingAction = true },
+    onComplete = { result ->
+        showResult(result.resultCode)
+    },
+    onFailure = { error ->
+        Log.e(TAG, "Checkout failed: ${error.code}, ${error.message}", error.cause)
+        showError()
+    },
+)
+```
+
+`onComplete` receives a `SessionCheckoutResult` when the payment finished. Finished does not mean successful: check `resultCode`, for example for `CheckoutResultCode.AUTHORISED` or `CheckoutResultCode.REFUSED`. To get the result on your server, forward `sessionId` and `sessionResult` to the `/sessions/{sessionId}` endpoint. `sessionResult` can be `null`, so check it first.
+
+`onFailure` receives a `CheckoutError` when an error stops the payment. Check its `code` against `CheckoutError.ErrorCode`. More codes might be added later, so handle codes you don't check for.
+
+| Code | Meaning |
+| --- | --- |
+| `HTTP` | A request to Adyen failed. |
+| `PAYMENT_METHOD_FAILURE` | The payment method can't be used, for example because it is not part of the checkout context, its module is not included, or its availability check failed. |
+| `GENERIC` | Any other error. |
+
+`message` describes the error for logging and is not meant for the shopper. `cause` holds the underlying exception, if there is one.
+
+Some errors are reported elsewhere:
+
+- `Checkout.setup(...)` returns them as `Checkout.Result.Error`, for example `INVALID_CLIENT_KEY`, `INVALID_LOCALE` or `SESSION_SETUP_FAILURE`.
+- `CheckoutController(...)` throws a `CheckoutException` with `INVALID_CONFIGURATION` when the configuration lacks a value the payment method needs. See [google-pay.md](google-pay.md#minimal-setup) for an example.
+
+## Custom submit button
+
+By default, a payment method shows its own submit button. To use your own, set `showSubmitButton = false` on `CheckoutConfiguration`, and call `submit()` on the controller from your button:
+
+```kotlin
+PayButton(onClick = { controller.submit() })
+```
+
+`submit()` validates the shopper's input first. If validation fails, the errors are shown in the payment method and nothing is submitted. Drop-in ignores `showSubmitButton` and always shows its own button.
+
+Some payment methods don't need any input from the shopper. When `controller.requiresUserInteraction()` returns `false`, you can call `submit()` right away, and rendering `CheckoutPaymentMethod(...)` is optional. When it returns `true`, render `CheckoutPaymentMethod(...)` so the shopper can provide the input before you call `submit()`.
+
+## Changing shopper data before submission
+
+`onBeforeSubmit` on `SessionCheckoutCallbacks(...)` is called after the shopper's input is validated, and before the SDK sends the payment request for the session. It is a suspending function, so you can call your server from it, for example to patch the session:
+
+```kotlin
+val callbacks = SessionCheckoutCallbacks(
+    onAction = { isHandlingAction = true },
+    onComplete = { result -> showResult(result.resultCode) },
+    onFailure = { error -> showError() },
+    onBeforeSubmit = { data ->
+        if (isOrderStillValid()) {
+            BeforeSubmitResult.Proceed(data.copy(shopperEmail = shopperEmail))
+        } else {
+            BeforeSubmitResult.Abort()
+        }
+    },
+)
+```
+
+- `data` is a `BeforeSubmitData` with the `billingAddress`, `deliveryAddress`, `shopperName` and `shopperEmail` the payment method collected. A `null` field keeps the collected value: it does not clear it.
+- Return `BeforeSubmitResult.Proceed(data)` to continue, with your changes, if any. If you patched the session on your server, also pass the `sessionData` your server got back, so the SDK uses the updated session for the payment request.
+- Return `BeforeSubmitResult.Abort()` to stop the submission. The payment method returns to its ready state, and `onFailure` is not called.
 
 ## Theme
 
