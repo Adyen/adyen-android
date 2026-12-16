@@ -9,7 +9,10 @@ For the shared v6 concepts, see [README.md](README.md).
 Import the APIs used by this guide:
 
 ```kotlin
+import android.util.Log
+import androidx.lifecycle.lifecycleScope
 import com.adyen.checkout.card.card
+import com.adyen.checkout.core.common.CheckoutResultCode
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
@@ -18,6 +21,7 @@ import com.adyen.checkout.dropin.DropInResult
 import com.adyen.checkout.dropin.dropIn
 import com.adyen.checkout.dropin.rememberLauncherForDropInResult
 import com.adyen.checkout.ui.theme.CheckoutTheme
+import kotlinx.coroutines.launch
 ```
 
 ## Register for the result
