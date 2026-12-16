@@ -168,7 +168,7 @@ If the return still doesn't arrive:
 
 - [Manifest declarations](../../example-app/src/main/AndroidManifest.xml): `DropInRedirectHandlingActivity` with the `/dropin` path, and the `singleTask` standalone screens
 - [Standalone return handling](../../example-app/src/main/java/com/adyen/checkout/example/ui/v6/V6ViewModel.kt)
-- [Drop-in return URL](../../example-app/src/main/java/com/adyen/checkout/example/service/ExampleV6DropInService.kt)
+- [Drop-in return URL](../../example-app/src/main/java/com/adyen/checkout/example/ui/main/MainViewModel.kt)
 - [Turning redirect handling on and off](../../example-app/src/main/java/com/adyen/checkout/example/ui/settings/viewmodel/SettingsEditor.kt)
 
 ## Related docs

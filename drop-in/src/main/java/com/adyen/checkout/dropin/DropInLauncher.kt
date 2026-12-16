@@ -13,7 +13,11 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.dropin.internal.DropInResultContract
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
-// TODO - KDocs
+/**
+ * Launches Drop-in and delivers its result to a [DropInResultCallback].
+ *
+ * Get an instance from [DropIn.registerForResult] or [rememberLauncherForDropInResult], and pass it to [DropIn.start].
+ */
 class DropInLauncher internal constructor(
     private val activityResultLauncher: ActivityResultLauncher<DropInResultContract.Input>,
 ) {

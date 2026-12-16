@@ -22,9 +22,25 @@ import com.adyen.checkout.dropin.internal.DropInResultContract
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
 // TODO - Discuss the current Drop-in approach. Do we need DropIn object and can we make improvement?
-// TODO - KDocs
+/**
+ * Entry point to start Drop-in, which shows the available payment methods and handles the whole payment in its own
+ * activity.
+ *
+ * Get a [DropInLauncher] with [registerForResult], or with [rememberLauncherForDropInResult] in Compose. Then pass it
+ * to [start] together with the [CheckoutContext.Sessions] created by `Checkout.setup(...)`.
+ */
 object DropIn {
 
+    /**
+     * Registers a callback for the result of Drop-in, and returns the [DropInLauncher] to pass to [start].
+     *
+     * Follow the rules of [ActivityResultCaller.registerForActivityResult]: call this before the activity or fragment
+     * is started, for example when it is created. In Compose, use [rememberLauncherForDropInResult] instead.
+     *
+     * @param caller The activity or fragment that starts Drop-in.
+     * @param callback The callback that receives the [DropInResult] when Drop-in closes.
+     * @return A [DropInLauncher] to pass to [start].
+     */
     fun registerForResult(
         caller: ActivityResultCaller,
         callback: DropInResultCallback,
@@ -33,25 +49,23 @@ object DropIn {
         return DropInLauncher(activityResultLauncher)
     }
 
+    /**
+     * Starts Drop-in for the sessions flow.
+     *
+     * Drop-in makes the network calls to the Checkout API itself and reports the outcome to the [DropInResultCallback]
+     * registered with [launcher].
+     *
+     * @param launcher The [DropInLauncher] obtained from [registerForResult] or [rememberLauncherForDropInResult].
+     * @param dropInContext The [CheckoutContext.Sessions] obtained from `Checkout.setup(...)`.
+     * @param theme The [CheckoutTheme] applied to every Drop-in screen. It is fixed when Drop-in starts.
+     */
     @JvmOverloads
     fun start(
         launcher: DropInLauncher,
         dropInContext: CheckoutContext.Sessions,
-        // TODO - define drop in session service
-        serviceClass: Class<out DropInService> = DropInService::class.java,
         theme: CheckoutTheme = CheckoutTheme(),
     ) {
-        launcher.launch(dropInContext, serviceClass, theme)
-    }
-
-    @JvmOverloads
-    fun start(
-        launcher: DropInLauncher,
-        dropInContext: CheckoutContext.Advanced,
-        serviceClass: Class<out DropInService>,
-        theme: CheckoutTheme = CheckoutTheme(),
-    ) {
-        launcher.launch(dropInContext, serviceClass, theme)
+        launcher.launch(dropInContext, DropInService::class.java, theme)
     }
 
     /**
@@ -86,6 +100,13 @@ object DropIn {
     }
 }
 
+/**
+ * Registers a callback for the result of Drop-in from Compose, and returns the [DropInLauncher] to pass to
+ * [DropIn.start].
+ *
+ * @param callback The callback that receives the [DropInResult] when Drop-in closes.
+ * @return A [DropInLauncher] that is remembered across recompositions.
+ */
 @Composable
 fun rememberLauncherForDropInResult(
     callback: DropInResultCallback

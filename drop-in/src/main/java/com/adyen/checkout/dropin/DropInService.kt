@@ -18,7 +18,7 @@ import com.adyen.checkout.core.components.SubmitResult
 import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.dropin.internal.service.DropInServiceRegistry
 
-abstract class DropInService : LifecycleService() {
+internal abstract class DropInService : LifecycleService() {
 
     override fun onCreate() {
         super.onCreate()

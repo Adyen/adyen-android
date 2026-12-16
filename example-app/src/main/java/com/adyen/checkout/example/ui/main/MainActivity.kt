@@ -20,7 +20,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.adyen.checkout.dropin.DropIn
-import com.adyen.checkout.dropin.DropInService
 import com.adyen.checkout.dropin.old.DropInCallback
 import com.adyen.checkout.dropin.old.SessionDropInCallback
 import com.adyen.checkout.example.R
@@ -30,7 +29,6 @@ import com.adyen.checkout.example.extensions.applyInsetsToRootLayout
 import com.adyen.checkout.example.extensions.getLogTag
 import com.adyen.checkout.example.service.ExampleAdvancedDropInService
 import com.adyen.checkout.example.service.ExampleSessionsDropInService
-import com.adyen.checkout.example.service.ExampleV6DropInService
 import com.adyen.checkout.example.ui.bacs.BacsFragment
 import com.adyen.checkout.example.ui.blik.BlikActivity
 import com.adyen.checkout.example.ui.card.CardActivity
@@ -194,20 +192,10 @@ class MainActivity : AppCompatActivity() {
                 )
             }
 
-            is MainNavigation.V6DropIn -> {
-                DropIn.start(
-                    launcher = dropInLauncher,
-                    dropInContext = navigation.dropInContext,
-                    serviceClass = ExampleV6DropInService::class.java,
-                    theme = createCheckoutTheme(),
-                )
-            }
-
             is MainNavigation.V6DropInWithSession -> {
                 DropIn.start(
                     launcher = dropInLauncher,
                     dropInContext = navigation.dropInContext,
-                    serviceClass = DropInService::class.java,
                     theme = createCheckoutTheme(),
                 )
             }

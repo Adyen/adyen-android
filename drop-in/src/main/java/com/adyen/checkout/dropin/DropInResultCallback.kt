@@ -8,7 +8,15 @@
 
 package com.adyen.checkout.dropin
 
-// TODO - KDocs
+/**
+ * Receives the result of Drop-in. Pass it to [DropIn.registerForResult] or [rememberLauncherForDropInResult].
+ */
 fun interface DropInResultCallback {
+
+    /**
+     * Called when Drop-in closes.
+     *
+     * @param result The [DropInResult] describing how Drop-in ended.
+     */
     fun onDropInResult(result: DropInResult)
 }
