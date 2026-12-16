@@ -32,13 +32,14 @@ Import the APIs used by these examples:
 ```kotlin
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.lifecycleScope
+import com.adyen.checkout.authentication.authentication
 import com.adyen.checkout.card.BillingAddressMode
 import com.adyen.checkout.card.card
-import com.adyen.checkout.authentication.authentication
+import com.adyen.checkout.core.common.CheckoutResultCode
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
-import com.adyen.checkout.core.common.localization.StringResourceLocalizationProvider
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationProvider
+import com.adyen.checkout.core.common.localization.StringResourceLocalizationProvider
 import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
 import com.adyen.checkout.core.components.BeforeSubmitResult
@@ -49,7 +50,6 @@ import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.CheckoutPaymentMethod
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
-import com.adyen.checkout.core.common.CheckoutResultCode
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.ui.theme.CheckoutTheme
 import java.util.Locale
@@ -188,11 +188,13 @@ val callbacks = SessionCheckoutCallbacks(
 
 `onFailure` receives a `CheckoutError` when an error stops the payment. Check its `code` against `CheckoutError.ErrorCode`. More codes might be added later, so handle codes you don't check for.
 
-| Code | Meaning |
-| --- | --- |
-| `HTTP` | A request to Adyen failed. |
-| `PAYMENT_METHOD_FAILURE` | The payment method can't be used, for example because it is not part of the checkout context, its module is not included, or its availability check failed. |
-| `GENERIC` | Any other error. |
+| Constant | Value of `code` | Meaning |
+| --- | --- | --- |
+| `HTTP` | `"HttpError"` | A request to Adyen failed. |
+| `PAYMENT_METHOD_FAILURE` | `"PaymentMethodFailure"` | The payment method can't be used, for example because it is not part of the checkout context, its module is not included, or its availability check failed. |
+| `GENERIC` | `"Generic"` | Any other error. |
+
+Compare `code` with the constants rather than the values. The values are listed to help you read logs.
 
 `message` describes the error for logging and is not meant for the shopper. `cause` holds the underlying exception, if there is one.
 
@@ -233,7 +235,7 @@ val callbacks = SessionCheckoutCallbacks(
 ```
 
 - `data` is a `BeforeSubmitData` with the `billingAddress`, `deliveryAddress`, `shopperName` and `shopperEmail` the payment method collected. A `null` field keeps the collected value: it does not clear it.
-- Return `BeforeSubmitResult.Proceed(data)` to continue, with your changes, if any. If you patched the session on your server, also pass the `sessionData` your server got back, so the SDK uses the updated session for the payment request.
+- Return `BeforeSubmitResult.Proceed(data)` to continue, with your changes, if any. If you patched the session on your server, return `BeforeSubmitResult.Proceed(data, sessionData)` instead, with the `sessionData` your server got back, so the SDK uses the updated session for the payment request.
 - Return `BeforeSubmitResult.Abort()` to stop the submission. The payment method returns to its ready state, and `onFailure` is not called.
 
 ## Theme
