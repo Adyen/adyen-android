@@ -84,7 +84,7 @@ val configuration = CheckoutConfiguration(
 
 Use the builder block to register payment-method and action configuration that should apply to the flow.
 
-In session flow, the amount comes from the `/sessions` response. For card-specific session-controlled settings such as `showStorePaymentMethod`, `installmentConfiguration`, and `showInstallmentAmount`, see [card.md](card.md#session-controlled-card-settings).
+In session flow, the amount comes from the `/sessions` response. For card-specific session-controlled settings such as `showStorePaymentMethod` and `installmentConfiguration`, see [card.md](card.md#session-controlled-card-settings).
 
 ## Session flow
 

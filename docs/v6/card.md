@@ -155,7 +155,7 @@ val configuration = CheckoutConfiguration(
 Some card settings are determined by the session instead of component-level `card(...)` parameters:
 
 - `showStorePaymentMethod` is overridden by the session. When the `/sessions` response says whether to show the toggle, that value is used, and `showStorePaymentMethod` only applies when the response doesn't. Control it with the `/sessions` request parameter `storePaymentMethodMode`: `askForConsent` shows the toggle, while `enabled` and `disabled` hide it.
-- `installmentConfiguration` and `showInstallmentAmount` are also determined by the session and cannot be overridden from component-level configuration.
+- `installmentConfiguration`, including its `showInstallmentAmount` field, cannot be overridden from `CardConfiguration`. Set the `/sessions` request parameters `installmentOptions` and `showInstallmentAmount` instead.
 
 Configure these values in your `/sessions` request and do not rely on component-level values to override them.
 
