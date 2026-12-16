@@ -102,7 +102,7 @@ internal class DefaultDropInControllerProvider(
     }
 
     private suspend fun onBeforeSubmit(data: BeforeSubmitData): BeforeSubmitResult {
-        // TODO - Implement after beforeSubmit is added to DropInService
+        // TODO - Let merchants handle beforeSubmit in sessions Drop-in
         return BeforeSubmitResult.Proceed(data)
     }
 

@@ -29,7 +29,7 @@ internal class DefaultStoredPaymentMethodRemover(
                 storedPaymentMethodId = storedPaymentMethod.id,
             )
 
-            // TODO - Remove this branch together with the advanced flow
+            // TODO - Remove Advanced from this branch once CheckoutContext.Advanced is removed from core
             is CheckoutContext.Advanced,
             is CheckoutContext.ActionOnly -> Result.failure(
                 IllegalStateException("Drop-in can only remove stored payment methods with a sessions context."),
