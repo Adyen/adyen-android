@@ -53,8 +53,6 @@ class DropInActivity : ComponentActivity() {
         }
         input = parsedInput
 
-        viewModel.startDropInService(this)
-
         viewModel.resultFlow
             .flowWithLifecycle(lifecycle)
             .onEach { result -> sendResult(result) }
@@ -95,15 +93,6 @@ class DropInActivity : ComponentActivity() {
 
     private fun terminate() {
         adyenLog(CheckoutLogLevel.DEBUG) { "terminate" }
-        viewModel.stopDropInService(this)
         finish()
-    }
-
-    override fun onDestroy() {
-        // Without input the view model can't be created, and the service was never started
-        if (isFinishing && ::input.isInitialized) {
-            viewModel.stopDropInService(this)
-        }
-        super.onDestroy()
     }
 }

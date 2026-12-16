@@ -24,12 +24,10 @@ class DropInLauncher internal constructor(
 
     internal fun launch(
         dropInContext: CheckoutContext,
-        serviceClass: Class<out DropInService>,
         theme: CheckoutTheme,
     ) {
         val input = DropInResultContract.Input(
             checkoutContext = dropInContext,
-            serviceClass = serviceClass,
             theme = theme,
         )
         activityResultLauncher.launch(input)

@@ -40,7 +40,6 @@ import com.adyen.checkout.dropin.internal.data.api.DisableTokenService
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.helper.RedirectConfigurationChecker
 import com.adyen.checkout.dropin.internal.helper.SavedStateBackStackPersister
-import com.adyen.checkout.dropin.internal.service.DropInServiceManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
@@ -63,7 +62,7 @@ internal class DropInViewModel(
     val checkoutParams: CheckoutParams,
     val navigator: DropInNavigator,
     val controllerProvider: DropInControllerProvider,
-    private val dropInServiceManager: DropInServiceManager,
+    private val resultEmitter: DropInResultEmitter,
     private val storedPaymentMethodRemover: StoredPaymentMethodRemover,
     val analyticsManager: AnalyticsManager,
     private val paymentMethodSupportCheck: PaymentMethodSupportCheck,
@@ -74,7 +73,7 @@ internal class DropInViewModel(
 
     lateinit var paymentMethodRepository: PaymentMethodRepository
 
-    // The service only emits its results to whoever is collecting at that moment, so they are collected here for as
+    // The emitter only emits its results to whoever is collecting at that moment, so they are collected here for as
     // long as Drop-in lives and kept until the activity is started to receive them
     private val resultChannel = bufferedChannel<DropInResult>()
     val resultFlow: Flow<DropInResult> = resultChannel.receiveAsFlow()
@@ -95,8 +94,8 @@ internal class DropInViewModel(
 
     private fun observeResults() {
         merge(
-            dropInServiceManager.paymentResultFlow.map { DropInResult.Completed(it) },
-            dropInServiceManager.errorFlow.map { DropInResult.Failed(it.message ?: "Something went wrong") },
+            resultEmitter.paymentResultFlow.map { DropInResult.Completed(it) },
+            resultEmitter.errorFlow.map { DropInResult.Failed(it.message ?: "Something went wrong") },
             navigator.finishFlow.filter { it }.map { DropInResult.Cancelled() },
         )
             .onEach { resultChannel.send(it) }
@@ -125,14 +124,6 @@ internal class DropInViewModel(
             PaymentMethodListNavKey
         }
         navigator.navigateTo(startingPoint)
-    }
-
-    fun startDropInService(context: Context) {
-        dropInServiceManager.start(context)
-    }
-
-    fun stopDropInService(context: Context) {
-        dropInServiceManager.stop(context)
     }
 
     /**
@@ -180,7 +171,7 @@ internal class DropInViewModel(
             redirectConfigurationChecker: RedirectConfigurationChecker,
         ): DropInViewModel {
             val checkoutParams = CheckoutParamsFactory().create(input.checkoutContext)
-            val dropInServiceManager = DropInServiceManager(input.serviceClass)
+            val resultEmitter = DropInResultEmitter()
             val coroutineScope = CoroutineScope(SupervisorJob() + DispatcherProvider.Main.immediate)
             // TODO - Send the Drop-in level rendered and closed events through this manager, like v5's DropInEvents
             val analyticsManager = analyticsManagerFactory(input.checkoutContext, checkoutParams, coroutineScope)
@@ -193,11 +184,11 @@ internal class DropInViewModel(
                 ),
                 controllerProvider = DefaultDropInControllerProvider(
                     checkoutContext = input.checkoutContext,
-                    dropInServiceManager = dropInServiceManager,
+                    resultEmitter = resultEmitter,
                     controllerFactory = CheckoutControllerFactory(analyticsManager),
                     redirectConfigurationChecker = redirectConfigurationChecker,
                 ),
-                dropInServiceManager = dropInServiceManager,
+                resultEmitter = resultEmitter,
                 storedPaymentMethodRemover = createStoredPaymentMethodRemover(input.checkoutContext, checkoutParams),
                 analyticsManager = analyticsManager,
                 paymentMethodSupportCheck = PaymentMethodSupportCheck(),

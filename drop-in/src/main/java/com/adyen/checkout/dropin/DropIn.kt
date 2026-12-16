@@ -65,7 +65,7 @@ object DropIn {
         dropInContext: CheckoutContext.Sessions,
         theme: CheckoutTheme = CheckoutTheme(),
     ) {
-        launcher.launch(dropInContext, DropInService::class.java, theme)
+        launcher.launch(dropInContext, theme)
     }
 
     /**

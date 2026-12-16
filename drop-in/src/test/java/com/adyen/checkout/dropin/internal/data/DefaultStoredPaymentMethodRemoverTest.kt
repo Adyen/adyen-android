@@ -67,7 +67,7 @@ internal class DefaultStoredPaymentMethodRemoverTest(
 
         val result = remover.remove(STORED_PAYMENT_METHOD)
 
-        assertInstanceOf(UnsupportedOperationException::class.java, result.exceptionOrNull())
+        assertInstanceOf(IllegalStateException::class.java, result.exceptionOrNull())
         verifyNoInteractions(disableTokenRepository)
     }
 
