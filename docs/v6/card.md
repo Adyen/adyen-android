@@ -3,7 +3,6 @@
 This guide covers the shared card component API in Android v6 alpha. For flow-specific setup, use:
 
 - [Card component: session flow](card-session-flow.md)
-- [Card component: advanced flow](card-advanced-flow.md)
 
 For the shared v6 concepts, see [README.md](README.md).
 
@@ -20,8 +19,8 @@ import com.adyen.checkout.authentication.authentication
 import com.adyen.checkout.core.common.CardBrand
 import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.SessionCheckoutCallbacks
 ```
 
 ## Configure the card component
@@ -99,10 +98,9 @@ This guide intentionally documents only the currently public API surface.
 Register card-specific callbacks through the checkout callbacks block:
 
 ```kotlin
-val callbacks = AdvancedCheckoutCallbacks(
-    onSubmit = { data -> callPayments(data) },
+val callbacks = SessionCheckoutCallbacks(
     onAction = { isHandlingAction = true },
-    onAdditionalDetails = { data -> callDetails(data) },
+    onComplete = { checkoutResult -> showSuccess(checkoutResult.resultCode.value) },
     onFailure = { error -> showError(error.message.orEmpty()) },
 ) {
     card(
@@ -142,12 +140,10 @@ val configuration = CheckoutConfiguration(
 ## Flow guides
 
 - Use [card-session-flow.md](card-session-flow.md) when your backend starts checkout with `/sessions`.
-- Use [card-advanced-flow.md](card-advanced-flow.md) when your backend starts checkout with `/paymentMethods` and handles `/payments` and `/payments/details`.
 
 ## Related docs
 
 - [v6 foundations](README.md)
 - [Card component: session flow](card-session-flow.md)
-- [Card component: advanced flow](card-advanced-flow.md)
 - [Checkout theme](theme.md)
 - [Migration notes](../../MIGRATION.md)

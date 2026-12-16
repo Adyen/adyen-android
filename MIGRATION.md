@@ -68,122 +68,12 @@ lifecycleScope.launch {
 
 For a complete card example, see [docs/v6/card-session-flow.md](docs/v6/card-session-flow.md).
 
-#### Advanced flow
-
-##### Before (v5)
-
-```kotlin
-class CardActivity : AppCompatActivity() {
-    private val viewModel: ExampleViewModel by viewModels()
-
-    private fun setupCardView(
-        paymentMethod: PaymentMethod,
-        checkoutConfiguration: CheckoutConfiguration,
-    ) {
-        val cardComponent = CardComponent.PROVIDER.get(
-            activity = this,
-            paymentMethod = paymentMethod,
-            checkoutConfiguration = checkoutConfiguration,
-            callback = viewModel,
-        )
-
-        binding.cardView.attach(cardComponent, this)
-    }
-}
-
-class ExampleViewModel : ViewModel(), ComponentCallback<CardComponentState> {
-    override fun onSubmit(state: CardComponentState) {
-        makePayment(state.data)
-    }
-
-    override fun onAdditionalDetails(actionComponentData: ActionComponentData) {
-        sendPaymentDetails(actionComponentData)
-    }
-
-    override fun onError(componentError: ComponentError) {
-        showError(componentError.errorMessage)
-    }
-}
-```
-
-##### After (v6)
-
-```kotlin
-class CardActivity : AppCompatActivity() {
-    private var checkoutController by mutableStateOf<CheckoutController?>(null)
-    private var isHandlingAction by mutableStateOf(false)
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        setContent {
-            checkoutController?.let { controller ->
-                if (isHandlingAction) {
-                    CheckoutAction(
-                        controller = controller,
-                        theme = theme,
-                        localizationProvider = localizationProvider,
-                    )
-                } else {
-                    CheckoutPaymentMethod(
-                        controller = controller,
-                        theme = theme,
-                        localizationProvider = localizationProvider,
-                    )
-                }
-            }
-        }
-
-        lifecycleScope.launch {
-            when (val result = Checkout.setup(paymentMethods = paymentMethods, configuration = configuration)) {
-                is Checkout.Result.Error -> showError(result.error.message.orEmpty())
-                is Checkout.Result.Success -> {
-                    val checkoutContext = result.checkoutContext
-                    val card = checkoutContext.paymentMethods.regular
-                        .firstOrNull { it.type == PaymentMethodTypes.SCHEME }
-                    if (card == null) {
-                        showError("Card payments are not available.")
-                        return@launch
-                    }
-
-                    checkoutController = CheckoutController(
-                        paymentMethod = card,
-                        context = checkoutContext,
-                        callbacks = AdvancedCheckoutCallbacks(
-                            onSubmit = { data ->
-                                callPayments(data)
-                            },
-                            onAction = {
-                                isHandlingAction = true
-                            },
-                            onAdditionalDetails = { data ->
-                                callDetails(data)
-                            },
-                            onFailure = { error ->
-                                showError(error.message.orEmpty())
-                            },
-                        ) {
-                            card()
-                        },
-                        coroutineScope = lifecycleScope,
-                    )
-                }
-            }
-        }
-    }
-}
-```
-
-This is one minimal host pattern. Keep the `CheckoutController` in state, then render `CheckoutPaymentMethod(...)` from your `@Composable` UI once setup succeeds, and switch to `CheckoutAction(...)` when `onAction` reports that an action is being handled.
-
-For a complete card example, see [docs/v6/card-advanced-flow.md](docs/v6/card-advanced-flow.md).
-
 #### Summary
 
 - `Checkout.setup(...)` replaces `CheckoutSessionProvider.createSession(...)` and the legacy component-first setup as the main public v6 flow entry point.
 - `CheckoutConfiguration` now refers to the new `com.adyen.checkout.core.components.CheckoutConfiguration` type.
-- `CheckoutContext.Sessions` and `CheckoutContext.Advanced` represent the initialized flow state.
-- `CheckoutContext.paymentMethods.regular` and `.stored` expose the available payment methods across checkout flows, as `RegularPaymentMethod` and `StoredPaymentMethod`.
+- `CheckoutContext.Sessions` represents the initialized flow state.
+- `CheckoutContext.paymentMethods.regular` and `.stored` expose the available payment methods, as `RegularPaymentMethod` and `StoredPaymentMethod`.
   - Cards, including Bancontact, are a `CardPaymentMethod`, with `brands` and `fundingSource`. Check `type` to tell `scheme` from `bcmc`, and `fundingSource` to tell split credit and debit cards apart.
   - Stored cards, including stored Bancontact cards, are a `StoredCardPaymentMethod`, with `brand`, `lastFour`, `expiryMonth` and `expiryYear`.
   - Other payment methods only expose `id`, `type` and `name`. More specific types might be added later, so always handle a payment method of a type you don't check for.
@@ -268,11 +158,9 @@ val configuration = CheckoutConfiguration(
 
 #### Callback migration
 
-- `ComponentCallback<CardComponentState>.onSubmit(...)` moves to `AdvancedCheckoutCallbacks(onSubmit = { ... })`.
-- `ComponentCallback<CardComponentState>.onAdditionalDetails(...)` moves to `AdvancedCheckoutCallbacks(onAdditionalDetails = { ... })`.
-- `AdvancedCheckoutCallbacks` and `SessionCheckoutCallbacks` require an `onAction` callback, which is invoked with the `ActionData` of the action the SDK is about to handle.
+- `SessionCheckoutCallbacks` requires an `onAction` callback, which is invoked with the `ActionData` of the action the SDK is about to handle.
 - Card-specific callbacks such as BIN events are registered inside the `card(...)` block on your checkout callbacks.
-- For end-to-end callback examples, see [docs/v6/card-session-flow.md](docs/v6/card-session-flow.md) and [docs/v6/card-advanced-flow.md](docs/v6/card-advanced-flow.md).
+- For an end-to-end callback example, see [docs/v6/card-session-flow.md](docs/v6/card-session-flow.md).
 
 #### Rendering migration
 
@@ -359,7 +247,7 @@ Google Pay now follows the same `Checkout.setup(...)` + `CheckoutController(...)
 
 ```kotlin
 lifecycleScope.launch {
-    when (val result = Checkout.setup(paymentMethods = paymentMethods, configuration = configuration)) {
+    when (val result = Checkout.setup(sessionResponse = sessionResponse, configuration = configuration)) {
         is Checkout.Result.Error -> showError(result.error.message.orEmpty())
         is Checkout.Result.Success -> {
             val checkoutContext = result.checkoutContext
@@ -373,15 +261,12 @@ lifecycleScope.launch {
             val controller = CheckoutController(
                 paymentMethod = googlePay,
                 context = checkoutContext,
-                callbacks = AdvancedCheckoutCallbacks(
-                    onSubmit = { data ->
-                        callPayments(data)
-                    },
+                callbacks = SessionCheckoutCallbacks(
                     onAction = {
                         isHandlingAction = true
                     },
-                    onAdditionalDetails = { data ->
-                        callDetails(data)
+                    onComplete = { checkoutResult ->
+                        showSuccess(checkoutResult.resultCode.value)
                     },
                     onFailure = { error ->
                         showError(error.message.orEmpty())
@@ -422,5 +307,4 @@ For the manifest snippets, task affinity, and troubleshooting, see [docs/v6/redi
 | `com.adyen.checkout.card.*` | `com.adyen.checkout.card.*` (package unchanged) |
 | `com.adyen.checkout.googlepay.old.googlePay` | `com.adyen.checkout.googlepay.googlePay` |
 | `CheckoutSessionProvider.createSession(...)` | `Checkout.setup(sessionResponse = ..., configuration = ...)` |
-| `ComponentCallback<CardComponentState>` | `AdvancedCheckoutCallbacks` |
 | `SessionComponentCallback<CardComponentState>` | `SessionCheckoutCallbacks` |

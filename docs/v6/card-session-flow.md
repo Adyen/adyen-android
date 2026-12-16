@@ -108,6 +108,5 @@ Pass the same `CheckoutTheme` and optional `CheckoutLocalizationProvider` to bot
 ## Related docs
 
 - [Card component overview](card.md)
-- [Card component: advanced flow](card-advanced-flow.md)
 - [Checkout theme](theme.md)
 - [Migration notes](../../MIGRATION.md)

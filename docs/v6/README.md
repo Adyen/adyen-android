@@ -2,7 +2,7 @@
 
 This guide covers the v6 checkout entry points and the shared concepts used by the Android v6 alpha documentation set.
 
-For card-specific configuration and flow guides, see [card.md](card.md), [card-session-flow.md](card-session-flow.md), and [card-advanced-flow.md](card-advanced-flow.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
+For card-specific configuration and flow guides, see [card.md](card.md) and [card-session-flow.md](card-session-flow.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
 
 ## Alpha status
 
@@ -12,6 +12,7 @@ This documentation set describes the current public Android v6 alpha API.
 - The documented scope is limited to the currently public API surface.
 - Drop-in is out of scope for this alpha guide set.
 - Card billing address coverage is limited to the public modes that exist today.
+- Only the session flow is documented. The advanced flow, `Checkout.setup(paymentMethods = ...)`, is still part of the API, but it is not documented and will be removed.
 
 ## Overview
 
@@ -19,10 +20,10 @@ The public integration surface is centered around four concepts:
 
 - `Checkout.setup(...)` initializes the checkout flow.
 - `CheckoutConfiguration` is the shared configuration container.
-- `CheckoutController(...)` binds a payment method from `CheckoutContext.paymentMethods` to callbacks for either sessions or advanced flow.
+- `CheckoutController(...)` binds a payment method from `CheckoutContext.paymentMethods` to `SessionCheckoutCallbacks(...)`.
 - `CheckoutPaymentMethod(...)` and `CheckoutAction(...)` render the Compose UI for the active checkout controller.
 
-Depending on the flow, `Checkout.setup(...)` returns either `CheckoutContext.Sessions` or `CheckoutContext.Advanced`.
+`Checkout.setup(sessionResponse = ...)` returns a `CheckoutContext.Sessions`.
 
 ## Imports
 
@@ -107,36 +108,16 @@ lifecycleScope.launch {
 
 For a complete card example that creates `CheckoutController(...)` and renders the checkout UI, see [card-session-flow.md](card-session-flow.md).
 
-## Advanced flow
-
-Use the advanced flow when your backend starts checkout with `/paymentMethods` and handles `/payments` and `/payments/details`.
-
-```kotlin
-lifecycleScope.launch {
-    when (val result = Checkout.setup(paymentMethods = paymentMethods, configuration = configuration)) {
-        is Checkout.Result.Error -> {
-            showError(result.error.message.orEmpty())
-        }
-        is Checkout.Result.Success -> {
-            val advancedContext = result.checkoutContext
-            // Pass advancedContext to your payment-method-specific integration.
-        }
-    }
-}
-```
-
-For a complete card example that wires `AdvancedCheckoutCallbacks(...)` and renders the checkout UI, see [card-advanced-flow.md](card-advanced-flow.md).
-
 ## Available payment methods
 
-Use `checkoutContext.paymentMethods` to inspect the available regular and stored payment methods in any checkout flow:
+Use `checkoutContext.paymentMethods` to inspect the available regular and stored payment methods:
 
 ```kotlin
 val paymentMethods = checkoutContext.paymentMethods.regular // List<RegularPaymentMethod>
 val storedPaymentMethods = checkoutContext.paymentMethods.stored // List<StoredPaymentMethod>
 ```
 
-Both lists preserve the response order. They are empty when no methods are available, including for an action-only checkout context. Each payment method exposes its `id`, `type` and `name`. For a stored payment method, `id` is the stored payment method id. For a regular payment method, `id` is assigned by the SDK, so treat it as an opaque value.
+Both lists preserve the response order. They are empty when no methods are available. Each payment method exposes its `id`, `type` and `name`. For a stored payment method, `id` is the stored payment method id. For a regular payment method, `id` is assigned by the SDK, so treat it as an opaque value.
 
 Some payment methods additionally depend on device capabilities, installed apps, or SDK configuration to work. For example, Google Pay requires a passing `isReadyToPay` check. Use `Checkout.isPaymentMethodAvailable(...)` to check whether a payment method can actually be used before offering it in your own UI:
 
@@ -173,7 +154,7 @@ if (isHandlingAction) {
 }
 ```
 
-Set the flag from the `onAction` callback you pass to `AdvancedCheckoutCallbacks(...)` or `SessionCheckoutCallbacks(...)`:
+Set the flag from the `onAction` callback you pass to `SessionCheckoutCallbacks(...)`:
 
 ```kotlin
 onAction = {
@@ -229,7 +210,6 @@ Messages at the given level and above are logged. From most to least verbose, th
 
 - [Card component overview](card.md)
 - [Card component: session flow](card-session-flow.md)
-- [Card component: advanced flow](card-advanced-flow.md)
 - [Google Pay component](google-pay.md)
 - [Checkout theme](theme.md)
 - [Redirects](redirects.md)
