@@ -9,20 +9,20 @@
 package com.adyen.checkout.dropin.internal.data
 
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
+import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * The payment method models can only be created by core, so they are taken from a [TestCheckoutContext] built from
+ * The payment method models can only be created by core, so they are taken from a checkout context built from
  * [paymentMethodResponses].
  */
 internal class TestPaymentMethodRepository(
@@ -30,7 +30,7 @@ internal class TestPaymentMethodRepository(
     paymentMethodResponses: List<RegularPaymentMethodResponse> = emptyList(),
 ) : PaymentMethodRepository {
 
-    private val checkoutContext = TestCheckoutContext.advanced(
+    private val checkoutContext = testSessionsCheckoutContext(
         paymentMethods = PaymentMethodsResponse(paymentMethods = paymentMethodResponses),
         checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
     )

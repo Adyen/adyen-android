@@ -16,7 +16,6 @@ import androidx.lifecycle.viewModelScope
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
 import com.adyen.checkout.core.common.CheckoutResultCode
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.components.CheckoutConfiguration
@@ -35,6 +34,7 @@ import com.adyen.checkout.dropin.internal.DropInResultContract
 import com.adyen.checkout.dropin.internal.helper.BackStackPersister
 import com.adyen.checkout.dropin.internal.helper.InMemoryBackStackPersister
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
+import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import com.adyen.checkout.test.LoggingExtension
 import com.adyen.checkout.test.TestDispatcherExtension
 import com.adyen.checkout.test.extensions.test
@@ -302,7 +302,7 @@ internal class DropInViewModelTest {
     }
 
     private fun createInput() = DropInResultContract.Input(
-        checkoutContext = TestCheckoutContext.advanced(
+        checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(
                 paymentMethods = listOf(
                     GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
@@ -326,7 +326,7 @@ internal class DropInViewModelTest {
         resultEmitter: DropInResultEmitter = DropInResultEmitter(),
         configureCheckoutConfiguration: CheckoutConfigurationScope.() -> Unit = {},
     ): DropInViewModel {
-        val checkoutContext = TestCheckoutContext.advanced(
+        val checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(
                 storedPaymentMethods = storedPaymentMethods,
                 paymentMethods = paymentMethods,

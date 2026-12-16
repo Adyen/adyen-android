@@ -22,10 +22,9 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsuppo
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
-import com.adyen.checkout.core.sessions.CheckoutSession
-import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import com.adyen.checkout.dropin.dropIn
 import com.adyen.checkout.dropin.internal.helper.RedirectConfigurationChecker
+import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -228,8 +227,8 @@ internal class DropInControllerProviderTest {
     private fun createCheckoutContext(
         showSubmitButton: Boolean?,
         paymentMethods: PaymentMethodsResponse = PaymentMethodsResponse(),
-    ) = TestCheckoutContext.sessions(
-        checkoutSession = createCheckoutSession(paymentMethods),
+    ) = testSessionsCheckoutContext(
+        paymentMethods = paymentMethods,
         checkoutConfiguration = CheckoutConfiguration(
             environment = Environment.TEST,
             clientKey = TEST_CLIENT_KEY,
@@ -237,22 +236,6 @@ internal class DropInControllerProviderTest {
         ) {
             dropIn(hideStoredPaymentMethods = true)
         },
-    )
-
-    private fun createCheckoutSession(paymentMethods: PaymentMethodsResponse) = CheckoutSession(
-        sessionSetupResponse = SessionSetupResponse(
-            id = "session-id",
-            sessionData = "session-data",
-            amount = null,
-            expiresAt = "2026-10-16T12:00:00Z",
-            paymentMethods = paymentMethods,
-            returnUrl = null,
-            configuration = null,
-            shopperLocale = null,
-        ),
-        order = null,
-        environment = Environment.TEST,
-        clientKey = TEST_CLIENT_KEY,
     )
 
     companion object {

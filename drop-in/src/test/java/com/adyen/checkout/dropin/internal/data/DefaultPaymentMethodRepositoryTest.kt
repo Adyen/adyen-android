@@ -10,7 +10,6 @@ package com.adyen.checkout.dropin.internal.data
 
 import app.cash.turbine.test
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
@@ -18,6 +17,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPay
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
+import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -361,7 +361,7 @@ internal class DefaultPaymentMethodRepositoryTest {
         remover: StoredPaymentMethodRemover = StoredPaymentMethodRemover { Result.success(Unit) },
         coroutineScope: CoroutineScope = TestScope(),
     ) = DefaultPaymentMethodRepository(
-        checkoutContext = TestCheckoutContext.advanced(
+        checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(
                 paymentMethods = paymentMethods,
                 storedPaymentMethods = storedPaymentMethods,
