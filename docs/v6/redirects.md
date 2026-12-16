@@ -174,5 +174,5 @@ If the return still doesn't arrive:
 ## Related docs
 
 - [Android v6 overview](README.md)
-- [Card component: session flow](card-session-flow.md)
+- [Card component](card.md)
 - [Migration notes](../../MIGRATION.md)

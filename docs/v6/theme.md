@@ -100,6 +100,5 @@ Start from `CheckoutColors.light()` or `CheckoutColors.dark()` and override only
 ## Related docs
 
 - [v6 foundations](README.md)
-- [Card component overview](card.md)
-- [Card component: session flow](card-session-flow.md)
+- [Card component](card.md)
 - [Migration notes](../../MIGRATION.md)

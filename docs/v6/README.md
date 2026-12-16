@@ -2,7 +2,7 @@
 
 This guide covers the v6 checkout entry points and the shared concepts used by the Android v6 alpha documentation set.
 
-For card-specific configuration and flow guides, see [card.md](card.md) and [card-session-flow.md](card-session-flow.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
+For the card component, see [card.md](card.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
 
 ## Alpha status
 
@@ -74,7 +74,6 @@ val configuration = CheckoutConfiguration(
         showCardholderName = true,
         showSecurityCode = true,
         showSecurityCodeForStoredCard = true,
-        showStorePaymentMethod = true,
     )
 
     authentication(
@@ -85,7 +84,7 @@ val configuration = CheckoutConfiguration(
 
 Use the builder block to register payment-method and action configuration that should apply to the flow.
 
-In session flow, the amount comes from the `/sessions` response. For card-specific session-controlled settings such as `showStorePaymentMethod`, `installmentConfiguration`, and `showInstallmentAmount`, see [card-session-flow.md](card-session-flow.md).
+In session flow, the amount comes from the `/sessions` response. For card-specific session-controlled settings such as `showStorePaymentMethod`, `installmentConfiguration`, and `showInstallmentAmount`, see [card.md](card.md#session-controlled-card-settings).
 
 ## Session flow
 
@@ -106,7 +105,7 @@ lifecycleScope.launch {
 }
 ```
 
-For a complete card example that creates `CheckoutController(...)` and renders the checkout UI, see [card-session-flow.md](card-session-flow.md).
+For a complete card example that creates `CheckoutController(...)` and renders the checkout UI, see [card.md](card.md#example).
 
 ## Available payment methods
 
@@ -208,8 +207,7 @@ Messages at the given level and above are logged. From most to least verbose, th
 
 ## Next steps
 
-- [Card component overview](card.md)
-- [Card component: session flow](card-session-flow.md)
+- [Card component](card.md)
 - [Google Pay component](google-pay.md)
 - [Checkout theme](theme.md)
 - [Redirects](redirects.md)

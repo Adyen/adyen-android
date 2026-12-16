@@ -66,7 +66,7 @@ lifecycleScope.launch {
 
 `CheckoutContext.paymentMethods` exposes the regular and stored payment methods as SDK models, independent of the API response. Do not traverse the internal Sessions setup response. Missing payment-method data is represented by an empty list.
 
-For a complete card example, see [docs/v6/card-session-flow.md](docs/v6/card-session-flow.md).
+For a complete card example, see [docs/v6/card.md](docs/v6/card.md#example).
 
 #### Summary
 
@@ -160,7 +160,7 @@ val configuration = CheckoutConfiguration(
 
 - `SessionCheckoutCallbacks` requires an `onAction` callback, which is invoked with the `ActionData` of the action the SDK is about to handle.
 - Card-specific callbacks such as BIN events are registered inside the `card(...)` block on your checkout callbacks.
-- For an end-to-end callback example, see [docs/v6/card-session-flow.md](docs/v6/card-session-flow.md).
+- For an end-to-end callback example, see [docs/v6/card.md](docs/v6/card.md#example).
 
 #### Rendering migration
 

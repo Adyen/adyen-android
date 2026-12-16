@@ -1,14 +1,12 @@
 # Card component
 
-This guide covers the shared card component API in Android v6 alpha. For flow-specific setup, use:
-
-- [Card component: session flow](card-session-flow.md)
+This guide covers the card component in Android v6 alpha, using the session flow: your backend starts checkout with `/sessions`, and the SDK manages the rest of the payment.
 
 For the shared v6 concepts, see [README.md](README.md).
 
 ## Imports
 
-Import the APIs used by the card guides:
+Import the APIs used by this guide:
 
 ```kotlin
 import com.adyen.checkout.card.BillingAddressMode
@@ -19,9 +17,99 @@ import com.adyen.checkout.authentication.authentication
 import com.adyen.checkout.core.common.CardBrand
 import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.components.Checkout
+import com.adyen.checkout.core.components.CheckoutAction
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.CheckoutController
+import com.adyen.checkout.core.components.CheckoutPaymentMethod
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import java.util.Locale
 ```
+
+## Example
+
+Create the controller in a `ViewModel`, and pass its `viewModelScope`:
+
+```kotlin
+val configuration = CheckoutConfiguration(
+    environment = Environment.TEST,
+    clientKey = clientKey,
+    shopperLocale = Locale.forLanguageTag("en-US"),
+) {
+    card(
+        showCardholderName = true,
+        showSecurityCode = true,
+    )
+    authentication(threeDSRequestorAppURL = "https://your-app.example/adyen")
+}
+
+viewModelScope.launch {
+    when (val result = Checkout.setup(sessionResponse = sessionResponse, configuration = configuration)) {
+        is Checkout.Result.Error -> {
+            showError(result.error.message.orEmpty())
+        }
+        is Checkout.Result.Success -> {
+            val checkoutContext = result.checkoutContext
+            val card = checkoutContext.paymentMethods.regular.firstOrNull { it.type == PaymentMethodTypes.SCHEME }
+            if (card == null) {
+                showError("Card payments are not available.")
+                return@launch
+            }
+
+            val controller = CheckoutController(
+                paymentMethod = card,
+                context = checkoutContext,
+                callbacks = SessionCheckoutCallbacks(
+                    onAction = {
+                        showActionScreen()
+                    },
+                    onComplete = { checkoutResult ->
+                        showSuccess(checkoutResult.resultCode.value)
+                    },
+                    onFailure = { error ->
+                        showError(error.message.orEmpty())
+                    },
+                ) {
+                    card(
+                        onBinChange = OnBinChangeCallback { bin ->
+                            println("BIN: $bin")
+                        },
+                        onBinLookup = OnBinLookupCallback { data ->
+                            println("BIN lookup: $data")
+                        },
+                    )
+                },
+                coroutineScope = viewModelScope,
+            )
+        }
+    }
+}
+```
+
+Pass a payment method from the same `CheckoutContext` you create the controller with. See [README.md](README.md#available-payment-methods).
+
+Once you have the controller, render it from your `@Composable` UI. Start with `CheckoutPaymentMethod(...)` so the shopper can enter their card details. When the SDK calls `onAction`, the payment needs an additional step, such as 3D Secure authentication, and you must switch to `CheckoutAction(...)`.
+
+How you track this switch is up to you. In the example above, `showActionScreen()` stands for your own code. For example, it can set a `showAction` flag in your UI state that your composable reads:
+
+```kotlin
+if (showAction) {
+    CheckoutAction(
+        controller = controller,
+        theme = theme,
+        localizationProvider = localizationProvider,
+    )
+} else {
+    CheckoutPaymentMethod(
+        controller = controller,
+        theme = theme,
+        localizationProvider = localizationProvider,
+    )
+}
+```
+
+Pass the same `CheckoutTheme` and optional `CheckoutLocalizationProvider` to both composables. See [theme.md](theme.md) and [README.md](README.md#localization). For the full rendering contract, see [README.md](README.md#rendering-the-compose-flow).
 
 ## Configure the card component
 
@@ -38,7 +126,6 @@ val configuration = CheckoutConfiguration(
         showCardholderName = true,
         showSecurityCode = true,
         showSecurityCodeForStoredCard = true,
-        showStorePaymentMethod = true,
         showSupportedCardBrandLogos = true,
         socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
         supportedCardBrands = listOf(CardBrand.VISA, CardBrand.MASTERCARD),
@@ -56,14 +143,21 @@ val configuration = CheckoutConfiguration(
 | `showCardholderName` | Shows or hides the cardholder-name field. |
 | `showSecurityCode` | Shows or hides the security-code field for regular cards. |
 | `showSecurityCodeForStoredCard` | Shows or hides the security-code field for stored cards. |
-| `showStorePaymentMethod` | Shows or hides the “store payment method” toggle. |
+| `showStorePaymentMethod` | Ignored in the session flow. See [Session-controlled card settings](#session-controlled-card-settings). |
 | `showSupportedCardBrandLogos` | Controls whether supported-card logos are shown. |
 | `socialSecurityNumberVisibility` | Shows or hides the CPF/CNPJ field. |
 | `supportedCardBrands` | Restricts the supported card brands for the flow. |
 | `showCardScanner` | Shows or hides the card scanner entry point. |
-| `installmentConfiguration` | Configures installments. |
+| `installmentConfiguration` | Ignored in the session flow. See [Session-controlled card settings](#session-controlled-card-settings). |
 
-When you use [session flow](card-session-flow.md), some card settings, including `showStorePaymentMethod`, `installmentConfiguration`, and `showInstallmentAmount`, are determined by the session instead of component-level overrides. For details, see [card-session-flow.md](card-session-flow.md).
+## Session-controlled card settings
+
+Some card settings are determined by the session instead of component-level `card(...)` parameters:
+
+- `showStorePaymentMethod` cannot be overridden from `CardConfiguration`. Set the server-side `/sessions` request parameter `storePaymentMethodMode` when creating the session. `askForConsent` shows the toggle, while `enabled` and `disabled` hide it.
+- `installmentConfiguration` and `showInstallmentAmount` are also determined by the session and cannot be overridden from component-level configuration.
+
+Configure these values in your `/sessions` request and do not rely on component-level values to override them.
 
 ## Public billing-address coverage in alpha
 
@@ -95,24 +189,7 @@ This guide intentionally documents only the currently public API surface.
 
 ## Card callbacks
 
-Register card-specific callbacks through the checkout callbacks block:
-
-```kotlin
-val callbacks = SessionCheckoutCallbacks(
-    onAction = { isHandlingAction = true },
-    onComplete = { checkoutResult -> showSuccess(checkoutResult.resultCode.value) },
-    onFailure = { error -> showError(error.message.orEmpty()) },
-) {
-    card(
-        onBinChange = OnBinChangeCallback { bin ->
-            println("BIN: $bin")
-        },
-        onBinLookup = OnBinLookupCallback { data ->
-            println("BIN lookup: $data")
-        },
-    )
-}
-```
+Register card-specific callbacks in the trailing block of `SessionCheckoutCallbacks(...)`, with `card(...)`, as shown in the [example](#example).
 
 ### Public card callbacks
 
@@ -137,13 +214,15 @@ val configuration = CheckoutConfiguration(
 }
 ```
 
-## Flow guides
+## Complete working example
 
-- Use [card-session-flow.md](card-session-flow.md) when your backend starts checkout with `/sessions`.
+- [ViewModel setup and callbacks](../../example-app/src/main/java/com/adyen/checkout/example/ui/v6/V6SessionsViewModel.kt)
+- [Activity host](../../example-app/src/main/java/com/adyen/checkout/example/ui/v6/V6SessionsActivity.kt)
+- [Compose rendering](../../example-app/src/main/java/com/adyen/checkout/example/ui/v6/V6Screen.kt)
 
 ## Related docs
 
 - [v6 foundations](README.md)
-- [Card component: session flow](card-session-flow.md)
 - [Checkout theme](theme.md)
+- [Redirects](redirects.md)
 - [Migration notes](../../MIGRATION.md)
