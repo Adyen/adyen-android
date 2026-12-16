@@ -51,7 +51,7 @@ DropIn.start(
 )
 ```
 
-The theme applies to every drop-in screen. It is fixed when drop-in starts, so if your app switches between light and dark mode while drop-in is open, drop-in keeps the theme it was started with.
+The theme applies to every drop-in screen. It is fixed when drop-in starts, so if your app switches between light and dark mode while drop-in is open, drop-in keeps the theme it was started with. For the rest of the Drop-in integration, see [drop-in.md](drop-in.md).
 
 ## Light and dark mode
 
@@ -100,5 +100,6 @@ Start from `CheckoutColors.light()` or `CheckoutColors.dark()` and override only
 ## Related docs
 
 - [v6 foundations](README.md)
+- [Drop-in](drop-in.md)
 - [Card component](card.md)
 - [Migration notes](../../MIGRATION.md)

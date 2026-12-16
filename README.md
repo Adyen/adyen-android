@@ -56,6 +56,7 @@ Find out what the latest version is [here](https://github.com/Adyen/adyen-androi
 The Android v6 API documented in this repository is currently alpha. These guides describe the current public v6 API.
 
 * [v6 foundations][docs.github.v6.readme]
+* [v6 Drop-in][docs.github.v6.dropIn]
 * [v6 card component][docs.github.v6.card]
 * [v6 checkout theme][docs.github.v6.theme]
 * [v5 to v6 migration notes][docs.github.v6.migration]
@@ -109,6 +110,7 @@ This repository is available under the [MIT license](LICENSE).
 [docs.dropIn]: https://docs.adyen.com/online-payments/build-your-integration/?platform=Android&integration=Drop-in
 [docs.components]: https://docs.adyen.com/online-payments/build-your-integration/?platform=Android&integration=Components
 [docs.github.v6.readme]: docs/v6/README.md
+[docs.github.v6.dropIn]: docs/v6/drop-in.md
 [docs.github.v6.card]: docs/v6/card.md
 [docs.github.v6.theme]: docs/v6/theme.md
 [docs.github.v6.migration]: MIGRATION.md

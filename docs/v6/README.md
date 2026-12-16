@@ -2,7 +2,7 @@
 
 This guide covers the v6 checkout entry points and the shared concepts used by the Android v6 alpha documentation set.
 
-For the card component, see [card.md](card.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
+For Drop-in, see [drop-in.md](drop-in.md). For the card component, see [card.md](card.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
 
 ## Alpha status
 
@@ -10,7 +10,7 @@ This documentation set describes the current public Android v6 alpha API.
 
 - The documented flow is Compose-first.
 - The documented scope is limited to the currently public API surface.
-- Drop-in is out of scope for this alpha guide set.
+- Drop-in only supports the session flow. See [drop-in.md](drop-in.md).
 - Card billing address coverage is limited to the public modes that exist today.
 - Only the session flow is documented. The advanced flow, `Checkout.setup(paymentMethods = ...)`, is still part of the API, but it is not documented and will be removed.
 
@@ -282,6 +282,7 @@ Messages at the given level and above are logged. From most to least verbose, th
 
 ## Next steps
 
+- [Drop-in](drop-in.md)
 - [Card component](card.md)
 - [Google Pay component](google-pay.md)
 - [Checkout theme](theme.md)
