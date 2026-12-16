@@ -6,7 +6,7 @@ This guide covers how to receive the return for standalone components and for Dr
 
 ## Choose a return URL
 
-You set `returnUrl` yourself: in the `/sessions` request for the session flow, or in the `/payments` request for the advanced flow. The SDK has no default return URL in v6. Whatever URL you choose must match an intent filter in your app.
+You set `returnUrl` yourself, in the `/sessions` request. The SDK has no default return URL in v6. Whatever URL you choose must match an intent filter in your app.
 
 - **Custom scheme**, for example `myapp://checkout/dropin`. Works on every device without extra setup. Any other app can declare the same scheme, though, and might receive the return instead of yours.
 - **`https` App Link**, for example `https://www.example.com/checkout/dropin`, with `android:autoVerify="true"` and a Digital Asset Links file on your domain. Only your app can open a verified link, so we recommend this for production.
@@ -167,13 +167,12 @@ If the return still doesn't arrive:
 ## Complete working example
 
 - [Manifest declarations](../../example-app/src/main/AndroidManifest.xml): `DropInRedirectHandlingActivity` with the `/dropin` path, and the `singleTask` standalone screens
-- [Standalone return handling](../../example-app/src/main/java/com/adyen/checkout/example/ui/v6/V6ViewModel.kt)
+- [Standalone return handling](../../example-app/src/main/java/com/adyen/checkout/example/ui/v6/V6SessionsViewModel.kt)
 - [Drop-in return URL](../../example-app/src/main/java/com/adyen/checkout/example/ui/main/MainViewModel.kt)
 - [Turning redirect handling on and off](../../example-app/src/main/java/com/adyen/checkout/example/ui/settings/viewmodel/SettingsEditor.kt)
 
 ## Related docs
 
 - [Android v6 overview](README.md)
-- [Card component: session flow](card-session-flow.md)
-- [Card component: advanced flow](card-advanced-flow.md)
+- [Card component](card.md)
 - [Migration notes](../../MIGRATION.md)
