@@ -37,21 +37,9 @@ object DropIn {
     fun start(
         launcher: DropInLauncher,
         dropInContext: CheckoutContext.Sessions,
-        // TODO - define drop in session service
-        serviceClass: Class<out DropInService> = DropInService::class.java,
         theme: CheckoutTheme = CheckoutTheme(),
     ) {
-        launcher.launch(dropInContext, serviceClass, theme)
-    }
-
-    @JvmOverloads
-    fun start(
-        launcher: DropInLauncher,
-        dropInContext: CheckoutContext.Advanced,
-        serviceClass: Class<out DropInService>,
-        theme: CheckoutTheme = CheckoutTheme(),
-    ) {
-        launcher.launch(dropInContext, serviceClass, theme)
+        launcher.launch(dropInContext, DropInService::class.java, theme)
     }
 
     /**

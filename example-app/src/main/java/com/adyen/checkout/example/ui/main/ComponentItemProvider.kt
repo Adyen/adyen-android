@@ -7,7 +7,6 @@ internal object ComponentItemProvider {
     fun getDefaultItems(instantPaymentMethodType: String) = listOf(
         ComponentItem.Title(R.string.drop_in_title),
         ComponentItem.Entry.DropIn,
-        ComponentItem.Entry.V6DropIn,
         ComponentItem.Title(R.string.components_title),
         ComponentItem.Entry.Bacs,
         ComponentItem.Entry.Blik,

@@ -19,7 +19,6 @@ import com.adyen.checkout.example.data.storage.IntegrationFlow
 import com.adyen.checkout.example.data.storage.KeyValueStorage
 import com.adyen.checkout.example.extensions.getLogTag
 import com.adyen.checkout.example.repositories.PaymentsRepository
-import com.adyen.checkout.example.service.ExampleV6DropInService
 import com.adyen.checkout.example.service.getPaymentMethodRequest
 import com.adyen.checkout.example.service.getSessionRequest
 import com.adyen.checkout.example.service.getSettingsInstallmentOptionsMode
@@ -131,7 +130,6 @@ internal class MainViewModel @Inject constructor(
             is ComponentItem.Entry.DropIn -> startDropInFlow()
             is ComponentItem.Entry.DropInWithSession -> startSessionDropInFlow(false)
             is ComponentItem.Entry.DropInWithCustomSession -> startSessionDropInFlow(true)
-            is ComponentItem.Entry.V6DropIn -> startV6DropInFlow()
             is ComponentItem.Entry.V6DropInWithSession -> startV6SessionsDropInFlow()
         }
     }
@@ -176,31 +174,6 @@ internal class MainViewModel @Inject constructor(
         }
     }
 
-    private fun startV6DropInFlow() {
-        viewModelScope.launch {
-            showLoading(true)
-
-            val paymentMethods = paymentsRepository.getPaymentMethods(createPaymentMethodRequest())
-
-            val configuration = checkoutConfigurationProvider.checkoutConfig
-
-            val result = paymentMethods?.let {
-                Checkout.setup(
-                    paymentMethods = paymentMethods,
-                    configuration = configuration,
-                )
-            }
-
-            showLoading(false)
-
-            if (result is Checkout.Result.Success) {
-                _eventFlow.tryEmit(MainEvent.NavigateTo(MainNavigation.V6DropIn(result.checkoutContext)))
-            } else {
-                onError("Something went wrong while fetching payment methods")
-            }
-        }
-    }
-
     private fun startV6SessionsDropInFlow() {
         viewModelScope.launch {
             showLoading(true)
@@ -208,7 +181,7 @@ internal class MainViewModel @Inject constructor(
             val configuration = checkoutConfigurationProvider.checkoutConfig
 
             val sessionResponse = paymentsRepository.createSession(
-                createSessionRequest(returnUrlPath = ExampleV6DropInService.RETURN_URL_PATH),
+                createSessionRequest(returnUrlPath = V6_DROP_IN_RETURN_URL_PATH),
             )
 
             val result = sessionResponse?.let {
@@ -365,5 +338,8 @@ internal class MainViewModel @Inject constructor(
         private val TAG = getLogTag()
         private const val PAYMENT_METHOD_PAYPAL = "paypal"
         private const val PAYMENT_METHOD_KLARNA = "klarna"
+
+        // Matches the intent filter on DropInRedirectHandlingActivity in the manifest
+        private const val V6_DROP_IN_RETURN_URL_PATH = "/dropin"
     }
 }

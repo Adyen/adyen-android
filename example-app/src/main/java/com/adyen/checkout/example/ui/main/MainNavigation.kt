@@ -54,10 +54,6 @@ internal sealed class MainNavigation {
         val checkoutConfiguration: OldCheckoutConfiguration
     ) : MainNavigation()
 
-    data class V6DropIn(
-        val dropInContext: CheckoutContext.Advanced,
-    ) : MainNavigation()
-
     data class V6DropInWithSession(
         val dropInContext: CheckoutContext.Sessions,
     ) : MainNavigation()

@@ -11,13 +11,9 @@ public final class com/adyen/checkout/dropin/DropIn {
 	public static final field INSTANCE Lcom/adyen/checkout/dropin/DropIn;
 	public final fun registerForResult (Landroidx/activity/result/ActivityResultCaller;Lcom/adyen/checkout/dropin/DropInResultCallback;)Lcom/adyen/checkout/dropin/DropInLauncher;
 	public final fun setRedirectHandlingEnabled (Landroid/content/Context;Z)V
-	public final fun start (Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Ljava/lang/Class;)V
-	public final fun start (Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Ljava/lang/Class;Lcom/adyen/checkout/ui/theme/CheckoutTheme;)V
 	public final fun start (Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;)V
-	public final fun start (Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Ljava/lang/Class;)V
-	public final fun start (Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Ljava/lang/Class;Lcom/adyen/checkout/ui/theme/CheckoutTheme;)V
-	public static synthetic fun start$default (Lcom/adyen/checkout/dropin/DropIn;Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Advanced;Ljava/lang/Class;Lcom/adyen/checkout/ui/theme/CheckoutTheme;ILjava/lang/Object;)V
-	public static synthetic fun start$default (Lcom/adyen/checkout/dropin/DropIn;Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Ljava/lang/Class;Lcom/adyen/checkout/ui/theme/CheckoutTheme;ILjava/lang/Object;)V
+	public final fun start (Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Lcom/adyen/checkout/ui/theme/CheckoutTheme;)V
+	public static synthetic fun start$default (Lcom/adyen/checkout/dropin/DropIn;Lcom/adyen/checkout/dropin/DropInLauncher;Lcom/adyen/checkout/core/common/CheckoutContext$Sessions;Lcom/adyen/checkout/ui/theme/CheckoutTheme;ILjava/lang/Object;)V
 }
 
 public final class com/adyen/checkout/dropin/DropInConfiguration : com/adyen/checkout/core/components/internal/Configuration {
@@ -93,16 +89,6 @@ public final class com/adyen/checkout/dropin/DropInResult$Failed : com/adyen/che
 
 public abstract interface class com/adyen/checkout/dropin/DropInResultCallback {
 	public abstract fun onDropInResult (Lcom/adyen/checkout/dropin/DropInResult;)V
-}
-
-public abstract class com/adyen/checkout/dropin/DropInService : androidx/lifecycle/LifecycleService {
-	public static final field $stable I
-	public fun <init> ()V
-	public abstract fun onAdditionalDetails (Lcom/adyen/checkout/core/action/data/ActionComponentData;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun onCreate ()V
-	public fun onDestroy ()V
-	public fun onStartCommand (Landroid/content/Intent;II)I
-	public abstract fun onSubmit (Lcom/adyen/checkout/core/components/data/PaymentComponentData;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract class com/adyen/checkout/dropin/old/AddressLookupDropInServiceResult : com/adyen/checkout/dropin/old/BaseDropInServiceResult {
