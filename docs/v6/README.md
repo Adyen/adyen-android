@@ -23,7 +23,7 @@ The public integration surface is centered around four concepts:
 - `CheckoutController(...)` binds a payment method from `CheckoutContext.paymentMethods` to `SessionCheckoutCallbacks(...)`.
 - `CheckoutPaymentMethod(...)` and `CheckoutAction(...)` render the Compose UI for the active checkout controller.
 
-`Checkout.setup(sessionResponse = ...)` returns a `CheckoutContext.Sessions`.
+`Checkout.setup(sessionResponse = ...)` returns a `Checkout.Result`. On success, `Checkout.Result.Success.checkoutContext` holds the `CheckoutContext.Sessions`.
 
 ## Imports
 
