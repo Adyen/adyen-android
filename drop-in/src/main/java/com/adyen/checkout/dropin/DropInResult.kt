@@ -14,8 +14,10 @@ import kotlinx.parcelize.Parcelize
 
 /**
  * The result of Drop-in, delivered to the [DropInResultCallback] when Drop-in closes.
+ *
+ * More results might be added later, so always handle a result of a type you don't check for.
  */
-sealed interface DropInResult : Parcelable {
+abstract class DropInResult internal constructor() : Parcelable {
 
     // TODO - Reconsider result type
 
@@ -27,7 +29,7 @@ sealed interface DropInResult : Parcelable {
      */
     @Parcelize
     @ConsistentCopyVisibility
-    data class Completed internal constructor(val resultCode: CheckoutResultCode) : DropInResult
+    data class Completed internal constructor(val resultCode: CheckoutResultCode) : DropInResult()
 
     // TODO - Replace type after error propagation
 
@@ -38,11 +40,11 @@ sealed interface DropInResult : Parcelable {
      */
     @Parcelize
     @ConsistentCopyVisibility
-    data class Failed internal constructor(val error: String) : DropInResult
+    data class Failed internal constructor(val error: String) : DropInResult()
 
     /**
      * The shopper closed Drop-in before the payment finished.
      */
     @Parcelize
-    class Cancelled : DropInResult
+    class Cancelled : DropInResult()
 }

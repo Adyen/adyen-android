@@ -48,7 +48,8 @@ public final class com/adyen/checkout/dropin/DropInRedirectHandlingActivity : an
 	public fun <init> ()V
 }
 
-public abstract interface class com/adyen/checkout/dropin/DropInResult : android/os/Parcelable {
+public abstract class com/adyen/checkout/dropin/DropInResult : android/os/Parcelable {
+	public static final field $stable I
 }
 
 public final class com/adyen/checkout/dropin/DropInResult$Cancelled : com/adyen/checkout/dropin/DropInResult {

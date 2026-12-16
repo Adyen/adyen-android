@@ -306,6 +306,7 @@ internal class MainViewModel @Inject constructor(
             is DropInResult.Failed -> dropInResult.error
             is DropInResult.Completed -> dropInResult.resultCode.value
             null -> "DropInResult is null"
+            else -> "Unknown DropInResult: $dropInResult"
         }
         _eventFlow.tryEmit(MainEvent.Toast(message))
     }
