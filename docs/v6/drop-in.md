@@ -119,7 +119,7 @@ To receive the shopper's return from a redirect, declare `DropInRedirectHandling
 ## Limitations in alpha
 
 - Drop-in only supports the session flow.
-- `CheckoutLocalizationProvider` is not supported in Drop-in yet. Drop-in follows `shopperLocale` from `CheckoutConfiguration`.
+- `CheckoutLocalizationProvider` is not supported in Drop-in yet. Drop-in uses `shopperLocale` from `CheckoutConfiguration`, or otherwise the one from the session, and falls back to the device locale.
 - Drop-in does not expose the session callbacks, such as `onBeforeSubmit`.
 
 ## Complete working example
