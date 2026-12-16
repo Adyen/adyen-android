@@ -143,7 +143,7 @@ val configuration = CheckoutConfiguration(
 | `showCardholderName` | Shows or hides the cardholder-name field. |
 | `showSecurityCode` | Shows or hides the security-code field for regular cards. |
 | `showSecurityCodeForStoredCard` | Shows or hides the security-code field for stored cards. |
-| `showStorePaymentMethod` | Ignored in the session flow. See [Session-controlled card settings](#session-controlled-card-settings). |
+| `showStorePaymentMethod` | Shows or hides the “store payment method” toggle, unless the session overrides it. See [Session-controlled card settings](#session-controlled-card-settings). |
 | `showSupportedCardBrandLogos` | Controls whether supported-card logos are shown. |
 | `socialSecurityNumberVisibility` | Shows or hides the CPF/CNPJ field. |
 | `supportedCardBrands` | Restricts the supported card brands for the flow. |
@@ -154,7 +154,7 @@ val configuration = CheckoutConfiguration(
 
 Some card settings are determined by the session instead of component-level `card(...)` parameters:
 
-- `showStorePaymentMethod` cannot be overridden from `CardConfiguration`. Set the server-side `/sessions` request parameter `storePaymentMethodMode` when creating the session. `askForConsent` shows the toggle, while `enabled` and `disabled` hide it.
+- `showStorePaymentMethod` is overridden by the session. When the `/sessions` response says whether to show the toggle, that value is used, and `showStorePaymentMethod` only applies when the response doesn't. Control it with the `/sessions` request parameter `storePaymentMethodMode`: `askForConsent` shows the toggle, while `enabled` and `disabled` hide it.
 - `installmentConfiguration` and `showInstallmentAmount` are also determined by the session and cannot be overridden from component-level configuration.
 
 Configure these values in your `/sessions` request and do not rely on component-level values to override them.

@@ -11,6 +11,8 @@ See also:
 
 ### Core objects
 
+v6 only supports the session flow. If your v5 integration uses the advanced flow, with `ComponentCallback` and your own `/payments` and `/payments/details` calls, move to `/sessions` when you migrate.
+
 #### Sessions flow
 
 ##### Before (v5)
