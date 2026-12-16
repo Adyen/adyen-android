@@ -133,8 +133,10 @@ An empty task affinity is a common hardening against task hijacking (StrandHogg)
 Drop-in logs why a return can't arrive, but only when logging is enabled. Enable it while you integrate:
 
 ```kotlin
-AdyenLogger.setLogLevel(AdyenLogLevel.VERBOSE)
+Checkout.setLogLevel(CheckoutLogLevel.VERBOSE)
 ```
+
+For more about logging, see [README.md](README.md#logging).
 
 When Drop-in starts a redirect, it checks your configuration and logs these errors:
 
