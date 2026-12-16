@@ -346,7 +346,7 @@ internal class ActionHandlerTest(
         publicKey = "test_publicKey",
         additionalConfigurations = emptyMap(),
         additionalSessionParams = null,
-        prefillParams = null,
+        prefillData = null,
     )
 
     private class ControllableActionComponent(

@@ -18,7 +18,6 @@ import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
-import com.adyen.checkout.core.components.internal.PrefillParams
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.SessionSetupConfiguration
 import com.adyen.checkout.core.sessions.SessionSetupInstallmentOptions
@@ -27,6 +26,7 @@ import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentConfigu
 import com.adyen.checkout.core.sessions.internal.model.SessionInstallmentOptionsParams
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -102,61 +102,25 @@ internal class CheckoutParamsFactoryTest {
     }
 
     @Nested
-    inner class PrefillParamsTest {
+    inner class PrefillDataTest {
 
         @Test
-        fun `when configuration has prefillData, then prefillParams contains all its values`() {
-            val prefillData = PrefillData(
-                shopperName = PrefillData.ShopperName(firstName = "Jane", lastName = "Doe"),
-                shopperEmail = "jane@example.com",
-                phoneNumber = PrefillData.PhoneNumber(callingCode = "+351", number = "912345678"),
-                billingAddress = PrefillData.Address(
-                    street = "Simon Carmiggeltstraat",
-                    houseNumberOrName = "6-50",
-                    postalCode = "1011 DJ",
-                    city = "Amsterdam",
-                    stateOrProvince = "NH",
-                    country = "NL",
-                ),
-                socialSecurityNumber = "12345678909",
-            )
+        fun `when configuration has prefillData, then use configuration prefillData`() {
+            val prefillData = PrefillData(shopperEmail = "jane@example.com")
             val configuration = createConfiguration(prefillData = prefillData)
 
             val result = createParams(configuration, session = null, publicKey = null)
 
-            val expected = PrefillParams(
-                shopperName = PrefillParams.ShopperName(firstName = "Jane", lastName = "Doe"),
-                shopperEmail = "jane@example.com",
-                phoneNumber = PrefillParams.PhoneNumber(callingCode = "+351", number = "912345678"),
-                billingAddress = PrefillParams.Address(
-                    street = "Simon Carmiggeltstraat",
-                    houseNumberOrName = "6-50",
-                    postalCode = "1011 DJ",
-                    city = "Amsterdam",
-                    stateOrProvince = "NH",
-                    country = "NL",
-                ),
-                socialSecurityNumber = "12345678909",
-            )
-            assertEquals(expected, result.prefillParams)
+            assertSame(prefillData, result.prefillData)
         }
 
         @Test
-        fun `when configuration has prefillData without values, then prefillParams has no values`() {
-            val configuration = createConfiguration(prefillData = PrefillData())
-
-            val result = createParams(configuration, session = null, publicKey = null)
-
-            assertEquals(PrefillParams(null, null, null, null, null), result.prefillParams)
-        }
-
-        @Test
-        fun `when configuration has no prefillData, then prefillParams is null`() {
+        fun `when configuration has no prefillData, then prefillData is null`() {
             val configuration = createConfiguration(prefillData = null)
 
             val result = createParams(configuration, session = null, publicKey = null)
 
-            assertNull(result.prefillParams)
+            assertNull(result.prefillData)
         }
     }
 

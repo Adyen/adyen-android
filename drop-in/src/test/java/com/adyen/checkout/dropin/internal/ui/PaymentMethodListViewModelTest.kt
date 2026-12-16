@@ -69,7 +69,7 @@ internal class PaymentMethodListViewModelTest {
         publicKey = null,
         additionalConfigurations = emptyMap(),
         additionalSessionParams = null,
-        prefillParams = null,
+        prefillData = null,
     )
 
     private val controllerProvider = DropInControllerProvider { paymentFlowType, coroutineScope, onAction ->

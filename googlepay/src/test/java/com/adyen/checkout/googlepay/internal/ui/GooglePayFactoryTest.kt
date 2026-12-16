@@ -109,7 +109,7 @@ internal class GooglePayFactoryTest {
                 ),
         ),
         additionalSessionParams = null,
-        prefillParams = null,
+        prefillData = null,
     )
 
     private companion object {

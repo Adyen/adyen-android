@@ -456,7 +456,7 @@ internal class GooglePayComponentParamsMapperTest {
         publicKey = publicKey,
         additionalConfigurations = mapOf(GooglePayConfiguration::class.java.name to configuration),
         additionalSessionParams = null,
-        prefillParams = null,
+        prefillData = null,
     )
 
     @Suppress("LongParameterList")

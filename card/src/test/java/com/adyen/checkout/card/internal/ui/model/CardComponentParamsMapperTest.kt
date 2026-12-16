@@ -633,7 +633,7 @@ internal class CardComponentParamsMapperTest {
             cardConfiguration?.let { this[CardConfiguration::class.java.name] = it }
         },
         additionalSessionParams = additionalSessionParams,
-        prefillParams = null,
+        prefillData = null,
     )
 
     @Suppress("LongParameterList")
