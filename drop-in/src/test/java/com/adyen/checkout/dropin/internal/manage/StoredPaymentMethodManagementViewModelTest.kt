@@ -13,7 +13,6 @@ import app.cash.turbine.test
 import com.adyen.checkout.core.analytics.internal.AnalyticsManager
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBLIKPaymentMethodResponse
@@ -25,6 +24,7 @@ import com.adyen.checkout.dropin.internal.data.DefaultPaymentMethodRepository
 import com.adyen.checkout.dropin.internal.data.StoredPaymentMethodRemover
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodExpiryCheck
+import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import com.adyen.checkout.test.LoggingExtension
 import com.adyen.checkout.test.TestDispatcherExtension
 import kotlinx.coroutines.CompletableDeferred
@@ -317,7 +317,7 @@ internal class StoredPaymentMethodManagementViewModelTest {
         storedPaymentMethods: List<StoredPaymentMethodResponse> = listOf(storedCard(FIRST_ID), storedCard(SECOND_ID)),
         coroutineScope: CoroutineScope,
     ) = DefaultPaymentMethodRepository(
-        checkoutContext = TestCheckoutContext.advanced(
+        checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(storedPaymentMethods = storedPaymentMethods),
             checkoutConfiguration = CheckoutConfiguration(environment = Environment.TEST, clientKey = CLIENT_KEY),
         ),

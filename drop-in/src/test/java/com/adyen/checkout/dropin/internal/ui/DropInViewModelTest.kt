@@ -16,7 +16,6 @@ import androidx.lifecycle.viewModelScope
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
 import com.adyen.checkout.core.common.CheckoutResultCode
 import com.adyen.checkout.core.common.Environment
-import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.components.CheckoutConfiguration
@@ -30,13 +29,12 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayment
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.dropin.DropInResult
-import com.adyen.checkout.dropin.DropInService
 import com.adyen.checkout.dropin.dropIn
 import com.adyen.checkout.dropin.internal.DropInResultContract
 import com.adyen.checkout.dropin.internal.helper.BackStackPersister
 import com.adyen.checkout.dropin.internal.helper.InMemoryBackStackPersister
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
-import com.adyen.checkout.dropin.internal.service.DropInServiceManager
+import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import com.adyen.checkout.test.LoggingExtension
 import com.adyen.checkout.test.TestDispatcherExtension
 import com.adyen.checkout.test.extensions.test
@@ -219,10 +217,10 @@ internal class DropInViewModelTest {
 
     @Test
     fun `when a payment is completed before the result is collected, then the result is still sent`() = runTest {
-        val dropInServiceManager = DropInServiceManager(DropInService::class.java)
-        val viewModel = createViewModel(dropInServiceManager = dropInServiceManager)
+        val resultEmitter = DropInResultEmitter()
+        val viewModel = createViewModel(resultEmitter = resultEmitter)
 
-        dropInServiceManager.onPaymentCompleted(CheckoutResultCode.AUTHORISED)
+        resultEmitter.onPaymentCompleted(CheckoutResultCode.AUTHORISED)
 
         val resultFlow = viewModel.resultFlow.test(testScheduler)
         assertEquals(listOf(DropInResult.Completed(CheckoutResultCode.AUTHORISED)), resultFlow.values)
@@ -230,10 +228,10 @@ internal class DropInViewModelTest {
 
     @Test
     fun `when an error occurs before the result is collected, then the failed result is still sent`() = runTest {
-        val dropInServiceManager = DropInServiceManager(DropInService::class.java)
-        val viewModel = createViewModel(dropInServiceManager = dropInServiceManager)
+        val resultEmitter = DropInResultEmitter()
+        val viewModel = createViewModel(resultEmitter = resultEmitter)
 
-        dropInServiceManager.onFailure(CheckoutError(code = "test", message = "Test error"))
+        resultEmitter.onFailure(CheckoutError(code = "test", message = "Test error"))
 
         val resultFlow = viewModel.resultFlow.test(testScheduler)
         assertEquals(listOf(DropInResult.Failed("Test error")), resultFlow.values)
@@ -304,7 +302,7 @@ internal class DropInViewModelTest {
     }
 
     private fun createInput() = DropInResultContract.Input(
-        checkoutContext = TestCheckoutContext.advanced(
+        checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(
                 paymentMethods = listOf(
                     GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
@@ -316,7 +314,6 @@ internal class DropInViewModelTest {
                 shopperLocale = Locale.US,
             ),
         ),
-        serviceClass = DropInService::class.java,
         theme = CheckoutTheme(),
     )
 
@@ -326,10 +323,10 @@ internal class DropInViewModelTest {
             GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
         ),
         persister: BackStackPersister = InMemoryBackStackPersister(),
-        dropInServiceManager: DropInServiceManager = DropInServiceManager(DropInService::class.java),
+        resultEmitter: DropInResultEmitter = DropInResultEmitter(),
         configureCheckoutConfiguration: CheckoutConfigurationScope.() -> Unit = {},
     ): DropInViewModel {
-        val checkoutContext = TestCheckoutContext.advanced(
+        val checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(
                 storedPaymentMethods = storedPaymentMethods,
                 paymentMethods = paymentMethods,
@@ -345,13 +342,12 @@ internal class DropInViewModelTest {
         return DropInViewModel(
             input = DropInResultContract.Input(
                 checkoutContext = checkoutContext,
-                serviceClass = DropInService::class.java,
                 theme = CheckoutTheme(),
             ),
             checkoutParams = CheckoutParamsFactory().create(checkoutContext),
             navigator = DropInNavigator(persister),
             controllerProvider = controllerProvider,
-            dropInServiceManager = dropInServiceManager,
+            resultEmitter = resultEmitter,
             storedPaymentMethodRemover = { Result.success(Unit) },
             analyticsManager = TestAnalyticsManager(),
             paymentMethodSupportCheck = PaymentMethodSupportCheck(),

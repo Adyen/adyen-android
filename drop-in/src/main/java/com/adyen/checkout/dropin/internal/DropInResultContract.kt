@@ -16,7 +16,6 @@ import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.dropin.DropInResult
-import com.adyen.checkout.dropin.DropInService
 import com.adyen.checkout.dropin.internal.ui.DropInActivity
 import com.adyen.checkout.ui.theme.CheckoutTheme
 import kotlinx.parcelize.Parcelize
@@ -40,7 +39,6 @@ internal class DropInResultContract : ActivityResultContract<DropInResultContrac
     @Parcelize
     internal data class Input(
         val checkoutContext: CheckoutContext,
-        val serviceClass: Class<out DropInService>,
         val theme: CheckoutTheme,
     ) : Parcelable {
 
