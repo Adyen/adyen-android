@@ -29,7 +29,7 @@ public data class PaymentMethodsResponse(
         private const val PAYMENT_METHODS = "paymentMethods"
 
         @JvmField
-        public val SERIALIZER: Serializer<PaymentMethodsResponse> = object : Serializer<PaymentMethodsResponse> {
+        public val SERIALIZER: Serializer<PaymentMethodsResponse> = object : Serializer<PaymentMethodsResponse>() {
             override fun serialize(modelObject: PaymentMethodsResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(

@@ -41,7 +41,7 @@ public data class StoredCardPaymentMethodResponse(
 
         @JvmField
         public val SERIALIZER: Serializer<StoredCardPaymentMethodResponse> =
-            object : Serializer<StoredCardPaymentMethodResponse> {
+            object : Serializer<StoredCardPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredCardPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

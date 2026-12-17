@@ -24,7 +24,7 @@ public data class BlikDetails(
         private const val BLIK_CODE = "blikCode"
 
         @JvmField
-        public val SERIALIZER: Serializer<BlikDetails> = object : Serializer<BlikDetails> {
+        public val SERIALIZER: Serializer<BlikDetails> = object : Serializer<BlikDetails>() {
             override fun serialize(modelObject: BlikDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

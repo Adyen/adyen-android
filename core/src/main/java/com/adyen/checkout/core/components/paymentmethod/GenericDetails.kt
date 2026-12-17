@@ -24,7 +24,7 @@ public data class GenericDetails(
         private const val SUBTYPE = "subtype"
 
         @JvmField
-        public val SERIALIZER: Serializer<GenericDetails> = object : Serializer<GenericDetails> {
+        public val SERIALIZER: Serializer<GenericDetails> = object : Serializer<GenericDetails>() {
             override fun serialize(modelObject: GenericDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

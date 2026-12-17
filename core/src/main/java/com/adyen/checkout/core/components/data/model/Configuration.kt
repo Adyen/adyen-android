@@ -39,7 +39,7 @@ public data class Configuration(
         private const val SCOPE_ID = "scopeId"
 
         @JvmField
-        public val SERIALIZER: Serializer<Configuration> = object : Serializer<Configuration> {
+        public val SERIALIZER: Serializer<Configuration> = object : Serializer<Configuration>() {
             override fun serialize(modelObject: Configuration): JSONObject {
                 return JSONObject().apply {
                     putOpt(MERCHANT_ID, modelObject.merchantId)

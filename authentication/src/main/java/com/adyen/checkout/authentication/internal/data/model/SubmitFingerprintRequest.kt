@@ -24,7 +24,7 @@ internal data class SubmitFingerprintRequest(
         private const val PAYMENT_DATA = "paymentData"
 
         @JvmField
-        val SERIALIZER: Serializer<SubmitFingerprintRequest> = object : Serializer<SubmitFingerprintRequest> {
+        val SERIALIZER: Serializer<SubmitFingerprintRequest> = object : Serializer<SubmitFingerprintRequest>() {
             override fun serialize(modelObject: SubmitFingerprintRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(FINGERPRINT, modelObject.encodedFingerprint)

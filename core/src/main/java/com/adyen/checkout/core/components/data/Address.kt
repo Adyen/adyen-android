@@ -34,7 +34,7 @@ public data class Address(
         public const val ADDRESS_COUNTRY_NULL_PLACEHOLDER: String = "ZZ"
 
         @JvmField
-        public val SERIALIZER: Serializer<Address> = object : Serializer<Address> {
+        public val SERIALIZER: Serializer<Address> = object : Serializer<Address>() {
             override fun serialize(modelObject: Address): JSONObject {
                 return JSONObject().apply {
                     putOpt(CITY, modelObject.city)

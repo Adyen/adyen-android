@@ -31,7 +31,7 @@ constructor() : ModelObject() {
         public const val SDK_DATA: String = "sdkData"
 
         @JvmField
-        public val SERIALIZER: Serializer<PaymentMethodDetails> = object : Serializer<PaymentMethodDetails> {
+        public val SERIALIZER: Serializer<PaymentMethodDetails> = object : Serializer<PaymentMethodDetails>() {
             override fun serialize(modelObject: PaymentMethodDetails): JSONObject {
                 // Stored details cannot be resolved by type, since a type can have both a regular and a stored
                 // implementation. Therefore they are handled by their own serializer.

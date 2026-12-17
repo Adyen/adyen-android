@@ -42,7 +42,7 @@ public data class SessionSetupResponse(
         private const val SHOPPER_LOCALE = "shopperLocale"
 
         @JvmField
-        public val SERIALIZER: Serializer<SessionSetupResponse> = object : Serializer<SessionSetupResponse> {
+        public val SERIALIZER: Serializer<SessionSetupResponse> = object : Serializer<SessionSetupResponse>() {
             override fun serialize(modelObject: SessionSetupResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(ID, modelObject.id)

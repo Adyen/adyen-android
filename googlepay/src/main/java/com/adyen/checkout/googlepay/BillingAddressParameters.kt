@@ -35,7 +35,7 @@ data class BillingAddressParameters(
         private const val PHONE_NUMBER_REQUIRED = "phoneNumberRequired"
 
         @JvmField
-        val SERIALIZER: Serializer<BillingAddressParameters> = object : Serializer<BillingAddressParameters> {
+        val SERIALIZER: Serializer<BillingAddressParameters> = object : Serializer<BillingAddressParameters>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: BillingAddressParameters): JSONObject {
                 return try {

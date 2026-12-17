@@ -30,7 +30,7 @@ public data class SessionSetupInstallmentOptions(
 
         @JvmField
         public val SERIALIZER: Serializer<SessionSetupInstallmentOptions> =
-            object : Serializer<SessionSetupInstallmentOptions> {
+            object : Serializer<SessionSetupInstallmentOptions>() {
                 override fun serialize(modelObject: SessionSetupInstallmentOptions): JSONObject {
                     return JSONObject().apply {
                         putOpt(PLANS, JsonUtils.serializeOptStringList(modelObject.plans))

@@ -34,7 +34,7 @@ internal data class TransactionInfoModel(
         private const val CHECKOUT_OPTION = "checkoutOption"
 
         @JvmField
-        val SERIALIZER: Serializer<TransactionInfoModel> = object : Serializer<TransactionInfoModel> {
+        val SERIALIZER: Serializer<TransactionInfoModel> = object : Serializer<TransactionInfoModel>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: TransactionInfoModel): JSONObject {
                 return try {

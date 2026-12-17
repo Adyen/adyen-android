@@ -24,7 +24,7 @@ public data class MBWayDetails(
         private const val TELEPHONE_NUMBER = "telephoneNumber"
 
         @JvmField
-        public val SERIALIZER: Serializer<MBWayDetails> = object : Serializer<MBWayDetails> {
+        public val SERIALIZER: Serializer<MBWayDetails> = object : Serializer<MBWayDetails>() {
             override fun serialize(modelObject: MBWayDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

@@ -81,7 +81,7 @@ internal data class AnalyticsSetupRequest(
 
         @JvmField
         val SERIALIZER: Serializer<AnalyticsSetupRequest> = object :
-            Serializer<AnalyticsSetupRequest> {
+            Serializer<AnalyticsSetupRequest>() {
             override fun serialize(modelObject: AnalyticsSetupRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(VERSION, modelObject.version)

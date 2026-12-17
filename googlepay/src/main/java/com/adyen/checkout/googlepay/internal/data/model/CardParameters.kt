@@ -43,7 +43,7 @@ internal data class CardParameters(
         private const val BILLING_ADDRESS_PARAMETERS = "billingAddressParameters"
 
         @JvmField
-        val SERIALIZER: Serializer<CardParameters> = object : Serializer<CardParameters> {
+        val SERIALIZER: Serializer<CardParameters> = object : Serializer<CardParameters>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: CardParameters): JSONObject {
                 return try {

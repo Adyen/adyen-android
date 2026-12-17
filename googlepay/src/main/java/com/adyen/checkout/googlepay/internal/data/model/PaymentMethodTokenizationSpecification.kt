@@ -27,7 +27,7 @@ internal data class PaymentMethodTokenizationSpecification(
         @JvmField
         val SERIALIZER: Serializer<PaymentMethodTokenizationSpecification> =
             @Suppress("TooGenericExceptionThrown")
-            object : Serializer<PaymentMethodTokenizationSpecification> {
+            object : Serializer<PaymentMethodTokenizationSpecification>() {
                 override fun serialize(modelObject: PaymentMethodTokenizationSpecification): JSONObject {
                     return try {
                         JSONObject().apply {

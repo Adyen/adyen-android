@@ -37,7 +37,7 @@ internal data class AnalyticsTrackLog(
         private const val MESSAGE = "message"
 
         @JvmField
-        val SERIALIZER: Serializer<AnalyticsTrackLog> = object : Serializer<AnalyticsTrackLog> {
+        val SERIALIZER: Serializer<AnalyticsTrackLog> = object : Serializer<AnalyticsTrackLog>() {
             override fun serialize(modelObject: AnalyticsTrackLog): JSONObject {
                 return JSONObject().apply {
                     put(ID, modelObject.id)

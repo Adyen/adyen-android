@@ -30,35 +30,36 @@ public data class SessionSetupConfiguration(
         private const val SHOW_REMOVE_PAYMENT_METHOD_BUTTON = "showRemovePaymentMethodButton"
 
         @JvmField
-        public val SERIALIZER: Serializer<SessionSetupConfiguration> = object : Serializer<SessionSetupConfiguration> {
-            override fun serialize(modelObject: SessionSetupConfiguration): JSONObject {
-                return JSONObject().apply {
-                    putOpt(ENABLE_STORE_DETAILS, modelObject.enableStoreDetails)
-                    putOpt(SHOW_INSTALLMENT_AMOUNT, modelObject.showInstallmentAmount)
-                    putOpt(
-                        INSTALLMENT_OPTIONS,
-                        serializeOptMap(
-                            modelObject.installmentOptions,
+        public val SERIALIZER: Serializer<SessionSetupConfiguration> =
+            object : Serializer<SessionSetupConfiguration>() {
+                override fun serialize(modelObject: SessionSetupConfiguration): JSONObject {
+                    return JSONObject().apply {
+                        putOpt(ENABLE_STORE_DETAILS, modelObject.enableStoreDetails)
+                        putOpt(SHOW_INSTALLMENT_AMOUNT, modelObject.showInstallmentAmount)
+                        putOpt(
+                            INSTALLMENT_OPTIONS,
+                            serializeOptMap(
+                                modelObject.installmentOptions,
+                                SessionSetupInstallmentOptions.SERIALIZER,
+                            ),
+                        )
+                        putOpt(SHOW_REMOVE_PAYMENT_METHOD_BUTTON, modelObject.showRemovePaymentMethodButton)
+                    }
+                }
+
+                override fun deserialize(jsonObject: JSONObject): SessionSetupConfiguration {
+                    return SessionSetupConfiguration(
+                        enableStoreDetails = jsonObject.getBooleanOrNull(ENABLE_STORE_DETAILS),
+                        showInstallmentAmount = jsonObject.getBooleanOrNull(SHOW_INSTALLMENT_AMOUNT) ?: false,
+                        installmentOptions = deserializeOptMap(
+                            jsonObject.optJSONObject(INSTALLMENT_OPTIONS),
                             SessionSetupInstallmentOptions.SERIALIZER,
                         ),
+                        showRemovePaymentMethodButton = jsonObject.getBooleanOrNull(
+                            SHOW_REMOVE_PAYMENT_METHOD_BUTTON,
+                        ),
                     )
-                    putOpt(SHOW_REMOVE_PAYMENT_METHOD_BUTTON, modelObject.showRemovePaymentMethodButton)
                 }
             }
-
-            override fun deserialize(jsonObject: JSONObject): SessionSetupConfiguration {
-                return SessionSetupConfiguration(
-                    enableStoreDetails = jsonObject.getBooleanOrNull(ENABLE_STORE_DETAILS),
-                    showInstallmentAmount = jsonObject.getBooleanOrNull(SHOW_INSTALLMENT_AMOUNT) ?: false,
-                    installmentOptions = deserializeOptMap(
-                        jsonObject.optJSONObject(INSTALLMENT_OPTIONS),
-                        SessionSetupInstallmentOptions.SERIALIZER,
-                    ),
-                    showRemovePaymentMethodButton = jsonObject.getBooleanOrNull(
-                        SHOW_REMOVE_PAYMENT_METHOD_BUTTON,
-                    ),
-                )
-            }
-        }
     }
 }

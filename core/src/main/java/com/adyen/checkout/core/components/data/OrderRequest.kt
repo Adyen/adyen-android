@@ -24,7 +24,7 @@ public data class OrderRequest constructor(
         private const val ORDER_DATA = "orderData"
 
         @JvmField
-        public val SERIALIZER: Serializer<OrderRequest> = object : Serializer<OrderRequest> {
+        public val SERIALIZER: Serializer<OrderRequest> = object : Serializer<OrderRequest>() {
             override fun serialize(modelObject: OrderRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(PSP_REFERENCE, modelObject.pspReference)

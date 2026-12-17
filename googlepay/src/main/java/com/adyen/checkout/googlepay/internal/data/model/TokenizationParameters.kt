@@ -24,7 +24,7 @@ internal data class TokenizationParameters(
         private const val GATEWAY_MERCHANT_ID = "gatewayMerchantId"
 
         @JvmField
-        val SERIALIZER: Serializer<TokenizationParameters> = object : Serializer<TokenizationParameters> {
+        val SERIALIZER: Serializer<TokenizationParameters> = object : Serializer<TokenizationParameters>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: TokenizationParameters): JSONObject {
                 return try {

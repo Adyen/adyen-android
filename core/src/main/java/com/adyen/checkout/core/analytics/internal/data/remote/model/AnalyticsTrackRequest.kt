@@ -32,7 +32,7 @@ internal data class AnalyticsTrackRequest(
 
         @JvmField
         val SERIALIZER: Serializer<AnalyticsTrackRequest> = object :
-            Serializer<AnalyticsTrackRequest> {
+            Serializer<AnalyticsTrackRequest>() {
             override fun serialize(modelObject: AnalyticsTrackRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(CHANNEL, modelObject.channel)

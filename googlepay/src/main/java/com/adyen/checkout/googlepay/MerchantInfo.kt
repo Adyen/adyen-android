@@ -32,7 +32,7 @@ data class MerchantInfo(
         private const val SOFTWARE_INFO = "softwareInfo"
 
         @JvmField
-        val SERIALIZER: Serializer<MerchantInfo> = object : Serializer<MerchantInfo> {
+        val SERIALIZER: Serializer<MerchantInfo> = object : Serializer<MerchantInfo>() {
             @Suppress("TooGenericExceptionThrown")
             override fun serialize(modelObject: MerchantInfo): JSONObject {
                 return try {

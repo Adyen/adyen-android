@@ -24,7 +24,7 @@ internal data class DisableTokenRequest(
         private const val STORED_PAYMENT_METHOD_ID = "storedPaymentMethodId"
 
         @JvmField
-        val SERIALIZER: Serializer<DisableTokenRequest> = object : Serializer<DisableTokenRequest> {
+        val SERIALIZER: Serializer<DisableTokenRequest> = object : Serializer<DisableTokenRequest>() {
             override fun serialize(modelObject: DisableTokenRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(SESSION_DATA, modelObject.sessionData)

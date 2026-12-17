@@ -33,7 +33,7 @@ public abstract class Action : ModelObject() {
 
         @Suppress("TooGenericExceptionThrown")
         @JvmField
-        public val SERIALIZER: Serializer<Action> = object : Serializer<Action> {
+        public val SERIALIZER: Serializer<Action> = object : Serializer<Action>() {
             override fun serialize(modelObject: Action): JSONObject {
                 return getChildSerializer(modelObject.type).serialize(modelObject)
             }

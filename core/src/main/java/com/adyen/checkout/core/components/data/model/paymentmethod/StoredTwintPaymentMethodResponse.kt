@@ -27,7 +27,7 @@ public data class StoredTwintPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<StoredTwintPaymentMethodResponse> =
-            object : Serializer<StoredTwintPaymentMethodResponse> {
+            object : Serializer<StoredTwintPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredTwintPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

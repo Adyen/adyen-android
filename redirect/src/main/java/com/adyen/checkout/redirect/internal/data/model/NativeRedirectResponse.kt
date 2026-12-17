@@ -22,7 +22,7 @@ internal data class NativeRedirectResponse(
 
         @JvmField
         val SERIALIZER: Serializer<NativeRedirectResponse> =
-            object : Serializer<NativeRedirectResponse> {
+            object : Serializer<NativeRedirectResponse>() {
                 override fun serialize(modelObject: NativeRedirectResponse): JSONObject {
                     return JSONObject().apply {
                         putOpt(REDIRECT_RESULT, modelObject.redirectResult)

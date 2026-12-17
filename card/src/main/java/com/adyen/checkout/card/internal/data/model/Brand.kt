@@ -39,7 +39,7 @@ internal data class Brand(
         private const val LOCALE_BRAND = "localeBrand"
 
         @JvmField
-        val SERIALIZER: Serializer<Brand> = object : Serializer<Brand> {
+        val SERIALIZER: Serializer<Brand> = object : Serializer<Brand>() {
             override fun serialize(modelObject: Brand): JSONObject {
                 return JSONObject().apply {
                     putOpt(BRAND, modelObject.brand)

@@ -26,7 +26,7 @@ public data class GooglePayDetails(
         private const val THREEDS2_SDK_VERSION = "threeDS2SdkVersion"
 
         @JvmField
-        public val SERIALIZER: Serializer<GooglePayDetails> = object : Serializer<GooglePayDetails> {
+        public val SERIALIZER: Serializer<GooglePayDetails> = object : Serializer<GooglePayDetails>() {
             override fun serialize(modelObject: GooglePayDetails): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

@@ -29,7 +29,7 @@ public data class Threeds2Action(
         private const val AUTHORISATION_TOKEN = "authorisationToken"
 
         @JvmField
-        public val SERIALIZER: Serializer<Threeds2Action> = object : Serializer<Threeds2Action> {
+        public val SERIALIZER: Serializer<Threeds2Action> = object : Serializer<Threeds2Action>() {
             override fun serialize(modelObject: Threeds2Action): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

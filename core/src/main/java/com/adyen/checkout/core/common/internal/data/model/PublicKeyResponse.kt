@@ -23,7 +23,7 @@ internal data class PublicKeyResponse(
         private const val PUBLIC_KEY = "publicKey"
 
         @JvmField
-        val SERIALIZER: Serializer<PublicKeyResponse> = object : Serializer<PublicKeyResponse> {
+        val SERIALIZER: Serializer<PublicKeyResponse> = object : Serializer<PublicKeyResponse>() {
             override fun serialize(modelObject: PublicKeyResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(PUBLIC_KEY, modelObject.publicKey)

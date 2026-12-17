@@ -30,7 +30,7 @@ public data class OrderResponse(
         private const val REMAINING_AMOUNT = "remainingAmount"
 
         @JvmField
-        public val SERIALIZER: Serializer<OrderResponse> = object : Serializer<OrderResponse> {
+        public val SERIALIZER: Serializer<OrderResponse> = object : Serializer<OrderResponse>() {
             override fun serialize(modelObject: OrderResponse): JSONObject {
                 return JSONObject().apply {
                     putOpt(PSP_REFERENCE, modelObject.pspReference)

@@ -28,7 +28,7 @@ public data class RedirectAction(
         private const val NATIVE_REDIRECT_DATA = "nativeRedirectData"
 
         @JvmField
-        public val SERIALIZER: Serializer<RedirectAction> = object : Serializer<RedirectAction> {
+        public val SERIALIZER: Serializer<RedirectAction> = object : Serializer<RedirectAction>() {
             override fun serialize(modelObject: RedirectAction): JSONObject {
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type)

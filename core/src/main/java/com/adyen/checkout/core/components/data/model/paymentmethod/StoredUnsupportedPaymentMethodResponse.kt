@@ -30,7 +30,7 @@ public data class StoredUnsupportedPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<StoredUnsupportedPaymentMethodResponse> =
-            object : Serializer<StoredUnsupportedPaymentMethodResponse> {
+            object : Serializer<StoredUnsupportedPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredUnsupportedPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

@@ -57,7 +57,7 @@ public data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDeta
 
         @JvmField
         public val SERIALIZER: Serializer<PaymentComponentData<*>> =
-            object : Serializer<PaymentComponentData<*>> {
+            object : Serializer<PaymentComponentData<*>>() {
                 override fun serialize(modelObject: PaymentComponentData<*>): JSONObject {
                     return JSONObject().apply {
                         putOpt(

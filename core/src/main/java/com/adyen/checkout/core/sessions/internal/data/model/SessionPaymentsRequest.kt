@@ -28,7 +28,7 @@ public data class SessionPaymentsRequest(
         private const val SESSION_DATA = "sessionData"
 
         @JvmField
-        public val SERIALIZER: Serializer<SessionPaymentsRequest> = object : Serializer<SessionPaymentsRequest> {
+        public val SERIALIZER: Serializer<SessionPaymentsRequest> = object : Serializer<SessionPaymentsRequest>() {
             override fun serialize(modelObject: SessionPaymentsRequest): JSONObject {
                 val paymentComponentJson = PaymentComponentData.SERIALIZER.serialize(modelObject.paymentComponentData)
                 // SessionPaymentsRequest is actually paymentComponentJson with the sessionData appended to it

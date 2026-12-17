@@ -29,7 +29,7 @@ public data class UPIPaymentMethodResponse(
         private const val APPS = "apps"
 
         @JvmField
-        public val SERIALIZER: Serializer<UPIPaymentMethodResponse> = object : Serializer<UPIPaymentMethodResponse> {
+        public val SERIALIZER: Serializer<UPIPaymentMethodResponse> = object : Serializer<UPIPaymentMethodResponse>() {
             override fun serialize(modelObject: UPIPaymentMethodResponse): JSONObject {
                 return JSONObject().apply {
                     put(TYPE, modelObject.type)

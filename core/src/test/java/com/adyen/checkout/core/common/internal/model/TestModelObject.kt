@@ -22,7 +22,7 @@ internal data class TestModelObject(val value: String = "") : ModelObject() {
         const val VALUE = "value"
 
         @JvmField
-        val SERIALIZER: Serializer<TestModelObject> = object : Serializer<TestModelObject> {
+        val SERIALIZER: Serializer<TestModelObject> = object : Serializer<TestModelObject>() {
             override fun serialize(modelObject: TestModelObject): JSONObject {
                 return JSONObject().apply { put(VALUE, modelObject.value) }
             }

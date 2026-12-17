@@ -29,7 +29,7 @@ internal data class FingerprintToken(
         private const val THREEDS_MESSAGE_VERSION = "threeDSMessageVersion"
 
         @JvmField
-        val SERIALIZER: Serializer<FingerprintToken> = object : Serializer<FingerprintToken> {
+        val SERIALIZER: Serializer<FingerprintToken> = object : Serializer<FingerprintToken>() {
             override fun serialize(modelObject: FingerprintToken): JSONObject {
                 return JSONObject().apply {
                     putOpt(DIRECTORY_SERVER_ID, modelObject.directoryServerId)

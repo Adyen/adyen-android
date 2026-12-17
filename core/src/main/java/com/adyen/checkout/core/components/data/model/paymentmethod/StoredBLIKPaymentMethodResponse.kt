@@ -27,7 +27,7 @@ public data class StoredBLIKPaymentMethodResponse(
     public companion object {
         @JvmField
         public val SERIALIZER: Serializer<StoredBLIKPaymentMethodResponse> =
-            object : Serializer<StoredBLIKPaymentMethodResponse> {
+            object : Serializer<StoredBLIKPaymentMethodResponse>() {
                 override fun serialize(modelObject: StoredBLIKPaymentMethodResponse): JSONObject {
                     return JSONObject().apply {
                         put(TYPE, modelObject.type)

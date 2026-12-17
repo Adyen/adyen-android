@@ -21,7 +21,7 @@ internal data class StatusRequest(
         const val PAYMENT_DATA = "paymentData"
 
         @JvmField
-        val SERIALIZER: Serializer<StatusRequest> = object : Serializer<StatusRequest> {
+        val SERIALIZER: Serializer<StatusRequest> = object : Serializer<StatusRequest>() {
             override fun serialize(modelObject: StatusRequest): JSONObject {
                 return JSONObject().apply {
                     putOpt(PAYMENT_DATA, modelObject.paymentData)
