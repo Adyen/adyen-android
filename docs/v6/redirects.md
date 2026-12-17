@@ -56,6 +56,8 @@ If your app sets `<application android:taskAffinity="">`, how you start the acti
 
 ## Drop-in
 
+For the rest of the Drop-in integration, see [drop-in.md](drop-in.md).
+
 Drop-in receives returns through `com.adyen.checkout.dropin.DropInRedirectHandlingActivity`. Drop-in declares it without an intent filter and does not export it, so nothing can open it until you declare it yourself.
 
 ### Declare the redirect handling activity
@@ -176,5 +178,6 @@ If the return still doesn't arrive:
 ## Related docs
 
 - [Android v6 overview](README.md)
+- [Drop-in](drop-in.md)
 - [Card component](card.md)
 - [Migration notes](../../MIGRATION.md)
