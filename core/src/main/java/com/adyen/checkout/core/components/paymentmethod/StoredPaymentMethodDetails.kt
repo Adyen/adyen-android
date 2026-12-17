@@ -8,20 +8,17 @@
 
 package com.adyen.checkout.core.components.paymentmethod
 
-import androidx.annotation.RestrictTo
 import org.json.JSONObject
 
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-public abstract class StoredPaymentMethodDetails : PaymentMethodDetails() {
+public abstract class StoredPaymentMethodDetails internal constructor() : PaymentMethodDetails() {
 
     public abstract val storedPaymentMethodId: String?
 
-    @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-    public companion object {
-        public const val STORED_PAYMENT_METHOD_ID: String = "storedPaymentMethodId"
+    internal companion object {
+        internal const val STORED_PAYMENT_METHOD_ID: String = "storedPaymentMethodId"
 
         @JvmField
-        public val SERIALIZER: Serializer<StoredPaymentMethodDetails> =
+        internal val SERIALIZER: Serializer<StoredPaymentMethodDetails> =
             object : Serializer<StoredPaymentMethodDetails>() {
 
                 override fun serialize(modelObject: StoredPaymentMethodDetails): JSONObject {

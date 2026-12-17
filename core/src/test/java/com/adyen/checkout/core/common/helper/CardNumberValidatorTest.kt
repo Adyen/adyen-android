@@ -22,7 +22,11 @@ internal class CardNumberValidatorTest {
         enableLuhnCheck: Boolean,
         expectedValidationResult: CardNumberValidationResult,
     ) {
-        val actualResult = CardNumberValidator.validateCardNumber(number, enableLuhnCheck)
+        val actualResult = if (enableLuhnCheck) {
+            CardNumberValidator.validateCardNumber(number)
+        } else {
+            CardNumberValidator.validateCardNumberWithoutLuhnCheck(number)
+        }
         assertEquals(expectedValidationResult.javaClass, actualResult.javaClass)
     }
 

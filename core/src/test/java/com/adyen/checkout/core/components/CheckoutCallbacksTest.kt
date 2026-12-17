@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.core.components
 
+import com.adyen.checkout.core.components.internal.CheckoutAdditionalCallbackExtension
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
@@ -74,8 +75,10 @@ internal class CheckoutCallbacksTest {
         assertSame(first, result)
     }
 
+    @OptIn(CheckoutAdditionalCallbackExtension::class)
     private interface TestCallbackA : CheckoutAdditionalCallback
 
+    @OptIn(CheckoutAdditionalCallbackExtension::class)
     private interface TestCallbackB : CheckoutAdditionalCallback
 
     private class TestCallbackAImpl : TestCallbackA

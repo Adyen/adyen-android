@@ -7,6 +7,7 @@
  */
 package com.adyen.checkout.core.action.data
 
+import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.internal.model.getStringOrNull
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
@@ -54,12 +55,14 @@ public data class Threeds2Action(
         }
     }
 
-    public enum class SubType(public val value: String) {
-        FINGERPRINT("fingerprint"),
-        CHALLENGE("challenge");
+    @ConsistentCopyVisibility
+    public data class SubType private constructor(val value: String) {
 
         public companion object {
-            @JvmStatic
+            public val FINGERPRINT: SubType = SubType("fingerprint")
+            public val CHALLENGE: SubType = SubType("challenge")
+
+            @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
             public fun parse(value: String): SubType {
                 return when (value) {
                     FINGERPRINT.value -> FINGERPRINT

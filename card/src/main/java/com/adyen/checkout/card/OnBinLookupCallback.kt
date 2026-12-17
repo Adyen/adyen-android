@@ -10,6 +10,7 @@ package com.adyen.checkout.card
 
 import com.adyen.checkout.core.components.CheckoutAdditionalCallback
 import com.adyen.checkout.core.components.CheckoutCallbacks
+import com.adyen.checkout.core.components.internal.CheckoutAdditionalCallbackExtension
 
 /**
  * Callback invoked when a BIN lookup completes for the card number entered by the shopper.
@@ -20,6 +21,7 @@ import com.adyen.checkout.core.components.CheckoutCallbacks
  *
  * Register it through [CheckoutCallbacks.card] on your [CheckoutCallbacks].
  */
+@OptIn(CheckoutAdditionalCallbackExtension::class)
 fun interface OnBinLookupCallback : CheckoutAdditionalCallback {
 
     /**

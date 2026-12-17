@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.components.data.model.paymentmethod
 
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import org.json.JSONObject
 
@@ -18,13 +17,11 @@ import org.json.JSONObject
  * Specific stored payment method types extend this class with their own fields.
  * Unknown unsupported stored payment methods are deserialized as [StoredUnsupportedPaymentMethodResponse].
  */
-public abstract class StoredPaymentMethodResponse
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-constructor() : PaymentMethodResponse() {
+public abstract class StoredPaymentMethodResponse internal constructor() : PaymentMethodResponse() {
     public abstract val supportedShopperInteractions: List<String>
 
     public companion object {
-        public const val SUPPORTED_SHOPPER_INTERACTIONS: String = "supportedShopperInteractions"
+        internal const val SUPPORTED_SHOPPER_INTERACTIONS: String = "supportedShopperInteractions"
 
         @Suppress("TooGenericExceptionThrown")
         @JvmField

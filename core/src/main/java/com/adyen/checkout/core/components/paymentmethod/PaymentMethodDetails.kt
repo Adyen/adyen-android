@@ -8,7 +8,6 @@
 
 package com.adyen.checkout.core.components.paymentmethod
 
-import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.internal.model.ModelObject
 import org.json.JSONObject
 
@@ -19,9 +18,7 @@ import org.json.JSONObject
  * [PaymentMethodDetails.SERIALIZER] can be used to serialize and deserialize the subclasses of [PaymentMethodDetails]
  * without having to know the exact type of the subclass.
  */
-public abstract class PaymentMethodDetails
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-constructor() : ModelObject() {
+public abstract class PaymentMethodDetails internal constructor() : ModelObject() {
 
     public abstract val type: String
     public abstract val sdkData: String?

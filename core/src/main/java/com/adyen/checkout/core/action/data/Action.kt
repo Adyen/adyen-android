@@ -21,7 +21,7 @@ import org.json.JSONObject
  * [Action.SERIALIZER] can be used to serialize and deserialize the subclasses of [Action] without having to know the
  * exact type of the subclass.
  */
-public abstract class Action : ModelObject() {
+public abstract class Action internal constructor() : ModelObject() {
     public abstract val type: String
     public abstract val paymentData: String?
     public abstract val paymentMethodType: String?

@@ -25,14 +25,28 @@ public object CardNumberValidator {
     private const val FIVE_DIGIT = 5
 
     /**
-     * Validate card number.
+     * Validate card number, executing a Luhn check.
      *
      * @param number Card number.
-     * @param enableLuhnCheck Whether Luhn check will be included in validation check or not.
      *
      * @return Validation result.
      */
-    public fun validateCardNumber(number: String, enableLuhnCheck: Boolean): CardNumberValidationResult {
+    public fun validateCardNumber(number: String): CardNumberValidationResult {
+        return validateCardNumber(number, true)
+    }
+
+    /**
+     * Validate card number, without executing a Luhn check.
+     *
+     * @param number Card number.
+     *
+     * @return Validation result.
+     */
+    public fun validateCardNumberWithoutLuhnCheck(number: String): CardNumberValidationResult {
+        return validateCardNumber(number, false)
+    }
+
+    private fun validateCardNumber(number: String, enableLuhnCheck: Boolean): CardNumberValidationResult {
         val normalizedNumber = StringUtil.normalize(number)
         val length = normalizedNumber.length
         return when {
