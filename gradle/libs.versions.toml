@@ -21,7 +21,7 @@ detekt = "1.23.8"
 kover = "0.9.11"
 ktlint = "1.8.0"
 library-api-watchdog = "0.3.1"
-sonarqube = "7.5.0.8588"
+sonarqube = "7.6.0.18749"
 binary-compatibility-validator = "0.18.2"
 
 # Android dependencies
