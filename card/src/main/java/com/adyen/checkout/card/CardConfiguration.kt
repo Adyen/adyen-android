@@ -44,9 +44,12 @@ data class CardConfiguration internal constructor(
      * @property holderName The cardholder name. It is only prefilled when the cardholder name field is shown.
      */
     @Parcelize
-    class PrefillData(
+    data class PrefillData(
         val holderName: String,
-    ) : Parcelable
+    ) : Parcelable {
+
+        override fun toString(): String = "PrefillData(...)"
+    }
 }
 
 /**
