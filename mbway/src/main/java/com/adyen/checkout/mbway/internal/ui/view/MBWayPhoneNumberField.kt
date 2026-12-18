@@ -21,8 +21,8 @@ import com.adyen.checkout.core.common.internal.ui.toImeAction
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.common.localization.internal.helper.resolveString
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputViewState
+import com.adyen.checkout.mbway.internal.ui.properties.MBWayPhoneNumberProperties
 import com.adyen.checkout.ui.internal.element.input.CheckoutTextField
-import com.adyen.checkout.ui.internal.element.input.DigitOnlyInputTransformation
 import com.adyen.checkout.ui.internal.element.input.rememberTextFieldStateWithCurrentValue
 import com.adyen.checkout.ui.internal.helper.CheckoutThemePreviewWrapper
 import com.adyen.checkout.ui.internal.helper.ThemePreviewParameterProvider
@@ -40,7 +40,7 @@ internal fun MBWayPhoneNumberField(
     modifier: Modifier = Modifier,
 ) {
     val supportingTextPhoneNumber = mbWayPhoneNumberFieldState.supportingText?.let { resolveString(it) }
-    val inputTransformation = remember { DigitOnlyInputTransformation() }
+    val inputTransformation = remember { MBWayPhoneNumberProperties.inputTransformation() }
     CheckoutTextField(
         modifier = modifier
             .fillMaxWidth()
