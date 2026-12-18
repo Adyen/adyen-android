@@ -1,6 +1,8 @@
 # Migration Notes
 
-## 6.0.0-alpha01
+## 6.0.0-alpha02
+
+To update an integration from `6.0.0-alpha.1`, see [docs/v6/migration-alpha.2.md](docs/v6/migration-alpha.2.md).
 
 See also:
 

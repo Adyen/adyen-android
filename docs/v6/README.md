@@ -2,7 +2,7 @@
 
 This guide covers the v6 checkout entry points and the shared concepts used by the Android v6 alpha documentation set.
 
-For Drop-in, see [drop-in.md](drop-in.md). For the card component, see [card.md](card.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md).
+For Drop-in, see [drop-in.md](drop-in.md). For the card component, see [card.md](card.md). For Google Pay, see [google-pay.md](google-pay.md). For Compose theme customization, see [theme.md](theme.md). For returning to your app after a redirect, see [redirects.md](redirects.md). For migration notes, including Google Pay migration notes, see [../../MIGRATION.md](../../MIGRATION.md). To update from `6.0.0-alpha.1`, see [migration-alpha.2.md](migration-alpha.2.md).
 
 ## Alpha status
 
@@ -288,3 +288,4 @@ Messages at the given level and above are logged. From most to least verbose, th
 - [Checkout theme](theme.md)
 - [Redirects](redirects.md)
 - [Migration notes](../../MIGRATION.md)
+- [Migrating from 6.0.0-alpha.1 to 6.0.0-alpha.2](migration-alpha.2.md)
