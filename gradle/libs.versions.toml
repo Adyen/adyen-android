@@ -13,7 +13,7 @@ android-gradle-plugin = "9.4.1"
 kotlin = "2.4.21"
 ksp = "2.3.12"
 dokka = "2.2.0"
-hilt = "2.60.1"
+hilt = "2.61"
 
 # Code quality
 compose-rules = "0.6.10"
