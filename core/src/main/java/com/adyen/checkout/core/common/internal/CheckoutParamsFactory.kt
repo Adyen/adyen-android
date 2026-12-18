@@ -64,6 +64,7 @@ public class CheckoutParamsFactory @VisibleForTesting internal constructor(
             checkoutAttemptId = checkoutAttemptId,
             additionalConfigurations = configuration.getAvailableConfigurations(),
             additionalSessionParams = session?.createAdditionalSessionParams(),
+            prefillData = configuration.prefillData,
         )
     }
 

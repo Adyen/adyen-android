@@ -115,6 +115,20 @@ internal class CheckoutConfigurationTest {
         shopperLocale = Locale.FRANCE,
         analyticsConfiguration = AnalyticsConfiguration(AnalyticsLevel.NONE),
         showSubmitButton = false,
+        prefillData = PrefillData(
+            shopperName = PrefillData.ShopperName(firstName = "Jane", lastName = "Doe"),
+            shopperEmail = "jane@example.com",
+            phoneNumber = PrefillData.PhoneNumber(callingCode = "+351", number = "912345678"),
+            billingAddress = PrefillData.Address(
+                street = "Simon Carmiggeltstraat",
+                houseNumberOrName = "6-50",
+                postalCode = "1011 DJ",
+                city = "Amsterdam",
+                stateOrProvince = "NH",
+                country = "NL",
+            ),
+            socialSecurityNumber = "12345678909",
+        ),
     ) {
         addConfiguration(FirstTestConfiguration("first"))
         addConfiguration(SecondTestConfiguration(2))

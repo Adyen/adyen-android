@@ -12,6 +12,7 @@ import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.components.AnalyticsConfiguration
 import com.adyen.checkout.core.components.AnalyticsLevel
 import com.adyen.checkout.core.components.CheckoutConfiguration
+import com.adyen.checkout.core.components.PrefillData
 import kotlinx.parcelize.Parcelize
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -63,6 +64,20 @@ internal class CheckoutConfigurationExtTest {
         shopperLocale = Locale.FRANCE,
         analyticsConfiguration = AnalyticsConfiguration(AnalyticsLevel.NONE),
         showSubmitButton = showSubmitButton,
+        prefillData = PrefillData(
+            shopperName = PrefillData.ShopperName(firstName = "Jane", lastName = "Doe"),
+            shopperEmail = "jane@example.com",
+            phoneNumber = PrefillData.PhoneNumber(callingCode = "+351", number = "912345678"),
+            billingAddress = PrefillData.Address(
+                street = "Simon Carmiggeltstraat",
+                houseNumberOrName = "6-50",
+                postalCode = "1011 DJ",
+                city = "Amsterdam",
+                stateOrProvince = "NH",
+                country = "NL",
+            ),
+            socialSecurityNumber = "12345678909",
+        ),
     ) {
         addConfiguration(TestConfiguration("test_value"))
     }

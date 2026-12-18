@@ -55,6 +55,7 @@ internal class AuthenticationComponentParamsMapperTest {
             mapOf<String, Configuration>(AuthenticationConfiguration::class.java.name to it)
         }.orEmpty(),
         additionalSessionParams = null,
+        prefillData = null,
     )
 
     companion object {
