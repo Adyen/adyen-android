@@ -11,6 +11,7 @@ package com.adyen.checkout.core.components.internal.ui.state.model
 import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
 import com.adyen.checkout.core.components.internal.ui.state.model.TextInputComponentState.InputError
+import kotlinx.library.watchdog.IntentionallyExposedInternalApiForBackwardsCompatibility
 
 // TODO - Address: Non-text elements support neither focus nor scrolling yet, so an invalid picker only shows its
 //  error. See "Concerns and follow-up actions" in ADR-0003.
@@ -37,5 +38,6 @@ public data class PickerInputComponentState<T>(
 }
 
 @get:RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+@IntentionallyExposedInternalApiForBackwardsCompatibility
 public val PickerInputComponentState<*>.visibleErrorMessage: CheckoutLocalizationKey?
     get() = error?.takeIf { it.isVisible }?.message

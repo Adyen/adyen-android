@@ -10,6 +10,7 @@ package com.adyen.checkout.core.common
 
 import android.os.Parcelable
 import com.adyen.checkout.core.action.data.Action
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.common.internal.createPaymentMethods
 import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
@@ -17,6 +18,8 @@ import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 
@@ -26,6 +29,10 @@ import kotlinx.parcelize.Parcelize
  * An instance is created by one of the [Checkout.setup] functions and then passed to a
  * [CheckoutController] to drive the payment. Each subtype represents a specific integration flow.
  */
+@IntentionallyExhaustive(
+    description = ApiExemption.INPUT_ONLY,
+    reason = ExemptionReason.API_DESIGN,
+)
 public sealed interface CheckoutContext : Parcelable {
 
     /**

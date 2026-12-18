@@ -8,11 +8,19 @@
 
 package com.adyen.checkout.core.components
 
+import com.adyen.checkout.core.common.internal.ApiExemption
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
+
 /**
  * The severity levels of the SDK logs, ordered from most to least verbose. Used with [Checkout.setLogLevel].
  *
  * [OFF] disables logging entirely.
  */
+@IntentionallyExhaustive(
+    description = ApiExemption.INPUT_ONLY,
+    reason = ExemptionReason.API_DESIGN,
+)
 public enum class CheckoutLogLevel {
     VERBOSE,
     DEBUG,

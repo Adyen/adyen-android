@@ -10,6 +10,7 @@ package com.adyen.checkout.core.components
 
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.common.CheckoutContext
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.AdyenLogDispatcher
@@ -24,6 +25,8 @@ import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.core.sessions.SessionResponse
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 
 /**
  * Entry point to set up a checkout and to configure SDK-wide settings such as logging.
@@ -187,6 +190,10 @@ public object Checkout {
     /**
      * The result of a [setup] call.
      */
+    @IntentionallyExhaustive(
+        description = ApiExemption.CLOSED_SET,
+        reason = ExemptionReason.API_DESIGN,
+    )
     public sealed interface Result<T : CheckoutContext> {
         /**
          * The setup succeeded.

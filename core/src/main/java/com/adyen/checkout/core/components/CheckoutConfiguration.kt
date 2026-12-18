@@ -10,7 +10,10 @@ package com.adyen.checkout.core.components
 
 import android.os.Parcelable
 import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.internal.Configuration
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyNullableBoolean
 import kotlinx.parcelize.Parcelize
 import java.util.Locale
 
@@ -47,6 +50,10 @@ public data class CheckoutConfiguration internal constructor(
     val clientKey: String,
     val shopperLocale: Locale?,
     val analyticsConfiguration: AnalyticsConfiguration?,
+    @IntentionallyNullableBoolean(
+        description = ApiExemption.NULL_MEANS_NOT_SET,
+        reason = ExemptionReason.API_DESIGN,
+    )
     val showSubmitButton: Boolean?,
     val prefillData: PrefillData?,
     private val availableConfigurations: Map<String, Configuration>,
@@ -62,6 +69,10 @@ public data class CheckoutConfiguration internal constructor(
         clientKey: String,
         shopperLocale: Locale? = null,
         analyticsConfiguration: AnalyticsConfiguration? = null,
+        @IntentionallyNullableBoolean(
+            description = ApiExemption.NULL_MEANS_NOT_SET,
+            reason = ExemptionReason.API_DESIGN,
+        )
         showSubmitButton: Boolean? = null,
         prefillData: PrefillData? = null,
         configurationBlock: CheckoutConfigurationScope.() -> Unit = {},

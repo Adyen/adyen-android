@@ -10,8 +10,11 @@ package com.adyen.checkout.core.components
 
 import com.adyen.checkout.core.action.data.ActionComponentData
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.data.PaymentComponentData
 import com.adyen.checkout.core.error.CheckoutError
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 /**
  * Callbacks used during a payment using the advanced flow.
@@ -27,6 +30,10 @@ import com.adyen.checkout.core.error.CheckoutError
  * @param onComplete Called when the payment is completed.
  * @param additionalCallbacksBlock An optional block to register payment-method-specific [CheckoutAdditionalCallback]s.
  */
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = ApiExemption.HOLDS_CALLBACKS,
+    reason = ExemptionReason.API_DESIGN,
+)
 public class AdvancedCheckoutCallbacks(
     internal val onSubmit: suspend (data: PaymentComponentData<*>) -> SubmitResult,
     internal val onAction: (actionData: ActionData) -> Unit,

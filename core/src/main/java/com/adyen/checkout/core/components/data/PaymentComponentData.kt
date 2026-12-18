@@ -8,12 +8,15 @@
 
 package com.adyen.checkout.core.components.data
 
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.common.internal.model.ModelObject
 import com.adyen.checkout.core.common.internal.model.ModelUtils.deserializeOpt
 import com.adyen.checkout.core.common.internal.model.ModelUtils.serializeOpt
 import com.adyen.checkout.core.common.internal.model.getBooleanOrNull
 import com.adyen.checkout.core.common.internal.model.getStringOrNull
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodDetails
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyNullableBoolean
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
@@ -27,6 +30,10 @@ import org.json.JSONObject
 public data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDetails>(
     val paymentMethod: PaymentMethodDetailsT?,
     val order: OrderRequest?,
+    @IntentionallyNullableBoolean(
+        description = ApiExemption.NULL_MEANS_NOT_SET,
+        reason = ExemptionReason.API_DESIGN,
+    )
     val storePaymentMethod: Boolean? = null,
     val shopperReference: String? = null,
     val billingAddress: Address? = null,
@@ -37,6 +44,10 @@ public data class PaymentComponentData<PaymentMethodDetailsT : PaymentMethodDeta
     val dateOfBirth: String? = null,
     val socialSecurityNumber: String? = null,
     val installments: Installments? = null,
+    @IntentionallyNullableBoolean(
+        description = ApiExemption.NULL_MEANS_NOT_SET,
+        reason = ExemptionReason.API_DESIGN,
+    )
     val supportNativeRedirect: Boolean? = true,
 ) : ModelObject() {
 

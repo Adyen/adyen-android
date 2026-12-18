@@ -8,6 +8,14 @@
 
 package com.adyen.checkout.core.components
 
+import com.adyen.checkout.core.common.internal.ApiExemption
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
+
+@IntentionallyExhaustive(
+    description = ApiExemption.INPUT_ONLY,
+    reason = ExemptionReason.API_DESIGN,
+)
 public sealed interface AdditionalDetailsResult {
 
     /** Indicates the additional-details exchange has completed and carries a final `resultCode`. */

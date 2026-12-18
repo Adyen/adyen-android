@@ -8,7 +8,10 @@
 
 package com.adyen.checkout.core.components
 
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.data.BeforeSubmitData
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyExhaustive
 
 /**
  * The result of the [SessionCheckoutCallbacks.onBeforeSubmit] callback.
@@ -16,6 +19,10 @@ import com.adyen.checkout.core.components.data.BeforeSubmitData
  * Return [Proceed] to continue the session submission, or [Abort] to stop it. Aborting the submission does not trigger
  * the error callback.
  */
+@IntentionallyExhaustive(
+    description = ApiExemption.INPUT_ONLY,
+    reason = ExemptionReason.API_DESIGN,
+)
 public sealed interface BeforeSubmitResult {
 
     /**
@@ -30,7 +37,7 @@ public sealed interface BeforeSubmitResult {
      * @param data The shopper data to continue with.
      * @param sessionData The session data returned by your server after patching the session, if any.
      */
-    public class Proceed(
+    public data class Proceed(
         public val data: BeforeSubmitData,
         public val sessionData: String? = null,
     ) : BeforeSubmitResult

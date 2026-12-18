@@ -7,6 +7,7 @@
  */
 package com.adyen.checkout.core.common
 
+import com.adyen.checkout.core.common.internal.ApiExemption
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -16,12 +17,18 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 import kotlin.coroutines.CoroutineContext
 
 /**
  * Collects the values of a flow into a list.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = ApiExemption.TEST_FIXTURE,
+    reason = ExemptionReason.OTHER,
+)
 public class TestFlow<T> internal constructor(flow: Flow<T>, testScheduler: TestCoroutineScheduler) : CoroutineScope {
 
     private val coroutineJob: Job = Job()

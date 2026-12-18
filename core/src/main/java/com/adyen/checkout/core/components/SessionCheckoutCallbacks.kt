@@ -9,8 +9,11 @@
 package com.adyen.checkout.core.components
 
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.data.BeforeSubmitData
 import com.adyen.checkout.core.error.CheckoutError
+import kotlinx.library.watchdog.ExemptionReason
+import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 /**
  * Callbacks used during a payment using the sessions flow.
@@ -23,6 +26,10 @@ import com.adyen.checkout.core.error.CheckoutError
  * Return [BeforeSubmitResult.Proceed] to continue, optionally with modified shopper data or patched session data.
  * Return [BeforeSubmitResult.Abort] to stop submission without triggering [onFailure].
  */
+@IntentionallyWithoutEqualsHashCodeOrToString(
+    description = ApiExemption.HOLDS_CALLBACKS,
+    reason = ExemptionReason.API_DESIGN,
+)
 public class SessionCheckoutCallbacks(
     internal val onAction: (actionData: ActionData) -> Unit,
     internal val onComplete: (result: SessionCheckoutResult) -> Unit,

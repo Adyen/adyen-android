@@ -221,5 +221,8 @@ abstract class CheckoutApiGuardExtension @Inject constructor(
         project.extensions.configure<KotlinAndroidProjectExtension> {
             explicitApi()
         }
+        project.extensions.configure<WatchdogGradleExtension> {
+            enabled.set(true)
+        }
     }
 }
