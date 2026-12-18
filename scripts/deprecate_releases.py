@@ -56,7 +56,7 @@ def _new_title(name, tag):
 
 def _update_release(release, token, major_version, tag, dry_run):
     # Returns False if the update failed, True otherwise.
-    name = release.get("name") or ""
+    name = release.get("name") or release.get("tag_name") or ""
     if not name.startswith(f"{major_version}."):
         print(f'- Skipping "{name}" (not version {major_version}.x).')
         return True
@@ -73,8 +73,8 @@ def _update_release(release, token, major_version, tag, dry_run):
     print(f'- Updating "{name}"...')
     try:
         _request("PATCH", f"{API_BASE_URL}/repos/{REPO}/releases/{release['id']}", token, {"name": new_title})
-    except urllib.error.HTTPError as e:
-        print(f'  Failed to update "{name}": {e.code} {e.reason}')
+    except urllib.error.URLError as e:
+        print(f'  Failed to update "{name}": {e}')
         return False
     print(f'  Successfully updated to "{new_title}".')
     return True
@@ -104,7 +104,10 @@ def main():
 
     releases = _fetch_all_releases(token)
     print("\nStarting release update process...")
-    all_updated = all([_update_release(release, token, major_version, tag, dry_run) for release in releases])
+    all_updated = True
+    for release in releases:
+        if not _update_release(release, token, major_version, tag, dry_run):
+            all_updated = False
 
     if not all_updated:
         print("\nOne or more releases could not be updated. Please check logs.")
