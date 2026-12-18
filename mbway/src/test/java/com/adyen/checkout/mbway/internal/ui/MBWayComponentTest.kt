@@ -10,6 +10,7 @@ package com.adyen.checkout.mbway.internal.ui
 
 import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
+import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
@@ -111,12 +112,12 @@ internal class MBWayComponentTest(
         assertTrue(result)
     }
 
-    private fun createComponent(): MBWayComponent {
+    private fun createComponent(prefilledPhoneNumber: PrefillData.PhoneNumber? = null): MBWayComponent {
         return MBWayComponent(
             analyticsManager = analyticsManager,
             sdkDataProvider = sdkDataProvider,
             componentStateValidator = componentStateValidator,
-            componentStateFactory = MBWayComponentStateFactory(Locale("pt", "PT")),
+            componentStateFactory = MBWayComponentStateFactory(Locale("pt", "PT"), prefilledPhoneNumber),
             componentStateReducer = MBWayComponentStateReducer(),
             componentStatePostProcessor = MBWayComponentStatePostProcessor(),
             viewStateProducer = MBWayViewStateProducer(amount = null, showSubmitButton = true),
