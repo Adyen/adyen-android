@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components
 
 import androidx.annotation.RestrictTo
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.common.internal.helper.CheckoutConfigurationMarker
 import com.adyen.checkout.core.components.internal.Configuration
 import kotlinx.library.watchdog.ExemptionReason
@@ -20,7 +21,7 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
  */
 @CheckoutConfigurationMarker
 @IntentionallyWithoutEqualsHashCodeOrToString(
-    description = "DSL receiver that only lives for the duration of the configuration block.",
+    description = ApiExemption.IDENTITY_EQUALITY,
     reason = ExemptionReason.API_DESIGN,
 )
 public class CheckoutConfigurationScope internal constructor() {

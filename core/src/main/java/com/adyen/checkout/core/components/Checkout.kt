@@ -10,6 +10,7 @@ package com.adyen.checkout.core.components
 
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.common.CheckoutContext
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.common.internal.findPaymentMethodResponse
 import com.adyen.checkout.core.common.internal.helper.AdyenLogDispatcher
@@ -190,8 +191,8 @@ public object Checkout {
      * The result of a [setup] call.
      */
     @IntentionallyExhaustive(
-        description = "This is not expected to get more subtypes in the future.",
-        reason = ExemptionReason.API_DESIGN
+        description = ApiExemption.CLOSED_SET,
+        reason = ExemptionReason.API_DESIGN,
     )
     public sealed interface Result<T : CheckoutContext> {
         /**

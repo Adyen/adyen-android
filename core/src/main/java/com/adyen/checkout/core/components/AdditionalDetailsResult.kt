@@ -8,11 +8,12 @@
 
 package com.adyen.checkout.core.components
 
+import com.adyen.checkout.core.common.internal.ApiExemption
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyExhaustive
 
 @IntentionallyExhaustive(
-    description = "This is considered input only.",
+    description = ApiExemption.INPUT_ONLY,
     reason = ExemptionReason.API_DESIGN,
 )
 public sealed interface AdditionalDetailsResult {

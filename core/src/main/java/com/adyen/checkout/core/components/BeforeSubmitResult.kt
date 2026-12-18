@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.core.components
 
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.data.BeforeSubmitData
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyExhaustive
@@ -19,7 +20,7 @@ import kotlinx.library.watchdog.IntentionallyExhaustive
  * the error callback.
  */
 @IntentionallyExhaustive(
-    description = "This is considered input only.",
+    description = ApiExemption.INPUT_ONLY,
     reason = ExemptionReason.API_DESIGN,
 )
 public sealed interface BeforeSubmitResult {

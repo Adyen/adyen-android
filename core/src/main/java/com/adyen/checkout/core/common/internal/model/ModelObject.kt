@@ -10,6 +10,8 @@ package com.adyen.checkout.core.common.internal.model
 
 import android.os.Parcelable
 import androidx.annotation.RestrictTo
+import com.adyen.checkout.core.common.internal.ApiExemption
+import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyOpen
 import org.json.JSONException
 import org.json.JSONObject
@@ -22,7 +24,10 @@ import org.json.JSONObject
  * The classes extending [ModelObject] are data classes designed to work standalone or in association with JSON
  * libraries like GSON and Moshi.
  */
-@IntentionallyOpen(description = "The RestrictTo on the constructor is to limit subclassing")
+@IntentionallyOpen(
+    description = ApiExemption.RESTRICTED_SUBCLASSING,
+    reason = ExemptionReason.API_DESIGN,
+)
 public abstract class ModelObject
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 constructor() : Parcelable {
@@ -36,7 +41,10 @@ constructor() : Parcelable {
      * JSONObject.
      * @param <T> The class that extends ModelObject to be serialized.
      */
-    @IntentionallyOpen(description = "The RestrictTo on the constructor is to limit subclassing")
+    @IntentionallyOpen(
+        description = ApiExemption.RESTRICTED_SUBCLASSING,
+        reason = ExemptionReason.API_DESIGN,
+    )
     public abstract class Serializer<T : ModelObject>
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
     constructor() {

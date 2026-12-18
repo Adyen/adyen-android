@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components
 
 import androidx.annotation.RestrictTo
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.internal.CheckoutAdditionalCallbackExtension
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
@@ -22,7 +23,7 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
  * @param additionalCallbacksBlock An optional block to register payment-method-specific [CheckoutAdditionalCallback]s.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(
-    description = "Holds callbacks, which only compare by identity.",
+    description = ApiExemption.HOLDS_CALLBACKS,
     reason = ExemptionReason.API_DESIGN,
 )
 public abstract class CheckoutCallbacks internal constructor(

@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.core.error
 
+import com.adyen.checkout.core.common.internal.ApiExemption
 import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
@@ -20,7 +21,7 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
  * @param error The [CheckoutError] containing details about what went wrong.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(
-    description = "Exceptions compare by identity, Throwable provides toString, compare error for structural equality.",
+    description = ApiExemption.IDENTITY_EQUALITY,
     reason = ExemptionReason.API_DESIGN,
 )
 public class CheckoutException(

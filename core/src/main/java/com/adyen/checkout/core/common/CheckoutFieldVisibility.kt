@@ -8,12 +8,17 @@
 
 package com.adyen.checkout.core.common
 
+import com.adyen.checkout.core.common.internal.ApiExemption
+import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyExhaustive
 
 /**
  * Used to show or hide input fields.
  */
-@IntentionallyExhaustive(description = "This is considered as input only")
+@IntentionallyExhaustive(
+    description = ApiExemption.INPUT_ONLY,
+    reason = ExemptionReason.API_DESIGN,
+)
 public enum class CheckoutFieldVisibility {
     SHOW,
     HIDE,

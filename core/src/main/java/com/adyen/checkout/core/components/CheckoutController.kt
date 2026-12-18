@@ -12,6 +12,7 @@ import android.content.Intent
 import com.adyen.checkout.core.action.internal.ActionComponent
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.Environment
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.components.internal.CheckoutFlow
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
@@ -102,7 +103,7 @@ public fun CheckoutController(
  * [submit] and [handleReturn].
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(
-    description = "Controls a running checkout flow, so instances compare by identity.",
+    description = ApiExemption.IDENTITY_EQUALITY,
     reason = ExemptionReason.API_DESIGN,
 )
 public class CheckoutController internal constructor(

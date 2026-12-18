@@ -9,6 +9,7 @@
 package com.adyen.checkout.core.components
 
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.common.internal.ApiExemption
 import com.adyen.checkout.core.components.data.BeforeSubmitData
 import com.adyen.checkout.core.error.CheckoutError
 import kotlinx.library.watchdog.ExemptionReason
@@ -26,7 +27,7 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
  * Return [BeforeSubmitResult.Abort] to stop submission without triggering [onFailure].
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(
-    description = "Holds callbacks, which only compare by identity.",
+    description = ApiExemption.HOLDS_CALLBACKS,
     reason = ExemptionReason.API_DESIGN,
 )
 public class SessionCheckoutCallbacks(

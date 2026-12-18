@@ -10,6 +10,8 @@ package com.adyen.checkout.core.common.localization
 
 import androidx.annotation.StringRes
 import com.adyen.checkout.core.R
+import com.adyen.checkout.core.common.internal.ApiExemption
+import kotlinx.library.watchdog.ExemptionReason
 import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
 
 /**
@@ -22,7 +24,8 @@ import kotlinx.library.watchdog.IntentionallyWithoutEqualsHashCodeOrToString
  * added in future versions, so include an `else` branch when you match on a key in a `when` expression.
  */
 @IntentionallyWithoutEqualsHashCodeOrToString(
-    description = "Every key is a unique instance, so identity is the right equality.",
+    description = ApiExemption.IDENTITY_EQUALITY,
+    reason = ExemptionReason.API_DESIGN,
 )
 public class CheckoutLocalizationKey private constructor(
     @StringRes internal val defaultResId: Int,
