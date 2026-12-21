@@ -312,6 +312,7 @@ These changes need no code changes, but you might notice them:
 ## New in this release
 
 - Drop-in, for the Sessions flow. See [drop-in.md](drop-in.md), and [redirects.md](redirects.md#drop-in) for handling redirect returns.
+  The Drop-in API in `6.0.0-alpha.1` was not functional, and has been replaced: `DropInService` and the Advanced flow `DropIn.start(...)` are removed, and `DropIn.start(...)` no longer takes a service class.
 - Full billing address collection for cards, with `BillingAddressMode.Full`. See [card.md](card.md).
 - `Checkout.isPaymentMethodAvailable(...)`, to check whether a payment method can be used before you offer it. See [Available payment methods](README.md#available-payment-methods).
 - `CheckoutEncryptor` for client-side encryption. See [Encryption](#encryption).
