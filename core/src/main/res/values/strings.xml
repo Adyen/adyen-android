@@ -206,23 +206,23 @@
     <!-- Saved payment methods management screen: message below the title when the shopper has no saved payment methods left. -->
     <string name="adyen_checkout_dropin_stored_payment_method_management_empty_description">You have no saved payment methods.</string>
     <!-- Saved payment methods management screen: label of the button shown when the shopper has no saved payment methods left. It takes the shopper to the list of payment methods. -->
-    <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label">Payment options</string>
+    <string name="adyen_checkout_dropin_stored_payment_method_management_payment_options_label">Payment solutions</string>
     <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the secondary button that opens the list of all payment methods. Keep it short. -->
     <string name="adyen_checkout_dropin_preselected_payment_method_other_payment_methods_button_label">Other payment solutions</string>
     <!-- Payment method list screen: screen title, shown when the amount is unknown. When the amount is known, the amount is shown as the title instead. -->
-    <string name="adyen_checkout_dropin_payment_method_list_title_payment_options">Payment options</string>
+    <string name="adyen_checkout_dropin_payment_method_list_title_payment_options">Payment solutions</string>
     <!-- Payment method list screen: screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
     <string name="adyen_checkout_dropin_payment_method_list_title_save_details">Save details</string>
     <!-- Payment method list screen: description below the screen title, shown when the shopper is making a payment. -->
-    <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment">Select your preferred payment option and complete the payment</string>
+    <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment">Select your preferred payment solution and complete the payment</string>
     <!-- Payment method list screen: description below the screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
-    <string name="adyen_checkout_dropin_payment_method_list_description_save_details">Select your preferred payment option and save your details for future transactions</string>
+    <string name="adyen_checkout_dropin_payment_method_list_description_save_details">Select your preferred payment solution and save your details for future transactions</string>
     <!-- Payment method list screen: button next to the header of the section with saved payment methods ("Favorites"). It opens the screen where the shopper removes saved payment methods. Verb. Keep it short. -->
     <string name="adyen_checkout_dropin_payment_method_list_favorites_section_action_label">Manage</string>
     <!-- Payment method list screen: header of the section that lists the shopper's saved payment methods. -->
     <string name="adyen_checkout_dropin_payment_method_list_favorites_section_title">Favorites</string>
     <!-- Payment method list screen: header of the section that lists the available payment methods, shown when the shopper has no saved payment methods. -->
-    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title">Payment options</string>
+    <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title">Payment solutions</string>
     <!-- Payment method list screen: header of the section that lists the other available payment methods, shown below the section with the shopper's saved payment methods. "Others" refers to payment methods. -->
     <string name="adyen_checkout_dropin_payment_method_list_payment_options_section_title_with_favorites">Others</string>
     <!-- Saved payment method screen, shown first when the shopper has a saved payment method: label of the main button that continues with that payment method. %s is replaced with the payment method name, for example "Visa". Keep it short. -->
