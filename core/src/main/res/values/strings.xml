@@ -214,7 +214,7 @@
     <!-- Payment method list screen: screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
     <string name="adyen_checkout_dropin_payment_method_list_title_save_details">Save details</string>
     <!-- Payment method list screen: description below the screen title, shown when the shopper is making a payment. -->
-    <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment">Select your preferred payment option and complete the payment</string>
+    <string name="adyen_checkout_dropin_payment_method_list_description_complete_payment">Select your preferred payment solution and complete the payment</string>
     <!-- Payment method list screen: description below the screen title, shown when the amount is zero: the shopper is not charged and only saves their payment details. -->
     <string name="adyen_checkout_dropin_payment_method_list_description_save_details">Select your preferred payment option and save your details for future transactions</string>
     <!-- Payment method list screen: button next to the header of the section with saved payment methods ("Favorites"). It opens the screen where the shopper removes saved payment methods. Verb. Keep it short. -->
