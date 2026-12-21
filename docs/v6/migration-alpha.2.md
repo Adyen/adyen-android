@@ -242,17 +242,7 @@ For more details, see [google-pay.md](google-pay.md).
 
 ## Currencies
 
-`ANG`, `BGN`, `HRK`, `LBP` and `SLL` are removed from `CheckoutCurrency`:
-
-| Removed | Reason |
-| --- | --- |
-| `ANG` | Replaced by `XCG`. |
-| `BGN` | Not supported by Adyen for processing. |
-| `HRK` | Retired ISO code, replaced by `EUR`. |
-| `LBP` | Not supported by Adyen for processing. |
-| `SLL` | Retired ISO code, replaced by `SLE`, which was already available. |
-
-`XCG` and `CNH` are added.
+`CheckoutCurrency` is no longer part of the public API. Remove any references to it. To set the currency of an `Amount`, use its ISO 4217 currency code, for example `Amount(currency = "USD", value = 10_00)`.
 
 ## Localization
 
