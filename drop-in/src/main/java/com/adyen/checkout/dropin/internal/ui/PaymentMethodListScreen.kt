@@ -55,8 +55,6 @@ import com.adyen.checkout.ui.internal.theme.CheckoutThemeProvider
 import com.adyen.checkout.ui.internal.theme.Dimensions
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
-private const val AMOUNT_VISIBLE_BRANDS = 3
-
 @Composable
 internal fun PaymentMethodListScreen(
     navigator: DropInNavigator,
@@ -255,15 +253,15 @@ private fun PaymentMethodItemTrailingContent(item: PaymentMethodItem) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!item.brands.isNullOrEmpty()) {
-            item.brands.take(AMOUNT_VISIBLE_BRANDS).forEach { brand ->
+            item.brands.forEach { brand ->
                 CheckoutNetworkLogo(
                     txVariant = brand,
                     modifier = Modifier.size(Dimensions.LogoSize.small),
                 )
             }
 
-            if (item.brands.size > AMOUNT_VISIBLE_BRANDS) {
-                SubHeadline(text = "+", color = CheckoutThemeProvider.colors.textOnDisabled)
+            if (item.remainingBrandCount > 0) {
+                SubHeadline(text = "+${item.remainingBrandCount}", color = CheckoutThemeProvider.colors.textOnDisabled)
             }
 
             Spacer(Modifier.size(Dimensions.Spacing.ExtraSmall))
@@ -345,7 +343,8 @@ private fun PaymentMethodListContentPreview(
                 id = "scheme",
                 icon = "card",
                 title = "Cards",
-                brands = listOf("mc", "visa", "maestro", "diner", "amex"),
+                brands = listOf("mc", "visa", "maestro"),
+                remainingBrandCount = 2,
             ),
             PaymentMethodItem(
                 id = "klarna",

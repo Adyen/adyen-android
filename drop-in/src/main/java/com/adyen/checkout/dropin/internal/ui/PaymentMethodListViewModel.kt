@@ -228,19 +228,23 @@ internal class PaymentMethodListViewModel(
 
             is PayByBankUSPaymentMethodResponse -> PayByBankUSBrandLogo.entries.map { it.path }
             else -> null
-        }
+        }.orEmpty()
+        val visibleBrandCount = if (brands.size > MAX_VISIBLE_BRANDS) MAX_VISIBLE_BRANDS - 1 else brands.size
 
         return PaymentMethodItem(
             id = id,
             icon = PaymentMethodFormatter.getIcon(response),
             title = name,
-            brands = brands,
+            brands = brands.take(visibleBrandCount),
+            remainingBrandCount = brands.size - visibleBrandCount,
         )
     }
 
     private companion object {
         private val INSTANT_PAYMENT_METHOD_TYPES =
             listOf(PaymentMethodTypes.GOOGLE_PAY, PaymentMethodTypes.GOOGLE_PAY_LEGACY)
+
+        private const val MAX_VISIBLE_BRANDS = 4
     }
 
     class Factory(

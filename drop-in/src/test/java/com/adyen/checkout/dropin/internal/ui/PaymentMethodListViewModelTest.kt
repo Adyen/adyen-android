@@ -23,6 +23,7 @@ import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.GooglePayPaymentMethodResponse
+import com.adyen.checkout.core.components.data.model.paymentmethod.PayByBankUSPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
@@ -45,6 +46,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
@@ -337,6 +340,53 @@ internal class PaymentMethodListViewModelTest {
         assertEquals(listOf("visa", "mc"), brands)
     }
 
+    @ParameterizedTest
+    @CsvSource(
+        // brandCount, expectedVisibleCount, expectedRemainingCount
+        "1, 1, 0",
+        "2, 2, 0",
+        "3, 3, 0",
+        "4, 4, 0",
+        "5, 3, 2",
+        "7, 3, 4",
+    )
+    fun `when a card has brands, then at most four logos are listed and the rest are counted`(
+        brandCount: Int,
+        expectedVisibleCount: Int,
+        expectedRemainingCount: Int,
+    ) {
+        val card = CARD.copy(brands = CARD_BRANDS.take(brandCount))
+        val viewModel = createViewModel(listOf(card))
+
+        val item = viewModel.viewState.value.paymentOptionsSection?.options?.single()
+        assertEquals(CARD_BRANDS.take(expectedVisibleCount), item?.brands)
+        assertEquals(expectedRemainingCount, item?.remainingBrandCount)
+    }
+
+    @Test
+    fun `when a card has US debit brands, then they are not counted as remaining brands`() {
+        val card = CARD.copy(brands = listOf("accel", "visa", "pulse", "mc", "star", "nyce", "amex", "maestro", "jcb"))
+        val viewModel = createViewModel(listOf(card))
+
+        val item = viewModel.viewState.value.paymentOptionsSection?.options?.single()
+        assertEquals(listOf("visa", "mc", "amex"), item?.brands)
+        assertEquals(2, item?.remainingBrandCount)
+    }
+
+    @Test
+    fun `when Pay by Bank US is listed, then all of its logos are listed`() {
+        val payByBankUS = PayByBankUSPaymentMethodResponse(
+            id = "pay-by-bank-us-id",
+            type = PaymentMethodTypes.PAY_BY_BANK_US,
+            name = "Pay by Bank",
+        )
+        val viewModel = createViewModel(listOf(payByBankUS))
+
+        val item = viewModel.viewState.value.paymentOptionsSection?.options?.single()
+        assertEquals(listOf("US-1", "US-2", "US-3", "US-4"), item?.brands)
+        assertEquals(0, item?.remainingBrandCount)
+    }
+
     @Test
     fun `when card brands are configured, then the configured brands are listed instead of the response brands`() {
         // GIVEN
@@ -491,6 +541,8 @@ internal class PaymentMethodListViewModelTest {
         private const val ACTION_TYPE = "redirect"
         private const val CLIENT_KEY = "test_client_key"
         private const val STORED_ID = "stored-id-1"
+
+        private val CARD_BRANDS = listOf("visa", "mc", "amex", "maestro", "diners", "discover", "jcb")
 
         private val STORED_CARD = StoredCardPaymentMethodResponse(
             type = PaymentMethodTypes.SCHEME,

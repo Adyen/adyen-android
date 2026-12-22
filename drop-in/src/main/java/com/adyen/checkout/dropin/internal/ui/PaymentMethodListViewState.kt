@@ -29,5 +29,6 @@ internal data class PaymentMethodListViewState(
         val subtitle: String? = null,
         val isExpired: Boolean = false,
         val brands: List<String>? = null,
+        val remainingBrandCount: Int = 0,
     )
 }
