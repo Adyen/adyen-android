@@ -136,6 +136,8 @@ Take the highest stable version on the current major — skip anything with a pr
 
 Artifacts released together with it, such as its testing or logging companions, stay on the same version even where only tests or the example app use them, so that those run against what merchants get. A transitive dependency counts too: if a published module would only receive the new major through another dependency, that dependency is held instead.
 
+The same lookup applies to every version `DIFFERENCES.md` holds on a line, test-only ones included: Renovate proposes only the newest release, so take the highest release of the held line yourself rather than reverting to v5's current version.
+
 ### 4. Fix toolchain fallout
 
 Compile and configuration failures caused by the new toolchain. This is the step that needs judgement; the rest is mechanical.
@@ -169,6 +171,8 @@ Account for every removed line. If something does not fit a known codegen catego
 Do this **last**, once versions are final, as its own commit.
 
 Run the command from `.github/workflows/update_verification_metadata.yml`, which step 1 keeps in sync with `main`.
+
+Run it with `CI=true` from a clean checkout, such as `git worktree add --detach <dir> HEAD`. A personal `example-app/local.gradle` takes precedence over `CI=true`, so in a working copy that has one, the example app is not configured as on CI and the resolution can fail or record different artifacts. Run step 8 from the same checkout.
 
 ### 8. Verify
 

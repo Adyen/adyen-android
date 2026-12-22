@@ -19,7 +19,8 @@ The *Introduced* column records the PR that added the entry to this file, which 
 | `compose-material` has no explicit version | v5 lets the Compose BOM pin material3; `main` pins it directly | #2886 |
 | `settings.gradle` lacks `address`, `authentication`, `core`, `ui` | v6-only modules | #2886 |
 | The root Dokka aggregation lacks the same four modules | Follows from the above | #2886 |
-| `config/detekt/detekt.yml` lacks the Compose relaxations | Compose-motivated configuration is not ported to v5, which has no first-class Compose support | #2886 |
+| Compose build configuration absent: detekt relaxations, Compose compiler config (`config/compose/`), ktlint Compose rules | v5 has no first-class Compose support | #2886 |
+| `checkoutApiGuard` and the Library API Watchdog absent | Only apply to modules without v5 code | #3361 |
 | `config/module/` absent | **Never port it.** The scaffolding is not compatible with v5 | #2886 |
 | `.agents/` holds only this skill and `DIFFERENCES.md` | General agent guidance is maintained on `main` and read from there. Do not copy `AGENTS.md` or the other skills across; where they state a value that differs on v5, they would mislead | #2886 |
 | `renovate.json`, `.github/ISSUE_TEMPLATE/` and `.github/pull_request_template.md` absent | GitHub and Renovate only read them from `main`, whose `renovate.json` also configures v5's updates | #3133 |
@@ -53,5 +54,5 @@ This is expected and self-correcting — the next quarterly run takes them. Do n
 | `stale_issues.yml` absent | Scheduled workflows run only from the default branch, so a copy here would never execute. Issues are repository-wide and managed from `main` | #2886 |
 | `release_snapshot.yml` absent | v5 does not publish snapshots | #2886 |
 | `label_pr_size.yml` absent | v5 PRs are not size-labelled | #2886 |
-| `deprecate_releases.yml`, `.github/scripts/deprecate-releases.js` and `package.json` absent | The script works purely against the GitHub Releases API and does not read the ref it runs from, so v5 releases are deprecated by running that workflow from `main` | #2886 |
+| `deprecate_releases.yml` and `scripts/deprecate_releases.py` absent | The script works purely against the GitHub Releases API and does not read the ref it runs from, so v5 releases are deprecated by running that workflow from `main` | #2886 |
 | `ADR/`, `docs/v6/` and `MIGRATION.md` absent | Documentation for v6 | #2886 |

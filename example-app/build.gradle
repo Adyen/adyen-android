@@ -123,4 +123,12 @@ dependencies {
     androidTestImplementation libs.mock.web.server
 
     kspAndroidTest libs.hilt.compiler.test
+
+    constraints {
+        // Workaround for Hilt lagging behind the latest Kotlin metadata version
+        // See: https://github.com/google/dagger/issues/5415
+        def kotlinMetadataJvm = "org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}"
+        ksp kotlinMetadataJvm
+        kspAndroidTest kotlinMetadataJvm
+    }
 }
