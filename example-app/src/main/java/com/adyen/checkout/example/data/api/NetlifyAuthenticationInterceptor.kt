@@ -12,9 +12,9 @@ import okhttp3.Request
 import okhttp3.Response
 import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
 
-internal class ServerAuthenticationInterceptor(
+internal class NetlifyAuthenticationInterceptor(
     private val keyValueStorage: KeyValueStorage,
-    private val serverLoginService: ServerLoginService,
+    private val netlifyLoginService: NetlifyLoginService,
     private val serverHost: String,
 ) : Interceptor {
 
@@ -22,7 +22,7 @@ internal class ServerAuthenticationInterceptor(
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
-        val password = keyValueStorage.getServerPassword()?.takeIf { keyValueStorage.isServerAuthenticationEnabled() }
+        val password = keyValueStorage.getNetlifyPassword()?.takeIf { keyValueStorage.isNetlifyAuthenticationEnabled() }
         if (password == null) clearSession()
 
         return if (password != null && request.url.host == serverHost) {
@@ -44,7 +44,7 @@ internal class ServerAuthenticationInterceptor(
     @Synchronized
     private fun getCookie(password: String, rejectedCookie: String?): String {
         session?.takeIf { it.password == password && it.cookie != rejectedCookie }?.let { return it.cookie }
-        return serverLoginService.login(password).also { session = Session(password, it) }
+        return netlifyLoginService.login(password).also { session = Session(password, it) }
     }
 
     @Synchronized

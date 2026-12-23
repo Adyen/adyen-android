@@ -19,10 +19,10 @@ import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.CURRENCY
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.INSTANT_PAYMENT_METHOD_TYPE
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.INTEGRATION_FLOW
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.MERCHANT_ACCOUNT
+import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.NETLIFY_AUTHENTICATION_ENABLED
+import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.NETLIFY_PASSWORD
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.ON_BEFORE_SUBMIT_MODE
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.REMOVE_STORED_PAYMENT_METHOD
-import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SERVER_AUTHENTICATION_ENABLED
-import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SERVER_PASSWORD
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SHOPPER_COUNTRY
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SHOPPER_EMAIL
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SHOPPER_LOCALE
@@ -70,10 +70,10 @@ interface KeyValueStorage {
     fun setAnalyticsMode(analyticsMode: AnalyticsMode)
     fun getOnBeforeSubmitMode(): OnBeforeSubmitMode
     fun setOnBeforeSubmitMode(onBeforeSubmitMode: OnBeforeSubmitMode)
-    fun getServerPassword(): String?
-    fun setServerPassword(serverPassword: String?)
-    fun isServerAuthenticationEnabled(): Boolean
-    fun setServerAuthenticationEnabled(isServerAuthenticationEnabled: Boolean)
+    fun getNetlifyPassword(): String?
+    fun setNetlifyPassword(netlifyPassword: String?)
+    fun isNetlifyAuthenticationEnabled(): Boolean
+    fun setNetlifyAuthenticationEnabled(isNetlifyAuthenticationEnabled: Boolean)
 }
 
 @Suppress("TooManyFunctions")
@@ -231,19 +231,19 @@ internal class DefaultKeyValueStorage @Inject constructor(
         sharedPreferencesManager.putEnum(ON_BEFORE_SUBMIT_MODE, onBeforeSubmitMode)
     }
 
-    override fun getServerPassword(): String? {
-        return sharedPreferencesManager.getStringNullable(SERVER_PASSWORD)
+    override fun getNetlifyPassword(): String? {
+        return sharedPreferencesManager.getStringNullable(NETLIFY_PASSWORD)
     }
 
-    override fun setServerPassword(serverPassword: String?) {
-        sharedPreferencesManager.putString(SERVER_PASSWORD, serverPassword)
+    override fun setNetlifyPassword(netlifyPassword: String?) {
+        sharedPreferencesManager.putString(NETLIFY_PASSWORD, netlifyPassword)
     }
 
-    override fun isServerAuthenticationEnabled(): Boolean {
-        return sharedPreferencesManager.getBoolean(SERVER_AUTHENTICATION_ENABLED)
+    override fun isNetlifyAuthenticationEnabled(): Boolean {
+        return sharedPreferencesManager.getBoolean(NETLIFY_AUTHENTICATION_ENABLED)
     }
 
-    override fun setServerAuthenticationEnabled(isServerAuthenticationEnabled: Boolean) {
-        sharedPreferencesManager.putBoolean(SERVER_AUTHENTICATION_ENABLED, isServerAuthenticationEnabled)
+    override fun setNetlifyAuthenticationEnabled(isNetlifyAuthenticationEnabled: Boolean) {
+        sharedPreferencesManager.putBoolean(NETLIFY_AUTHENTICATION_ENABLED, isNetlifyAuthenticationEnabled)
     }
 }

@@ -10,8 +10,8 @@ package com.adyen.checkout.example.di
 
 import com.adyen.checkout.example.BuildConfig
 import com.adyen.checkout.example.data.api.CheckoutApiService
-import com.adyen.checkout.example.data.api.ServerAuthenticationInterceptor
-import com.adyen.checkout.example.data.api.ServerLoginService
+import com.adyen.checkout.example.data.api.NetlifyAuthenticationInterceptor
+import com.adyen.checkout.example.data.api.NetlifyLoginService
 import com.adyen.checkout.example.data.api.adapter.JSONObjectAdapter
 import com.adyen.checkout.example.data.storage.KeyValueStorage
 import com.squareup.moshi.Moshi
@@ -49,20 +49,20 @@ object NetworkModule {
             val interceptor = HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.BODY
                 if (authorizationHeader != null) redactHeader(authorizationHeader.first)
-                redactHeader(ServerAuthenticationInterceptor.COOKIE_HEADER)
+                redactHeader(NetlifyAuthenticationInterceptor.COOKIE_HEADER)
             }
             builder.addNetworkInterceptor(interceptor)
         }
 
         val serverUrl = baseUrl.toHttpUrl()
-        val serverLoginService = ServerLoginService(
+        val netlifyLoginService = NetlifyLoginService(
             loginUrl = requireNotNull(serverUrl.resolve("/")),
             okHttpClient = OkHttpClient.Builder().followRedirects(false).build(),
         )
         builder.addInterceptor(
-            ServerAuthenticationInterceptor(
+            NetlifyAuthenticationInterceptor(
                 keyValueStorage = keyValueStorage,
-                serverLoginService = serverLoginService,
+                netlifyLoginService = netlifyLoginService,
                 serverHost = serverUrl.host,
             ),
         )

@@ -91,10 +91,10 @@ internal class SettingsUIMapper @Inject constructor(
                 ),
             ),
             SettingsCategory(
-                R.string.settings_category_server_authentication,
+                R.string.settings_category_netlify_authentication,
                 listOf(
-                    getServerAuthenticationEnabled(),
-                    getServerPassword(),
+                    getNetlifyAuthenticationEnabled(),
+                    getNetlifyPassword(),
                 ),
             ),
         )
@@ -299,24 +299,24 @@ internal class SettingsUIMapper @Inject constructor(
         )
     }
 
-    private fun getServerAuthenticationEnabled(): SettingsItem {
+    private fun getNetlifyAuthenticationEnabled(): SettingsItem {
         return SettingsItem.Switch(
-            identifier = SettingsIdentifier.SERVER_AUTHENTICATION_ENABLED,
-            titleResId = R.string.settings_title_server_authentication_enabled,
-            checked = keyValueStorage.isServerAuthenticationEnabled(),
+            identifier = SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED,
+            titleResId = R.string.settings_title_netlify_authentication_enabled,
+            checked = keyValueStorage.isNetlifyAuthenticationEnabled(),
         )
     }
 
-    private fun getServerPassword(): SettingsItem {
-        val subtitle = if (keyValueStorage.getServerPassword() != null) {
+    private fun getNetlifyPassword(): SettingsItem {
+        val subtitle = if (keyValueStorage.getNetlifyPassword() != null) {
             UIText.Resource(R.string.settings_masked_value_placeholder)
         } else {
             UIText.Resource(R.string.settings_null_value_placeholder)
         }
 
         return SettingsItem.Text(
-            identifier = SettingsIdentifier.SERVER_PASSWORD,
-            titleResId = R.string.settings_title_server_password,
+            identifier = SettingsIdentifier.NETLIFY_PASSWORD,
+            titleResId = R.string.settings_title_netlify_password,
             subtitle = subtitle,
         )
     }
@@ -488,11 +488,11 @@ internal class SettingsUIMapper @Inject constructor(
                 )
             }
 
-            SettingsIdentifier.SERVER_PASSWORD -> {
+            SettingsIdentifier.NETLIFY_PASSWORD -> {
                 EditSettingDialogData.Text(
                     identifier = settingsItem.identifier,
-                    titleResId = R.string.settings_title_server_password,
-                    text = keyValueStorage.getServerPassword().orEmpty(),
+                    titleResId = R.string.settings_title_netlify_password,
+                    text = keyValueStorage.getNetlifyPassword().orEmpty(),
                     inputType = EditSettingDialogData.Text.InputType.PASSWORD,
                 )
             }
@@ -502,7 +502,7 @@ internal class SettingsUIMapper @Inject constructor(
             SettingsIdentifier.SPLIT_CARD_FUNDING_SOURCES,
             SettingsIdentifier.REMOVE_STORED_PAYMENT_METHOD,
             SettingsIdentifier.DROP_IN_REDIRECT_HANDLING,
-            SettingsIdentifier.SERVER_AUTHENTICATION_ENABLED -> {
+            SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED -> {
                 error("Edit mode is not applicable with boolean settings")
             }
         }

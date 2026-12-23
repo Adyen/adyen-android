@@ -37,30 +37,30 @@ internal class SettingsEditorTest {
 
     @ParameterizedTest
     @ValueSource(booleans = [true, false])
-    fun `when server authentication switch is edited then value is stored`(isEnabled: Boolean) {
-        val editSettingData = EditSettingData.Switch(SettingsIdentifier.SERVER_AUTHENTICATION_ENABLED, isEnabled)
+    fun `when Netlify authentication switch is edited then value is stored`(isEnabled: Boolean) {
+        val editSettingData = EditSettingData.Switch(SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED, isEnabled)
 
         settingsEditor.editSetting(editSettingData)
 
-        verify(keyValueStorage).setServerAuthenticationEnabled(isEnabled)
+        verify(keyValueStorage).setNetlifyAuthenticationEnabled(isEnabled)
     }
 
     @Test
-    fun `when server password is edited then value is stored`() {
-        val editSettingData = EditSettingData.Text(SettingsIdentifier.SERVER_PASSWORD, "secret")
+    fun `when Netlify password is edited then value is stored`() {
+        val editSettingData = EditSettingData.Text(SettingsIdentifier.NETLIFY_PASSWORD, "secret")
 
         settingsEditor.editSetting(editSettingData)
 
-        verify(keyValueStorage).setServerPassword("secret")
+        verify(keyValueStorage).setNetlifyPassword("secret")
     }
 
     @ParameterizedTest
     @ValueSource(strings = ["", "  "])
-    fun `when server password is edited with a blank value then it is cleared`(value: String) {
-        val editSettingData = EditSettingData.Text(SettingsIdentifier.SERVER_PASSWORD, value)
+    fun `when Netlify password is edited with a blank value then it is cleared`(value: String) {
+        val editSettingData = EditSettingData.Text(SettingsIdentifier.NETLIFY_PASSWORD, value)
 
         settingsEditor.editSetting(editSettingData)
 
-        verify(keyValueStorage).setServerPassword(null)
+        verify(keyValueStorage).setNetlifyPassword(null)
     }
 }

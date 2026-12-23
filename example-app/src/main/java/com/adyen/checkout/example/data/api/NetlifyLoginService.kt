@@ -13,7 +13,7 @@ import okhttp3.Request
 import java.io.IOException
 import java.net.HttpURLConnection.HTTP_MOVED_TEMP
 
-internal class ServerLoginService(
+internal class NetlifyLoginService(
     private val loginUrl: HttpUrl,
     private val okHttpClient: OkHttpClient,
 ) {
@@ -29,7 +29,7 @@ internal class ServerLoginService(
         okHttpClient.newCall(request).execute().use { response ->
             val cookie = response.headers("Set-Cookie").firstOrNull()?.substringBefore(';')
             if (response.code != HTTP_MOVED_TEMP || cookie.isNullOrBlank()) {
-                throw IOException("Server login failed with HTTP ${response.code}, check the server password")
+                throw IOException("Netlify login failed with HTTP ${response.code}, check the Netlify password")
             }
             return cookie
         }
