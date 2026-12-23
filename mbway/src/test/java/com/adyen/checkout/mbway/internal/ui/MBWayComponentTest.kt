@@ -10,8 +10,10 @@ package com.adyen.checkout.mbway.internal.ui
 
 import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
+import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
+import com.adyen.checkout.core.components.paymentmethod.MBWayDetails
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStateFactory
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStatePostProcessor
@@ -85,6 +87,25 @@ internal class MBWayComponentTest(
         }
 
         @Test
+        fun `and a phone number is prefilled then it is submitted with its calling code`() = runTest {
+            // GIVEN
+            whenever(componentStateValidator.isValid(any())).thenReturn(true)
+            whenever(sdkDataProvider.createEncodedSdkData()).thenReturn("sdk_data")
+            val component = createComponent(
+                prefilledPhoneNumber = PrefillData.PhoneNumber(callingCode = "+34", number = "612345678"),
+            )
+            val eventFlow = component.eventFlow.test(testScheduler)
+
+            // WHEN
+            component.submit()
+
+            // THEN
+            val event = eventFlow.latestValue as PaymentComponentEvent.Submit
+            val details = event.state.data.paymentMethod as MBWayDetails
+            assertEquals("+34612345678", details.telephoneNumber)
+        }
+
+        @Test
         fun `and state is invalid then no Submit event is emitted`() = runTest {
             // GIVEN
             whenever(componentStateValidator.isValid(any())).thenReturn(false)
@@ -111,12 +132,12 @@ internal class MBWayComponentTest(
         assertTrue(result)
     }
 
-    private fun createComponent(): MBWayComponent {
+    private fun createComponent(prefilledPhoneNumber: PrefillData.PhoneNumber? = null): MBWayComponent {
         return MBWayComponent(
             analyticsManager = analyticsManager,
             sdkDataProvider = sdkDataProvider,
             componentStateValidator = componentStateValidator,
-            componentStateFactory = MBWayComponentStateFactory(Locale("pt", "PT")),
+            componentStateFactory = MBWayComponentStateFactory(Locale("pt", "PT"), prefilledPhoneNumber),
             componentStateReducer = MBWayComponentStateReducer(),
             componentStatePostProcessor = MBWayComponentStatePostProcessor(),
             viewStateProducer = MBWayViewStateProducer(amount = null, showSubmitButton = true),
