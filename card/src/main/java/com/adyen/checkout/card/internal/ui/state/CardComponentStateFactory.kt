@@ -35,10 +35,7 @@ internal class CardComponentStateFactory(
             securityCode = TextInputComponentState(
                 requirementPolicy = getSecurityCodeRequirementPolicy(),
             ),
-            holderName = TextInputComponentState(
-                text = getPrefilledHolderName(),
-                requirementPolicy = getHolderNameRequirementPolicy(),
-            ),
+            holderName = getHolderName(),
             socialSecurityNumber = TextInputComponentState(
                 requirementPolicy = getSocialSecurityNumberRequirementPolicy(),
             ),
@@ -83,9 +80,16 @@ internal class CardComponentStateFactory(
             false -> RequirementPolicy.Hidden
         }
 
-    /** The holder name field accepts any text, so the prefilled holder name is used as it is. */
-    private fun getPrefilledHolderName(): String =
-        componentParams.prefillParams?.holderName?.takeIf { componentParams.showCardholderName }.orEmpty()
+    /** The prefilled holder name is only used when it is valid for the holder name field. */
+    private fun getHolderName(): TextInputComponentState {
+        val holderName = TextInputComponentState(requirementPolicy = getHolderNameRequirementPolicy())
+        val prefilledHolderName = componentParams.prefillParams?.holderName
+        if (prefilledHolderName == null || !componentParams.showCardholderName) return holderName
+
+        val prefilled = holderName.copy(text = prefilledHolderName)
+        val isValid = CardValidationUtils.validateHolderName(prefilled) == CardHolderNameValidation.VALID
+        return if (isValid) prefilled else holderName
+    }
 
     private fun getSocialSecurityNumberRequirementPolicy(): RequirementPolicy =
         when (componentParams.socialSecurityNumberVisibility) {
