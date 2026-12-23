@@ -110,7 +110,12 @@ private fun PaymentMethodListContent(
             }
 
             instantPaymentMethodController?.let { controller ->
-                item(key = INSTANT_PAYMENT_METHOD_KEY) { InstantPaymentMethod(controller = controller) }
+                item(key = INSTANT_PAYMENT_METHOD_KEY) {
+                    InstantPaymentMethod(
+                        controller = controller,
+                        modifier = Modifier.animateItem(),
+                    )
+                }
             }
 
             viewState.storedPaymentMethodSection?.let { storedSection ->
