@@ -45,6 +45,7 @@ import com.adyen.checkout.core.components.CheckoutPaymentMethod
 import com.adyen.checkout.dropin.R
 import com.adyen.checkout.dropin.internal.helper.SavedStateBackStackPersister
 import com.adyen.checkout.dropin.internal.ui.PaymentMethodListViewState.PaymentMethodItem
+import com.adyen.checkout.dropin.internal.ui.PaymentMethodListViewState.PaymentMethodListSection
 import com.adyen.checkout.ui.internal.element.ListItem
 import com.adyen.checkout.ui.internal.helper.CheckoutThemePreviewWrapper
 import com.adyen.checkout.ui.internal.helper.ThemePreviewParameterProvider
@@ -56,6 +57,10 @@ import com.adyen.checkout.ui.internal.theme.Dimensions
 import com.adyen.checkout.ui.theme.CheckoutTheme
 
 private const val AMOUNT_VISIBLE_BRANDS = 3
+private const val DESCRIPTION_KEY = "description"
+private const val INSTANT_PAYMENT_METHOD_KEY = "instant_payment_method"
+private const val STORED_SECTION_KEY = "section_stored"
+private const val PAYMENT_OPTIONS_SECTION_KEY = "section_payment_options"
 
 @Composable
 internal fun PaymentMethodListScreen(
@@ -90,7 +95,7 @@ private fun PaymentMethodListContent(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            item {
+            item(key = DESCRIPTION_KEY) {
                 Body(
                     text = viewState.description.resolve(),
                     color = CheckoutThemeProvider.colors.textSecondary,
@@ -105,14 +110,18 @@ private fun PaymentMethodListContent(
             }
 
             instantPaymentMethodController?.let { controller ->
-                item { InstantPaymentMethod(controller = controller) }
+                item(key = INSTANT_PAYMENT_METHOD_KEY) {
+                    InstantPaymentMethod(
+                        controller = controller,
+                        modifier = Modifier.animateItem(),
+                    )
+                }
             }
 
             viewState.storedPaymentMethodSection?.let { storedSection ->
                 section(
-                    title = storedSection.title,
-                    actionText = storedSection.action,
-                    items = storedSection.options,
+                    key = STORED_SECTION_KEY,
+                    section = storedSection,
                     onActionClick = { navigator.navigateTo(StoredPaymentMethodsNavKey) },
                     onPaymentMethodClick = { pm ->
                         onPaymentMethodClick(PaymentMethodNavKey(DropInPaymentFlowType.StoredPaymentMethod(pm.id)))
@@ -122,9 +131,8 @@ private fun PaymentMethodListContent(
 
             viewState.paymentOptionsSection?.let { paymentOptionsSection ->
                 section(
-                    title = paymentOptionsSection.title,
-                    actionText = paymentOptionsSection.action,
-                    items = paymentOptionsSection.options,
+                    key = PAYMENT_OPTIONS_SECTION_KEY,
+                    section = paymentOptionsSection,
                     onPaymentMethodClick = { pm ->
                         onPaymentMethodClick(PaymentMethodNavKey(DropInPaymentFlowType.RegularPaymentMethod(pm.id)))
                     },
@@ -149,29 +157,31 @@ private fun InstantPaymentMethod(
 }
 
 private fun LazyListScope.section(
-    title: CheckoutLocalizationKey,
-    actionText: CheckoutLocalizationKey?,
-    items: List<PaymentMethodItem>,
+    key: String,
+    section: PaymentMethodListSection,
     onPaymentMethodClick: (PaymentMethodItem) -> Unit,
     onActionClick: (() -> Unit)? = null,
 ) {
-    item {
+    item(key = key) {
         SectionHeader(
-            title = resolveString(title),
-            actionText = actionText?.let { resolveString(it) },
+            title = resolveString(section.title),
+            actionText = section.action?.let { resolveString(it) },
             onActionClick = onActionClick,
+            modifier = Modifier.animateItem(),
         )
     }
 
-    items(items) { item ->
+    items(section.options, key = { item -> "${key}_${item.id}" }) { item ->
         PaymentMethodListItem(
             item = item,
             onClick = onPaymentMethodClick,
-            modifier = Modifier.padding(
-                start = Dimensions.Spacing.ExtraSmall,
-                end = Dimensions.Spacing.ExtraSmall,
-                bottom = Dimensions.Spacing.Small,
-            ),
+            modifier = Modifier
+                .padding(
+                    start = Dimensions.Spacing.ExtraSmall,
+                    end = Dimensions.Spacing.ExtraSmall,
+                    bottom = Dimensions.Spacing.Small,
+                )
+                .animateItem(),
         )
     }
 }
