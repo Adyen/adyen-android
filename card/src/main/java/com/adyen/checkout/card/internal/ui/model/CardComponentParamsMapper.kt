@@ -8,15 +8,12 @@
 
 package com.adyen.checkout.card.internal.ui.model
 
-import androidx.annotation.VisibleForTesting
 import com.adyen.checkout.card.BillingAddressMode
 import com.adyen.checkout.card.CardConfiguration
-import com.adyen.checkout.core.common.CardBrand
+import com.adyen.checkout.card.internal.helper.getSupportedCardBrands
 import com.adyen.checkout.core.common.CheckoutFieldVisibility
 import com.adyen.checkout.core.common.internal.AdditionalSessionParams
 import com.adyen.checkout.core.common.internal.CheckoutParams
-import com.adyen.checkout.core.common.internal.helper.adyenLog
-import com.adyen.checkout.core.components.CheckoutLogLevel
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
 
@@ -64,35 +61,6 @@ internal class CardComponentParamsMapper {
         is BillingAddressMode.None, null -> BillingAddressParams.None
     }
 
-    /**
-     * Check which set of supported cards to pass to the component.
-     * Priority is: Custom -> PaymentMethod.brands -> Default
-     */
-    private fun getSupportedCardBrands(
-        cardConfiguration: CardConfiguration?,
-        paymentMethod: CardPaymentMethodResponse?
-    ): List<CardBrand> {
-        val supportedCardBrands = cardConfiguration?.supportedCardBrands
-        return when {
-            !supportedCardBrands.isNullOrEmpty() -> {
-                adyenLog(CheckoutLogLevel.VERBOSE) { "Reading supportedCardTypes from configuration" }
-                supportedCardBrands
-            }
-
-            paymentMethod?.brands?.isNotEmpty() == true -> {
-                adyenLog(CheckoutLogLevel.VERBOSE) { "Reading supportedCardTypes from API brands" }
-                paymentMethod.brands.map {
-                    CardBrand(txVariant = it)
-                }
-            }
-
-            else -> {
-                adyenLog(CheckoutLogLevel.VERBOSE) { "Falling back to CardConfiguration.DEFAULT_SUPPORTED_CARDS_LIST" }
-                DEFAULT_SUPPORTED_CARDS_LIST
-            }
-        }
-    }
-
     private fun getStorePaymentFieldVisible(
         sessionParams: AdditionalSessionParams?,
         cardConfiguration: CardConfiguration?,
@@ -115,13 +83,6 @@ internal class CardComponentParamsMapper {
     }
 
     companion object {
-        @VisibleForTesting
-        internal val DEFAULT_SUPPORTED_CARDS_LIST: List<CardBrand> = listOf(
-            CardBrand.VISA,
-            CardBrand.AMERICAN_EXPRESS,
-            CardBrand.MASTERCARD,
-        )
-
         private const val DEBIT_FUNDING_SOURCE = "debit"
     }
 }
