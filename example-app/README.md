@@ -26,14 +26,3 @@ To connect to the Adyen Checkout API directly you can use the following values:
 * `MERCHANT_SERVER_URL`: `https://checkout-test.adyen.com/{VERSION}/` (check [here](https://docs.adyen.com/api-explorer/Checkout/latest/overview) for the latest version).
 * `AUTHORIZATION_HEADER_NAME`: `x-api-key`.
 * `AUTHORIZATION_HEADER_VALUE`: your API key.
-
-## Password protected server
-
-The app can connect to a server that uses [Netlify password protection](https://docs.netlify.com/manage/security/secure-access-to-sites/password-protection/), for example `https://checkout-web-dev.adyen.com/api/`:
-1. Set `MERCHANT_SERVER_URL` to the URL of the protected server.
-2. In the app, open **Settings** > **Server authentication** and enter the **Server password**. The password is stored on the device only.
-3. Keep **Use authentication cookie** on. It is on by default.
-
-The app logs in with the password and sends the returned cookie in the `Cookie` header of requests to that server. When the cookie expires, the app logs in again. When the password is wrong, requests fail and the app shows an error.
-
-Turn off **Use authentication cookie** or leave the password empty to send requests without logging in.
