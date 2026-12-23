@@ -24,6 +24,7 @@ internal sealed class EditSettingDialogData(
         enum class InputType {
             STRING,
             INTEGER,
+            PASSWORD,
         }
     }
 

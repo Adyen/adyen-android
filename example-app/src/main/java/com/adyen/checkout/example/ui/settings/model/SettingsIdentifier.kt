@@ -28,4 +28,6 @@ internal enum class SettingsIdentifier {
     UI_THEME,
     INTEGRATION_FLOW,
     ON_BEFORE_SUBMIT_MODE,
+    SERVER_AUTHENTICATION_ENABLED,
+    SERVER_PASSWORD,
 }

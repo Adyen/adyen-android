@@ -31,4 +31,6 @@ object SettingsDefaults {
     val ANALYTICS_MODE: AnalyticsMode = AnalyticsMode.ALL
     val UI_THEME: UITheme = UITheme.SYSTEM
     val ON_BEFORE_SUBMIT_MODE: OnBeforeSubmitMode = OnBeforeSubmitMode.UPDATE_SHOPPER_DATA
+    val SERVER_PASSWORD: String? = null
+    const val SERVER_AUTHENTICATION_ENABLED: Boolean = true
 }

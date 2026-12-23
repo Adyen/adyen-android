@@ -21,6 +21,8 @@ import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.INTEGRATIO
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.MERCHANT_ACCOUNT
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.ON_BEFORE_SUBMIT_MODE
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.REMOVE_STORED_PAYMENT_METHOD
+import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SERVER_AUTHENTICATION_ENABLED
+import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SERVER_PASSWORD
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SHOPPER_COUNTRY
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SHOPPER_EMAIL
 import com.adyen.checkout.example.data.storage.SharedPreferencesEntry.SHOPPER_LOCALE
@@ -68,6 +70,10 @@ interface KeyValueStorage {
     fun setAnalyticsMode(analyticsMode: AnalyticsMode)
     fun getOnBeforeSubmitMode(): OnBeforeSubmitMode
     fun setOnBeforeSubmitMode(onBeforeSubmitMode: OnBeforeSubmitMode)
+    fun getServerPassword(): String?
+    fun setServerPassword(serverPassword: String?)
+    fun isServerAuthenticationEnabled(): Boolean
+    fun setServerAuthenticationEnabled(isServerAuthenticationEnabled: Boolean)
 }
 
 @Suppress("TooManyFunctions")
@@ -223,5 +229,21 @@ internal class DefaultKeyValueStorage @Inject constructor(
 
     override fun setOnBeforeSubmitMode(onBeforeSubmitMode: OnBeforeSubmitMode) {
         sharedPreferencesManager.putEnum(ON_BEFORE_SUBMIT_MODE, onBeforeSubmitMode)
+    }
+
+    override fun getServerPassword(): String? {
+        return sharedPreferencesManager.getStringNullable(SERVER_PASSWORD)
+    }
+
+    override fun setServerPassword(serverPassword: String?) {
+        sharedPreferencesManager.putString(SERVER_PASSWORD, serverPassword)
+    }
+
+    override fun isServerAuthenticationEnabled(): Boolean {
+        return sharedPreferencesManager.getBoolean(SERVER_AUTHENTICATION_ENABLED)
+    }
+
+    override fun setServerAuthenticationEnabled(isServerAuthenticationEnabled: Boolean) {
+        sharedPreferencesManager.putBoolean(SERVER_AUTHENTICATION_ENABLED, isServerAuthenticationEnabled)
     }
 }

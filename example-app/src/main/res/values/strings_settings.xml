@@ -2,6 +2,7 @@
 
     <string name="settings_screen_title">Settings</string>
     <string name="settings_null_value_placeholder">Not set</string>
+    <string name="settings_masked_value_placeholder">••••••••</string>
     <string name="settings_default_value">Default: %1$s</string>
     <string name="settings_format_helper_locale">Format: en-us</string>
     <string name="settings_shopper_locale_advanced_flow_placeholder">Device locale (%1$s)</string>
@@ -14,6 +15,7 @@
     <string name="settings_category_app">App</string>
     <string name="settings_category_shopper_information">Shopper information</string>
     <string name="settings_category_drop_in">Drop-in</string>
+    <string name="settings_category_server_authentication">Server authentication</string>
 
     <string name="settings_title_merchant_account">Merchant account</string>
     <string name="settings_title_shopper_reference">Shopper reference</string>
@@ -34,6 +36,8 @@
     <string name="settings_title_amount">Amount (minor units)</string>
     <string name="settings_title_integration_flow">Integration flow</string>
     <string name="settings_title_on_before_submit_mode">Session patching mode</string>
+    <string name="settings_title_server_authentication_enabled">Use authentication cookie</string>
+    <string name="settings_title_server_password">Server password</string>
 
     <string name="settings_list_card_address_none">None</string>
     <string name="settings_list_card_address_postal_code">Postal code</string>
