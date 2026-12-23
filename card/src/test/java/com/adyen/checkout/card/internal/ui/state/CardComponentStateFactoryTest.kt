@@ -25,6 +25,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertInstanceOf
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 internal class CardComponentStateFactoryTest {
 
@@ -134,6 +136,42 @@ internal class CardComponentStateFactoryTest {
 
         assertEquals(RequirementPolicy.Hidden, state.socialSecurityNumber.requirementPolicy)
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["12345678909", "12345678000195"])
+    fun `when a valid social security number is prefilled and the field is shown, then it is prefilled`(
+        prefilled: String,
+    ) {
+        val state = createFactory(
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW,
+            prefillParams = createPrefillParams(socialSecurityNumber = prefilled),
+        ).createInitialState()
+
+        assertEquals(prefilled, state.socialSecurityNumber.text)
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["123.456.789-09", "123 456 789 09", "abc", "12345", "123456789012345", ""])
+    fun `when the prefilled social security number is not valid, then socialSecurityNumber is empty`(
+        prefilled: String,
+    ) {
+        val state = createFactory(
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.SHOW,
+            prefillParams = createPrefillParams(socialSecurityNumber = prefilled),
+        ).createInitialState()
+
+        assertEquals("", state.socialSecurityNumber.text)
+    }
+
+    @Test
+    fun `when a social security number is prefilled and the field is hidden, then socialSecurityNumber is empty`() {
+        val state = createFactory(
+            socialSecurityNumberVisibility = CheckoutFieldVisibility.HIDE,
+            prefillParams = createPrefillParams(socialSecurityNumber = "12345678909"),
+        ).createInitialState()
+
+        assertEquals("", state.socialSecurityNumber.text)
+    }
     // endregion
 
     // region koreanAuthentication
@@ -176,6 +214,47 @@ internal class CardComponentStateFactoryTest {
         val state = createFactory(billingAddressParams = billingAddressParams).createInitialState()
 
         assertEquals(RequirementPolicy.Hidden, state.postalCode.requirementPolicy)
+    }
+
+    @Test
+    fun `when a postal code is prefilled and the billing address mode is postal code, then it is prefilled`() {
+        val state = createFactory(
+            billingAddressParams = BillingAddressParams.PostalCode(hideForCardBrands = emptySet()),
+            prefillParams = createPrefillParams(postalCode = "1011 DJ"),
+        ).createInitialState()
+
+        assertEquals("1011 DJ", state.postalCode.text)
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["12345678901", "  "])
+    fun `when the prefilled postal code is not valid, then postalCode is empty`(prefilled: String) {
+        val state = createFactory(
+            billingAddressParams = BillingAddressParams.PostalCode(hideForCardBrands = emptySet()),
+            prefillParams = createPrefillParams(postalCode = prefilled),
+        ).createInitialState()
+
+        assertEquals("", state.postalCode.text)
+    }
+
+    @Test
+    fun `when a postal code is prefilled and the billing address mode is none, then postalCode is empty`() {
+        val state = createFactory(
+            billingAddressParams = BillingAddressParams.None,
+            prefillParams = createPrefillParams(postalCode = "1011 DJ"),
+        ).createInitialState()
+
+        assertEquals("", state.postalCode.text)
+    }
+
+    @Test
+    fun `when a postal code is prefilled and the billing address mode is full, then postalCode is empty`() {
+        val state = createFactory(
+            billingAddressParams = BillingAddressParams.Full(emptySet(), emptySet()),
+            prefillParams = createPrefillParams(postalCode = "1011 DJ"),
+        ).createInitialState()
+
+        assertEquals("", state.postalCode.text)
     }
     // endregion
 
