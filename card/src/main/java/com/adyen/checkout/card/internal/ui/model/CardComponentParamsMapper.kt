@@ -17,6 +17,7 @@ import com.adyen.checkout.core.common.internal.AdditionalSessionParams
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.internal.helper.adyenLog
 import com.adyen.checkout.core.components.CheckoutLogLevel
+import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
 
@@ -55,7 +56,19 @@ internal class CardComponentParamsMapper {
                 amount = params.amount,
                 paymentMethod = paymentMethod,
             ),
-            prefillParams = cardConfiguration?.prefillData?.let { CardPrefillParams(holderName = it.holderName) },
+            prefillParams = makePrefillParams(params.prefillData, cardConfiguration?.prefillData),
+        )
+    }
+
+    private fun makePrefillParams(
+        prefillData: PrefillData?,
+        cardPrefillData: CardConfiguration.PrefillData?,
+    ): CardPrefillParams? {
+        if (prefillData == null && cardPrefillData == null) return null
+        return CardPrefillParams(
+            holderName = cardPrefillData?.holderName,
+            socialSecurityNumber = prefillData?.socialSecurityNumber,
+            postalCode = prefillData?.billingAddress?.postalCode,
         )
     }
 

@@ -31,11 +31,31 @@ internal class CardComponentParamsMapperPrefillDataTest {
 
         val params = mapper.mapToParams(params = checkoutParams, paymentMethod = null)
 
-        assertEquals(CardPrefillParams(holderName = "J. Smith"), params.prefillParams)
+        val expected = CardPrefillParams(holderName = "J. Smith", socialSecurityNumber = null, postalCode = null)
+        assertEquals(expected, params.prefillParams)
     }
 
     @Test
-    fun `when only a shopper name is prefilled, then there are no prefill params`() {
+    fun `when a social security number and a billing address are prefilled, then they are passed through`() {
+        val checkoutParams = createCheckoutParams(
+            prefillData = PrefillData(
+                billingAddress = PrefillData.Address(postalCode = "1011 DJ", city = "Amsterdam"),
+                socialSecurityNumber = "123.456.789-09",
+            ),
+        )
+
+        val params = mapper.mapToParams(params = checkoutParams, paymentMethod = null)
+
+        val expected = CardPrefillParams(
+            holderName = null,
+            socialSecurityNumber = "123.456.789-09",
+            postalCode = "1011 DJ",
+        )
+        assertEquals(expected, params.prefillParams)
+    }
+
+    @Test
+    fun `when only a shopper name is prefilled, then the holder name is not prefilled`() {
         val checkoutParams = createCheckoutParams(
             prefillData = PrefillData(
                 shopperName = PrefillData.ShopperName(firstName = "Jane", lastName = "Doe"),
@@ -44,7 +64,8 @@ internal class CardComponentParamsMapperPrefillDataTest {
 
         val params = mapper.mapToParams(params = checkoutParams, paymentMethod = null)
 
-        assertNull(params.prefillParams)
+        val expected = CardPrefillParams(holderName = null, socialSecurityNumber = null, postalCode = null)
+        assertEquals(expected, params.prefillParams)
     }
 
     @Test

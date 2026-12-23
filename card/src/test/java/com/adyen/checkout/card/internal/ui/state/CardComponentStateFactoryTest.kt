@@ -86,7 +86,7 @@ internal class CardComponentStateFactoryTest {
     fun `when a holder name is prefilled and the field is shown, then holderName has the prefilled text`() {
         val state = createFactory(
             showCardholderName = true,
-            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+            prefillParams = createPrefillParams(holderName = "J. Smith"),
         ).createInitialState()
 
         assertEquals("J. Smith", state.holderName.text)
@@ -96,7 +96,7 @@ internal class CardComponentStateFactoryTest {
     fun `when a holder name is prefilled and the field is hidden, then holderName is empty`() {
         val state = createFactory(
             showCardholderName = false,
-            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+            prefillParams = createPrefillParams(holderName = "J. Smith"),
         ).createInitialState()
 
         assertEquals("", state.holderName.text)
@@ -106,7 +106,7 @@ internal class CardComponentStateFactoryTest {
     fun `when the prefilled holder name is blank, then holderName is empty`() {
         val state = createFactory(
             showCardholderName = true,
-            prefillParams = CardPrefillParams(holderName = "  "),
+            prefillParams = createPrefillParams(holderName = "  "),
         ).createInitialState()
 
         assertEquals("", state.holderName.text)
@@ -302,6 +302,16 @@ internal class CardComponentStateFactoryTest {
         assertEquals(3, state.installmentState.selectedInstallment.numberOfInstallments)
     }
     // endregion
+
+    private fun createPrefillParams(
+        holderName: String? = null,
+        socialSecurityNumber: String? = null,
+        postalCode: String? = null,
+    ) = CardPrefillParams(
+        holderName = holderName,
+        socialSecurityNumber = socialSecurityNumber,
+        postalCode = postalCode,
+    )
 
     @Suppress("LongParameterList")
     private fun createFactory(
