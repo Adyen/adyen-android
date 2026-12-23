@@ -364,7 +364,7 @@ internal class CardComponentParamsMapperTest {
     }
 
     @Test
-    fun `when supportedCardBrands and payment method brands are null then default list is used`() {
+    fun `when supportedCardBrands and payment method brands are null then no brands are supported`() {
         val params = mapper.mapToParams(
             params = generateCheckoutParams(
                 cardConfiguration = createCardConfiguration(supportedCardBrands = null),
@@ -372,7 +372,7 @@ internal class CardComponentParamsMapperTest {
             paymentMethod = null,
         )
 
-        assertEquals(CardComponentParamsMapper.DEFAULT_SUPPORTED_CARDS_LIST, params.supportedCardBrands)
+        assertEquals(emptyList<CardBrand>(), params.supportedCardBrands)
     }
 
     @ParameterizedTest
@@ -677,7 +677,7 @@ internal class CardComponentParamsMapperTest {
     @Suppress("LongParameterList")
     private fun createExpectedParams(
         showCardholderName: Boolean = false,
-        supportedCardBrands: List<CardBrand> = CardComponentParamsMapper.DEFAULT_SUPPORTED_CARDS_LIST,
+        supportedCardBrands: List<CardBrand> = emptyList(),
         showStorePaymentMethod: Boolean = true,
         showSupportedCardBrandLogos: Boolean = true,
         socialSecurityNumberVisibility: CheckoutFieldVisibility = CheckoutFieldVisibility.HIDE,

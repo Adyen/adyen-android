@@ -10,10 +10,14 @@ package com.adyen.checkout.dropin.internal.ui
 
 import androidx.lifecycle.viewModelScope
 import app.cash.turbine.test
+import com.adyen.checkout.card.card
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.common.CardBrand
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.internal.CheckoutParams
+import com.adyen.checkout.core.common.internal.CheckoutParamsFactory
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
+import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMethodResponse
@@ -24,6 +28,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPay
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
+import com.adyen.checkout.core.components.internal.Configuration
 import com.adyen.checkout.core.components.internal.PaymentMethodAvailabilityCheck
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
 import com.adyen.checkout.dropin.internal.data.TestPaymentMethodRepository
@@ -333,6 +338,61 @@ internal class PaymentMethodListViewModelTest {
     }
 
     @Test
+    fun `when card brands are configured, then the configured brands are listed instead of the response brands`() {
+        // GIVEN
+        val card = CARD.copy(brands = listOf("visa", "mc", "amex", "maestro"))
+        val configurations = createCardConfigurations(listOf(CardBrand.VISA, CardBrand.MASTERCARD))
+
+        // WHEN
+        val viewModel = createViewModel(listOf(card), additionalConfigurations = configurations)
+
+        // THEN
+        val brands = viewModel.viewState.value.paymentOptionsSection?.options?.single()?.brands
+        assertEquals(listOf("visa", "mc"), brands)
+    }
+
+    @Test
+    fun `when an empty card brand list is configured, then no brands are listed`() {
+        // GIVEN
+        val card = CARD.copy(brands = listOf("visa", "mc"))
+        val configurations = createCardConfigurations(emptyList())
+
+        // WHEN
+        val viewModel = createViewModel(listOf(card), additionalConfigurations = configurations)
+
+        // THEN
+        val brands = viewModel.viewState.value.paymentOptionsSection?.options?.single()?.brands
+        assertEquals(emptyList<String>(), brands)
+    }
+
+    @Test
+    fun `when no card brands are configured or returned, then no brands are listed`() {
+        // GIVEN
+        val card = CARD.copy(brands = emptyList())
+
+        // WHEN
+        val viewModel = createViewModel(listOf(card))
+
+        // THEN
+        val brands = viewModel.viewState.value.paymentOptionsSection?.options?.single()?.brands
+        assertEquals(emptyList<String>(), brands)
+    }
+
+    @Test
+    fun `when configured card brands include US debit brands, then their logos are not listed`() {
+        // GIVEN
+        val card = CARD.copy(brands = listOf("visa", "mc"))
+        val configurations = createCardConfigurations(listOf(CardBrand.VISA, CardBrand("accel")))
+
+        // WHEN
+        val viewModel = createViewModel(listOf(card), additionalConfigurations = configurations)
+
+        // THEN
+        val brands = viewModel.viewState.value.paymentOptionsSection?.options?.single()?.brands
+        assertEquals(listOf("visa"), brands)
+    }
+
+    @Test
     fun `when there is no amount, then the list is titled as payment options`() {
         val viewModel = createViewModel(listOf(CARD), amount = null)
 
@@ -389,8 +449,9 @@ internal class PaymentMethodListViewModelTest {
         storedPaymentMethods: List<StoredPaymentMethodResponse> = emptyList(),
         dropInParams: DropInParams = createDropInParams(),
         amount: Amount? = checkoutParams.amount,
+        additionalConfigurations: Map<String, Configuration> = emptyMap(),
     ) = PaymentMethodListViewModel(
-        checkoutParams = checkoutParams.copy(amount = amount),
+        checkoutParams = checkoutParams.copy(amount = amount, additionalConfigurations = additionalConfigurations),
         dropInParams = dropInParams,
         paymentMethodRepository = TestPaymentMethodRepository(
             storedMethods = storedPaymentMethods,
@@ -410,6 +471,18 @@ internal class PaymentMethodListViewModelTest {
         startWithLastStoredPaymentMethod = true,
         isRemovingStoredPaymentMethodsEnabled = isRemovingStoredPaymentMethodsEnabled,
     )
+
+    private fun createCardConfigurations(supportedCardBrands: List<CardBrand>?): Map<String, Configuration> {
+        val configuration = CheckoutConfiguration(Environment.TEST, CLIENT_KEY, shopperLocale = Locale.US) {
+            card(supportedCardBrands = supportedCardBrands)
+        }
+        return CheckoutParamsFactory().create(
+            configuration = configuration,
+            session = null,
+            publicKey = null,
+            checkoutAttemptId = "test_checkout_attempt_id",
+        ).additionalConfigurations
+    }
 
     /** [CheckoutController] is final with an internal constructor, so it can only be mocked rather than faked. */
     private fun mockCheckoutController(): CheckoutController = mock()

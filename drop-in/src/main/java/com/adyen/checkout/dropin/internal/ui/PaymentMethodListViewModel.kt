@@ -12,6 +12,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.adyen.checkout.card.CardConfiguration
+import com.adyen.checkout.card.internal.helper.getSupportedCardBrands
 import com.adyen.checkout.card.internal.helper.isHiddenCardType
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
@@ -217,7 +219,13 @@ internal class PaymentMethodListViewModel(
         val response = response()
 
         val brands = when (response) {
-            is CardPaymentMethodResponse -> response.brands.filterNot { isHiddenCardType(it) }
+            is CardPaymentMethodResponse -> {
+                val cardConfiguration = checkoutParams.getConfiguration<CardConfiguration>()
+                getSupportedCardBrands(cardConfiguration, response)
+                    .map { it.txVariant }
+                    .filterNot { isHiddenCardType(it) }
+            }
+
             is PayByBankUSPaymentMethodResponse -> PayByBankUSBrandLogo.entries.map { it.path }
             else -> null
         }
