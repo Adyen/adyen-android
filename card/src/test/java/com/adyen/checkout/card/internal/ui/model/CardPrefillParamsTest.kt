@@ -15,8 +15,13 @@ internal class CardPrefillParamsTest {
 
     @Test
     fun `when prefill params are converted to a string, then it does not contain its values`() {
-        val text = CardPrefillParams(holderName = "J. Smith").toString()
+        val text = CardPrefillParams(
+            holderName = "J. Smith",
+            socialSecurityNumber = "12345678909",
+            postalCode = "1011 DJ",
+        ).toString()
 
-        assertFalse(text.contains("J. Smith"))
+        val values = listOf("J. Smith", "12345678909", "1011 DJ")
+        assertFalse(values.any { text.contains(it) })
     }
 }

@@ -46,7 +46,7 @@ internal class CardConfigDataGeneratorTest {
     }
 
     @Test
-    fun `when a holder name is prefilled, then it is not part of the generated data`() {
+    fun `when values are prefilled, then they are not part of the generated data`() {
         val params = createCardComponentParams(
             showCardholderName = true,
             supportedCardBrands = emptyList(),
@@ -59,12 +59,17 @@ internal class CardConfigDataGeneratorTest {
             cvcVisibility = CVCVisibility.ALWAYS_SHOW,
             storedCVCVisibility = StoredCVCVisibility.SHOW,
             showCardScanner = true,
-            prefillParams = CardPrefillParams(holderName = "J. Smith"),
+            prefillParams = CardPrefillParams(
+                holderName = "J. Smith",
+                socialSecurityNumber = "12345678909",
+                postalCode = "1011 DJ",
+            ),
         )
 
         val result = CardConfigDataGenerator(createCheckoutParams(showSubmitButton = true)).generate(params, false)
 
-        assertFalse(result.values.any { it.contains("J. Smith") })
+        val prefilledValues = listOf("J. Smith", "12345678909", "1011 DJ")
+        assertFalse(result.values.any { value -> prefilledValues.any { value.contains(it) } })
     }
 
     companion object {
