@@ -162,6 +162,7 @@ private fun LazyListScope.section(
             title = resolveString(section.title),
             actionText = section.action?.let { resolveString(it) },
             onActionClick = onActionClick,
+            modifier = Modifier.animateItem(),
         )
     }
 
@@ -169,11 +170,13 @@ private fun LazyListScope.section(
         PaymentMethodListItem(
             item = item,
             onClick = onPaymentMethodClick,
-            modifier = Modifier.padding(
-                start = Dimensions.Spacing.ExtraSmall,
-                end = Dimensions.Spacing.ExtraSmall,
-                bottom = Dimensions.Spacing.Small,
-            ),
+            modifier = Modifier
+                .padding(
+                    start = Dimensions.Spacing.ExtraSmall,
+                    end = Dimensions.Spacing.ExtraSmall,
+                    bottom = Dimensions.Spacing.Small,
+                )
+                .animateItem(),
         )
     }
 }
