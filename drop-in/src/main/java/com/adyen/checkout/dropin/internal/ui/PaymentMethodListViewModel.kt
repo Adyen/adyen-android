@@ -229,6 +229,7 @@ internal class PaymentMethodListViewModel(
             is PayByBankUSPaymentMethodResponse -> PayByBankUSBrandLogo.entries.map { it.path }
             else -> null
         }.orEmpty()
+        // TODO - Once we implement Pay by bank US we should show all 4 icons + "+ other"
         val visibleBrandCount = if (brands.size > MAX_VISIBLE_BRANDS) MAX_VISIBLE_BRANDS - 1 else brands.size
 
         return PaymentMethodItem(
