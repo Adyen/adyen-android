@@ -91,7 +91,7 @@ internal class SettingsUIMapper @Inject constructor(
                 ),
             ),
             SettingsCategory(
-                R.string.settings_category_netlify_authentication,
+                R.string.settings_category_server_authentication,
                 listOf(
                     getNetlifyAuthenticationEnabled(),
                     getNetlifyPassword(),
@@ -302,7 +302,7 @@ internal class SettingsUIMapper @Inject constructor(
     private fun getNetlifyAuthenticationEnabled(): SettingsItem {
         return SettingsItem.Switch(
             identifier = SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED,
-            titleResId = R.string.settings_title_netlify_authentication_enabled,
+            titleResId = R.string.settings_title_server_authentication_enabled,
             checked = keyValueStorage.isNetlifyAuthenticationEnabled(),
         )
     }
@@ -316,7 +316,7 @@ internal class SettingsUIMapper @Inject constructor(
 
         return SettingsItem.Text(
             identifier = SettingsIdentifier.NETLIFY_PASSWORD,
-            titleResId = R.string.settings_title_netlify_password,
+            titleResId = R.string.settings_title_server_password,
             subtitle = subtitle,
         )
     }
@@ -491,7 +491,7 @@ internal class SettingsUIMapper @Inject constructor(
             SettingsIdentifier.NETLIFY_PASSWORD -> {
                 EditSettingDialogData.Text(
                     identifier = settingsItem.identifier,
-                    titleResId = R.string.settings_title_netlify_password,
+                    titleResId = R.string.settings_title_server_password,
                     text = keyValueStorage.getNetlifyPassword().orEmpty(),
                     inputType = EditSettingDialogData.Text.InputType.PASSWORD,
                 )
