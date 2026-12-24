@@ -24,10 +24,8 @@ internal fun EditSettingTextFieldDialog(
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val allowNumbersOnly = when (settingToEdit.inputType) {
-        EditSettingDialogData.Text.InputType.STRING -> false
-        EditSettingDialogData.Text.InputType.INTEGER -> true
-    }
+    val allowNumbersOnly = settingToEdit.inputType == EditSettingDialogData.Text.InputType.INTEGER
+    val isPassword = settingToEdit.inputType == EditSettingDialogData.Text.InputType.PASSWORD
 
     val placeholder = settingToEdit.placeholder?.let { stringFromUIText(uiText = it) }
 
@@ -37,6 +35,7 @@ internal fun EditSettingTextFieldDialog(
         onConfirm = onConfirm,
         onDismiss = onDismiss,
         allowNumbersOnly = allowNumbersOnly,
+        isPassword = isPassword,
         placeholder = placeholder,
     )
 }

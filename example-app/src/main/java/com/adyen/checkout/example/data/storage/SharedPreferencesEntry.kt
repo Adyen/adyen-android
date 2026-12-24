@@ -85,4 +85,12 @@ enum class SharedPreferencesEntry(val key: String, val defaultValue: Any?) {
         key = "on_before_submit_mode",
         defaultValue = SettingsDefaults.ON_BEFORE_SUBMIT_MODE,
     ),
+    NETLIFY_PASSWORD(
+        key = "netlify_password",
+        defaultValue = SettingsDefaults.NETLIFY_PASSWORD,
+    ),
+    NETLIFY_AUTHENTICATION_ENABLED(
+        key = "netlify_authentication_enabled",
+        defaultValue = SettingsDefaults.NETLIFY_AUTHENTICATION_ENABLED,
+    ),
 }

@@ -38,6 +38,7 @@ internal class SettingsUIMapper @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
 
+    @Suppress("LongMethod")
     fun getSettingsCategories(): List<SettingsCategory> {
         return listOf(
             SettingsCategory(
@@ -87,6 +88,13 @@ internal class SettingsUIMapper @Inject constructor(
                 listOf(
                     getInstantPaymentMethodType(),
                     getUITheme(),
+                ),
+            ),
+            SettingsCategory(
+                R.string.settings_category_server_authentication,
+                listOf(
+                    getNetlifyAuthenticationEnabled(),
+                    getNetlifyPassword(),
                 ),
             ),
         )
@@ -291,6 +299,28 @@ internal class SettingsUIMapper @Inject constructor(
         )
     }
 
+    private fun getNetlifyAuthenticationEnabled(): SettingsItem {
+        return SettingsItem.Switch(
+            identifier = SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED,
+            titleResId = R.string.settings_title_server_authentication_enabled,
+            checked = keyValueStorage.isNetlifyAuthenticationEnabled(),
+        )
+    }
+
+    private fun getNetlifyPassword(): SettingsItem {
+        val subtitle = if (keyValueStorage.getNetlifyPassword() != null) {
+            UIText.Resource(R.string.settings_masked_value_placeholder)
+        } else {
+            UIText.Resource(R.string.settings_null_value_placeholder)
+        }
+
+        return SettingsItem.Text(
+            identifier = SettingsIdentifier.NETLIFY_PASSWORD,
+            titleResId = R.string.settings_title_server_password,
+            subtitle = subtitle,
+        )
+    }
+
     @Suppress("LongMethod", "CyclomaticComplexMethod")
     fun getEditSettingDialogData(settingsItem: SettingsItem): EditSettingDialogData {
         return when (settingsItem.identifier) {
@@ -458,11 +488,21 @@ internal class SettingsUIMapper @Inject constructor(
                 )
             }
 
+            SettingsIdentifier.NETLIFY_PASSWORD -> {
+                EditSettingDialogData.Text(
+                    identifier = settingsItem.identifier,
+                    titleResId = R.string.settings_title_server_password,
+                    text = keyValueStorage.getNetlifyPassword().orEmpty(),
+                    inputType = EditSettingDialogData.Text.InputType.PASSWORD,
+                )
+            }
+
             SettingsIdentifier.SHOW_INSTALLMENT_AMOUNT,
             SettingsIdentifier.SHOW_CARD_SCANNER,
             SettingsIdentifier.SPLIT_CARD_FUNDING_SOURCES,
             SettingsIdentifier.REMOVE_STORED_PAYMENT_METHOD,
-            SettingsIdentifier.DROP_IN_REDIRECT_HANDLING -> {
+            SettingsIdentifier.DROP_IN_REDIRECT_HANDLING,
+            SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED -> {
                 error("Edit mode is not applicable with boolean settings")
             }
         }

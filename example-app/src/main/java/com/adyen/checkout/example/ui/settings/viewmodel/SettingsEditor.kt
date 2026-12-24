@@ -66,6 +66,10 @@ internal class SettingsEditor @Inject constructor(
                 keyValueStorage.setInstantPaymentMethodType(formattedValue)
             }
 
+            SettingsIdentifier.NETLIFY_PASSWORD -> {
+                keyValueStorage.setNetlifyPassword(formattedValue)
+            }
+
             else -> error("This edit mode is only supported with text type settings")
         }
     }
@@ -133,6 +137,10 @@ internal class SettingsEditor @Inject constructor(
 
             SettingsIdentifier.REMOVE_STORED_PAYMENT_METHOD -> {
                 keyValueStorage.setRemoveStoredPaymentMethodEnabled(newValue)
+            }
+
+            SettingsIdentifier.NETLIFY_AUTHENTICATION_ENABLED -> {
+                keyValueStorage.setNetlifyAuthenticationEnabled(newValue)
             }
 
             // Not stored here: the system keeps the state of the component

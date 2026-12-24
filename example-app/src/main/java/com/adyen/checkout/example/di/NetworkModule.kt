@@ -10,13 +10,17 @@ package com.adyen.checkout.example.di
 
 import com.adyen.checkout.example.BuildConfig
 import com.adyen.checkout.example.data.api.CheckoutApiService
+import com.adyen.checkout.example.data.api.NetlifyAuthenticationInterceptor
+import com.adyen.checkout.example.data.api.NetlifyLoginService
 import com.adyen.checkout.example.data.api.adapter.JSONObjectAdapter
+import com.adyen.checkout.example.data.storage.KeyValueStorage
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Converter
@@ -32,7 +36,10 @@ object NetworkModule {
 
     @Singleton
     @Provides
-    internal fun provideOkHttpClient(): OkHttpClient {
+    internal fun provideOkHttpClient(
+        keyValueStorage: KeyValueStorage,
+        @BaseUrl baseUrl: String,
+    ): OkHttpClient {
         val builder = OkHttpClient.Builder()
 
         val authorizationHeader = (BuildConfig.AUTHORIZATION_HEADER_NAME to BuildConfig.AUTHORIZATION_HEADER_VALUE)
@@ -42,9 +49,23 @@ object NetworkModule {
             val interceptor = HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.BODY
                 if (authorizationHeader != null) redactHeader(authorizationHeader.first)
+                redactHeader(NetlifyAuthenticationInterceptor.COOKIE_HEADER)
             }
             builder.addNetworkInterceptor(interceptor)
         }
+
+        val serverUrl = baseUrl.toHttpUrl()
+        val netlifyLoginService = NetlifyLoginService(
+            loginUrl = requireNotNull(serverUrl.resolve("/")),
+            okHttpClient = OkHttpClient.Builder().followRedirects(false).build(),
+        )
+        builder.addInterceptor(
+            NetlifyAuthenticationInterceptor(
+                keyValueStorage = keyValueStorage,
+                netlifyLoginService = netlifyLoginService,
+                serverHost = serverUrl.host,
+            ),
+        )
 
         if (authorizationHeader != null) {
             builder.addInterceptor { chain ->
