@@ -16,9 +16,9 @@ import org.json.JSONObject
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Parcelize
 public data class StatusResponse(
-    var type: String? = null,
-    var payload: String? = null,
-    var resultCode: String? = null,
+    val type: String? = null,
+    val payload: String? = null,
+    val resultCode: String? = null,
 ) : ModelObject() {
 
     public companion object {

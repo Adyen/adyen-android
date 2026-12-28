@@ -14,7 +14,7 @@ import org.json.JSONObject
 
 @Parcelize
 internal data class StatusRequest(
-    var paymentData: String? = null,
+    val paymentData: String? = null,
 ) : ModelObject() {
 
     companion object {
