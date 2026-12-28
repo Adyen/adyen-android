@@ -35,17 +35,11 @@ internal fun <T> SecondaryScreenHost(
         CheckoutFullScreenDialog(
             onDismissRequest = { backStack = backStack.dropLast(1) },
         ) {
-            AnimatedContent(
-                targetState = backStack,
-                contentKey = { it.last() },
-                transitionSpec = { slideHorizontally() },
-            ) { stack ->
-                SecondaryScreen(
-                    isNested = stack.size > 1,
-                    onNavigationClick = { backStack = backStack.dropLast(1) },
-                ) {
-                    component.SecondaryContent(stack.last(), Modifier)
-                }
+            SecondaryScreenStack(
+                backStack = backStack,
+                onNavigationClick = { backStack = backStack.dropLast(1) },
+            ) { identifier ->
+                component.SecondaryContent(identifier, Modifier)
             }
         }
     }
@@ -53,6 +47,29 @@ internal fun <T> SecondaryScreenHost(
     LaunchedEffect(component) {
         component.navigation.collect { event ->
             backStack = event.applyTo(backStack)
+        }
+    }
+}
+
+/** Shows the screen on top of [backStack], sliding between screens when it changes. */
+@Composable
+internal fun SecondaryScreenStack(
+    backStack: List<String>,
+    onNavigationClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (identifier: String) -> Unit,
+) {
+    AnimatedContent(
+        targetState = backStack,
+        modifier = modifier,
+        contentKey = { it.last() },
+        transitionSpec = { slideHorizontally() },
+    ) { stack ->
+        SecondaryScreen(
+            isNested = stack.size > 1,
+            onNavigationClick = onNavigationClick,
+        ) {
+            content(stack.last())
         }
     }
 }
