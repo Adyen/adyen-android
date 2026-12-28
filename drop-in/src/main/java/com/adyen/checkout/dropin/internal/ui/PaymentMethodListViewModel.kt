@@ -66,7 +66,7 @@ internal class PaymentMethodListViewModel(
         .stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(5000),
-            createInitialViewState(emptyList(), emptySet()),
+            createInitialViewState(paymentMethodRepository.storedPaymentMethods.value, emptySet()),
         )
 
     init {
