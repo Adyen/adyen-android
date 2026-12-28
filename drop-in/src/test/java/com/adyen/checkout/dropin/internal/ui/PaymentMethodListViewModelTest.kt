@@ -252,12 +252,18 @@ internal class PaymentMethodListViewModelTest {
     fun `when stored payment methods are not hidden, then they have a section of their own`() = runTest {
         val viewModel = createViewModel(listOf(CARD), storedPaymentMethods = listOf(STORED_CARD))
 
-        // The stored payment methods only reach the state once the repository's flow is collected, so the initial
-        // value of the state does not carry them yet.
         viewModel.viewState.test {
             val section = expectMostRecentItem().storedPaymentMethodSection
             assertEquals(listOf(STORED_ID), section?.options.orEmpty().map { it.id })
         }
+    }
+
+    @Test
+    fun `when stored payment methods exist, then the initial view state already contains their section`() {
+        val viewModel = createViewModel(listOf(CARD), storedPaymentMethods = listOf(STORED_CARD))
+
+        val section = viewModel.viewState.value.storedPaymentMethodSection
+        assertEquals(listOf(STORED_ID), section?.options.orEmpty().map { it.id })
     }
 
     @Test
