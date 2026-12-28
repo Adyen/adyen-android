@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 
 @Composable
 internal fun <T> SecondaryScreenHost(
@@ -35,17 +36,11 @@ internal fun <T> SecondaryScreenHost(
         CheckoutFullScreenDialog(
             onDismissRequest = { backStack = backStack.dropLast(1) },
         ) {
-            AnimatedContent(
-                targetState = backStack,
-                contentKey = { it.last() },
-                transitionSpec = { slideHorizontally() },
-            ) { stack ->
-                SecondaryScreen(
-                    isNested = stack.size > 1,
-                    onNavigationClick = { backStack = backStack.dropLast(1) },
-                ) {
-                    component.SecondaryContent(stack.last(), Modifier)
-                }
+            SecondaryScreenStack(
+                backStack = backStack,
+                onNavigationClick = { backStack = backStack.dropLast(1) },
+            ) { identifier ->
+                component.SecondaryContent(identifier, Modifier)
             }
         }
     }
@@ -53,6 +48,31 @@ internal fun <T> SecondaryScreenHost(
     LaunchedEffect(component) {
         component.navigation.collect { event ->
             backStack = event.applyTo(backStack)
+        }
+    }
+}
+
+/** Shows the screen on top of [backStack], sliding between screens when it changes. */
+@Composable
+internal fun SecondaryScreenStack(
+    backStack: List<String>,
+    onNavigationClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (identifier: String) -> Unit,
+) {
+    // No size animation: every screen fills the dialog, and animating the size lags behind the keyboard opening during
+    // the slide, which makes the screen jump. Clipping, which came with the size animation, is kept on AnimatedContent.
+    AnimatedContent(
+        targetState = backStack,
+        modifier = modifier.clipToBounds(),
+        contentKey = { it.last() },
+        transitionSpec = { slideHorizontally() },
+    ) { stack ->
+        SecondaryScreen(
+            isNested = stack.size > 1,
+            onNavigationClick = onNavigationClick,
+        ) {
+            content(stack.last())
         }
     }
 }
@@ -68,8 +88,8 @@ internal fun SecondaryNavigationEvent.applyTo(backStack: List<String>): List<Str
 
 private fun AnimatedContentTransitionScope<List<String>>.slideHorizontally(): ContentTransform {
     return if (targetState.size >= initialState.size) {
-        slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+        slideInHorizontally { it } togetherWith slideOutHorizontally { -it } using null
     } else {
-        slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
+        slideInHorizontally { -it } togetherWith slideOutHorizontally { it } using null
     }
 }
