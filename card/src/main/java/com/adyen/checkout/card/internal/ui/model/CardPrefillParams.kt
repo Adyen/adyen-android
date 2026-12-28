@@ -10,4 +10,7 @@ package com.adyen.checkout.card.internal.ui.model
 
 internal data class CardPrefillParams(
     val holderName: String?,
-)
+) {
+
+    override fun toString(): String = "CardPrefillParams(...)"
+}
