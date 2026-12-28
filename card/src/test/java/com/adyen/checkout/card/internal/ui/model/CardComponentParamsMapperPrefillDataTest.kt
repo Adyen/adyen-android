@@ -35,6 +35,15 @@ internal class CardComponentParamsMapperPrefillDataTest {
     }
 
     @Test
+    fun `when the card prefill data has no holder name, then the holder name is not prefilled`() {
+        val checkoutParams = createCheckoutParams(cardPrefillData = CardConfiguration.PrefillData())
+
+        val params = mapper.mapToParams(params = checkoutParams, paymentMethod = null)
+
+        assertEquals(CardPrefillParams(holderName = null), params.prefillParams)
+    }
+
+    @Test
     fun `when only a shopper name is prefilled, then there are no prefill params`() {
         val checkoutParams = createCheckoutParams(
             prefillData = PrefillData(

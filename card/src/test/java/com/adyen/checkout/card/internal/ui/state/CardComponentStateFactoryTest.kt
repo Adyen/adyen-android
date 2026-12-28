@@ -113,6 +113,16 @@ internal class CardComponentStateFactoryTest {
     }
 
     @Test
+    fun `when the prefill params have no holder name, then holderName is empty`() {
+        val state = createFactory(
+            showCardholderName = true,
+            prefillParams = CardPrefillParams(holderName = null),
+        ).createInitialState()
+
+        assertEquals("", state.holderName.text)
+    }
+
+    @Test
     fun `when no holder name is prefilled, then holderName is empty`() {
         val state = createFactory(showCardholderName = true, prefillParams = null).createInitialState()
 
