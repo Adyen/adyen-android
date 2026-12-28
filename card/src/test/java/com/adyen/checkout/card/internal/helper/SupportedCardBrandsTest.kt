@@ -88,6 +88,7 @@ internal class SupportedCardBrandsTest {
         supportedCardBrands = supportedCardBrands,
         showCardScanner = null,
         installmentConfiguration = null,
+        prefillData = null,
     )
 
     private fun createCardPaymentMethod(brands: List<String>) = CardPaymentMethodResponse(

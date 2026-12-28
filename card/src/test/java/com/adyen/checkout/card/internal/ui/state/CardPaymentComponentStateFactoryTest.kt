@@ -623,6 +623,7 @@ internal class CardPaymentComponentStateFactoryTest(
         storedCVCVisibility = StoredCVCVisibility.HIDE,
         showCardScanner = false,
         installmentParams = null,
+        prefillParams = null,
     )
 
     companion object {
