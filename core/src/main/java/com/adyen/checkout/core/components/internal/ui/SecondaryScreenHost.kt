@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 
 @Composable
 internal fun <T> SecondaryScreenHost(
@@ -59,9 +60,11 @@ internal fun SecondaryScreenStack(
     modifier: Modifier = Modifier,
     content: @Composable (identifier: String) -> Unit,
 ) {
+    // No size animation: every screen fills the dialog, and animating the size lags behind the keyboard opening during
+    // the slide, which makes the screen jump. Clipping, which came with the size animation, is kept on AnimatedContent.
     AnimatedContent(
         targetState = backStack,
-        modifier = modifier,
+        modifier = modifier.clipToBounds(),
         contentKey = { it.last() },
         transitionSpec = { slideHorizontally() },
     ) { stack ->
@@ -85,8 +88,8 @@ internal fun SecondaryNavigationEvent.applyTo(backStack: List<String>): List<Str
 
 private fun AnimatedContentTransitionScope<List<String>>.slideHorizontally(): ContentTransform {
     return if (targetState.size >= initialState.size) {
-        slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+        slideInHorizontally { it } togetherWith slideOutHorizontally { -it } using null
     } else {
-        slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
+        slideInHorizontally { -it } togetherWith slideOutHorizontally { it } using null
     }
 }
