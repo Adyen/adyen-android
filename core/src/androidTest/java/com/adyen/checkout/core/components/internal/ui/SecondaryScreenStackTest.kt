@@ -34,10 +34,28 @@ class SecondaryScreenStackTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    // The keyboard opening is simulated by shrinking the available height, as the dialog's safe drawing padding does.
     @Test
-    fun whenTheHeightShrinksDuringTheTransition_thenTheScreenDoesNotMove() {
-        var backStack by mutableStateOf(listOf(FIRST_SCREEN))
+    fun whenTheHeightShrinksWhileAScreenOpens_thenTheScreenDoesNotMove() {
+        assertScreenDoesNotMoveWhenHeightShrinks(
+            initialBackStack = listOf(FIRST_SCREEN),
+            targetBackStack = listOf(FIRST_SCREEN, SECOND_SCREEN),
+        )
+    }
+
+    @Test
+    fun whenTheHeightShrinksWhileGoingBack_thenTheScreenDoesNotMove() {
+        assertScreenDoesNotMoveWhenHeightShrinks(
+            initialBackStack = listOf(FIRST_SCREEN, SECOND_SCREEN),
+            targetBackStack = listOf(FIRST_SCREEN),
+        )
+    }
+
+    // The keyboard opening is simulated by shrinking the available height, as the dialog's safe drawing padding does.
+    private fun assertScreenDoesNotMoveWhenHeightShrinks(
+        initialBackStack: List<String>,
+        targetBackStack: List<String>,
+    ) {
+        var backStack by mutableStateOf(initialBackStack)
         var height by mutableStateOf(FULL_HEIGHT)
         composeTestRule.setContent {
             CheckoutThemePreviewWrapper(CheckoutTheme()) {
@@ -48,15 +66,19 @@ class SecondaryScreenStackTest {
                 }
             }
         }
-        val expectedTop = composeTestRule.onNodeWithTag(FIRST_SCREEN).getUnclippedBoundsInRoot().top
+        val expectedTop = composeTestRule.onNodeWithTag(initialBackStack.last()).getUnclippedBoundsInRoot().top
         composeTestRule.mainClock.autoAdvance = false
 
-        backStack = listOf(FIRST_SCREEN, SECOND_SCREEN)
+        backStack = targetBackStack
         composeTestRule.mainClock.advanceTimeBy(PART_OF_TRANSITION_MS)
         height = SHRUNK_HEIGHT
         composeTestRule.mainClock.advanceTimeByFrame()
 
-        assertEquals(expectedTop, composeTestRule.onNodeWithTag(SECOND_SCREEN).getUnclippedBoundsInRoot().top)
+        val targetScreen = composeTestRule.onNodeWithTag(targetBackStack.last())
+        assertEquals(expectedTop, targetScreen.getUnclippedBoundsInRoot().top)
+        composeTestRule.mainClock.autoAdvance = true
+        composeTestRule.waitForIdle()
+        assertEquals(expectedTop, targetScreen.getUnclippedBoundsInRoot().top)
     }
 
     private companion object {
