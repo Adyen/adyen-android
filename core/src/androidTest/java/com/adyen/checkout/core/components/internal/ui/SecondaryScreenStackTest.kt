@@ -24,6 +24,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.adyen.checkout.ui.internal.helper.CheckoutThemePreviewWrapper
 import com.adyen.checkout.ui.theme.CheckoutTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,7 +67,7 @@ class SecondaryScreenStackTest {
                 }
             }
         }
-        val expectedTop = composeTestRule.onNodeWithTag(initialBackStack.last()).getUnclippedBoundsInRoot().top
+        val restingBounds = composeTestRule.onNodeWithTag(initialBackStack.last()).getUnclippedBoundsInRoot()
         composeTestRule.mainClock.autoAdvance = false
 
         backStack = targetBackStack
@@ -75,10 +76,15 @@ class SecondaryScreenStackTest {
         composeTestRule.mainClock.advanceTimeByFrame()
 
         val targetScreen = composeTestRule.onNodeWithTag(targetBackStack.last())
-        assertEquals(expectedTop, targetScreen.getUnclippedBoundsInRoot().top)
+        assertNotEquals(
+            "The transition should still be running",
+            restingBounds.left,
+            targetScreen.getUnclippedBoundsInRoot().left,
+        )
+        assertEquals(restingBounds.top, targetScreen.getUnclippedBoundsInRoot().top)
         composeTestRule.mainClock.autoAdvance = true
         composeTestRule.waitForIdle()
-        assertEquals(expectedTop, targetScreen.getUnclippedBoundsInRoot().top)
+        assertEquals(restingBounds.top, targetScreen.getUnclippedBoundsInRoot().top)
     }
 
     private companion object {
