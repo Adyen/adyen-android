@@ -9,41 +9,40 @@
 package com.adyen.checkout.core.components.data
 
 import com.adyen.checkout.core.common.internal.model.ModelObject
-import com.adyen.checkout.core.common.internal.model.getStringOrNull
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
+/**
+ * The name of the shopper.
+ *
+ * @property firstName The first name of the shopper.
+ * @property lastName The last name of the shopper.
+ */
 @Parcelize
 public data class ShopperName(
-    var firstName: String? = null,
-    var infix: String? = null,
-    var lastName: String? = null,
-    var gender: String? = null,
+    val firstName: String,
+    val lastName: String,
 ) : ModelObject() {
+
+    override fun toString(): String = "ShopperName(...)"
 
     public companion object {
         private const val FIRST_NAME = "firstName"
-        private const val INFIX = "infix"
         private const val LAST_NAME = "lastName"
-        private const val GENDER = "gender"
 
         @JvmField
         public val SERIALIZER: Serializer<ShopperName> = object : Serializer<ShopperName>() {
             override fun serialize(modelObject: ShopperName): JSONObject {
                 return JSONObject().apply {
-                    putOpt(FIRST_NAME, modelObject.firstName)
-                    putOpt(INFIX, modelObject.infix)
-                    putOpt(LAST_NAME, modelObject.lastName)
-                    putOpt(GENDER, modelObject.gender)
+                    put(FIRST_NAME, modelObject.firstName)
+                    put(LAST_NAME, modelObject.lastName)
                 }
             }
 
             override fun deserialize(jsonObject: JSONObject): ShopperName {
                 return ShopperName(
-                    firstName = jsonObject.getStringOrNull(FIRST_NAME),
-                    infix = jsonObject.getStringOrNull(INFIX),
-                    lastName = jsonObject.getStringOrNull(LAST_NAME),
-                    gender = jsonObject.getStringOrNull(GENDER),
+                    firstName = jsonObject.getString(FIRST_NAME),
+                    lastName = jsonObject.getString(LAST_NAME),
                 )
             }
         }
