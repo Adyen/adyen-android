@@ -87,7 +87,7 @@ internal fun PreselectedPaymentMethodBottomSheet(
     )
 
     // NavDisplay only resumes this entry once no screen is animating over it, or away from it. Until then, the sheet
-    // cannot be dismissed, so a back press, swipe or click while the next screen slides in does not hide the sheet
+    // cannot be dismissed, so a back press or close click while the next screen slides in does not hide the sheet
     // underneath it.
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val isResumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
@@ -109,8 +109,8 @@ internal fun PreselectedPaymentMethodBottomSheet(
 
     Box(Modifier.fillMaxSize()) {
         Scrim(
-            contentDescription = resolveString(CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY),
-            onClick = dismiss,
+            contentDescription = null,
+            onClick = null,
             alpha = { scrimAlpha },
         )
 
@@ -119,7 +119,7 @@ internal fun PreselectedPaymentMethodBottomSheet(
         BottomSheet(
             state = sheetState,
             onDismissRequest = onDismissed,
-            gesturesEnabled = isResumed,
+            gesturesEnabled = false,
             backHandlerEnabled = isResumed,
             dragHandle = null,
             containerColor = CheckoutThemeProvider.colors.background,
