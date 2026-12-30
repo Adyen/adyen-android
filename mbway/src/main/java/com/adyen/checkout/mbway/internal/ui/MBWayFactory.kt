@@ -34,7 +34,10 @@ internal class MBWayFactory : PaymentComponentFactory<MBWayComponent> {
         return MBWayComponent(
             analyticsManager = analyticsManager,
             sdkDataProvider = sdkDataProvider,
-            componentStateFactory = MBWayComponentStateFactory(params.shopperLocale),
+            componentStateFactory = MBWayComponentStateFactory(
+                shopperLocale = params.shopperLocale,
+                prefilledPhoneNumber = params.prefillData?.phoneNumber,
+            ),
             componentStateReducer = MBWayComponentStateReducer(),
             componentStatePostProcessor = MBWayComponentStatePostProcessor(),
             componentStateValidator = MBWayComponentStateValidator(),
