@@ -77,7 +77,7 @@ internal fun PreselectedPaymentMethodScreen(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PreselectedPaymentMethodBottomSheet(
+internal fun PreselectedPaymentMethodBottomSheet(
     onDismissed: () -> Unit,
     content: @Composable (dismiss: () -> Unit) -> Unit,
 ) {
