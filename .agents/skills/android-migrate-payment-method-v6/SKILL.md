@@ -67,6 +67,7 @@ Use the `android-branch-create` skill to create a `chore/` branch (base `main` d
 ### 2. Preserve the v5 implementation (`old/` package)
 
 - **Do this before adding any v6 code**, so v5 keeps working in parallel and all new v6 code lands in the clean namespace. Move the existing v5 delegate/views/provider/configuration into an `old/` package. **Move the matching v5 tests** into the corresponding `old/` test packages in the same commit.
+- Remove the module's entry from the `DataClassShouldBeImmutable` `excludes` in `config/detekt/detekt.yml`, if it has one. `**/old/**` already covers the moved v5 code, and a forgotten entry silently leaves the module's new v6 code unchecked.
 - **Gate:** `:module:check`. Commit.
 
 ### 3. Core payment details + serializer registration
