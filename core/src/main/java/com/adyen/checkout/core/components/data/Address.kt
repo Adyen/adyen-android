@@ -13,6 +13,16 @@ import com.adyen.checkout.core.common.internal.model.getStringOrNull
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
+/**
+ * A postal address of the shopper, for example the billing or the delivery address.
+ *
+ * @property city The name of the city.
+ * @property country The ISO 3166-1 alpha-2 code of the country, for example `NL`.
+ * @property houseNumberOrName The number or name of the house.
+ * @property postalCode The postal code.
+ * @property stateOrProvince The ISO 3166-2 code of the state or province, for example `NH`.
+ * @property street The name of the street.
+ */
 @Parcelize
 public data class Address(
     val city: String?,
@@ -22,6 +32,8 @@ public data class Address(
     val stateOrProvince: String?,
     val street: String?,
 ) : ModelObject() {
+
+    override fun toString(): String = "Address(...)"
 
     public companion object {
         private const val CITY = "city"
