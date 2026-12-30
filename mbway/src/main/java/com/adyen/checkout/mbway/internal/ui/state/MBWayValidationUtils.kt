@@ -8,7 +8,7 @@
 
 package com.adyen.checkout.mbway.internal.ui.state
 
-import com.adyen.checkout.components.core.internal.util.ValidationUtils
+import com.adyen.checkout.core.common.internal.helper.PhoneNumberValidator
 
 internal object MBWayValidationUtils {
 
@@ -21,6 +21,6 @@ internal object MBWayValidationUtils {
         //  the phone number field rejects, is not valid. Evaluate it when the validation is aligned between the
         //  platforms.
         val hasOnlyDigits = number.all { it.isDigit() }
-        return hasOnlyDigits && ValidationUtils.isPhoneNumberValid(callingCode + number)
+        return hasOnlyDigits && PhoneNumberValidator.isPhoneNumberValid(callingCode + number)
     }
 }
