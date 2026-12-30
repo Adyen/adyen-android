@@ -20,6 +20,31 @@ naming:
 
 style:
   active: true
+  DataClassShouldBeImmutable:
+    active: true
+    # v5 code is out of scope (it is being deleted, see AGENTS.md "Recognizing v5 code").
+    # - The `old/` entry covers the v5 boundary inside partly migrated modules.
+    # - The module entries exclude whole unmigrated modules that still contain `var` data classes. When a module
+    #   is migrated to v6 (v5 code moved to `old/`), remove its entry so the new v6 code is checked.
+    #   The list goes away with the v5 removal (COSDK-1845).
+    # - Detekt matches these globs against absolute paths, so an entry can also match a directory above the
+    #   repository and silently disable this rule. The `old/` entry is anchored to the package root for that reason.
+    #   The module entries only match a parent path that contains `<module>/src/`.
+    excludes:
+      - '**/src/*/java/com/adyen/checkout/**/old/**'
+      - '**/ach/src/**'
+      - '**/bacs/src/**'
+      - '**/boleto/src/**'
+      - '**/cashapppay/src/**'
+      - '**/components-core/src/**'
+      - '**/econtext/src/**'
+      - '**/giftcard/src/**'
+      - '**/issuer-list/src/**'
+      - '**/online-banking-core/src/**'
+      - '**/payto/src/**'
+      - '**/sepa/src/**'
+      - '**/twint/src/**'
+      - '**/upi/src/**'
   MagicNumber:
     active: true
     ignorePropertyDeclaration: true
