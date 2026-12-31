@@ -23,45 +23,21 @@ import kotlinx.parcelize.Parcelize
  * @property value The raw result code string as returned by the backend.
  */
 @Parcelize
-public data class CheckoutResultCode(val value: String) : Parcelable {
+@JvmInline
+public value class CheckoutResultCode(public val value: String) : Parcelable {
     public companion object {
-        @JvmField
         public val AUTHENTICATION_NOT_REQUIRED: CheckoutResultCode = CheckoutResultCode("AuthenticationNotRequired")
-
-        @JvmField
         public val AUTHENTICATION_FINISHED: CheckoutResultCode = CheckoutResultCode("AuthenticationFinished")
-
-        @JvmField
         public val CHALLENGE_SHOPPER: CheckoutResultCode = CheckoutResultCode("ChallengeShopper")
-
-        @JvmField
         public val IDENTIFY_SHOPPER: CheckoutResultCode = CheckoutResultCode("IdentifyShopper")
-
-        @JvmField
         public val REDIRECT_SHOPPER: CheckoutResultCode = CheckoutResultCode("RedirectShopper")
-
-        @JvmField
         public val RECEIVED: CheckoutResultCode = CheckoutResultCode("Received")
-
-        @JvmField
         public val PENDING: CheckoutResultCode = CheckoutResultCode("Pending")
-
-        @JvmField
         public val PRESENT_TO_SHOPPER: CheckoutResultCode = CheckoutResultCode("PresentToShopper")
-
-        @JvmField
         public val PARTIALLY_AUTHORISED: CheckoutResultCode = CheckoutResultCode("PartiallyAuthorised")
-
-        @JvmField
         public val AUTHORISED: CheckoutResultCode = CheckoutResultCode("Authorised")
-
-        @JvmField
         public val CANCELLED: CheckoutResultCode = CheckoutResultCode("Cancelled")
-
-        @JvmField
         public val ERROR: CheckoutResultCode = CheckoutResultCode("Error")
-
-        @JvmField
         public val REFUSED: CheckoutResultCode = CheckoutResultCode("Refused")
     }
 }
