@@ -159,6 +159,7 @@ internal class CardValidationUtilsTest {
 
     companion object {
 
+        // CardBrand is a value class, so the test method takes a String on the JVM. Pass the raw brand value.
         @JvmStatic
         fun securityCodeSource() = listOf(
             // securityCode, requirementPolicy, cardBrand, expectedValidation
@@ -172,14 +173,14 @@ internal class CardValidationUtilsTest {
             arguments("12a", RequirementPolicy.Required, null, CardSecurityCodeValidation.INVALID_INCOMPLETE),
             // valid lengths depend on the brand
             arguments("123", RequirementPolicy.Required, null, CardSecurityCodeValidation.VALID),
-            arguments("123", RequirementPolicy.Required, CardBrand("visa"), CardSecurityCodeValidation.VALID),
+            arguments("123", RequirementPolicy.Required, "visa", CardSecurityCodeValidation.VALID),
             arguments(
                 "123",
                 RequirementPolicy.Required,
-                CardBrand("amex"),
+                "amex",
                 CardSecurityCodeValidation.INVALID_INCOMPLETE,
             ),
-            arguments("1234", RequirementPolicy.Required, CardBrand("amex"), CardSecurityCodeValidation.VALID),
+            arguments("1234", RequirementPolicy.Required, "amex", CardSecurityCodeValidation.VALID),
             // hidden fields are never validated, even with bad content
             arguments("", RequirementPolicy.Hidden, null, CardSecurityCodeValidation.VALID),
             arguments("xyz", RequirementPolicy.Hidden, null, CardSecurityCodeValidation.VALID),

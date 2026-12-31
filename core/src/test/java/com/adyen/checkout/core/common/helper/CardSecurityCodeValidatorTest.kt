@@ -28,46 +28,47 @@ internal class CardSecurityCodeValidatorTest {
     }
 
     companion object {
+        // CardBrand is a value class, so the test method takes a String on the JVM. Pass the raw brand value.
         @JvmStatic
         fun securityCodeValidationSource() = listOf(
             arguments(
                 "",
-                CardBrand.VISA,
+                CardBrand.VISA.value,
                 CardSecurityCodeValidationResult.Invalid(),
             ),
             arguments(
                 "7",
-                CardBrand.VISA,
+                CardBrand.VISA.value,
                 CardSecurityCodeValidationResult.Invalid(),
             ),
             arguments(
                 "12",
-                CardBrand.VISA,
+                CardBrand.VISA.value,
                 CardSecurityCodeValidationResult.Invalid(),
             ),
             arguments(
                 "737",
-                CardBrand.VISA,
+                CardBrand.VISA.value,
                 CardSecurityCodeValidationResult.Valid(),
             ),
             arguments(
                 "8689",
-                CardBrand.VISA,
+                CardBrand.VISA.value,
                 CardSecurityCodeValidationResult.Invalid(),
             ),
             arguments(
                 "123456",
-                CardBrand.VISA,
+                CardBrand.VISA.value,
                 CardSecurityCodeValidationResult.Invalid(),
             ),
             arguments(
                 "737",
-                CardBrand.AMERICAN_EXPRESS,
+                CardBrand.AMERICAN_EXPRESS.value,
                 CardSecurityCodeValidationResult.Invalid(),
             ),
             arguments(
                 "8689",
-                CardBrand.AMERICAN_EXPRESS,
+                CardBrand.AMERICAN_EXPRESS.value,
                 CardSecurityCodeValidationResult.Valid(),
             ),
             arguments(

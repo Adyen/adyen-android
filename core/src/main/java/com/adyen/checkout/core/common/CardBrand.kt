@@ -18,7 +18,8 @@ import kotlinx.parcelize.Parcelize
  * @param value The `txVariant` of the card scheme, for example `visa` or `mc`.
  */
 @Parcelize
-public data class CardBrand(val value: String) : Parcelable {
+@JvmInline
+public value class CardBrand(public val value: String) : Parcelable {
 
     public companion object {
 
