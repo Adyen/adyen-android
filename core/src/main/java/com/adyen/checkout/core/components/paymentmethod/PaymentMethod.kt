@@ -26,9 +26,10 @@ public abstract class PaymentMethod internal constructor() {
     public abstract val id: String
 
     /**
-     * The type of the payment method, as it appears in the `/paymentMethods` response, e.g. `scheme`.
+     * The type of the payment method, as it appears in the `/paymentMethods` response, such as
+     * [PaymentMethodType.SCHEME].
      */
-    public abstract val type: String
+    public abstract val type: PaymentMethodType
 
     /**
      * The name of the payment method, as it appears in the `/paymentMethods` response.

@@ -81,9 +81,9 @@ internal class PaymentMethodListViewModel(
      */
     private fun checkAvailability(controllerProvider: DropInControllerProvider) {
         val instantPaymentMethod = paymentMethodRepository.paymentMethods
-            .firstOrNull { PaymentMethodType(it.type) in INSTANT_PAYMENT_METHOD_TYPES }
+            .firstOrNull { it.type in INSTANT_PAYMENT_METHOD_TYPES }
         val candidates = paymentMethodRepository.paymentMethods
-            .filterNot { PaymentMethodType(it.type) in INSTANT_PAYMENT_METHOD_TYPES }
+            .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
 
         viewModelScope.launch {
             if (instantPaymentMethod != null) {
@@ -153,7 +153,7 @@ internal class PaymentMethodListViewModel(
         val paymentOptionsSection = paymentMethodRepository.paymentMethods
             // Every instant type is filtered, otherwise both Google Pay types would render one as a button and the
             // other as a list item. After personalize integration, we will get a different flag to use for filtering.
-            .filterNot { PaymentMethodType(it.type) in INSTANT_PAYMENT_METHOD_TYPES }
+            .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
             .filterNot { it.id in unavailableIds }
             .takeIf { it.isNotEmpty() }
             ?.map { it.toPaymentMethodItem() }

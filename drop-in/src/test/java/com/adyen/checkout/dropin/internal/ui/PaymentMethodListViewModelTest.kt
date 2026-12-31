@@ -102,7 +102,7 @@ internal class PaymentMethodListViewModelTest {
     fun `when an instant payment method is offered, then it is not a list item too`() {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY))
 
-        assertEquals(listOf(idOf(PaymentMethodType.SCHEME.value)), viewModel.listedPaymentMethodIds())
+        assertEquals(listOf(idOf(PaymentMethodType.SCHEME)), viewModel.listedPaymentMethodIds())
     }
 
     @Test
@@ -110,14 +110,14 @@ internal class PaymentMethodListViewModelTest {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY, GOOGLE_PAY_LEGACY))
 
         // Only one of the two drives the button, so filtering by that one type alone would leave the other listed.
-        assertEquals(listOf(idOf(PaymentMethodType.SCHEME.value)), viewModel.listedPaymentMethodIds())
+        assertEquals(listOf(idOf(PaymentMethodType.SCHEME)), viewModel.listedPaymentMethodIds())
     }
 
     @Test
     fun `when both Google Pay types are offered, then one controller is created for the first of them`() {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY, GOOGLE_PAY_LEGACY))
 
-        assertEquals(listOf(flowFor(PaymentMethodType.GOOGLE_PAY.value)), requestedPaymentFlowTypes)
+        assertEquals(listOf(flowFor(PaymentMethodType.GOOGLE_PAY)), requestedPaymentFlowTypes)
         assertSame(createdControllers.single(), viewModel.instantPaymentMethod.value?.controller)
     }
 
@@ -126,7 +126,7 @@ internal class PaymentMethodListViewModelTest {
         val viewModel = createViewModel(listOf(CARD, GOOGLE_PAY_LEGACY))
 
         assertEquals(
-            flowFor(PaymentMethodType.GOOGLE_PAY_LEGACY.value),
+            flowFor(PaymentMethodType.GOOGLE_PAY_LEGACY),
             viewModel.instantPaymentMethod.value?.paymentFlowType,
         )
     }
@@ -161,7 +161,7 @@ internal class PaymentMethodListViewModelTest {
     fun `when no instant payment method is offered, then the list is not filtered`() {
         val viewModel = createViewModel(listOf(CARD))
 
-        assertEquals(listOf(idOf(PaymentMethodType.SCHEME.value)), viewModel.listedPaymentMethodIds())
+        assertEquals(listOf(idOf(PaymentMethodType.SCHEME)), viewModel.listedPaymentMethodIds())
     }
 
     @Test
@@ -235,7 +235,7 @@ internal class PaymentMethodListViewModelTest {
         assertEquals(
             listOf(
                 EmptyNavKey,
-                ActionNavKey(flowFor(PaymentMethodType.GOOGLE_PAY.value), ActionFlowOwner.PAYMENT_METHOD_LIST),
+                ActionNavKey(flowFor(PaymentMethodType.GOOGLE_PAY), ActionFlowOwner.PAYMENT_METHOD_LIST),
             ),
             navigator.backStack,
         )
@@ -496,9 +496,10 @@ internal class PaymentMethodListViewModelTest {
     private fun PaymentMethodListViewState.listedPaymentMethodIds(): List<String> =
         paymentOptionsSection?.options.orEmpty().map { it.id }
 
-    private fun idOf(type: String): String = paymentMethodRepository.paymentMethods.first { it.type == type }.id
+    private fun idOf(type: PaymentMethodType): String =
+        paymentMethodRepository.paymentMethods.first { it.type == type }.id
 
-    private fun flowFor(type: String) = DropInPaymentFlowType.RegularPaymentMethod(idOf(type))
+    private fun flowFor(type: PaymentMethodType) = DropInPaymentFlowType.RegularPaymentMethod(idOf(type))
 
     private fun createViewModel(
         paymentMethods: List<RegularPaymentMethodResponse>,

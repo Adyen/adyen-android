@@ -256,7 +256,7 @@ lifecycleScope.launch {
         is Checkout.Result.Success -> {
             val checkoutContext = result.checkoutContext
             val googlePay = checkoutContext.paymentMethods.regular
-                .firstOrNull { it.type == PaymentMethodTypes.GOOGLE_PAY }
+                .firstOrNull { it.type == PaymentMethodType.GOOGLE_PAY }
             if (googlePay == null) {
                 showError("Google Pay is not available.")
                 return@launch
@@ -283,7 +283,7 @@ lifecycleScope.launch {
 }
 ```
 
-If your payment-method response still returns `googlepay_legacy`, look for `PaymentMethodTypes.GOOGLE_PAY_LEGACY` instead.
+If your payment-method response still returns `googlepay_legacy`, look for `PaymentMethodType.GOOGLE_PAY_LEGACY` instead.
 
 ### Redirects
 

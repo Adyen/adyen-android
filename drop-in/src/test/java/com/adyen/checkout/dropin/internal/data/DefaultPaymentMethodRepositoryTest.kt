@@ -15,6 +15,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.internal.PaymentMethodTypeSupport
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodSupportCheck
 import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
@@ -41,7 +42,7 @@ internal class DefaultPaymentMethodRepositoryTest {
             paymentMethods = listOf(GenericPaymentMethodResponse(id = "cards-id", type = "scheme", name = "Cards")),
         )
 
-        assertEquals(listOf("scheme" to "Cards"), repository.paymentMethods.map { it.type to it.name })
+        assertEquals(listOf(PaymentMethodType.SCHEME to "Cards"), repository.paymentMethods.map { it.type to it.name })
     }
 
     @Test

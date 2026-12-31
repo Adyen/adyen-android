@@ -18,6 +18,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBCMCPay
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.CardPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethods
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.core.components.paymentmethod.StoredCardPaymentMethod
@@ -37,7 +38,7 @@ internal fun PaymentMethodsResponse?.storedPaymentMethodResponses(): List<Stored
 private fun RegularPaymentMethodResponse.toPaymentMethod(): RegularPaymentMethod = when (this) {
     is CardPaymentMethodResponse -> CardPaymentMethod(
         id = id,
-        type = type,
+        type = PaymentMethodType(type),
         name = name,
         brands = brands.map(::CardBrand),
         fundingSource = fundingSource?.let(::CardFundingSource),
@@ -45,19 +46,19 @@ private fun RegularPaymentMethodResponse.toPaymentMethod(): RegularPaymentMethod
 
     is BCMCPaymentMethodResponse -> CardPaymentMethod(
         id = id,
-        type = type,
+        type = PaymentMethodType(type),
         name = name,
         brands = brands.map(::CardBrand),
         fundingSource = fundingSource?.let(::CardFundingSource),
     )
 
-    else -> DefaultRegularPaymentMethod(id = id, type = type, name = name)
+    else -> DefaultRegularPaymentMethod(id = id, type = PaymentMethodType(type), name = name)
 }
 
 private fun StoredPaymentMethodResponse.toPaymentMethod(): StoredPaymentMethod = when (this) {
     is StoredCardPaymentMethodResponse -> StoredCardPaymentMethod(
         id = id,
-        type = type,
+        type = PaymentMethodType(type),
         name = name,
         brand = CardBrand(brand),
         lastFour = lastFour,
@@ -67,7 +68,7 @@ private fun StoredPaymentMethodResponse.toPaymentMethod(): StoredPaymentMethod =
 
     is StoredBCMCPaymentMethodResponse -> StoredCardPaymentMethod(
         id = id,
-        type = type,
+        type = PaymentMethodType(type),
         name = name,
         brand = CardBrand(brand),
         lastFour = lastFour,
@@ -75,5 +76,5 @@ private fun StoredPaymentMethodResponse.toPaymentMethod(): StoredPaymentMethod =
         expiryYear = expiryYear,
     )
 
-    else -> DefaultStoredPaymentMethod(id = id, type = type, name = name)
+    else -> DefaultStoredPaymentMethod(id = id, type = PaymentMethodType(type), name = name)
 }
