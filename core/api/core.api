@@ -56,6 +56,36 @@ public final class com/adyen/checkout/core/action/data/ActionData {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/adyen/checkout/core/action/data/ActionType : android/os/Parcelable {
+	public static final field CREATOR Landroid/os/Parcelable$Creator;
+	public static final field Companion Lcom/adyen/checkout/core/action/data/ActionType$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/adyen/checkout/core/action/data/ActionType;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final fun describeContents ()I
+	public static final fun describeContents-impl (Ljava/lang/String;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+	public final fun writeToParcel (Landroid/os/Parcel;I)V
+	public static final fun writeToParcel-impl (Ljava/lang/String;Landroid/os/Parcel;I)V
+}
+
+public final class com/adyen/checkout/core/action/data/ActionType$Companion {
+	public final fun getAWAIT-2cYRY2w ()Ljava/lang/String;
+	public final fun getNATIVE_REDIRECT-2cYRY2w ()Ljava/lang/String;
+	public final fun getQR_CODE-2cYRY2w ()Ljava/lang/String;
+	public final fun getREDIRECT-2cYRY2w ()Ljava/lang/String;
+	public final fun getSDK-2cYRY2w ()Ljava/lang/String;
+	public final fun getTHREEDS2-2cYRY2w ()Ljava/lang/String;
+	public final fun getVOUCHER-2cYRY2w ()Ljava/lang/String;
+}
+
 public final class com/adyen/checkout/core/action/data/ActionTypes {
 	public static final field $stable I
 	public static final field AWAIT Ljava/lang/String;
