@@ -34,7 +34,7 @@ internal fun NetworkBinLookupState.toBinLookupData() = BinLookupData(
     issuingCountryCode = issuingCountryCode,
     brands = detectedCardTypes.map { detectedCardType ->
         BinLookupBrand(
-            brand = detectedCardType.cardBrand.txVariant,
+            brand = detectedCardType.cardBrand.value,
             supported = detectedCardType.isSupported,
             paymentMethodVariant = detectedCardType.paymentMethodVariant,
         )

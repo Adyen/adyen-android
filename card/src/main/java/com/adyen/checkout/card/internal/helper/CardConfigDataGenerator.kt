@@ -24,7 +24,7 @@ internal class CardConfigDataGenerator(
             params.getBillingAddressAllowedCountries()?.let { put("billingAddressAllowedCountries", it) }
             put("billingAddressMode", params.getBillingAddressMode())
             put("billingAddressHideForCardBrands", params.getBillingAddressHideForCardBrands())
-            put("brands", params.supportedCardBrands.joinToString(",") { it.txVariant })
+            put("brands", params.supportedCardBrands.joinToString(",") { it.value })
             put("showSupportedCardBrandLogos", params.showSupportedCardBrandLogos.toString())
             put("enableStoreDetails", params.showStorePaymentMethod.toString())
             put("hasHolderName", params.showCardholderName.toString())
@@ -57,7 +57,7 @@ internal class CardConfigDataGenerator(
     }
 
     private fun CardComponentParams.getBillingAddressHideForCardBrands(): String {
-        return billingAddressParams.hideForCardBrands.map { it.txVariant }.sorted().joinToString(",")
+        return billingAddressParams.hideForCardBrands.map { it.value }.sorted().joinToString(",")
     }
 
     private fun CardComponentParams.getHideCVC(isStored: Boolean): String {

@@ -14,9 +14,12 @@ import kotlinx.parcelize.Parcelize
  * This class represents a card scheme. Use one of the predefined brands, or the constructor with a `txVariant` to
  * create a [CardBrand] with a scheme that is not predefined. Can be used to configure the supported card schemes with
  * `CardConfiguration.supportedCardBrands`.
+ *
+ * @param value The `txVariant` of the card scheme, for example `visa` or `mc`.
  */
 @Parcelize
-public data class CardBrand(val txVariant: String) : Parcelable {
+@JvmInline
+public value class CardBrand(public val value: String) : Parcelable {
 
     public companion object {
 

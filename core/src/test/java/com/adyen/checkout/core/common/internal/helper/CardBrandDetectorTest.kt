@@ -19,7 +19,7 @@ internal class CardBrandDetectorTest {
     fun `when estimate is called with a complete card number, then the matching brand is estimated`() {
         val estimatedBrands = CardBrandDetector.estimate(AMEX_CARD_NUMBER)
 
-        assertEquals(listOf(CardBrand(txVariant = "amex")), estimatedBrands)
+        assertEquals(listOf(CardBrand("amex")), estimatedBrands)
     }
 
     @Test
@@ -28,10 +28,10 @@ internal class CardBrandDetectorTest {
 
         assertEquals(
             listOf(
-                CardBrand(txVariant = "cartebancaire"),
-                CardBrand(txVariant = "dankort"),
-                CardBrand(txVariant = "visa"),
-                CardBrand(txVariant = "visadankort"),
+                CardBrand("cartebancaire"),
+                CardBrand("dankort"),
+                CardBrand("visa"),
+                CardBrand("visadankort"),
             ),
             estimatedBrands,
         )
@@ -48,7 +48,7 @@ internal class CardBrandDetectorTest {
     fun `when estimate is called with a card number of an unknown brand, then that brand is not estimated`() {
         val estimatedBrands = CardBrandDetector.estimate(SODEXO_CARD_NUMBER)
 
-        assertFalse(estimatedBrands.contains(CardBrand(txVariant = "sodexo")))
+        assertFalse(estimatedBrands.contains(CardBrand("sodexo")))
     }
 
     @Test
@@ -67,11 +67,12 @@ internal class CardBrandDetectorTest {
 
     /**
      * Reads the predefined brands off [CardBrand]'s companion object reflectively, so that a newly added brand is
-     * picked up here without anyone having to remember to update this test.
+     * picked up here without anyone having to remember to update this test. [CardBrand] is a value class, so on the JVM
+     * the getters return its underlying String.
      */
     private fun predefinedCardBrands(): Set<CardBrand> = CardBrand.Companion::class.java.declaredMethods
-        .filter { it.returnType == CardBrand::class.java && it.parameterCount == 0 }
-        .map { it.invoke(CardBrand.Companion) as CardBrand }
+        .filter { it.name.startsWith("get") && it.returnType == String::class.java && it.parameterCount == 0 }
+        .map { CardBrand(it.invoke(CardBrand.Companion) as String) }
         .toSet()
 
     companion object {

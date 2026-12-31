@@ -105,7 +105,7 @@ internal class CardViewStateProducer(
     private fun CardComponentState.isCardScanButtonVisible() = isCardScanningAvailable && cardNumber.text.isEmpty()
 
     private fun CardComponentState.getSupportedCardBrandsViewState() = SupportedCardBrandsViewState(
-        supportedCardBrands = supportedCardBrands.filterNot { isHiddenCardType(it.txVariant) },
+        supportedCardBrands = supportedCardBrands.filterNot { isHiddenCardType(it.value) },
         // Every supported brand is only worth showing while the setting is on and no brand has been detected for the
         // number the shopper is typing.
         isVisible = showSupportedCardBrandLogos && when (cardBrandState) {

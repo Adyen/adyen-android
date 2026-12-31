@@ -20,7 +20,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when brand is supported and hideCvc is false then result has cvc REQUIRED and isSupported true`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -31,7 +31,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when brand is not supported then isSupported is false`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = false, hideCvc = false)
 
@@ -40,7 +40,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when hideCvc is true then cvcPolicy is HIDDEN`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = true)
 
@@ -67,7 +67,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when non-BCMC brand and hideCvc is false then cvcPolicy is REQUIRED`() {
-        val cardBrand = CardBrand(txVariant = "amex")
+        val cardBrand = CardBrand("amex")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -76,7 +76,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then enableLuhnCheck is always true`() {
-        val cardBrand = CardBrand(txVariant = "mc")
+        val cardBrand = CardBrand("mc")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -85,7 +85,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then expiryDatePolicy is always REQUIRED`() {
-        val cardBrand = CardBrand(txVariant = "mc")
+        val cardBrand = CardBrand("mc")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -94,7 +94,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then isHidden is always false`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -103,7 +103,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then isShopperSelectionAllowedInDualBranded is always false`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -112,7 +112,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then panLength is always null`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -121,7 +121,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then paymentMethodVariant is always null`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 
@@ -130,7 +130,7 @@ internal class LocalCardBrandMapperTest {
 
     @Test
     fun `when mapping then localizedBrand is always null`() {
-        val cardBrand = CardBrand(txVariant = "visa")
+        val cardBrand = CardBrand("visa")
 
         val result = LocalCardBrandMapper.map(cardBrand = cardBrand, isSupported = true, hideCvc = false)
 

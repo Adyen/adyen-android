@@ -40,7 +40,7 @@ internal class NetworkCardBrandDetectionService(
         }
         val binLookupResult = runSuspendCatching {
             val encryptedBin = encryptor.encrypt(CheckoutEncryptor.Field.Bin, bin, publicKey).getOrThrow()
-            val stringCardBrands = supportedCardBrands.map { it.txVariant }
+            val stringCardBrands = supportedCardBrands.map { it.value }
             val requestId = UUID.randomUUID().toString()
             val request = BinLookupRequest(encryptedBin, requestId, stringCardBrands, paymentMethodType)
 
@@ -64,7 +64,7 @@ internal class NetworkCardBrandDetectionService(
         // Any null or unmapped values are ignored, a null response becomes an empty list
         return binLookupResponse.brands.orEmpty().mapNotNull { brandResponse ->
             if (brandResponse.brand == null) return@mapNotNull null
-            val cardBrand = CardBrand(txVariant = brandResponse.brand)
+            val cardBrand = CardBrand(brandResponse.brand)
             DetectedCardType(
                 cardBrand = cardBrand,
                 enableLuhnCheck = brandResponse.enableLuhnCheck == true,
@@ -78,8 +78,7 @@ internal class NetworkCardBrandDetectionService(
                 // in the future this flag should come directly from the backend
                 isHidden = isHiddenCardType(brandResponse.brand),
                 // in the future this flag should come directly from the backend
-                isShopperSelectionAllowedInDualBranded = brandResponse.brand
-                    in SUPPORTED_CARD_BRANDS_FOR_DUAL_BRANDED_SELECTION,
+                isShopperSelectionAllowedInDualBranded = cardBrand in SUPPORTED_CARD_BRANDS_FOR_DUAL_BRANDED_SELECTION,
                 panLength = brandResponse.panLength,
                 paymentMethodVariant = brandResponse.paymentMethodVariant,
                 localizedBrand = brandResponse.localizedBrand,
@@ -92,6 +91,6 @@ internal class NetworkCardBrandDetectionService(
             CardBrand.CARTE_BANCAIRE,
             CardBrand.BCMC,
             CardBrand.DANKORT,
-        ).map { it.txVariant }
+        )
     }
 }

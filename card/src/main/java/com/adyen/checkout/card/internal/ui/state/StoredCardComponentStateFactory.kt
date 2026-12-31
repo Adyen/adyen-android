@@ -23,7 +23,7 @@ internal class StoredCardComponentStateFactory(
 ) : ComponentStateFactory<StoredCardComponentState> {
     override fun createInitialState(): StoredCardComponentState {
         val storedDetectedCardType = LocalCardBrandMapper.map(
-            cardBrand = CardBrand(txVariant = storedPaymentMethod.brand),
+            cardBrand = CardBrand(storedPaymentMethod.brand),
             isSupported = true,
             hideCvc = componentParams.storedCVCVisibility == StoredCVCVisibility.HIDE,
         )

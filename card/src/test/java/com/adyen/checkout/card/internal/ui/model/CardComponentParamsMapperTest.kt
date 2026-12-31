@@ -331,7 +331,7 @@ internal class CardComponentParamsMapperTest {
     fun `when supportedCardBrands is set in configuration then it takes priority over payment method brands`() {
         val configBrands = listOf(CardBrand.MAESTRO)
         val paymentMethod = createCardPaymentMethod(
-            brands = listOf(CardBrand.VISA.txVariant, CardBrand.MASTERCARD.txVariant),
+            brands = listOf(CardBrand.VISA.value, CardBrand.MASTERCARD.value),
         )
 
         val params = mapper.mapToParams(
@@ -347,7 +347,7 @@ internal class CardComponentParamsMapperTest {
     @Test
     fun `when supportedCardBrands is null and payment method brands exist then payment method brands are used`() {
         val paymentMethod = createCardPaymentMethod(
-            brands = listOf(CardBrand.VISA.txVariant, CardBrand.MASTERCARD.txVariant),
+            brands = listOf(CardBrand.VISA.value, CardBrand.MASTERCARD.value),
         )
 
         val params = mapper.mapToParams(

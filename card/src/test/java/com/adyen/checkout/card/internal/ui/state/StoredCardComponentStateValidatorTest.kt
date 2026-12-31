@@ -209,6 +209,7 @@ internal class StoredCardComponentStateValidatorTest {
 
     companion object {
 
+        // CardBrand is a value class, so the test method takes a String on the JVM. Pass the raw brand value.
         @JvmStatic
         fun securityCodeErrorSource() = listOf(
             // text, requirementPolicy, cardBrand, expectedError
@@ -222,13 +223,13 @@ internal class StoredCardComponentStateValidatorTest {
             arguments(
                 "  ",
                 RequirementPolicy.Required,
-                CardBrand("visa"),
+                "visa",
                 CheckoutLocalizationKey.CARD_SECURITY_CODE_ERROR_EMPTY_THREE_DIGITS,
             ),
             arguments(
                 "",
                 RequirementPolicy.Required,
-                CardBrand("amex"),
+                "amex",
                 CheckoutLocalizationKey.CARD_SECURITY_CODE_ERROR_EMPTY_FOUR_DIGITS,
             ),
             // required incomplete
@@ -241,36 +242,36 @@ internal class StoredCardComponentStateValidatorTest {
             arguments(
                 "12",
                 RequirementPolicy.Required,
-                CardBrand("visa"),
+                "visa",
                 CheckoutLocalizationKey.CARD_SECURITY_CODE_ERROR_INCOMPLETE_THREE_DIGITS,
             ),
             arguments(
                 "123",
                 RequirementPolicy.Required,
-                CardBrand("amex"),
+                "amex",
                 CheckoutLocalizationKey.CARD_SECURITY_CODE_ERROR_INCOMPLETE_FOUR_DIGITS,
             ),
             arguments(
                 "12345",
                 RequirementPolicy.Required,
-                CardBrand("visa"),
+                "visa",
                 CheckoutLocalizationKey.CARD_SECURITY_CODE_ERROR_INCOMPLETE_THREE_DIGITS,
             ),
             // valid
             arguments("123", RequirementPolicy.Required, null, null),
-            arguments("123", RequirementPolicy.Required, CardBrand("visa"), null),
-            arguments("1234", RequirementPolicy.Required, CardBrand("amex"), null),
+            arguments("123", RequirementPolicy.Required, "visa", null),
+            arguments("1234", RequirementPolicy.Required, "amex", null),
             // optional
-            arguments("", RequirementPolicy.Optional, CardBrand("visa"), null),
+            arguments("", RequirementPolicy.Optional, "visa", null),
             arguments(
                 "1",
                 RequirementPolicy.Optional,
-                CardBrand("visa"),
+                "visa",
                 CheckoutLocalizationKey.CARD_SECURITY_CODE_ERROR_INCOMPLETE_THREE_DIGITS,
             ),
             // hidden, including bad content
-            arguments("", RequirementPolicy.Hidden, CardBrand("visa"), null),
-            arguments("not a code", RequirementPolicy.Hidden, CardBrand("amex"), null),
+            arguments("", RequirementPolicy.Hidden, "visa", null),
+            arguments("not a code", RequirementPolicy.Hidden, "amex", null),
         )
     }
 }

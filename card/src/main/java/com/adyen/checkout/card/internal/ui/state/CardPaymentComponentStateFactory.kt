@@ -72,7 +72,7 @@ internal class CardPaymentComponentStateFactory(
             encryptedExpiryYear = encryptedCard.encryptedExpiryYear,
             encryptedSecurityCode = encryptedCard.encryptedSecurityCode,
             holderName = holderName,
-            brand = cardBrand?.txVariant,
+            brand = cardBrand?.value,
             encryptedPassword = encryptedKcpCardPassword,
             taxNumber = kcpBirthDateOrTaxNumber,
             fundingSource = fundingSource,
