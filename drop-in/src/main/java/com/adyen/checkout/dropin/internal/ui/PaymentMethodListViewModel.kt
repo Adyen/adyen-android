@@ -24,7 +24,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.PaymentMethodAvailabilityCheck
 import com.adyen.checkout.core.components.internal.PaymentMethodProvider
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodFormatter
@@ -243,7 +243,7 @@ internal class PaymentMethodListViewModel(
 
     private companion object {
         private val INSTANT_PAYMENT_METHOD_TYPES =
-            listOf(PaymentMethodTypes.GOOGLE_PAY, PaymentMethodTypes.GOOGLE_PAY_LEGACY)
+            listOf(PaymentMethodType.GOOGLE_PAY, PaymentMethodType.GOOGLE_PAY_LEGACY)
 
         private const val MAX_VISIBLE_BRANDS = 4
     }

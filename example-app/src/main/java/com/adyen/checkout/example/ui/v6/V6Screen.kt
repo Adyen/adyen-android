@@ -267,7 +267,7 @@ private fun PaymentMethodItem(
             .clickable {
                 onClick(paymentMethod)
             }
-            .semantics { contentDescription = "v6-payment-method-${paymentMethod.type}" }
+            .semantics { contentDescription = "v6-payment-method-${paymentMethod.type.value}" }
             .padding(
                 horizontal = ExampleTheme.dimensions.grid_2,
                 vertical = ExampleTheme.dimensions.grid_1_5,
@@ -279,7 +279,7 @@ private fun PaymentMethodItem(
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
-            paymentMethod.type,
+            paymentMethod.type.value,
             color = Color(theme.colors.textSecondary.value),
             style = MaterialTheme.typography.bodyMedium,
         )

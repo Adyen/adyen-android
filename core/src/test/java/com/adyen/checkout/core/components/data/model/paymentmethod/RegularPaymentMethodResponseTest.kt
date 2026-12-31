@@ -8,7 +8,7 @@
 
 package com.adyen.checkout.core.components.data.model.paymentmethod
 
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -37,7 +37,7 @@ internal class RegularPaymentMethodResponseTest {
 
     @Test
     fun `when the same json is deserialized twice then the ids differ`() {
-        val json = createJson(PaymentMethodTypes.GIFTCARD, id = null)
+        val json = createJson(PaymentMethodType.GIFTCARD.value, id = null)
 
         val first = RegularPaymentMethodResponse.SERIALIZER.deserialize(json)
         val second = RegularPaymentMethodResponse.SERIALIZER.deserialize(json)
@@ -66,28 +66,28 @@ internal class RegularPaymentMethodResponseTest {
 
         @JvmStatic
         fun typesOfEverySerializer() = listOf(
-            PaymentMethodTypes.SCHEME,
-            PaymentMethodTypes.BCMC,
-            PaymentMethodTypes.EPS,
-            PaymentMethodTypes.ONLINE_BANKING_CZ,
-            PaymentMethodTypes.SEPA,
-            PaymentMethodTypes.BACS,
-            PaymentMethodTypes.ACH,
-            PaymentMethodTypes.GOOGLE_PAY,
-            PaymentMethodTypes.WECHAT_PAY_SDK,
-            PaymentMethodTypes.MB_WAY,
-            PaymentMethodTypes.BLIK,
-            PaymentMethodTypes.GIFTCARD,
-            PaymentMethodTypes.MEAL_VOUCHER_FR,
-            PaymentMethodTypes.ECONTEXT_ATM,
-            PaymentMethodTypes.BOLETOBANCARIO,
-            PaymentMethodTypes.CASH_APP_PAY,
-            PaymentMethodTypes.TWINT,
-            PaymentMethodTypes.PAY_BY_BANK,
-            PaymentMethodTypes.PAY_BY_BANK_US,
-            PaymentMethodTypes.PAY_TO,
-            PaymentMethodTypes.UPI,
-            PaymentMethodTypes.AFTER_PAY,
+            PaymentMethodType.SCHEME.value,
+            PaymentMethodType.BCMC.value,
+            PaymentMethodType.EPS.value,
+            PaymentMethodType.ONLINE_BANKING_CZ.value,
+            PaymentMethodType.SEPA.value,
+            PaymentMethodType.BACS.value,
+            PaymentMethodType.ACH.value,
+            PaymentMethodType.GOOGLE_PAY.value,
+            PaymentMethodType.WECHAT_PAY_SDK.value,
+            PaymentMethodType.MB_WAY.value,
+            PaymentMethodType.BLIK.value,
+            PaymentMethodType.GIFTCARD.value,
+            PaymentMethodType.MEAL_VOUCHER_FR.value,
+            PaymentMethodType.ECONTEXT_ATM.value,
+            PaymentMethodType.BOLETOBANCARIO.value,
+            PaymentMethodType.CASH_APP_PAY.value,
+            PaymentMethodType.TWINT.value,
+            PaymentMethodType.PAY_BY_BANK.value,
+            PaymentMethodType.PAY_BY_BANK_US.value,
+            PaymentMethodType.PAY_TO.value,
+            PaymentMethodType.UPI.value,
+            PaymentMethodType.AFTER_PAY.value,
             "test_unknown_type",
         )
     }

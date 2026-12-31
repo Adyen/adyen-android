@@ -18,6 +18,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBCMCPay
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.CardPaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.StoredCardPaymentMethod
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -34,8 +35,19 @@ internal class PaymentMethodsMapperTest {
         val result = paymentMethods.toPaymentMethods()
 
         val regular = result.regular.single()
-        assertEquals("ideal", regular.type)
+        assertEquals(PaymentMethodType.IDEAL, regular.type)
         assertEquals("iDEAL", regular.name)
+    }
+
+    @Test
+    fun `when a regular response has an unknown type then the type is kept`() {
+        val paymentMethods = PaymentMethodsResponse(
+            paymentMethods = listOf(GenericPaymentMethodResponse(id = "new-id", type = "somethingNew", name = "New")),
+        )
+
+        val result = paymentMethods.toPaymentMethods()
+
+        assertEquals(PaymentMethodType("somethingNew"), result.regular.single().type)
     }
 
     @Test
@@ -55,7 +67,7 @@ internal class PaymentMethodsMapperTest {
 
         val stored = result.stored.single()
         assertEquals("stored-card-id", stored.id)
-        assertEquals("scheme", stored.type)
+        assertEquals(PaymentMethodType.SCHEME, stored.type)
         assertEquals("Stored card", stored.name)
     }
 
@@ -88,7 +100,7 @@ internal class PaymentMethodsMapperTest {
 
         val result = paymentMethods.toPaymentMethods()
 
-        assertEquals(listOf("ideal", "scheme"), result.regular.map { it.type })
+        assertEquals(listOf(PaymentMethodType.IDEAL, PaymentMethodType.SCHEME), result.regular.map { it.type })
         assertEquals(listOf("first", "second"), result.stored.map { it.id })
     }
 
@@ -142,7 +154,7 @@ internal class PaymentMethodsMapperTest {
 
         val expected = CardPaymentMethod(
             id = "cards-id",
-            type = "scheme",
+            type = PaymentMethodType.SCHEME,
             name = "Cards",
             brands = listOf(CardBrand.VISA, CardBrand.MASTERCARD),
             fundingSource = CardFundingSource.DEBIT,
@@ -168,7 +180,7 @@ internal class PaymentMethodsMapperTest {
 
         val expected = CardPaymentMethod(
             id = "bcmc-id",
-            type = "bcmc",
+            type = PaymentMethodType.BCMC,
             name = "Bancontact card",
             brands = listOf(CardBrand.BCMC),
             fundingSource = null,
@@ -226,7 +238,7 @@ internal class PaymentMethodsMapperTest {
 
         val expected = StoredCardPaymentMethod(
             id = "stored-card-id",
-            type = "scheme",
+            type = PaymentMethodType.SCHEME,
             name = "Visa",
             brand = CardBrand.VISA,
             lastFour = "1234",
@@ -258,7 +270,7 @@ internal class PaymentMethodsMapperTest {
 
         val expected = StoredCardPaymentMethod(
             id = "stored-bcmc-id",
-            type = "bcmc",
+            type = PaymentMethodType.BCMC,
             name = "Bancontact card",
             brand = CardBrand.BCMC,
             lastFour = "5678",
@@ -278,11 +290,11 @@ internal class PaymentMethodsMapperTest {
         val result = paymentMethods.toPaymentMethods()
 
         assertEquals(
-            DefaultRegularPaymentMethod(id = "ideal-id", type = "ideal", name = "iDEAL"),
+            DefaultRegularPaymentMethod(id = "ideal-id", type = PaymentMethodType.IDEAL, name = "iDEAL"),
             result.regular.single(),
         )
         assertEquals(
-            DefaultStoredPaymentMethod(id = "stored-id", type = "scheme", name = "Stored card"),
+            DefaultStoredPaymentMethod(id = "stored-id", type = PaymentMethodType.SCHEME, name = "Stored card"),
             result.stored.single(),
         )
     }

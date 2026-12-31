@@ -12,7 +12,8 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.CardPaymentMe
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.UnsupportedPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
+import com.adyen.checkout.core.components.paymentmethod.internal.PaymentMethodTypeSupport
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -26,7 +27,7 @@ internal class PaymentMethodSupportCheckTest {
         // GIVEN
         val paymentMethod = CardPaymentMethodResponse(
             id = "cards-id",
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             name = "Cards",
             brands = emptyList(),
             fundingSource = null,
@@ -44,7 +45,7 @@ internal class PaymentMethodSupportCheckTest {
         // GIVEN
         val paymentMethod = UnsupportedPaymentMethodResponse(
             id = "unknown",
-            type = PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS.first(),
+            type = PaymentMethodTypeSupport.UNSUPPORTED_PAYMENT_METHODS.first().value,
             name = "Unknown",
         )
 
@@ -59,7 +60,7 @@ internal class PaymentMethodSupportCheckTest {
     fun `when stored payment method is valid, then isSupported returns true`() {
         // GIVEN
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             id = "123",
             name = "Cards",
             brand = "visa",
@@ -82,7 +83,7 @@ internal class PaymentMethodSupportCheckTest {
     fun `when stored payment method id is empty, then isSupported returns false`() {
         // GIVEN
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             id = "",
             name = "Cards",
             brand = "visa",
@@ -122,7 +123,7 @@ internal class PaymentMethodSupportCheckTest {
     fun `when stored payment method does not support Ecommerce, then isSupported returns false`() {
         // GIVEN
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             id = "123",
             name = "Cards",
             brand = "visa",

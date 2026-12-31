@@ -15,7 +15,7 @@ import com.adyen.checkout.core.components.data.model.Amount
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.internal.data.TestPaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.InMemoryBackStackPersister
 import com.adyen.checkout.test.LoggingExtension
@@ -47,7 +47,7 @@ internal class PreselectedPaymentMethodViewModelTest {
     )
 
     private val storedPaymentMethod = StoredCardPaymentMethodResponse(
-        type = PaymentMethodTypes.SCHEME,
+        type = PaymentMethodType.SCHEME.value,
         name = "Visa",
         id = "stored-id-1",
         supportedShopperInteractions = listOf("Ecommerce"),

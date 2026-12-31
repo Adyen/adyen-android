@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.Checkout
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.googlepay.GooglePayAllowedPaymentMethods
 import com.adyen.checkout.googlepay.GooglePayButtonAppearance
 import com.adyen.checkout.googlepay.GooglePayButtonType
@@ -41,7 +41,7 @@ viewModelScope.launch {
         is Checkout.Result.Success -> {
             val checkoutContext = result.checkoutContext
             val googlePay = checkoutContext.paymentMethods.regular
-                .firstOrNull { it.type == PaymentMethodTypes.GOOGLE_PAY }
+                .firstOrNull { it.type == PaymentMethodType.GOOGLE_PAY }
             if (googlePay == null) {
                 showError("Google Pay is not available.")
                 return@launch

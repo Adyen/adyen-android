@@ -8,7 +8,8 @@
 
 package com.adyen.checkout.core.components.data.model.paymentmethod
 
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
+import com.adyen.checkout.core.components.paymentmethod.internal.PaymentMethodTypeSupport
 import org.json.JSONObject
 
 /**
@@ -39,60 +40,60 @@ public abstract class RegularPaymentMethodResponse internal constructor() : Paym
 
         @Suppress("CyclomaticComplexMethod")
         private fun getChildSerializer(paymentMethodType: String): Serializer<RegularPaymentMethodResponse> {
-            val serializer = when (paymentMethodType) {
-                PaymentMethodTypes.SCHEME -> CardPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.BCMC -> BCMCPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.DOTPAY,
-                PaymentMethodTypes.EPS,
-                PaymentMethodTypes.ENTERCASH,
-                PaymentMethodTypes.OPEN_BANKING,
-                PaymentMethodTypes.MOLPAY_MALAYSIA,
-                PaymentMethodTypes.MOLPAY_THAILAND,
-                PaymentMethodTypes.MOLPAY_VIETNAM,
-                PaymentMethodTypes.ONLINE_BANKING_PL -> IssuerListPaymentMethodResponse.SERIALIZER
+            val serializer = when (PaymentMethodType(paymentMethodType)) {
+                PaymentMethodType.SCHEME -> CardPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.BCMC -> BCMCPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.DOTPAY,
+                PaymentMethodType.EPS,
+                PaymentMethodType.ENTERCASH,
+                PaymentMethodType.OPEN_BANKING,
+                PaymentMethodType.MOLPAY_MALAYSIA,
+                PaymentMethodType.MOLPAY_THAILAND,
+                PaymentMethodType.MOLPAY_VIETNAM,
+                PaymentMethodType.ONLINE_BANKING_PL -> IssuerListPaymentMethodResponse.SERIALIZER
 
-                PaymentMethodTypes.ONLINE_BANKING_CZ,
-                PaymentMethodTypes.ONLINE_BANKING_SK -> OnlineBankingPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.ONLINE_BANKING_CZ,
+                PaymentMethodType.ONLINE_BANKING_SK -> OnlineBankingPaymentMethodResponse.SERIALIZER
 
-                PaymentMethodTypes.SEPA -> SEPADirectDebitPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.BACS -> BACSDirectDebitPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.ACH -> ACHDirectDebitPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.GOOGLE_PAY,
-                PaymentMethodTypes.GOOGLE_PAY_LEGACY -> GooglePayPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.SEPA -> SEPADirectDebitPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.BACS -> BACSDirectDebitPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.ACH -> ACHDirectDebitPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.GOOGLE_PAY,
+                PaymentMethodType.GOOGLE_PAY_LEGACY -> GooglePayPaymentMethodResponse.SERIALIZER
 
-                PaymentMethodTypes.WECHAT_PAY_SDK -> WeChatPayPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.MB_WAY -> MBWayPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.BLIK -> BLIKPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.GIFTCARD -> GiftCardPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.MEAL_VOUCHER_FR,
-                PaymentMethodTypes.MEAL_VOUCHER_FR_SODEXO,
-                PaymentMethodTypes.MEAL_VOUCHER_FR_NATIXIS,
-                PaymentMethodTypes.MEAL_VOUCHER_FR_GROUPEUP -> MealVoucherPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.WECHAT_PAY_SDK -> WeChatPayPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.MB_WAY -> MBWayPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.BLIK -> BLIKPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.GIFTCARD -> GiftCardPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.MEAL_VOUCHER_FR,
+                PaymentMethodType.MEAL_VOUCHER_FR_SODEXO,
+                PaymentMethodType.MEAL_VOUCHER_FR_NATIXIS,
+                PaymentMethodType.MEAL_VOUCHER_FR_GROUPEUP -> MealVoucherPaymentMethodResponse.SERIALIZER
 
-                PaymentMethodTypes.ECONTEXT_ATM,
-                PaymentMethodTypes.ECONTEXT_ONLINE,
-                PaymentMethodTypes.ECONTEXT_SEVEN_ELEVEN,
-                PaymentMethodTypes.ECONTEXT_STORES -> EContextPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.ECONTEXT_ATM,
+                PaymentMethodType.ECONTEXT_ONLINE,
+                PaymentMethodType.ECONTEXT_SEVEN_ELEVEN,
+                PaymentMethodType.ECONTEXT_STORES -> EContextPaymentMethodResponse.SERIALIZER
 
-                PaymentMethodTypes.BOLETOBANCARIO,
-                PaymentMethodTypes.BOLETOBANCARIO_BANCODOBRASIL,
-                PaymentMethodTypes.BOLETOBANCARIO_BRADESCO,
-                PaymentMethodTypes.BOLETOBANCARIO_HSBC,
-                PaymentMethodTypes.BOLETOBANCARIO_ITAU,
-                PaymentMethodTypes.BOLETOBANCARIO_SANTANDER,
-                PaymentMethodTypes.BOLETO_PRIMEIRO_PAY -> BoletoPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.BOLETOBANCARIO,
+                PaymentMethodType.BOLETOBANCARIO_BANCODOBRASIL,
+                PaymentMethodType.BOLETOBANCARIO_BRADESCO,
+                PaymentMethodType.BOLETOBANCARIO_HSBC,
+                PaymentMethodType.BOLETOBANCARIO_ITAU,
+                PaymentMethodType.BOLETOBANCARIO_SANTANDER,
+                PaymentMethodType.BOLETO_PRIMEIRO_PAY -> BoletoPaymentMethodResponse.SERIALIZER
 
-                PaymentMethodTypes.CASH_APP_PAY -> CashAppPayPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.TWINT -> TwintPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.PAY_BY_BANK -> PayByBankPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.PAY_BY_BANK_US -> PayByBankUSPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.PAY_TO -> PayToPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.UPI,
-                PaymentMethodTypes.UPI_INTENT,
-                PaymentMethodTypes.UPI_COLLECT,
-                PaymentMethodTypes.UPI_QR -> UPIPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.CASH_APP_PAY -> CashAppPayPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.TWINT -> TwintPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.PAY_BY_BANK -> PayByBankPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.PAY_BY_BANK_US -> PayByBankUSPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.PAY_TO -> PayToPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.UPI,
+                PaymentMethodType.UPI_INTENT,
+                PaymentMethodType.UPI_COLLECT,
+                PaymentMethodType.UPI_QR -> UPIPaymentMethodResponse.SERIALIZER
 
-                in PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS -> UnsupportedPaymentMethodResponse.SERIALIZER
+                in PaymentMethodTypeSupport.UNSUPPORTED_PAYMENT_METHODS -> UnsupportedPaymentMethodResponse.SERIALIZER
                 else -> GenericPaymentMethodResponse.SERIALIZER
             }
 

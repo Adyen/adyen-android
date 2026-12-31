@@ -20,7 +20,7 @@ public data class BlikDetails(
 ) : PaymentMethodDetails() {
 
     public companion object {
-        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.BLIK
+        public val PAYMENT_METHOD_TYPE: String = PaymentMethodType.BLIK.value
         private const val BLIK_CODE = "blikCode"
 
         @JvmField

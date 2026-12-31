@@ -15,5 +15,5 @@ import com.adyen.checkout.core.common.CheckoutContext
  * The source of Drop-in's analytics setup call, listing the types of the regular payment methods.
  */
 internal fun CheckoutContext.dropInAnalyticsSource(): AnalyticsSource {
-    return AnalyticsSource.DropIn(paymentMethods.regular.map { it.type })
+    return AnalyticsSource.DropIn(paymentMethods.regular.map { it.type.value })
 }

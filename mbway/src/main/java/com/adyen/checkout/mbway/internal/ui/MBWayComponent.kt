@@ -20,7 +20,7 @@ import com.adyen.checkout.core.components.internal.ui.SecondaryNavigationEvent
 import com.adyen.checkout.core.components.internal.ui.SecondaryScreenComponent
 import com.adyen.checkout.core.components.internal.ui.state.ComponentStateFlow
 import com.adyen.checkout.core.components.internal.ui.state.viewState
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStateFactory
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStatePostProcessor
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStateReducer
@@ -69,7 +69,7 @@ constructor(
     }
 
     private fun trackRenderEvent() {
-        val event = GenericEvents.rendered(component = PaymentMethodTypes.MB_WAY)
+        val event = GenericEvents.rendered(component = PaymentMethodType.MB_WAY.value)
         analyticsManager.trackEvent(event)
     }
 

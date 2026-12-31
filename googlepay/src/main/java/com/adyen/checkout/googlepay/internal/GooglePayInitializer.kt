@@ -19,8 +19,8 @@ import com.adyen.checkout.googlepay.internal.ui.GooglePayFactory
 internal class GooglePayInitializer : Initializer<Unit> {
     override fun create(context: Context) {
         val factory = GooglePayFactory()
-        GooglePayComponent.PAYMENT_METHOD_TYPES.forEach { txVariant ->
-            PaymentMethodProvider.register(txVariant = txVariant, factory = factory)
+        GooglePayComponent.PAYMENT_METHOD_TYPES.forEach { type ->
+            PaymentMethodProvider.register(type = type, factory = factory)
         }
     }
 

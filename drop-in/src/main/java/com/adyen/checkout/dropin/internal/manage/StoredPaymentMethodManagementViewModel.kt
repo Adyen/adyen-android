@@ -14,7 +14,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.adyen.checkout.core.analytics.internal.AnalyticsManager
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.internal.analytics.StoredPaymentMethodManagementEvents
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.StoredPaymentMethodExpiryCheck
@@ -66,7 +66,7 @@ internal class StoredPaymentMethodManagementViewModel(
     ): StoredPaymentMethodManagementViewState {
         val (cards, others) = storedPaymentMethods
             // TODO - List stored Bancontact with the cards once it is supported, like iOS
-            .partition { it.type == PaymentMethodTypes.SCHEME }
+            .partition { PaymentMethodType(it.type) == PaymentMethodType.SCHEME }
 
         return StoredPaymentMethodManagementViewState(
             cards = cards.map { it.toListItem(isRemoving = it.id in idsBeingRemoved) },

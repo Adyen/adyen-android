@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.PrefillData
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.paymentmethod.MBWayDetails
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStateFactory
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStatePostProcessor
 import com.adyen.checkout.mbway.internal.ui.state.MBWayComponentStateReducer
@@ -60,7 +60,7 @@ internal class MBWayComponentTest(
         createComponent()
 
         // THEN
-        val expected = GenericEvents.rendered(component = PaymentMethodTypes.MB_WAY)
+        val expected = GenericEvents.rendered(component = PaymentMethodType.MB_WAY.value)
         analyticsManager.assertHasEventEquals(expected)
     }
 

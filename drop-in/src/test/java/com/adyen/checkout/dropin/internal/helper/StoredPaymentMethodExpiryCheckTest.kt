@@ -10,7 +10,7 @@ package com.adyen.checkout.dropin.internal.helper
 
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBLIKPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -59,7 +59,7 @@ internal class StoredPaymentMethodExpiryCheckTest {
     @Test
     fun `when the stored payment method is not a card, then it is not expired`() {
         val storedPaymentMethod = StoredBLIKPaymentMethodResponse(
-            type = PaymentMethodTypes.BLIK,
+            type = PaymentMethodType.BLIK.value,
             name = "BLIK",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -69,7 +69,7 @@ internal class StoredPaymentMethodExpiryCheckTest {
     }
 
     private fun storedCard(expiryMonth: String, expiryYear: String) = StoredCardPaymentMethodResponse(
-        type = PaymentMethodTypes.SCHEME,
+        type = PaymentMethodType.SCHEME.value,
         name = "Visa",
         id = "id",
         supportedShopperInteractions = emptyList(),

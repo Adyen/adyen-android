@@ -22,6 +22,7 @@ import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.TestPaymentComponent
 import com.adyen.checkout.core.components.paymentmethod.PaymentComponentState
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethodDetails
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -305,7 +306,7 @@ internal class FullCheckoutFlowTest(
 
     private fun registerComponent(component: PaymentComponent) {
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             object : PaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     paymentMethod: RegularPaymentMethodResponse,

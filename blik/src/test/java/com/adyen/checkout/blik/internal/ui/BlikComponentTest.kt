@@ -17,7 +17,7 @@ import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
 import com.adyen.checkout.core.components.internal.PaymentComponentEvent
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.test.extensions.test
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -57,7 +57,7 @@ internal class BlikComponentTest(
         createComponent()
 
         // THEN
-        val expected = GenericEvents.rendered(component = PaymentMethodTypes.BLIK)
+        val expected = GenericEvents.rendered(component = PaymentMethodType.BLIK.value)
         analyticsManager.assertHasEventEquals(expected)
     }
 

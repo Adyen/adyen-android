@@ -146,7 +146,7 @@ public class CheckoutControllerFactory(
 
         val analyticsManager = createAnalyticsManager(
             checkoutParams = checkoutParams,
-            paymentMethodType = paymentMethod.type,
+            paymentMethodType = paymentMethod.type.value,
             coroutineScope = coroutineScope,
         )
         val actionHandler = createActionHandler(
@@ -251,6 +251,6 @@ public class CheckoutControllerFactory(
     }
 
     private fun PaymentMethod.missingPaymentMethodMessage() =
-        "Payment method '$type' with id '$id' was not found in the checkout context. " +
+        "Payment method '${type.value}' with id '$id' was not found in the checkout context. " +
             "Pass a payment method from the same CheckoutContext."
 }

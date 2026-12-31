@@ -26,7 +26,7 @@ import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.state.ComponentStateFlow
 import com.adyen.checkout.core.components.internal.ui.state.viewState
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -61,7 +61,7 @@ constructor(
     }
 
     private fun trackRenderEvent() {
-        val event = GenericEvents.rendered(component = PaymentMethodTypes.BLIK)
+        val event = GenericEvents.rendered(component = PaymentMethodType.BLIK.value)
         analyticsManager.trackEvent(event)
     }
 

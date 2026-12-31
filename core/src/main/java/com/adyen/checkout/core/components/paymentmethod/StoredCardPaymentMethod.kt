@@ -21,7 +21,7 @@ import com.adyen.checkout.core.common.CardBrand
 @ConsistentCopyVisibility
 public data class StoredCardPaymentMethod internal constructor(
     override val id: String,
-    override val type: String,
+    override val type: PaymentMethodType,
     override val name: String,
     val brand: CardBrand,
     val lastFour: String,

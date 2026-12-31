@@ -22,6 +22,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayment
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.GenericPaymentComponentFactory
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.coroutines.CoroutineScope
 import java.util.concurrent.ConcurrentHashMap
 
@@ -32,15 +33,15 @@ public object PaymentMethodProvider : PaymentMethodAvailabilityCheck {
     private val storedFactories = ConcurrentHashMap<String, StoredPaymentComponentFactory<*>>()
 
     public fun register(
-        txVariant: String,
+        type: PaymentMethodType,
         factory: ComponentFactory,
     ) {
         if (factory is PaymentComponentFactory<*>) {
-            factories[txVariant] = factory
+            factories[type.value] = factory
         }
 
         if (factory is StoredPaymentComponentFactory<*>) {
-            storedFactories[txVariant] = factory
+            storedFactories[type.value] = factory
         }
     }
 

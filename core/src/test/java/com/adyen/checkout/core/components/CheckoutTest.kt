@@ -24,6 +24,7 @@ import com.adyen.checkout.core.components.internal.StoredPaymentComponentFactory
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.TestPaymentComponent
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -54,7 +55,7 @@ internal class CheckoutTest {
     @Test
     fun `when the payment method is in the context and the check throws, then false is returned`() = runTest {
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             generateFactoryWithAvailabilityCheck(error = RuntimeException("check failed")),
         )
         val context = advancedContext()
@@ -81,7 +82,7 @@ internal class CheckoutTest {
 
     @Test
     fun `when the registered factory has no availability check, then true is returned`() = runTest {
-        PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
+        PaymentMethodProvider.register(PaymentMethodType(TEST_PAYMENT_METHOD_TYPE), generateFactory())
         val context = advancedContext()
 
         val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.regular.single(), context)
@@ -92,7 +93,7 @@ internal class CheckoutTest {
     @Test
     fun `when the payment method is in the context and the check passes, then true is returned`() = runTest {
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             generateFactoryWithAvailabilityCheck(isAvailable = true),
         )
         val context = advancedContext()
@@ -105,7 +106,7 @@ internal class CheckoutTest {
     @Test
     fun `when the payment method is in the context and the check fails, then false is returned`() = runTest {
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             generateFactoryWithAvailabilityCheck(isAvailable = false),
         )
         val context = advancedContext()
@@ -117,7 +118,7 @@ internal class CheckoutTest {
 
     @Test
     fun `when the payment method is not in the context, then false is returned`() = runTest {
-        PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
+        PaymentMethodProvider.register(PaymentMethodType(TEST_PAYMENT_METHOD_TYPE), generateFactory())
         val paymentMethod = advancedContext(
             GenericPaymentMethodResponse(id = "test-id", type = TEST_PAYMENT_METHOD_TYPE, name = "Test"),
             GenericPaymentMethodResponse(id = "second-test-id", type = TEST_PAYMENT_METHOD_TYPE, name = "Second test"),
@@ -131,7 +132,7 @@ internal class CheckoutTest {
 
     @Test
     fun `when the stored payment method has a registered stored factory, then true is returned`() = runTest {
-        PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateStoredFactory())
+        PaymentMethodProvider.register(PaymentMethodType(TEST_PAYMENT_METHOD_TYPE), generateStoredFactory())
         val context = advancedContextWithStored()
 
         val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.stored.single(), context)
@@ -141,7 +142,7 @@ internal class CheckoutTest {
 
     @Test
     fun `when the stored payment method has no registered stored factory, then false is returned`() = runTest {
-        PaymentMethodProvider.register(TEST_PAYMENT_METHOD_TYPE, generateFactory())
+        PaymentMethodProvider.register(PaymentMethodType(TEST_PAYMENT_METHOD_TYPE), generateFactory())
         val context = advancedContextWithStored()
 
         val result = Checkout.isPaymentMethodAvailable(context.paymentMethods.stored.single(), context)

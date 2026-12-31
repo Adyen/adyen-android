@@ -26,7 +26,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.dropin.DropInResult
 import com.adyen.checkout.dropin.dropIn
@@ -305,7 +305,11 @@ internal class DropInViewModelTest {
         checkoutContext = testSessionsCheckoutContext(
             paymentMethods = PaymentMethodsResponse(
                 paymentMethods = listOf(
-                    GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
+                    GenericPaymentMethodResponse(
+                        id = "cards-id",
+                        type = PaymentMethodType.SCHEME.value,
+                        name = "Cards",
+                    ),
                 ),
             ),
             checkoutConfiguration = CheckoutConfiguration(
@@ -320,7 +324,7 @@ internal class DropInViewModelTest {
     private fun createViewModel(
         storedPaymentMethods: List<StoredPaymentMethodResponse> = emptyList(),
         paymentMethods: List<RegularPaymentMethodResponse> = listOf(
-            GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
+            GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodType.SCHEME.value, name = "Cards"),
         ),
         persister: BackStackPersister = InMemoryBackStackPersister(),
         resultEmitter: DropInResultEmitter = DropInResultEmitter(),
@@ -359,7 +363,7 @@ internal class DropInViewModelTest {
         id: String,
         supportedShopperInteractions: List<String> = listOf("Ecommerce"),
     ) = StoredCardPaymentMethodResponse(
-        type = PaymentMethodTypes.SCHEME,
+        type = PaymentMethodType.SCHEME.value,
         name = "Visa",
         id = id,
         supportedShopperInteractions = supportedShopperInteractions,

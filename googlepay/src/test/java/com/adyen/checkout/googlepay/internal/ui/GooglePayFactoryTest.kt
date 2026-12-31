@@ -12,7 +12,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.GooglePayPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.googlepay.GooglePayConfiguration
 import com.adyen.checkout.googlepay.internal.helper.GooglePayAvailabilityCheck
 import com.adyen.checkout.googlepay.internal.ui.model.GooglePayComponentParams
@@ -76,7 +76,7 @@ internal class GooglePayFactoryTest {
 
     private fun createPaymentMethod() = GooglePayPaymentMethodResponse(
         id = "google-pay-id",
-        type = PaymentMethodTypes.GOOGLE_PAY,
+        type = PaymentMethodType.GOOGLE_PAY.value,
         name = "Google Pay",
         brands = emptyList(),
         configuration = null,

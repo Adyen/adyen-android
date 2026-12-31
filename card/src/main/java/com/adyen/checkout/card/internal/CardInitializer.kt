@@ -13,13 +13,13 @@ import androidx.annotation.Keep
 import androidx.startup.Initializer
 import com.adyen.checkout.card.internal.ui.CardFactory
 import com.adyen.checkout.core.components.internal.PaymentMethodProvider
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 
 @Keep
 internal class CardInitializer : Initializer<Unit> {
 
     override fun create(context: Context) {
-        PaymentMethodProvider.register(txVariant = PaymentMethodTypes.SCHEME, factory = CardFactory())
+        PaymentMethodProvider.register(type = PaymentMethodType.SCHEME, factory = CardFactory())
     }
 
     override fun dependencies(): List<Class<out Initializer<*>>> = emptyList()

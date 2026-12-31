@@ -24,7 +24,7 @@ import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.state.ComponentStateFlow
 import com.adyen.checkout.core.components.internal.ui.state.viewState
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.error.internal.InternalCheckoutError
 import com.adyen.checkout.core.error.internal.PaymentMethodUnavailableError
@@ -219,6 +219,6 @@ internal class GooglePayComponent(
 
     companion object {
         @JvmField
-        val PAYMENT_METHOD_TYPES = listOf(PaymentMethodTypes.GOOGLE_PAY, PaymentMethodTypes.GOOGLE_PAY_LEGACY)
+        val PAYMENT_METHOD_TYPES = listOf(PaymentMethodType.GOOGLE_PAY, PaymentMethodType.GOOGLE_PAY_LEGACY)
     }
 }

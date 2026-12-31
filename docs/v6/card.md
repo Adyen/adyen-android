@@ -23,7 +23,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.CheckoutController
 import com.adyen.checkout.core.components.CheckoutPaymentMethod
 import com.adyen.checkout.core.components.SessionCheckoutCallbacks
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import java.util.Locale
 ```
 
@@ -51,7 +51,7 @@ viewModelScope.launch {
         }
         is Checkout.Result.Success -> {
             val checkoutContext = result.checkoutContext
-            val card = checkoutContext.paymentMethods.regular.firstOrNull { it.type == PaymentMethodTypes.SCHEME }
+            val card = checkoutContext.paymentMethods.regular.firstOrNull { it.type == PaymentMethodType.SCHEME }
             if (card == null) {
                 showError("Card payments are not available.")
                 return@launch

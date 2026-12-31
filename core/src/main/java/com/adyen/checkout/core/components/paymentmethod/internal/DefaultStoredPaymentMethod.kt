@@ -8,10 +8,11 @@
 
 package com.adyen.checkout.core.components.paymentmethod.internal
 
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.StoredPaymentMethod
 
 internal data class DefaultStoredPaymentMethod(
     override val id: String,
-    override val type: String,
+    override val type: PaymentMethodType,
     override val name: String,
 ) : StoredPaymentMethod()
