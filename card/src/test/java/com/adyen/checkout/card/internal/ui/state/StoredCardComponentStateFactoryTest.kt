@@ -60,10 +60,10 @@ internal class StoredCardComponentStateFactoryTest {
 
         @Test
         fun `when initial state is created, then detectedCardType cardBrand matches stored brand`() {
-            val brand = CardBrand.VISA.txVariant
+            val brand = CardBrand.VISA.value
             val state = createFactory(brand = brand).createInitialState()
 
-            assertEquals(CardBrand(txVariant = brand), state.detectedCardType?.cardBrand)
+            assertEquals(CardBrand(brand), state.detectedCardType?.cardBrand)
         }
 
         @Test
@@ -143,7 +143,7 @@ internal class StoredCardComponentStateFactoryTest {
         @Test
         fun `when brand is BCMC and storedCVCVisibility is SHOW, then cvcPolicy is HIDDEN`() {
             val state = createFactory(
-                brand = CardBrand.BCMC.txVariant,
+                brand = CardBrand.BCMC.value,
                 storedCVCVisibility = StoredCVCVisibility.SHOW,
             ).createInitialState()
 
@@ -153,7 +153,7 @@ internal class StoredCardComponentStateFactoryTest {
         @Test
         fun `when brand is BCMC and storedCVCVisibility is HIDE, then cvcPolicy is HIDDEN`() {
             val state = createFactory(
-                brand = CardBrand.BCMC.txVariant,
+                brand = CardBrand.BCMC.value,
                 storedCVCVisibility = StoredCVCVisibility.HIDE,
             ).createInitialState()
 
@@ -163,7 +163,7 @@ internal class StoredCardComponentStateFactoryTest {
         @Test
         fun `when brand is not BCMC and storedCVCVisibility is SHOW, then cvcPolicy is REQUIRED`() {
             val state = createFactory(
-                brand = CardBrand.MASTERCARD.txVariant,
+                brand = CardBrand.MASTERCARD.value,
                 storedCVCVisibility = StoredCVCVisibility.SHOW,
             ).createInitialState()
 
@@ -172,7 +172,7 @@ internal class StoredCardComponentStateFactoryTest {
     }
 
     private fun createFactory(
-        brand: String = CardBrand.VISA.txVariant,
+        brand: String = CardBrand.VISA.value,
         storedCVCVisibility: StoredCVCVisibility = StoredCVCVisibility.SHOW,
     ) = StoredCardComponentStateFactory(
         storedPaymentMethod = StoredCardPaymentMethodResponse(

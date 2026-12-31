@@ -51,7 +51,7 @@ internal fun DetectedBrandsList(
     ) {
         when (cardBrandViewState) {
             is CardBrandViewState.Placeholder -> BrandLogo(txVariant = null)
-            is CardBrandViewState.SingleBrand -> BrandLogo(cardBrandViewState.brand.txVariant)
+            is CardBrandViewState.SingleBrand -> BrandLogo(cardBrandViewState.brand.value)
             is CardBrandViewState.DualBrand -> DualBrandLogos(cardBrandViewState.brands)
 
             is CardBrandViewState.SelectableDualBrand -> SelectableDualBrandLogos(
@@ -73,7 +73,7 @@ private fun DualBrandLogos(
     ) {
         brands.forEach { brand ->
             BrandLogo(
-                txVariant = brand.txVariant,
+                txVariant = brand.value,
                 modifier = Modifier.padding(Dimensions.Spacing.ExtraSmall),
             )
         }
@@ -132,7 +132,7 @@ private fun SelectableBrandDisplay(
     val shape = RoundedCornerShape(Dimensions.CornerRadius)
 
     BrandLogo(
-        txVariant = brandItem.brand.txVariant,
+        txVariant = brandItem.brand.value,
         modifier = modifier
             .clip(shape)
             .then(
@@ -188,7 +188,7 @@ internal fun CardBrandsList(
             verticalArrangement = Arrangement.spacedBy(Dimensions.Spacing.ExtraSmall),
         ) {
             for (cardBrand in supportedCardBrandsViewState.supportedCardBrands) {
-                BrandLogo(cardBrand.txVariant)
+                BrandLogo(cardBrand.value)
             }
         }
     }

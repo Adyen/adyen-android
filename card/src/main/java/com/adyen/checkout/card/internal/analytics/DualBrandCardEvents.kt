@@ -21,8 +21,8 @@ internal object DualBrandCardEvents {
     ) = GenericEvents.displayed(
         component = component,
         target = DUAL_BRAND_ANALYTICS_TARGET,
-        brand = selectedBrand.txVariant,
-        configData = mapOf("dualBrands" to brandOptions.joinToString(",") { it.cardBrand.txVariant }),
+        brand = selectedBrand.value,
+        configData = mapOf("dualBrands" to brandOptions.joinToString(",") { it.cardBrand.value }),
     )
 
     fun brandSelected(
@@ -31,7 +31,7 @@ internal object DualBrandCardEvents {
     ) = GenericEvents.selected(
         component = component,
         target = DUAL_BRAND_ANALYTICS_TARGET,
-        brand = selectedBrand.txVariant,
+        brand = selectedBrand.value,
     )
 
     private const val DUAL_BRAND_ANALYTICS_TARGET = "dual_brand_button"

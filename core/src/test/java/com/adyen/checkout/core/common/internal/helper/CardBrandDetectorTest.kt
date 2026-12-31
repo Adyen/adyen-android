@@ -19,7 +19,7 @@ internal class CardBrandDetectorTest {
     fun `when estimate is called with a complete card number, then the matching brand is estimated`() {
         val estimatedBrands = CardBrandDetector.estimate(AMEX_CARD_NUMBER)
 
-        assertEquals(listOf(CardBrand(txVariant = "amex")), estimatedBrands)
+        assertEquals(listOf(CardBrand("amex")), estimatedBrands)
     }
 
     @Test
@@ -28,10 +28,10 @@ internal class CardBrandDetectorTest {
 
         assertEquals(
             listOf(
-                CardBrand(txVariant = "cartebancaire"),
-                CardBrand(txVariant = "dankort"),
-                CardBrand(txVariant = "visa"),
-                CardBrand(txVariant = "visadankort"),
+                CardBrand("cartebancaire"),
+                CardBrand("dankort"),
+                CardBrand("visa"),
+                CardBrand("visadankort"),
             ),
             estimatedBrands,
         )
@@ -48,7 +48,7 @@ internal class CardBrandDetectorTest {
     fun `when estimate is called with a card number of an unknown brand, then that brand is not estimated`() {
         val estimatedBrands = CardBrandDetector.estimate(SODEXO_CARD_NUMBER)
 
-        assertFalse(estimatedBrands.contains(CardBrand(txVariant = "sodexo")))
+        assertFalse(estimatedBrands.contains(CardBrand("sodexo")))
     }
 
     @Test

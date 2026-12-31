@@ -123,11 +123,11 @@ internal class DefaultDetectCardTypeRepository(
     private fun List<DetectedCardType>.toLogString(): String {
         val supportedTypes = filter { it.isSupported }
             .takeIf { it.isNotEmpty() }
-            ?.joinToString(prefix = "[", postfix = "]") { it.cardBrand.txVariant }
+            ?.joinToString(prefix = "[", postfix = "]") { it.cardBrand.value }
 
         val unsupportedTypes = filter { !it.isSupported }
             .takeIf { it.isNotEmpty() }
-            ?.joinToString(prefix = "Unsupported: [", postfix = "]") { it.cardBrand.txVariant }
+            ?.joinToString(prefix = "Unsupported: [", postfix = "]") { it.cardBrand.value }
 
         return listOfNotNull(supportedTypes, unsupportedTypes)
             .takeIf { it.isNotEmpty() }

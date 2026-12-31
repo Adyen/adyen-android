@@ -222,7 +222,7 @@ internal class PaymentMethodListViewModel(
             is CardPaymentMethodResponse -> {
                 val cardConfiguration = checkoutParams.getConfiguration<CardConfiguration>()
                 getSupportedCardBrands(cardConfiguration, response)
-                    .map { it.txVariant }
+                    .map { it.value }
                     .filterNot { isHiddenCardType(it) }
             }
 

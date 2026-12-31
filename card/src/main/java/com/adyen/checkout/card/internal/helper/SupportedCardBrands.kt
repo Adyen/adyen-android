@@ -32,5 +32,5 @@ public fun getSupportedCardBrands(
         return configuredCardBrands
     }
     adyenLog(CheckoutLogLevel.VERBOSE, TAG) { "Reading supportedCardBrands from API brands" }
-    return paymentMethod?.brands.orEmpty().map { CardBrand(txVariant = it) }
+    return paymentMethod?.brands.orEmpty().map { CardBrand(it) }
 }
