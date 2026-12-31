@@ -78,8 +78,7 @@ internal class NetworkCardBrandDetectionService(
                 // in the future this flag should come directly from the backend
                 isHidden = isHiddenCardType(brandResponse.brand),
                 // in the future this flag should come directly from the backend
-                isShopperSelectionAllowedInDualBranded = brandResponse.brand
-                    in SUPPORTED_CARD_BRANDS_FOR_DUAL_BRANDED_SELECTION,
+                isShopperSelectionAllowedInDualBranded = cardBrand in SUPPORTED_CARD_BRANDS_FOR_DUAL_BRANDED_SELECTION,
                 panLength = brandResponse.panLength,
                 paymentMethodVariant = brandResponse.paymentMethodVariant,
                 localizedBrand = brandResponse.localizedBrand,
@@ -92,6 +91,6 @@ internal class NetworkCardBrandDetectionService(
             CardBrand.CARTE_BANCAIRE,
             CardBrand.BCMC,
             CardBrand.DANKORT,
-        ).map { it.value }
+        )
     }
 }
