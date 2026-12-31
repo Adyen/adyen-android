@@ -9,6 +9,7 @@ package com.adyen.checkout.core.action.data
 
 import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.common.internal.model.getStringOrNull
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
@@ -16,7 +17,7 @@ import org.json.JSONObject
 public data class Threeds2Action(
     override val type: ActionType,
     override val paymentData: String?,
-    override val paymentMethodType: String?,
+    override val paymentMethodType: PaymentMethodType?,
     val token: String?,
     val subtype: String?,
     val authorisationToken: String?,
@@ -35,7 +36,7 @@ public data class Threeds2Action(
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type.value)
                     putOpt(PAYMENT_DATA, modelObject.paymentData)
-                    putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType)
+                    putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType?.value)
                     putOpt(TOKEN, modelObject.token)
                     putOpt(SUBTYPE, modelObject.subtype)
                     putOpt(AUTHORISATION_TOKEN, modelObject.authorisationToken)
@@ -49,7 +50,7 @@ public data class Threeds2Action(
                     subtype = jsonObject.getStringOrNull(SUBTYPE),
                     authorisationToken = jsonObject.getStringOrNull(AUTHORISATION_TOKEN),
                     paymentData = jsonObject.getStringOrNull(PAYMENT_DATA),
-                    paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE),
+                    paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE)?.let(::PaymentMethodType),
                 )
             }
         }

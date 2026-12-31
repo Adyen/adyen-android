@@ -8,6 +8,7 @@
 package com.adyen.checkout.core.action.data
 
 import com.adyen.checkout.core.common.internal.model.getStringOrNull
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
@@ -15,7 +16,7 @@ import org.json.JSONObject
 public data class RedirectAction(
     override val type: ActionType,
     override val paymentData: String?,
-    override val paymentMethodType: String?,
+    override val paymentMethodType: PaymentMethodType?,
     val method: String?,
     val url: String?,
     val nativeRedirectData: String?,
@@ -33,7 +34,7 @@ public data class RedirectAction(
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type.value)
                     putOpt(PAYMENT_DATA, modelObject.paymentData)
-                    putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType)
+                    putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType?.value)
                     putOpt(METHOD, modelObject.method)
                     putOpt(URL, modelObject.url)
                     putOpt(NATIVE_REDIRECT_DATA, modelObject.nativeRedirectData)
@@ -44,7 +45,7 @@ public data class RedirectAction(
                 return RedirectAction(
                     type = ActionType(jsonObject.getString(TYPE)),
                     paymentData = jsonObject.getStringOrNull(PAYMENT_DATA),
-                    paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE),
+                    paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE)?.let(::PaymentMethodType),
                     method = jsonObject.getStringOrNull(METHOD),
                     url = jsonObject.getStringOrNull(URL),
                     nativeRedirectData = jsonObject.getStringOrNull(NATIVE_REDIRECT_DATA),

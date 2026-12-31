@@ -8,6 +8,7 @@
 package com.adyen.checkout.core.action.data
 
 import com.adyen.checkout.core.common.internal.model.getStringOrNull
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 
@@ -15,7 +16,7 @@ import org.json.JSONObject
 public data class AwaitAction(
     override val type: ActionType,
     override val paymentData: String?,
-    override val paymentMethodType: String?,
+    override val paymentMethodType: PaymentMethodType?,
     val url: String?,
 ) : Action() {
 
@@ -29,7 +30,7 @@ public data class AwaitAction(
                 return JSONObject().apply {
                     putOpt(TYPE, modelObject.type.value)
                     putOpt(PAYMENT_DATA, modelObject.paymentData)
-                    putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType)
+                    putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType?.value)
                     putOpt(URL, modelObject.url)
                 }
             }
@@ -38,7 +39,7 @@ public data class AwaitAction(
                 return AwaitAction(
                     type = ActionType(jsonObject.getString(TYPE)),
                     paymentData = jsonObject.getStringOrNull(PAYMENT_DATA),
-                    paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE),
+                    paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE)?.let(::PaymentMethodType),
                     url = jsonObject.getStringOrNull(URL),
                 )
             }

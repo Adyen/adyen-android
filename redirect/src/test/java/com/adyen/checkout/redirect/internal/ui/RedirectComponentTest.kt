@@ -15,6 +15,7 @@ import com.adyen.checkout.core.action.internal.ActionComponentEvent
 import com.adyen.checkout.core.analytics.internal.ErrorEvent
 import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.error.internal.HttpError
 import com.adyen.checkout.core.redirect.internal.RedirectHandler
@@ -78,7 +79,7 @@ internal class RedirectComponentTest(
 
             // THEN
             val expectedEvent = GenericEvents.action(
-                component = TEST_PAYMENT_METHOD_TYPE,
+                component = TEST_PAYMENT_METHOD_TYPE.value,
                 subType = TEST_ACTION_TYPE.value,
             )
             analyticsManager.assertLastEventEquals(expectedEvent)
@@ -154,7 +155,7 @@ internal class RedirectComponentTest(
 
             // THEN
             val expectedEvent = GenericEvents.error(
-                component = TEST_PAYMENT_METHOD_TYPE,
+                component = TEST_PAYMENT_METHOD_TYPE.value,
                 event = ErrorEvent.REDIRECT_PARSE_FAILED,
             )
             analyticsManager.assertHasEventEquals(expectedEvent)
@@ -177,7 +178,7 @@ internal class RedirectComponentTest(
 
             // THEN
             val expectedEvent = GenericEvents.error(
-                component = TEST_PAYMENT_METHOD_TYPE,
+                component = TEST_PAYMENT_METHOD_TYPE.value,
                 event = ErrorEvent.REDIRECT_FAILED,
             )
             analyticsManager.assertLastEventEquals(expectedEvent)
@@ -298,7 +299,7 @@ internal class RedirectComponentTest(
 
                 // THEN
                 val expectedEvent = GenericEvents.error(
-                    component = TEST_PAYMENT_METHOD_TYPE,
+                    component = TEST_PAYMENT_METHOD_TYPE.value,
                     event = ErrorEvent.API_NATIVE_REDIRECT,
                 )
                 analyticsManager.assertHasEventEquals(expectedEvent)
@@ -353,7 +354,7 @@ internal class RedirectComponentTest(
 
                 // THEN
                 val expectedEvent = GenericEvents.error(
-                    component = TEST_PAYMENT_METHOD_TYPE,
+                    component = TEST_PAYMENT_METHOD_TYPE.value,
                     event = ErrorEvent.API_NATIVE_REDIRECT,
                 )
                 analyticsManager.assertHasEventEquals(expectedEvent)
@@ -402,7 +403,7 @@ internal class RedirectComponentTest(
 
     private fun redirectAction(
         type: ActionType = TEST_ACTION_TYPE,
-        paymentMethodType: String? = null,
+        paymentMethodType: PaymentMethodType? = null,
         paymentData: String? = null,
         nativeRedirectData: String? = null,
     ) = RedirectAction(
@@ -416,7 +417,7 @@ internal class RedirectComponentTest(
 
     companion object {
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfgh"
-        private const val TEST_PAYMENT_METHOD_TYPE = "TEST_PAYMENT_METHOD_TYPE"
+        private val TEST_PAYMENT_METHOD_TYPE = PaymentMethodType("TEST_PAYMENT_METHOD_TYPE")
         private val TEST_ACTION_TYPE = ActionType("TEST_ACTION_TYPE")
     }
 }

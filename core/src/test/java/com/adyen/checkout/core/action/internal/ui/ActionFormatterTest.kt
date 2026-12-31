@@ -17,7 +17,7 @@ internal class ActionFormatterTest {
 
     @Test
     fun `when the action belongs to a card, then the generic card logo is used`() {
-        val action = createAction(paymentMethodType = PaymentMethodType.SCHEME.value)
+        val action = createAction(paymentMethodType = PaymentMethodType.SCHEME)
 
         assertEquals("card", ActionFormatter.getIcon(action))
     }
@@ -25,14 +25,14 @@ internal class ActionFormatterTest {
     // Card-like, but it has a logo of its own, so it must not be swapped for the generic card one.
     @Test
     fun `when the action belongs to bcmc, then its own logo is used`() {
-        val action = createAction(paymentMethodType = PaymentMethodType.BCMC.value)
+        val action = createAction(paymentMethodType = PaymentMethodType.BCMC)
 
         assertEquals("bcmc", ActionFormatter.getIcon(action))
     }
 
     @Test
     fun `when the action belongs to any other payment method, then its own logo is used`() {
-        val action = createAction(paymentMethodType = PaymentMethodType.IDEAL.value)
+        val action = createAction(paymentMethodType = PaymentMethodType.IDEAL)
 
         assertEquals("ideal", ActionFormatter.getIcon(action))
     }
@@ -44,7 +44,7 @@ internal class ActionFormatterTest {
         assertEquals("", ActionFormatter.getIcon(action))
     }
 
-    private fun createAction(paymentMethodType: String?) = RedirectAction(
+    private fun createAction(paymentMethodType: PaymentMethodType?) = RedirectAction(
         type = RedirectAction.ACTION_TYPE,
         paymentData = null,
         paymentMethodType = paymentMethodType,

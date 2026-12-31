@@ -8,6 +8,7 @@
 package com.adyen.checkout.core.action.data
 
 import com.adyen.checkout.core.common.internal.model.ModelObject
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.core.error.CheckoutException
 import org.json.JSONObject
@@ -24,7 +25,7 @@ import org.json.JSONObject
 public abstract class Action internal constructor() : ModelObject() {
     public abstract val type: ActionType
     public abstract val paymentData: String?
-    public abstract val paymentMethodType: String?
+    public abstract val paymentMethodType: PaymentMethodType?
 
     public companion object {
         public const val TYPE: String = "type"

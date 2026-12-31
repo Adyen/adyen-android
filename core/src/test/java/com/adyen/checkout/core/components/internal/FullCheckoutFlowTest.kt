@@ -220,7 +220,7 @@ internal class FullCheckoutFlowTest(
                 val action = TestAction(
                     type = ActionType.REDIRECT,
                     paymentData = "test_data",
-                    paymentMethodType = "scheme",
+                    paymentMethodType = PaymentMethodType.SCHEME,
                 )
                 whenever(componentRequestDispatcher.submit(any())) doReturn SubmitResult.Action(action)
 
@@ -250,7 +250,7 @@ internal class FullCheckoutFlowTest(
             val action = TestAction(
                 type = ActionType.REDIRECT,
                 paymentData = "test_data",
-                paymentMethodType = "scheme",
+                paymentMethodType = PaymentMethodType.SCHEME,
             )
             whenever(componentRequestDispatcher.submit(any())) doReturn SubmitResult.Action(action)
 

@@ -78,7 +78,7 @@ constructor(
 
     override fun handleAction() {
         val event = GenericEvents.action(
-            component = action.paymentMethodType.orEmpty(),
+            component = action.paymentMethodType?.value.orEmpty(),
             subType = action.type.value,
         )
         analyticsManager.trackEvent(event)
@@ -122,7 +122,7 @@ constructor(
             }
         } catch (e: InternalCheckoutError) {
             val event = GenericEvents.error(
-                component = action.paymentMethodType.orEmpty(),
+                component = action.paymentMethodType?.value.orEmpty(),
                 event = ErrorEvent.REDIRECT_PARSE_FAILED,
             )
             analyticsManager.trackEvent(event)
@@ -155,7 +155,7 @@ constructor(
 
     private fun emitError(error: InternalCheckoutError) {
         val event = GenericEvents.error(
-            component = action.paymentMethodType.orEmpty(),
+            component = action.paymentMethodType?.value.orEmpty(),
             event = ErrorEvent.REDIRECT_FAILED,
         )
         analyticsManager.trackEvent(event)
@@ -174,7 +174,7 @@ constructor(
 
     private fun trackNativeRedirectError(message: String) {
         val event = GenericEvents.error(
-            component = action.paymentMethodType.orEmpty(),
+            component = action.paymentMethodType?.value.orEmpty(),
             event = ErrorEvent.API_NATIVE_REDIRECT,
             message = message,
         )

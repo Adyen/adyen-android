@@ -663,7 +663,7 @@ constructor(
 
     private fun trackActionEvent(action: Action, message: String) {
         val event = GenericEvents.action(
-            component = action.paymentMethodType.orEmpty(),
+            component = action.paymentMethodType?.value.orEmpty(),
             subType = action.type.value,
             message = message,
         )

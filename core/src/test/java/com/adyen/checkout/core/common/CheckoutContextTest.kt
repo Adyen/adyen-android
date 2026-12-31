@@ -12,6 +12,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
@@ -79,7 +80,7 @@ internal class CheckoutContextTest {
             action = RedirectAction(
                 type = ActionType.REDIRECT,
                 paymentData = "payment-data",
-                paymentMethodType = "scheme",
+                paymentMethodType = PaymentMethodType.SCHEME,
                 method = null,
                 url = null,
                 nativeRedirectData = null,

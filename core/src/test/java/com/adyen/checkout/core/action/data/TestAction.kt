@@ -8,11 +8,12 @@
 
 package com.adyen.checkout.core.action.data
 
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class TestAction(
     override val type: ActionType = ActionType("test"),
     override val paymentData: String? = null,
-    override val paymentMethodType: String? = null,
+    override val paymentMethodType: PaymentMethodType? = null,
 ) : Action()
