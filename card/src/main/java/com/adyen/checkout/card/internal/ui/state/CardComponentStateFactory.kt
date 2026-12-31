@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.card.internal.ui.state
 
+import com.adyen.checkout.card.internal.ui.model.BillingAddressParams
 import com.adyen.checkout.card.internal.ui.model.CVCVisibility
 import com.adyen.checkout.card.internal.ui.model.CardComponentParams
 import com.adyen.checkout.card.internal.ui.model.InstallmentModel
@@ -36,18 +37,14 @@ internal class CardComponentStateFactory(
                 requirementPolicy = getSecurityCodeRequirementPolicy(),
             ),
             holderName = getHolderName(),
-            socialSecurityNumber = TextInputComponentState(
-                requirementPolicy = getSocialSecurityNumberRequirementPolicy(),
-            ),
+            socialSecurityNumber = getSocialSecurityNumber(),
             kcpBirthDateOrTaxNumber = TextInputComponentState(
                 requirementPolicy = getKcpBirthDateOrTaxNumberRequirementPolicy(),
             ),
             kcpCardPassword = TextInputComponentState(
                 requirementPolicy = getKcpCardPasswordRequirementPolicy(),
             ),
-            postalCode = TextInputComponentState(
-                requirementPolicy = componentParams.billingAddressParams.getPostalCodeRequirementPolicy(),
-            ),
+            postalCode = getPostalCode(),
             billingAddress = BillingAddressState(
                 isVisible = componentParams.billingAddressParams.isBillingAddressVisible(),
                 address = PickerInputComponentState(),
@@ -89,6 +86,34 @@ internal class CardComponentStateFactory(
         val prefilled = holderName.copy(text = prefilledHolderName)
         val isValid = CardValidationUtils.validateHolderName(prefilled) == CardHolderNameValidation.VALID
         return if (isValid) prefilled else holderName
+    }
+
+    /** The prefilled social security number is only used when it is valid for the social security number field. */
+    private fun getSocialSecurityNumber(): TextInputComponentState {
+        val socialSecurityNumber = TextInputComponentState(
+            requirementPolicy = getSocialSecurityNumberRequirementPolicy(),
+        )
+        val prefilledNumber = componentParams.prefillParams?.socialSecurityNumber
+        val isShown = componentParams.socialSecurityNumberVisibility == CheckoutFieldVisibility.SHOW
+        if (prefilledNumber == null || !isShown) return socialSecurityNumber
+
+        val prefilled = socialSecurityNumber.copy(text = prefilledNumber)
+        val validation = CardValidationUtils.validateSocialSecurityNumber(prefilled)
+        return if (validation == CardSocialSecurityNumberValidation.VALID) prefilled else socialSecurityNumber
+    }
+
+    /** The prefilled postal code is only used when it is valid for the postal code field. */
+    private fun getPostalCode(): TextInputComponentState {
+        val billingAddressParams = componentParams.billingAddressParams
+        val postalCode = TextInputComponentState(
+            requirementPolicy = billingAddressParams.getPostalCodeRequirementPolicy(),
+        )
+        val prefilledPostalCode = componentParams.prefillParams?.postalCode
+        if (prefilledPostalCode == null || billingAddressParams !is BillingAddressParams.PostalCode) return postalCode
+
+        val prefilled = postalCode.copy(text = prefilledPostalCode)
+        val isValid = CardValidationUtils.validatePostalCode(prefilled) == CardPostalCodeValidation.VALID
+        return if (isValid) prefilled else postalCode
     }
 
     private fun getSocialSecurityNumberRequirementPolicy(): RequirementPolicy =
