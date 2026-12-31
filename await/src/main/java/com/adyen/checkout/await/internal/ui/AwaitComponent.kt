@@ -81,7 +81,7 @@ internal class AwaitComponent(
 
         val event = GenericEvents.action(
             component = action.paymentMethodType.orEmpty(),
-            subType = action.type,
+            subType = action.type.value,
         )
         analyticsManager.trackEvent(event)
 

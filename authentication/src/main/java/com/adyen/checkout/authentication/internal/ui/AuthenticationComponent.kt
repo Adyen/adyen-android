@@ -664,7 +664,7 @@ constructor(
     private fun trackActionEvent(action: Action, message: String) {
         val event = GenericEvents.action(
             component = action.paymentMethodType.orEmpty(),
-            subType = action.type,
+            subType = action.type.value,
             message = message,
         )
         analyticsManager.trackEvent(event)

@@ -8,6 +8,7 @@
 
 package com.adyen.checkout.core.components.internal
 
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.TestAction
 import com.adyen.checkout.core.action.internal.ActionComponent
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -59,7 +60,7 @@ internal class ActionOnlyCheckoutFlowTest(
     }
 
     private fun createAction() = TestAction(
-        type = "redirect",
+        type = ActionType.REDIRECT,
         paymentData = "test_data",
         paymentMethodType = "scheme",
     )

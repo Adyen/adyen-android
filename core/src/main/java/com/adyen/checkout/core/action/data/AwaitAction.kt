@@ -13,21 +13,21 @@ import org.json.JSONObject
 
 @Parcelize
 public data class AwaitAction(
-    override val type: String,
+    override val type: ActionType,
     override val paymentData: String?,
     override val paymentMethodType: String?,
     val url: String?,
 ) : Action() {
 
     public companion object {
-        public const val ACTION_TYPE: String = ActionTypes.AWAIT
+        public val ACTION_TYPE: ActionType = ActionType.AWAIT
         private const val URL = "url"
 
         @JvmField
         public val SERIALIZER: Serializer<AwaitAction> = object : Serializer<AwaitAction>() {
             override fun serialize(modelObject: AwaitAction): JSONObject {
                 return JSONObject().apply {
-                    putOpt(TYPE, modelObject.type)
+                    putOpt(TYPE, modelObject.type.value)
                     putOpt(PAYMENT_DATA, modelObject.paymentData)
                     putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType)
                     putOpt(URL, modelObject.url)
@@ -36,7 +36,7 @@ public data class AwaitAction(
 
             override fun deserialize(jsonObject: JSONObject): AwaitAction {
                 return AwaitAction(
-                    type = jsonObject.getString(TYPE),
+                    type = ActionType(jsonObject.getString(TYPE)),
                     paymentData = jsonObject.getStringOrNull(PAYMENT_DATA),
                     paymentMethodType = jsonObject.getStringOrNull(PAYMENT_METHOD_TYPE),
                     url = jsonObject.getStringOrNull(URL),

@@ -12,6 +12,7 @@ import androidx.annotation.RestrictTo
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.SavedStateHandle
 import com.adyen.checkout.core.action.data.Action
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.analytics.internal.AnalyticsManager
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.error.internal.GenericError
@@ -21,10 +22,10 @@ import java.util.concurrent.ConcurrentHashMap
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 public object ActionComponentProvider {
 
-    private val factories = ConcurrentHashMap<String, ActionFactory<*, *>>()
+    private val factories = ConcurrentHashMap<ActionType, ActionFactory<*, *>>()
 
     public fun register(
-        actionType: String,
+        actionType: ActionType,
         factory: ActionFactory<*, *>,
     ) {
         factories[actionType] = factory
@@ -46,7 +47,7 @@ public object ActionComponentProvider {
             params = params,
             savedStateHandle = savedStateHandle,
         ) ?: throw GenericError(
-            "Action type '${action.type}' is not supported. " +
+            "Action type '${action.type.value}' is not supported. " +
                 "Ensure the corresponding module is included in your build dependencies.",
         )
     }

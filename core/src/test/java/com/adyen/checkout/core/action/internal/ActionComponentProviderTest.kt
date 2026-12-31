@@ -10,6 +10,7 @@ package com.adyen.checkout.core.action.internal
 
 import androidx.lifecycle.SavedStateHandle
 import com.adyen.checkout.core.action.data.Action
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.TestAction
 import com.adyen.checkout.core.analytics.internal.AnalyticsManager
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
@@ -57,7 +58,7 @@ internal class ActionComponentProviderTest {
         // Submit all registration tasks to the thread pool
         for (i in 0 until totalRegistrations) {
             executor.submit {
-                ActionComponentProvider.register("actionType_$i", factory)
+                ActionComponentProvider.register(ActionType("actionType_$i"), factory)
             }
         }
 
@@ -77,11 +78,11 @@ internal class ActionComponentProviderTest {
                 actionComponent = secondaryComponent,
             )
 
-            ActionComponentProvider.register("actionType", factory)
-            ActionComponentProvider.register("actionType", secondaryFactory)
+            ActionComponentProvider.register(ActionType("actionType"), factory)
+            ActionComponentProvider.register(ActionType("actionType"), secondaryFactory)
 
             val actualComponent = ActionComponentProvider.get(
-                action = TestAction(type = "actionType"),
+                action = TestAction(type = ActionType("actionType")),
                 coroutineScope = this,
                 analyticsManager = TestAnalyticsManager(),
                 params = generateCheckoutParams(),
@@ -94,8 +95,8 @@ internal class ActionComponentProviderTest {
 
     @Test
     fun `when register is called for different actionTypes, then all factories are stored`() {
-        ActionComponentProvider.register("actionType_one", factory)
-        ActionComponentProvider.register("actionType_two", factory)
+        ActionComponentProvider.register(ActionType("actionType_one"), factory)
+        ActionComponentProvider.register(ActionType("actionType_two"), factory)
 
         assertEquals(2, ActionComponentProvider.getFactoriesCount())
     }
@@ -103,10 +104,10 @@ internal class ActionComponentProviderTest {
     @Test
     fun `when get is called for a registered factory, then the correct component is returned`() =
         runTest {
-            ActionComponentProvider.register("actionType", factory)
+            ActionComponentProvider.register(ActionType("actionType"), factory)
 
             val actualComponent = ActionComponentProvider.get(
-                action = TestAction(type = "actionType"),
+                action = TestAction(type = ActionType("actionType")),
                 coroutineScope = this,
                 analyticsManager = TestAnalyticsManager(),
                 params = generateCheckoutParams(),
@@ -120,7 +121,7 @@ internal class ActionComponentProviderTest {
     fun `when get is called for an unregistered factory, then an error is thrown`() = runTest {
         assertThrows<GenericError> {
             ActionComponentProvider.get(
-                action = TestAction(type = "unregistered_actionType"),
+                action = TestAction(type = ActionType("unregistered_actionType")),
                 coroutineScope = this,
                 analyticsManager = TestAnalyticsManager(),
                 params = generateCheckoutParams(),
@@ -131,8 +132,8 @@ internal class ActionComponentProviderTest {
 
     @Test
     fun `when clear is called, then all factories are removed`() {
-        ActionComponentProvider.register("actionType_one", factory)
-        ActionComponentProvider.register("actionType_two", factory)
+        ActionComponentProvider.register(ActionType("actionType_one"), factory)
+        ActionComponentProvider.register(ActionType("actionType_two"), factory)
         assertEquals(2, ActionComponentProvider.getFactoriesCount())
 
         ActionComponentProvider.clear()

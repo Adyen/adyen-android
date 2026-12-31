@@ -10,6 +10,7 @@ package com.adyen.checkout.core.components.internal
 
 import androidx.lifecycle.SavedStateHandle
 import com.adyen.checkout.core.action.data.Action
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.TestAction
 import com.adyen.checkout.core.action.internal.ActionComponent
 import com.adyen.checkout.core.action.internal.ActionComponentProvider
@@ -409,7 +410,7 @@ internal class CheckoutControllerFactoryTest {
 
     companion object {
         private const val TEST_PAYMENT_METHOD_TYPE = "test_payment_method"
-        private const val TEST_ACTION_TYPE = "test_action"
+        private val TEST_ACTION_TYPE = ActionType("test_action")
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfghjklzxcvbnmqwerty"
         private val TEST_PAYMENT_METHOD_RESPONSE = GenericPaymentMethodResponse(
             id = "test-id",

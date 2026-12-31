@@ -15,6 +15,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.action.data.ActionComponentData
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.TestAction
 import com.adyen.checkout.core.action.internal.ActionComponent
 import com.adyen.checkout.core.action.internal.ActionComponentEvent
@@ -132,7 +133,7 @@ internal class ActionHandlerTest(
         fun `when the action type is not registered, then failure is called on the dispatcher`() {
             val actionHandler = createActionHandler()
 
-            actionHandler.handleAction(TestAction(type = "unregistered_actionType"))
+            actionHandler.handleAction(TestAction(type = ActionType("unregistered_actionType")))
 
             val captor = argumentCaptor<CheckoutError>()
             verify(componentRequestDispatcher).failure(captor.capture())
@@ -150,7 +151,7 @@ internal class ActionHandlerTest(
         fun `when the action type is not registered, then actionComponent stays null`() {
             val actionHandler = createActionHandler()
 
-            actionHandler.handleAction(TestAction(type = "unregistered_actionType"))
+            actionHandler.handleAction(TestAction(type = ActionType("unregistered_actionType")))
 
             assertNull(actionHandler.actionComponent)
         }
@@ -160,7 +161,7 @@ internal class ActionHandlerTest(
             val actionHandler = createActionHandler()
             actionHandler.handleAction(TestAction(type = TEST_ACTION_TYPE))
 
-            actionHandler.handleAction(TestAction(type = "unregistered_actionType"))
+            actionHandler.handleAction(TestAction(type = ActionType("unregistered_actionType")))
 
             assertNull(actionHandler.actionComponent)
         }
@@ -173,7 +174,7 @@ internal class ActionHandlerTest(
 
         @ParameterizedTest
         @ValueSource(strings = ["redirect", "nativeRedirect", "threeDS2", "sdk", "qrCode", "await", "voucher"])
-        fun `when handleAction is called, then onAction is called with the action type`(actionType: String) {
+        fun `when handleAction is called, then onAction is called with the action type`(actionType: ActionType) {
             registerTestFactory(actionType)
             val actionHandler = createActionHandler(onAction = { capturedActions += it })
 
@@ -212,7 +213,7 @@ internal class ActionHandlerTest(
         fun `when the action type is not registered, then onAction is not called`() {
             val actionHandler = createActionHandler(onAction = { capturedActions += it })
 
-            actionHandler.handleAction(TestAction(type = "unregistered_actionType"))
+            actionHandler.handleAction(TestAction(type = ActionType("unregistered_actionType")))
 
             assertEquals(emptyList<ActionData>(), capturedActions)
         }
@@ -310,7 +311,7 @@ internal class ActionHandlerTest(
         )
     }
 
-    private fun registerTestFactory(actionType: String = TEST_ACTION_TYPE) {
+    private fun registerTestFactory(actionType: ActionType = TEST_ACTION_TYPE) {
         ActionComponentProvider.register(
             actionType,
             object : ActionFactory<Action, ActionComponent> {
@@ -391,7 +392,7 @@ internal class ActionHandlerTest(
     }
 
     companion object {
-        private const val TEST_ACTION_TYPE = "test_action"
-        private const val RETURNING_ACTION_TYPE = "returning_action"
+        private val TEST_ACTION_TYPE = ActionType("test_action")
+        private val RETURNING_ACTION_TYPE = ActionType("returning_action")
     }
 }

@@ -9,7 +9,7 @@
 package com.adyen.checkout.dropin.internal.ui
 
 import com.adyen.checkout.core.action.data.ActionData
-import com.adyen.checkout.core.action.data.ActionTypes
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.TestCheckoutContext
@@ -168,7 +168,7 @@ internal class DropInControllerProviderTest {
 
     @Test
     fun `when a redirect starts, then the redirect configuration is checked before the action is passed on`() {
-        listOf(ActionTypes.REDIRECT, ActionTypes.NATIVE_REDIRECT).forEach { type ->
+        listOf(ActionType.REDIRECT, ActionType.NATIVE_REDIRECT).forEach { type ->
             val checker = mock<RedirectConfigurationChecker>()
             val onAction = mock<(ActionData) -> Unit>()
             val actionData = ActionData(type)
@@ -186,7 +186,7 @@ internal class DropInControllerProviderTest {
     fun `when another action starts, then the redirect configuration is not checked and the action is passed on`() {
         val checker = mock<RedirectConfigurationChecker>()
         val onAction = mock<(ActionData) -> Unit>()
-        val actionData = ActionData(ActionTypes.THREEDS2)
+        val actionData = ActionData(ActionType.THREEDS2)
 
         withRedirectConfigurationCheck(checker, onAction)(actionData)
 

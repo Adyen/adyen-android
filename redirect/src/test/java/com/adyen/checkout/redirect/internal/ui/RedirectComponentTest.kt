@@ -9,7 +9,7 @@
 package com.adyen.checkout.redirect.internal.ui
 
 import android.content.Intent
-import com.adyen.checkout.core.action.data.ActionTypes
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.RedirectAction
 import com.adyen.checkout.core.action.internal.ActionComponentEvent
 import com.adyen.checkout.core.analytics.internal.ErrorEvent
@@ -79,7 +79,7 @@ internal class RedirectComponentTest(
             // THEN
             val expectedEvent = GenericEvents.action(
                 component = TEST_PAYMENT_METHOD_TYPE,
-                subType = TEST_ACTION_TYPE,
+                subType = TEST_ACTION_TYPE.value,
             )
             analyticsManager.assertLastEventEquals(expectedEvent)
         }
@@ -95,7 +95,7 @@ internal class RedirectComponentTest(
             whenever(redirectHandler.parseRedirectResult(anyOrNull())) doReturn expectedDetails
             val component = createComponent(
                 action = redirectAction(
-                    type = ActionTypes.REDIRECT,
+                    type = ActionType.REDIRECT,
                     paymentData = "testPaymentData",
                 ),
             )
@@ -121,7 +121,7 @@ internal class RedirectComponentTest(
             whenever(redirectHandler.parseRedirectResult(anyOrNull())) doAnswer { throw error }
             val component = createComponent(
                 action = redirectAction(
-                    type = ActionTypes.REDIRECT,
+                    type = ActionType.REDIRECT,
                     paymentData = "paymentData",
                 ),
             )
@@ -145,7 +145,7 @@ internal class RedirectComponentTest(
             val component = createComponent(
                 action = redirectAction(
                     paymentMethodType = TEST_PAYMENT_METHOD_TYPE,
-                    type = ActionTypes.REDIRECT,
+                    type = ActionType.REDIRECT,
                 ),
             )
 
@@ -168,7 +168,7 @@ internal class RedirectComponentTest(
             val component = createComponent(
                 action = redirectAction(
                     paymentMethodType = TEST_PAYMENT_METHOD_TYPE,
-                    type = ActionTypes.REDIRECT,
+                    type = ActionType.REDIRECT,
                 ),
             )
 
@@ -200,7 +200,7 @@ internal class RedirectComponentTest(
                 whenever(redirectHandler.parseRedirectResult(anyOrNull())) doReturn redirectResult
                 val component = createComponent(
                     action = redirectAction(
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testNativeData",
                     ),
                 )
@@ -231,7 +231,7 @@ internal class RedirectComponentTest(
                 whenever(redirectHandler.parseRedirectResult(anyOrNull())) doReturn redirectResult
                 val component = createComponent(
                     action = redirectAction(
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testNativeData",
                     ),
                 )
@@ -259,7 +259,7 @@ internal class RedirectComponentTest(
                 val component = createComponent(
                     action = redirectAction(
                         paymentMethodType = TEST_PAYMENT_METHOD_TYPE,
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testData",
                     ),
                 )
@@ -287,7 +287,7 @@ internal class RedirectComponentTest(
                 val component = createComponent(
                     action = redirectAction(
                         paymentMethodType = TEST_PAYMENT_METHOD_TYPE,
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testData",
                     ),
                 )
@@ -315,7 +315,7 @@ internal class RedirectComponentTest(
                 val component = createComponent(
                     action = redirectAction(
                         paymentMethodType = TEST_PAYMENT_METHOD_TYPE,
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testData",
                     ),
                 )
@@ -342,7 +342,7 @@ internal class RedirectComponentTest(
                 val component = createComponent(
                     action = redirectAction(
                         paymentMethodType = TEST_PAYMENT_METHOD_TYPE,
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testData",
                     ),
                 )
@@ -369,7 +369,7 @@ internal class RedirectComponentTest(
                 whenever(redirectHandler.parseRedirectResult(anyOrNull())) doReturn JSONObject()
                 val component = createComponent(
                     action = redirectAction(
-                        type = ActionTypes.NATIVE_REDIRECT,
+                        type = ActionType.NATIVE_REDIRECT,
                         nativeRedirectData = "testData",
                     ),
                 )
@@ -401,7 +401,7 @@ internal class RedirectComponentTest(
     }
 
     private fun redirectAction(
-        type: String = TEST_ACTION_TYPE,
+        type: ActionType = TEST_ACTION_TYPE,
         paymentMethodType: String? = null,
         paymentData: String? = null,
         nativeRedirectData: String? = null,
@@ -417,6 +417,6 @@ internal class RedirectComponentTest(
     companion object {
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfgh"
         private const val TEST_PAYMENT_METHOD_TYPE = "TEST_PAYMENT_METHOD_TYPE"
-        private const val TEST_ACTION_TYPE = "TEST_ACTION_TYPE"
+        private val TEST_ACTION_TYPE = ActionType("TEST_ACTION_TYPE")
     }
 }

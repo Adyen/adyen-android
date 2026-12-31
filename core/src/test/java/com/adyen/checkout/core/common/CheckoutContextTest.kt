@@ -6,6 +6,7 @@
 
 package com.adyen.checkout.core.common
 
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.RedirectAction
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
@@ -76,7 +77,7 @@ internal class CheckoutContextTest {
     fun `when action only context is used then paymentMethods is empty`() {
         val context = CheckoutContext.ActionOnly(
             action = RedirectAction(
-                type = "redirect",
+                type = ActionType.REDIRECT,
                 paymentData = "payment-data",
                 paymentMethodType = "scheme",
                 method = null,

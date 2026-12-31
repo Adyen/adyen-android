@@ -12,7 +12,7 @@ import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.adyen.checkout.core.action.data.ActionComponentData
-import com.adyen.checkout.core.action.data.ActionTypes
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.RedirectAction
 import com.adyen.checkout.core.action.internal.ActionComponent
 import com.adyen.checkout.core.action.internal.ActionComponentEvent
@@ -79,7 +79,7 @@ constructor(
     override fun handleAction() {
         val event = GenericEvents.action(
             component = action.paymentMethodType.orEmpty(),
-            subType = action.type,
+            subType = action.type.value,
         )
         analyticsManager.trackEvent(event)
 
@@ -89,7 +89,7 @@ constructor(
 
     private fun initState() {
         when (action.type) {
-            ActionTypes.NATIVE_REDIRECT -> {
+            ActionType.NATIVE_REDIRECT -> {
                 nativeRedirectData = action.nativeRedirectData
             }
 
@@ -112,7 +112,7 @@ constructor(
         try {
             val details = redirectHandler.parseRedirectResult(intent.data)
             when {
-                action.type == ActionTypes.NATIVE_REDIRECT -> {
+                action.type == ActionType.NATIVE_REDIRECT -> {
                     handleNativeRedirect(nativeRedirectData, details)
                 }
 

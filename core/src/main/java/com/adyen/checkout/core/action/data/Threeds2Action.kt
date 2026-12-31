@@ -14,7 +14,7 @@ import org.json.JSONObject
 
 @Parcelize
 public data class Threeds2Action(
-    override val type: String,
+    override val type: ActionType,
     override val paymentData: String?,
     override val paymentMethodType: String?,
     val token: String?,
@@ -23,7 +23,7 @@ public data class Threeds2Action(
 ) : Action() {
 
     public companion object {
-        public const val ACTION_TYPE: String = ActionTypes.THREEDS2
+        public val ACTION_TYPE: ActionType = ActionType.THREEDS2
 
         private const val TOKEN = "token"
         private const val SUBTYPE = "subtype"
@@ -33,7 +33,7 @@ public data class Threeds2Action(
         public val SERIALIZER: Serializer<Threeds2Action> = object : Serializer<Threeds2Action>() {
             override fun serialize(modelObject: Threeds2Action): JSONObject {
                 return JSONObject().apply {
-                    putOpt(TYPE, modelObject.type)
+                    putOpt(TYPE, modelObject.type.value)
                     putOpt(PAYMENT_DATA, modelObject.paymentData)
                     putOpt(PAYMENT_METHOD_TYPE, modelObject.paymentMethodType)
                     putOpt(TOKEN, modelObject.token)
@@ -44,7 +44,7 @@ public data class Threeds2Action(
 
             override fun deserialize(jsonObject: JSONObject): Threeds2Action {
                 return Threeds2Action(
-                    type = jsonObject.getString(TYPE),
+                    type = ActionType(jsonObject.getString(TYPE)),
                     token = jsonObject.getStringOrNull(TOKEN),
                     subtype = jsonObject.getStringOrNull(SUBTYPE),
                     authorisationToken = jsonObject.getStringOrNull(AUTHORISATION_TOKEN),
