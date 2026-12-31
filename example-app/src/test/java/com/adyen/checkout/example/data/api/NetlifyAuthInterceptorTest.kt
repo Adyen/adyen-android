@@ -26,15 +26,15 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import java.io.IOException
 
-internal class NetlifyAuthenticationInterceptorTest {
+internal class NetlifyAuthInterceptorTest {
 
     private val keyValueStorage: KeyValueStorage = mock()
-    private val netlifyLoginService: NetlifyLoginService = mock()
+    private val netlifyAuthService: NetlifyAuthService = mock()
     private val chain: Interceptor.Chain = mock()
 
-    private val interceptor = NetlifyAuthenticationInterceptor(
+    private val interceptor = NetlifyAuthInterceptor(
         keyValueStorage = keyValueStorage,
-        netlifyLoginService = netlifyLoginService,
+        netlifyAuthService = netlifyAuthService,
         serverHost = SERVER_HOST,
     )
 
@@ -42,7 +42,7 @@ internal class NetlifyAuthenticationInterceptorTest {
     fun setUp() {
         whenever(keyValueStorage.isNetlifyAuthenticationEnabled()) doReturn true
         whenever(keyValueStorage.getNetlifyPassword()) doReturn PASSWORD
-        whenever(netlifyLoginService.login(PASSWORD)) doReturn COOKIE
+        whenever(netlifyAuthService.login(PASSWORD)) doReturn COOKIE
         givenResponseCodes(200)
     }
 
@@ -53,7 +53,7 @@ internal class NetlifyAuthenticationInterceptorTest {
         interceptor.intercept(chain)
 
         assertNull(proceededRequests().single().header("Cookie"))
-        verify(netlifyLoginService, never()).login(any())
+        verify(netlifyAuthService, never()).login(any())
     }
 
     @Test
@@ -63,7 +63,7 @@ internal class NetlifyAuthenticationInterceptorTest {
         interceptor.intercept(chain)
 
         assertNull(proceededRequests().single().header("Cookie"))
-        verify(netlifyLoginService, never()).login(any())
+        verify(netlifyAuthService, never()).login(any())
     }
 
     @Test
@@ -73,7 +73,7 @@ internal class NetlifyAuthenticationInterceptorTest {
         interceptor.intercept(chain)
 
         assertNull(proceededRequests().single().header("Cookie"))
-        verify(netlifyLoginService, never()).login(any())
+        verify(netlifyAuthService, never()).login(any())
     }
 
     @Test
@@ -89,19 +89,19 @@ internal class NetlifyAuthenticationInterceptorTest {
         interceptor.intercept(chain)
         interceptor.intercept(chain)
 
-        verify(netlifyLoginService, times(1)).login(PASSWORD)
+        verify(netlifyAuthService, times(1)).login(PASSWORD)
         assertEquals(listOf(COOKIE, COOKIE), proceededRequests(times = 2).map { it.header("Cookie") })
     }
 
     @Test
     fun `when server responds with 401 then login is done again and request is retried once`() {
-        whenever(netlifyLoginService.login(PASSWORD)).thenReturn(COOKIE, NEW_COOKIE)
+        whenever(netlifyAuthService.login(PASSWORD)).thenReturn(COOKIE, NEW_COOKIE)
         givenResponseCodes(401, 200)
 
         val response = interceptor.intercept(chain)
 
         assertEquals(200, response.code)
-        verify(netlifyLoginService, times(2)).login(PASSWORD)
+        verify(netlifyAuthService, times(2)).login(PASSWORD)
         assertEquals(listOf(COOKIE, NEW_COOKIE), proceededRequests(times = 2).map { it.header("Cookie") })
     }
 
@@ -117,7 +117,7 @@ internal class NetlifyAuthenticationInterceptorTest {
 
     @Test
     fun `when login fails then exception is thrown and request is not sent`() {
-        whenever(netlifyLoginService.login(PASSWORD)).thenThrow(IOException("Wrong password"))
+        whenever(netlifyAuthService.login(PASSWORD)).thenThrow(IOException("Wrong password"))
 
         assertThrows<IOException> { interceptor.intercept(chain) }
 
@@ -126,13 +126,13 @@ internal class NetlifyAuthenticationInterceptorTest {
 
     @Test
     fun `when password changes then login is done again`() {
-        whenever(netlifyLoginService.login(NEW_PASSWORD)) doReturn NEW_COOKIE
+        whenever(netlifyAuthService.login(NEW_PASSWORD)) doReturn NEW_COOKIE
 
         interceptor.intercept(chain)
         whenever(keyValueStorage.getNetlifyPassword()) doReturn NEW_PASSWORD
         interceptor.intercept(chain)
 
-        verify(netlifyLoginService).login(NEW_PASSWORD)
+        verify(netlifyAuthService).login(NEW_PASSWORD)
         assertEquals(NEW_COOKIE, proceededRequests(times = 2).last().header("Cookie"))
     }
 
@@ -144,7 +144,7 @@ internal class NetlifyAuthenticationInterceptorTest {
         whenever(keyValueStorage.isNetlifyAuthenticationEnabled()) doReturn true
         interceptor.intercept(chain)
 
-        verify(netlifyLoginService, times(2)).login(PASSWORD)
+        verify(netlifyAuthService, times(2)).login(PASSWORD)
     }
 
     private fun givenResponseCodes(vararg codes: Int) {

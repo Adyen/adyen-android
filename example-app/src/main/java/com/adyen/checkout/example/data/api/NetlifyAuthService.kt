@@ -13,7 +13,7 @@ import okhttp3.Request
 import java.io.IOException
 import java.net.HttpURLConnection.HTTP_MOVED_TEMP
 
-internal class NetlifyLoginService(
+internal class NetlifyAuthService(
     private val loginUrl: HttpUrl,
     private val okHttpClient: OkHttpClient,
 ) {
