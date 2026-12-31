@@ -57,7 +57,9 @@ internal class ActionHandler(
                 savedStateHandle = @SuppressLint("VisibleForTests") SavedStateHandle(),
             )
         } catch (e: InternalCheckoutError) {
-            adyenLog(CheckoutLogLevel.ERROR, e) { "Could not create an action component for action '${action.type}'" }
+            adyenLog(CheckoutLogLevel.ERROR, e) {
+                "Could not create an action component for action '${action.type.value}'"
+            }
             componentRequestDispatcher.failure(e.toCheckoutError())
             return
         }

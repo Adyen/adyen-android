@@ -80,8 +80,8 @@ internal class AwaitComponent(
         paymentDataRepository.paymentData = action.paymentData
 
         val event = GenericEvents.action(
-            component = action.paymentMethodType.orEmpty(),
-            subType = action.type,
+            component = action.paymentMethodType?.value.orEmpty(),
+            subType = action.type.value,
         )
         analyticsManager.trackEvent(event)
 

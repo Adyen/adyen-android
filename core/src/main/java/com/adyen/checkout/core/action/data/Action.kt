@@ -8,6 +8,7 @@
 package com.adyen.checkout.core.action.data
 
 import com.adyen.checkout.core.common.internal.model.ModelObject
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.core.error.CheckoutException
 import org.json.JSONObject
@@ -22,9 +23,9 @@ import org.json.JSONObject
  * exact type of the subclass.
  */
 public abstract class Action internal constructor() : ModelObject() {
-    public abstract val type: String
+    public abstract val type: ActionType
     public abstract val paymentData: String?
-    public abstract val paymentMethodType: String?
+    public abstract val paymentMethodType: PaymentMethodType?
 
     public companion object {
         public const val TYPE: String = "type"
@@ -39,12 +40,12 @@ public abstract class Action internal constructor() : ModelObject() {
             }
 
             override fun deserialize(jsonObject: JSONObject): Action {
-                val actionType = jsonObject.getString(TYPE)
+                val actionType = ActionType(jsonObject.getString(TYPE))
                 val serializer = getChildSerializer(actionType)
                 return serializer.deserialize(jsonObject)
             }
 
-            private fun getChildSerializer(actionType: String): Serializer<Action> {
+            private fun getChildSerializer(actionType: ActionType): Serializer<Action> {
                 val childSerializer = when (actionType) {
                     AwaitAction.ACTION_TYPE -> AwaitAction.SERIALIZER
                     RedirectAction.ACTION_TYPE -> RedirectAction.SERIALIZER
@@ -52,7 +53,7 @@ public abstract class Action internal constructor() : ModelObject() {
                     else -> {
                         val error = CheckoutError(
                             code = CheckoutError.ErrorCode.GENERIC,
-                            message = "Action type not found - $actionType",
+                            message = "Action type not found - ${actionType.value}",
                         )
                         throw CheckoutException(error)
                     }

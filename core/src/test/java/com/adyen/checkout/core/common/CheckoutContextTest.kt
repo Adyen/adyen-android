@@ -6,11 +6,13 @@
 
 package com.adyen.checkout.core.common
 
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.RedirectAction
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.internal.toPaymentMethods
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
@@ -76,9 +78,9 @@ internal class CheckoutContextTest {
     fun `when action only context is used then paymentMethods is empty`() {
         val context = CheckoutContext.ActionOnly(
             action = RedirectAction(
-                type = "redirect",
+                type = ActionType.REDIRECT,
                 paymentData = "payment-data",
-                paymentMethodType = "scheme",
+                paymentMethodType = PaymentMethodType.SCHEME,
                 method = null,
                 url = null,
                 nativeRedirectData = null,

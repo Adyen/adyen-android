@@ -10,7 +10,7 @@ package com.adyen.checkout.dropin.internal.ui
 
 import androidx.annotation.VisibleForTesting
 import com.adyen.checkout.core.action.data.ActionData
-import com.adyen.checkout.core.action.data.ActionTypes
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.common.CheckoutContext
 import com.adyen.checkout.core.common.internal.withCheckoutConfiguration
 import com.adyen.checkout.core.components.BeforeSubmitResult
@@ -133,4 +133,4 @@ internal fun withRedirectConfigurationCheck(
     onAction(actionData)
 }
 
-private val REDIRECT_ACTION_TYPES = setOf(ActionTypes.REDIRECT, ActionTypes.NATIVE_REDIRECT)
+private val REDIRECT_ACTION_TYPES = setOf(ActionType.REDIRECT, ActionType.NATIVE_REDIRECT)

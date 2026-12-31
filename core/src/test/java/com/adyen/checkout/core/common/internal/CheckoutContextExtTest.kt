@@ -16,6 +16,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import org.json.JSONArray
@@ -358,7 +359,7 @@ internal class CheckoutContextExtTest {
     private val action = RedirectAction(
         type = RedirectAction.ACTION_TYPE,
         paymentData = null,
-        paymentMethodType = "scheme",
+        paymentMethodType = PaymentMethodType.SCHEME,
         method = null,
         url = null,
         nativeRedirectData = null,

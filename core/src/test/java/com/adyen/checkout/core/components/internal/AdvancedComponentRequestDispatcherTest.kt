@@ -11,6 +11,7 @@ package com.adyen.checkout.core.components.internal
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.action.data.ActionComponentData
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.common.CheckoutResultCode
 import com.adyen.checkout.core.components.AdditionalDetailsResult
 import com.adyen.checkout.core.components.AdvancedCheckoutCallbacks
@@ -106,9 +107,9 @@ internal class AdvancedComponentRequestDispatcherTest {
             val capturedActions = mutableListOf<ActionData>()
             val dispatcher = createDispatcher(onAction = { capturedActions += it })
 
-            dispatcher.action(ActionData(type = "redirect"))
+            dispatcher.action(ActionData(type = ActionType.REDIRECT))
 
-            assertEquals(listOf(ActionData(type = "redirect")), capturedActions)
+            assertEquals(listOf(ActionData(type = ActionType.REDIRECT)), capturedActions)
         }
     }
 

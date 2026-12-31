@@ -12,14 +12,14 @@ import android.app.Application
 import android.content.Context
 import androidx.startup.Initializer
 import com.adyen.checkout.authentication.internal.ui.AuthenticationFactory
-import com.adyen.checkout.core.action.data.ActionTypes
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.internal.ActionComponentProvider
 
 internal class AuthenticationInitializer : Initializer<Unit> {
 
     override fun create(context: Context) {
         ActionComponentProvider.register(
-            actionType = ActionTypes.THREEDS2,
+            actionType = ActionType.THREEDS2,
             factory = AuthenticationFactory(context.applicationContext as Application),
         )
     }

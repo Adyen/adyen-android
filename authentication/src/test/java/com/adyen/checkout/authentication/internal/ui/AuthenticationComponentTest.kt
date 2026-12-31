@@ -18,6 +18,7 @@ import com.adyen.checkout.authentication.internal.data.model.AuthenticationSeria
 import com.adyen.checkout.authentication.internal.data.model.SubmitFingerprintResult
 import com.adyen.checkout.authentication.internal.ui.model.AuthenticationComponentParams
 import com.adyen.checkout.core.action.data.ActionComponentData
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.data.RedirectAction
 import com.adyen.checkout.core.action.data.Threeds2Action
 import com.adyen.checkout.core.action.internal.ActionComponentEvent
@@ -26,6 +27,7 @@ import com.adyen.checkout.core.analytics.internal.GenericEvents
 import com.adyen.checkout.core.analytics.internal.TestAnalyticsManager
 import com.adyen.checkout.core.common.LoggingExtension
 import com.adyen.checkout.core.common.test
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.internal.GenericError
 import com.adyen.checkout.core.redirect.internal.RedirectHandler
 import com.adyen.threeds2.AuthenticationRequestParameters
@@ -782,8 +784,8 @@ internal class AuthenticationComponentTest(
 
             // THEN
             val expectedEvent = GenericEvents.action(
-                component = TEST_PAYMENT_METHOD_TYPE,
-                subType = TEST_ACTION_TYPE,
+                component = TEST_PAYMENT_METHOD_TYPE.value,
+                subType = TEST_ACTION_TYPE.value,
                 message = "Fingerprint action was handled by the SDK",
             )
             analyticsManager.assertHasEventEquals(expectedEvent)
@@ -806,8 +808,8 @@ internal class AuthenticationComponentTest(
 
             // THEN
             val expectedEvent = GenericEvents.action(
-                component = TEST_PAYMENT_METHOD_TYPE,
-                subType = TEST_ACTION_TYPE,
+                component = TEST_PAYMENT_METHOD_TYPE.value,
+                subType = TEST_ACTION_TYPE.value,
                 message = "Challenge action was handled by the SDK",
             )
             analyticsManager.assertHasEventEquals(expectedEvent)
@@ -1147,8 +1149,8 @@ internal class AuthenticationComponentTest(
 
     companion object {
         private const val TEST_CLIENT_KEY = "test_qwertyuiopasdfghjklzxcvbnmqwerty"
-        private const val TEST_PAYMENT_METHOD_TYPE = "TEST_PAYMENT_METHOD_TYPE"
-        private const val TEST_ACTION_TYPE = "TEST_ACTION_TYPE"
+        private val TEST_PAYMENT_METHOD_TYPE = PaymentMethodType("TEST_PAYMENT_METHOD_TYPE")
+        private val TEST_ACTION_TYPE = ActionType("TEST_ACTION_TYPE")
         private val TEST_FINGERPRINT_TOKEN =
             """
             {
@@ -1197,9 +1199,9 @@ internal class AuthenticationComponentTest(
 
         @Suppress("LongParameterList")
         private fun threeds2Action(
-            type: String = Threeds2Action.ACTION_TYPE,
+            type: ActionType = Threeds2Action.ACTION_TYPE,
             paymentData: String? = null,
-            paymentMethodType: String? = null,
+            paymentMethodType: PaymentMethodType? = null,
             token: String? = null,
             subtype: String? = null,
             authorisationToken: String? = null,
@@ -1214,9 +1216,9 @@ internal class AuthenticationComponentTest(
 
         @Suppress("LongParameterList")
         private fun redirectAction(
-            type: String = RedirectAction.ACTION_TYPE,
+            type: ActionType = RedirectAction.ACTION_TYPE,
             paymentData: String? = null,
-            paymentMethodType: String? = null,
+            paymentMethodType: PaymentMethodType? = null,
             method: String? = null,
             url: String? = null,
             nativeRedirectData: String? = null,

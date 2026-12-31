@@ -142,7 +142,7 @@ internal class V6ViewModel @Inject constructor(
     }
 
     private fun onAction(actionData: ActionData) {
-        Log.d(TAG, "onAction - Action type: ${actionData.type}")
+        Log.d(TAG, "onAction - Action type: ${actionData.type.value}")
         val componentState = uiState as? V6UiState.Component ?: return
         uiState = componentState.copy(isHandlingAction = true)
     }

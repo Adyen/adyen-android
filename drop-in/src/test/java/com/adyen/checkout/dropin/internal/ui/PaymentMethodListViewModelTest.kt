@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import app.cash.turbine.test
 import com.adyen.checkout.card.card
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.common.CardBrand
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.internal.CheckoutParams
@@ -545,7 +546,7 @@ internal class PaymentMethodListViewModelTest {
     private fun mockCheckoutController(): CheckoutController = mock()
 
     private companion object {
-        private const val ACTION_TYPE = "redirect"
+        private val ACTION_TYPE = ActionType.REDIRECT
         private const val CLIENT_KEY = "test_client_key"
         private const val STORED_ID = "stored-id-1"
 

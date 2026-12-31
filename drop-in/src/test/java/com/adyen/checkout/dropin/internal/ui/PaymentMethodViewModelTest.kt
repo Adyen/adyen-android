@@ -10,6 +10,7 @@ package com.adyen.checkout.dropin.internal.ui
 
 import androidx.lifecycle.viewModelScope
 import com.adyen.checkout.core.action.data.ActionData
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.common.Environment
 import com.adyen.checkout.core.common.internal.CheckoutParams
 import com.adyen.checkout.core.common.localization.CheckoutLocalizationKey
@@ -350,7 +351,7 @@ internal class PaymentMethodViewModelTest {
     private companion object {
         private const val STORED_ID = "stored-id-1"
         private const val CLIENT_KEY = "test_client_key"
-        private const val ACTION_TYPE = "redirect"
+        private val ACTION_TYPE = ActionType.REDIRECT
         private const val GIFT_CARD_TYPE = "giftcard"
         private val STORED_TYPE = DropInPaymentFlowType.StoredPaymentMethod(STORED_ID)
     }

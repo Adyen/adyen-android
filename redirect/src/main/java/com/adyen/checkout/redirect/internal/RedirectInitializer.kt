@@ -11,7 +11,7 @@ package com.adyen.checkout.redirect.internal
 import android.content.Context
 import androidx.annotation.Keep
 import androidx.startup.Initializer
-import com.adyen.checkout.core.action.data.ActionTypes
+import com.adyen.checkout.core.action.data.ActionType
 import com.adyen.checkout.core.action.internal.ActionComponentProvider
 import com.adyen.checkout.redirect.internal.ui.RedirectFactory
 
@@ -19,7 +19,7 @@ import com.adyen.checkout.redirect.internal.ui.RedirectFactory
 internal class RedirectInitializer : Initializer<Unit> {
 
     override fun create(context: Context) {
-        ActionComponentProvider.register(ActionTypes.REDIRECT, RedirectFactory())
+        ActionComponentProvider.register(ActionType.REDIRECT, RedirectFactory())
     }
 
     override fun dependencies(): List<Class<out Initializer<*>>> = emptyList()

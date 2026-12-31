@@ -15,6 +15,7 @@ import com.adyen.checkout.core.common.TestCheckoutContext
 import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.sessions.CheckoutSession
 import com.adyen.checkout.core.sessions.internal.data.model.SessionSetupResponse
 import com.adyen.checkout.dropin.internal.data.api.DisableTokenRepository
@@ -100,7 +101,7 @@ internal class DefaultStoredPaymentMethodRemoverTest(
         action = RedirectAction(
             type = RedirectAction.ACTION_TYPE,
             paymentData = null,
-            paymentMethodType = "scheme",
+            paymentMethodType = PaymentMethodType.SCHEME,
             method = null,
             url = null,
             nativeRedirectData = null,

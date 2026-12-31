@@ -17,7 +17,7 @@ import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 public object ActionFormatter {
 
     public fun getIcon(action: Action): String = when (val paymentMethodType = action.paymentMethodType) {
-        PaymentMethodType.SCHEME.value -> CARD_LOGO_TX_VARIANT
-        else -> paymentMethodType.orEmpty()
+        PaymentMethodType.SCHEME -> CARD_LOGO_TX_VARIANT
+        else -> paymentMethodType?.value.orEmpty()
     }
 }
