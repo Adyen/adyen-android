@@ -9,6 +9,7 @@
 package com.adyen.checkout.dropin.internal.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.lifecycle.Lifecycle
@@ -77,7 +79,7 @@ internal fun PreselectedPaymentMethodScreen(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PreselectedPaymentMethodBottomSheet(
+internal fun PreselectedPaymentMethodBottomSheet(
     onDismissed: () -> Unit,
     content: @Composable (dismiss: () -> Unit) -> Unit,
 ) {
@@ -87,7 +89,7 @@ private fun PreselectedPaymentMethodBottomSheet(
     )
 
     // NavDisplay only resumes this entry once no screen is animating over it, or away from it. Until then, the sheet
-    // cannot be dismissed, so a back press, swipe or click while the next screen slides in does not hide the sheet
+    // cannot be dismissed, so a back press or close click while the next screen slides in does not hide the sheet
     // underneath it.
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val isResumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
@@ -108,10 +110,13 @@ private fun PreselectedPaymentMethodBottomSheet(
     val scrimAlpha by animateFloatAsState(if (sheetState.targetValue == SheetValue.Hidden) 0f else 1f)
 
     Box(Modifier.fillMaxSize()) {
+        // Without a click handler the scrim is not a touch target, so touches would reach whatever is below it. This
+        // takes them without making the scrim dismiss the sheet or exposing a click action to accessibility services.
         Scrim(
-            contentDescription = resolveString(CheckoutLocalizationKey.GENERAL_CLOSE_ACCESSIBILITY),
-            onClick = dismiss,
+            contentDescription = null,
+            onClick = null,
             alpha = { scrimAlpha },
+            modifier = Modifier.pointerInput(Unit) { detectTapGestures {} },
         )
 
         // Aligned to the top, because the sheet offsets itself from the top of the available height. Padded, so a sheet
@@ -119,7 +124,7 @@ private fun PreselectedPaymentMethodBottomSheet(
         BottomSheet(
             state = sheetState,
             onDismissRequest = onDismissed,
-            gesturesEnabled = isResumed,
+            gesturesEnabled = false,
             backHandlerEnabled = isResumed,
             dragHandle = null,
             containerColor = CheckoutThemeProvider.colors.background,
