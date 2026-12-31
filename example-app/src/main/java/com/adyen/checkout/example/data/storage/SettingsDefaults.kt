@@ -31,4 +31,6 @@ object SettingsDefaults {
     val ANALYTICS_MODE: AnalyticsMode = AnalyticsMode.ALL
     val UI_THEME: UITheme = UITheme.SYSTEM
     val ON_BEFORE_SUBMIT_MODE: OnBeforeSubmitMode = OnBeforeSubmitMode.UPDATE_SHOPPER_DATA
+    val NETLIFY_PASSWORD: String? = null
+    const val NETLIFY_AUTHENTICATION_ENABLED: Boolean = false
 }
