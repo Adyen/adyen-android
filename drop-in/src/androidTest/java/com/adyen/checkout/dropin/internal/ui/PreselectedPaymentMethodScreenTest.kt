@@ -8,7 +8,9 @@
 
 package com.adyen.checkout.dropin.internal.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
@@ -57,6 +59,19 @@ class PreselectedPaymentMethodScreenTest {
     }
 
     @Test
+    fun whenScrimIsClicked_thenContentBehindIsNotClicked() {
+        var clicksBehind = 0
+        setSheetContent(onDismissed = {}, onContentBehindClicked = { clicksBehind++ })
+
+        composeTestRule.onNodeWithTag(CONTAINER_TAG).performTouchInput {
+            click(Offset(centerX, SCRIM_CLICK_Y_PX))
+        }
+        composeTestRule.waitForIdle()
+
+        assertEquals(0, clicksBehind)
+    }
+
+    @Test
     fun whenCloseButtonIsClicked_thenSheetIsDismissed() {
         assertSheetIsDismissedWhen {
             composeTestRule.onNodeWithTag(CLOSE_BUTTON_TAG).performClick()
@@ -92,7 +107,7 @@ class PreselectedPaymentMethodScreenTest {
         assertTrue(isDismissed)
     }
 
-    private fun setSheetContent(onDismissed: () -> Unit) {
+    private fun setSheetContent(onDismissed: () -> Unit, onContentBehindClicked: () -> Unit = {}) {
         composeTestRule.setContent {
             CheckoutThemePreviewWrapper(CheckoutTheme()) {
                 Box(
@@ -101,6 +116,11 @@ class PreselectedPaymentMethodScreenTest {
                         .height(CONTAINER_HEIGHT)
                         .testTag(CONTAINER_TAG),
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clickable(onClick = onContentBehindClicked),
+                    )
                     PreselectedPaymentMethodBottomSheet(onDismissed = onDismissed) { dismiss ->
                         NavigationCloseButton(
                             onClick = dismiss,
