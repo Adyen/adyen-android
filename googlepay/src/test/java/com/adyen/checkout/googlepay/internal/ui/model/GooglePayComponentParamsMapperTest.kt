@@ -16,7 +16,7 @@ import com.adyen.checkout.core.components.data.model.Configuration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GooglePayPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.internal.InvalidConfigurationError
 import com.adyen.checkout.googlepay.AllowedAuthMethods
 import com.adyen.checkout.googlepay.AllowedCardNetworks
@@ -545,7 +545,7 @@ internal class GooglePayComponentParamsMapperTest {
         configuration: Configuration? = null,
     ) = GooglePayPaymentMethodResponse(
         id = "google-pay-id",
-        type = PaymentMethodTypes.GOOGLE_PAY,
+        type = PaymentMethodType.GOOGLE_PAY.value,
         name = "Google Pay",
         brands = brands,
         configuration = configuration,

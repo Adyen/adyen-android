@@ -27,6 +27,7 @@ import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.data.provider.TestSdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.TestPaymentComponent
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -159,7 +160,7 @@ internal class PaymentComponentResolverTest {
 
     private fun registerFactory(type: String, component: PaymentComponent) {
         PaymentMethodProvider.register(
-            type,
+            PaymentMethodType(type),
             object : PaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     paymentMethod: RegularPaymentMethodResponse,
@@ -175,7 +176,7 @@ internal class PaymentComponentResolverTest {
 
     private fun registerStoredFactory(type: String, component: PaymentComponent) {
         PaymentMethodProvider.register(
-            type,
+            PaymentMethodType(type),
             object : StoredPaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     storedPaymentMethod: StoredPaymentMethodResponse,

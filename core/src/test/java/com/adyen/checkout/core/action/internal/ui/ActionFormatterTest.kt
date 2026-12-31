@@ -9,7 +9,7 @@
 package com.adyen.checkout.core.action.internal.ui
 
 import com.adyen.checkout.core.action.data.RedirectAction
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -17,7 +17,7 @@ internal class ActionFormatterTest {
 
     @Test
     fun `when the action belongs to a card, then the generic card logo is used`() {
-        val action = createAction(paymentMethodType = PaymentMethodTypes.SCHEME)
+        val action = createAction(paymentMethodType = PaymentMethodType.SCHEME.value)
 
         assertEquals("card", ActionFormatter.getIcon(action))
     }
@@ -25,14 +25,14 @@ internal class ActionFormatterTest {
     // Card-like, but it has a logo of its own, so it must not be swapped for the generic card one.
     @Test
     fun `when the action belongs to bcmc, then its own logo is used`() {
-        val action = createAction(paymentMethodType = PaymentMethodTypes.BCMC)
+        val action = createAction(paymentMethodType = PaymentMethodType.BCMC.value)
 
         assertEquals("bcmc", ActionFormatter.getIcon(action))
     }
 
     @Test
     fun `when the action belongs to any other payment method, then its own logo is used`() {
-        val action = createAction(paymentMethodType = PaymentMethodTypes.IDEAL)
+        val action = createAction(paymentMethodType = PaymentMethodType.IDEAL.value)
 
         assertEquals("ideal", ActionFormatter.getIcon(action))
     }

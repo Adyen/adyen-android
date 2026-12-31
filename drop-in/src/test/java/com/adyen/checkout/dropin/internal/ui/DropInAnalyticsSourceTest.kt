@@ -14,7 +14,7 @@ import com.adyen.checkout.core.components.CheckoutConfiguration
 import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethodsResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -25,15 +25,18 @@ internal class DropInAnalyticsSourceTest {
     fun `when created, then the source is Drop-in with the regular payment method types in order`() {
         val checkoutContext = createCheckoutContext(
             paymentMethods = listOf(
-                GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
-                GenericPaymentMethodResponse(id = "ideal-id", type = PaymentMethodTypes.IDEAL, name = "iDEAL"),
+                GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodType.SCHEME.value, name = "Cards"),
+                GenericPaymentMethodResponse(id = "ideal-id", type = PaymentMethodType.IDEAL.value, name = "iDEAL"),
             ),
             storedPaymentMethods = listOf(STORED_CARD),
         )
 
         val source = checkoutContext.dropInAnalyticsSource()
 
-        assertEquals(AnalyticsSource.DropIn(listOf(PaymentMethodTypes.SCHEME, PaymentMethodTypes.IDEAL)), source)
+        assertEquals(
+            AnalyticsSource.DropIn(listOf(PaymentMethodType.SCHEME.value, PaymentMethodType.IDEAL.value)),
+            source,
+        )
     }
 
     @Test
@@ -63,7 +66,7 @@ internal class DropInAnalyticsSourceTest {
         private const val CLIENT_KEY = "test_client_key"
 
         private val STORED_CARD = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             name = "Visa",
             id = "stored-id-1",
             supportedShopperInteractions = listOf("Ecommerce"),

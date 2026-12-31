@@ -8,7 +8,7 @@
 
 package com.adyen.checkout.core.components.data.model.paymentmethod
 
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import org.json.JSONObject
 
 /**
@@ -41,15 +41,15 @@ public abstract class StoredPaymentMethodResponse internal constructor() : Payme
 
         @Suppress("CyclomaticComplexMethod")
         private fun getChildSerializer(paymentMethodType: String): Serializer<StoredPaymentMethodResponse> {
-            val serializer = when (paymentMethodType) {
-                PaymentMethodTypes.SCHEME -> StoredCardPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.BCMC -> StoredBCMCPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.BLIK -> StoredBLIKPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.ACH -> StoredACHDirectDebitPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.CASH_APP_PAY -> StoredCashAppPayPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.TWINT -> StoredTwintPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.PAY_BY_BANK_US -> StoredPayByBankUSPaymentMethodResponse.SERIALIZER
-                PaymentMethodTypes.PAY_TO -> StoredPayToPaymentMethodResponse.SERIALIZER
+            val serializer = when (PaymentMethodType(paymentMethodType)) {
+                PaymentMethodType.SCHEME -> StoredCardPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.BCMC -> StoredBCMCPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.BLIK -> StoredBLIKPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.ACH -> StoredACHDirectDebitPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.CASH_APP_PAY -> StoredCashAppPayPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.TWINT -> StoredTwintPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.PAY_BY_BANK_US -> StoredPayByBankUSPaymentMethodResponse.SERIALIZER
+                PaymentMethodType.PAY_TO -> StoredPayToPaymentMethodResponse.SERIALIZER
                 else -> StoredUnsupportedPaymentMethodResponse.SERIALIZER
             }
 

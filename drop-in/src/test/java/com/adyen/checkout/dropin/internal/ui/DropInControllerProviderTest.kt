@@ -21,7 +21,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.CheckoutControllerFactory
 import com.adyen.checkout.core.components.paymentmethod.PaymentMethod
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.dropIn
 import com.adyen.checkout.dropin.internal.helper.RedirectConfigurationChecker
 import com.adyen.checkout.dropin.internal.helper.testSessionsCheckoutContext
@@ -93,8 +93,12 @@ internal class DropInControllerProviderTest {
             showSubmitButton = null,
             paymentMethods = PaymentMethodsResponse(
                 paymentMethods = listOf(
-                    GenericPaymentMethodResponse(id = "givex-id", type = PaymentMethodTypes.GIFTCARD, name = "Givex"),
-                    GenericPaymentMethodResponse(id = "svs-id", type = PaymentMethodTypes.GIFTCARD, name = "SVS"),
+                    GenericPaymentMethodResponse(
+                        id = "givex-id",
+                        type = PaymentMethodType.GIFTCARD.value,
+                        name = "Givex",
+                    ),
+                    GenericPaymentMethodResponse(id = "svs-id", type = PaymentMethodType.GIFTCARD.value, name = "SVS"),
                 ),
             ),
         )
@@ -244,14 +248,14 @@ internal class DropInControllerProviderTest {
 
         private val CARD_RESPONSE = PaymentMethodsResponse(
             paymentMethods = listOf(
-                GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodTypes.SCHEME, name = "Cards"),
+                GenericPaymentMethodResponse(id = "cards-id", type = PaymentMethodType.SCHEME.value, name = "Cards"),
             ),
         )
 
         private val STORED_CARD_RESPONSE = PaymentMethodsResponse(
             storedPaymentMethods = listOf(
                 StoredUnsupportedPaymentMethodResponse(
-                    type = PaymentMethodTypes.SCHEME,
+                    type = PaymentMethodType.SCHEME.value,
                     name = "Stored card",
                     id = STORED_ID,
                     supportedShopperInteractions = emptyList(),

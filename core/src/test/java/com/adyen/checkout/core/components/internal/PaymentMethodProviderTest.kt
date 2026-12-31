@@ -23,6 +23,7 @@ import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.GenericPaymentComponent
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.TestPaymentComponent
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -67,7 +68,7 @@ internal class PaymentMethodProviderTest {
         // Submit all registration tasks to the thread pool
         for (i in 0 until totalRegistrations) {
             executor.submit {
-                PaymentMethodProvider.register("test_method_$i", factory)
+                PaymentMethodProvider.register(PaymentMethodType("test_method_$i"), factory)
             }
         }
 
@@ -89,7 +90,7 @@ internal class PaymentMethodProviderTest {
         // Submit all registration tasks to the thread pool
         for (i in 0 until totalRegistrations) {
             executor.submit {
-                PaymentMethodProvider.register("test_method_$i", storedFactory)
+                PaymentMethodProvider.register(PaymentMethodType("test_method_$i"), storedFactory)
             }
         }
 
@@ -109,8 +110,8 @@ internal class PaymentMethodProviderTest {
                 paymentComponent = secondaryComponent,
             )
 
-            PaymentMethodProvider.register("txVariant", factory)
-            PaymentMethodProvider.register("txVariant", secondaryFactory)
+            PaymentMethodProvider.register(PaymentMethodType("txVariant"), factory)
+            PaymentMethodProvider.register(PaymentMethodType("txVariant"), secondaryFactory)
 
             val actualComponent = PaymentMethodProvider.getPaymentComponent(
                 paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
@@ -133,8 +134,8 @@ internal class PaymentMethodProviderTest {
                 paymentComponent = secondaryComponent,
             )
 
-            PaymentMethodProvider.register("txVariant", storedFactory)
-            PaymentMethodProvider.register("txVariant", secondaryFactory)
+            PaymentMethodProvider.register(PaymentMethodType("txVariant"), storedFactory)
+            PaymentMethodProvider.register(PaymentMethodType("txVariant"), secondaryFactory)
 
             val actualComponent = PaymentMethodProvider.getStoredPaymentComponent(
                 storedPaymentMethod = StoredBLIKPaymentMethodResponse(
@@ -155,16 +156,16 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when register is called for different txVariants, then all factories are stored`() {
-        PaymentMethodProvider.register("txVariant_one", factory)
-        PaymentMethodProvider.register("txVariant_two", factory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_one"), factory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_two"), factory)
 
         assertEquals(2, PaymentMethodProvider.getFactoriesCount())
     }
 
     @Test
     fun `when register for stored is called for different txVariants, then all factories are stored`() {
-        PaymentMethodProvider.register("txVariant_one", storedFactory)
-        PaymentMethodProvider.register("txVariant_two", storedFactory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_one"), storedFactory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_two"), storedFactory)
 
         assertEquals(2, PaymentMethodProvider.getStoredFactoriesCount())
     }
@@ -172,7 +173,7 @@ internal class PaymentMethodProviderTest {
     @Test
     fun `when get is called for a registered factory, then the correct component is returned`() =
         runTest {
-            PaymentMethodProvider.register("txVariant", factory)
+            PaymentMethodProvider.register(PaymentMethodType("txVariant"), factory)
 
             val actualComponent = PaymentMethodProvider.getPaymentComponent(
                 paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
@@ -189,7 +190,7 @@ internal class PaymentMethodProviderTest {
     @Test
     fun `when get is called for a registered stored factory, then the correct component is returned`() =
         runTest {
-            PaymentMethodProvider.register("txVariant", storedFactory)
+            PaymentMethodProvider.register(PaymentMethodType("txVariant"), storedFactory)
 
             val actualComponent = PaymentMethodProvider.getStoredPaymentComponent(
                 storedPaymentMethod = StoredBLIKPaymentMethodResponse(
@@ -263,7 +264,10 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when isAvailable is called for a check returning true, then true is returned`() = runTest {
-        PaymentMethodProvider.register("txVariant", generateFactoryWithAvailabilityCheck(isAvailable = true))
+        PaymentMethodProvider.register(
+            PaymentMethodType("txVariant"),
+            generateFactoryWithAvailabilityCheck(isAvailable = true),
+        )
 
         val result = PaymentMethodProvider.isAvailable(
             paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
@@ -275,7 +279,10 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when isAvailable is called for a check returning false, then false is returned`() = runTest {
-        PaymentMethodProvider.register("txVariant", generateFactoryWithAvailabilityCheck(isAvailable = false))
+        PaymentMethodProvider.register(
+            PaymentMethodType("txVariant"),
+            generateFactoryWithAvailabilityCheck(isAvailable = false),
+        )
 
         val result = PaymentMethodProvider.isAvailable(
             paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
@@ -288,7 +295,7 @@ internal class PaymentMethodProviderTest {
     @Test
     fun `when isAvailable is called for a check throwing an exception, then false is returned`() = runTest {
         PaymentMethodProvider.register(
-            "txVariant",
+            PaymentMethodType("txVariant"),
             generateFactoryWithAvailabilityCheck(error = RuntimeException("check failed")),
         )
 
@@ -302,7 +309,7 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when isAvailable is called for a factory without a check, then true is returned`() = runTest {
-        PaymentMethodProvider.register("txVariant", factory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant"), factory)
 
         val result = PaymentMethodProvider.isAvailable(
             paymentMethod = GenericPaymentMethodResponse(id = "name-id", type = "txVariant", name = "name"),
@@ -343,7 +350,7 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when isAvailable is called for a stored payment method with a registered stored factory, then true is returned`() {
-        PaymentMethodProvider.register("txVariant", storedFactory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant"), storedFactory)
 
         val result = PaymentMethodProvider.isAvailable(storedPaymentMethod = storedResponse(type = "txVariant"))
 
@@ -359,7 +366,7 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when isAvailable is called for a stored payment method with only a regular factory, then false is returned`() {
-        PaymentMethodProvider.register("txVariant", factory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant"), factory)
 
         val result = PaymentMethodProvider.isAvailable(storedPaymentMethod = storedResponse(type = "txVariant"))
 
@@ -368,9 +375,9 @@ internal class PaymentMethodProviderTest {
 
     @Test
     fun `when clear is called, then all factories are removed`() {
-        PaymentMethodProvider.register("txVariant_one", factory)
-        PaymentMethodProvider.register("txVariant_two", factory)
-        PaymentMethodProvider.register("txVariant_three", storedFactory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_one"), factory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_two"), factory)
+        PaymentMethodProvider.register(PaymentMethodType("txVariant_three"), storedFactory)
         assertEquals(2, PaymentMethodProvider.getFactoriesCount())
         assertEquals(1, PaymentMethodProvider.getStoredFactoriesCount())
 

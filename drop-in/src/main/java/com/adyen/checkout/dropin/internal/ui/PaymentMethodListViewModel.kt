@@ -24,7 +24,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.PaymentMethodAvailabilityCheck
 import com.adyen.checkout.core.components.internal.PaymentMethodProvider
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.components.paymentmethod.RegularPaymentMethod
 import com.adyen.checkout.dropin.internal.data.PaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.PaymentMethodFormatter
@@ -81,9 +81,9 @@ internal class PaymentMethodListViewModel(
      */
     private fun checkAvailability(controllerProvider: DropInControllerProvider) {
         val instantPaymentMethod = paymentMethodRepository.paymentMethods
-            .firstOrNull { it.type in INSTANT_PAYMENT_METHOD_TYPES }
+            .firstOrNull { PaymentMethodType(it.type) in INSTANT_PAYMENT_METHOD_TYPES }
         val candidates = paymentMethodRepository.paymentMethods
-            .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
+            .filterNot { PaymentMethodType(it.type) in INSTANT_PAYMENT_METHOD_TYPES }
 
         viewModelScope.launch {
             if (instantPaymentMethod != null) {
@@ -153,7 +153,7 @@ internal class PaymentMethodListViewModel(
         val paymentOptionsSection = paymentMethodRepository.paymentMethods
             // Every instant type is filtered, otherwise both Google Pay types would render one as a button and the
             // other as a list item. After personalize integration, we will get a different flag to use for filtering.
-            .filterNot { it.type in INSTANT_PAYMENT_METHOD_TYPES }
+            .filterNot { PaymentMethodType(it.type) in INSTANT_PAYMENT_METHOD_TYPES }
             .filterNot { it.id in unavailableIds }
             .takeIf { it.isNotEmpty() }
             ?.map { it.toPaymentMethodItem() }
@@ -243,7 +243,7 @@ internal class PaymentMethodListViewModel(
 
     private companion object {
         private val INSTANT_PAYMENT_METHOD_TYPES =
-            listOf(PaymentMethodTypes.GOOGLE_PAY, PaymentMethodTypes.GOOGLE_PAY_LEGACY)
+            listOf(PaymentMethodType.GOOGLE_PAY, PaymentMethodType.GOOGLE_PAY_LEGACY)
 
         private const val MAX_VISIBLE_BRANDS = 4
     }

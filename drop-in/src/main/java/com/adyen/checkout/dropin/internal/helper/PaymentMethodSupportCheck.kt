@@ -10,19 +10,20 @@ package com.adyen.checkout.dropin.internal.helper
 
 import com.adyen.checkout.core.components.data.model.paymentmethod.RegularPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
+import com.adyen.checkout.core.components.paymentmethod.internal.PaymentMethodTypeSupport
 
 internal class PaymentMethodSupportCheck {
 
     fun isSupported(paymentMethod: RegularPaymentMethodResponse): Boolean {
         // Only checks if the payment method type is explicitly not supported. This allows unknown redirect payment
         // methods to be supported.
-        return !PaymentMethodTypes.UNSUPPORTED_PAYMENT_METHODS.contains(paymentMethod.type)
+        return PaymentMethodType(paymentMethod.type) !in PaymentMethodTypeSupport.UNSUPPORTED_PAYMENT_METHODS
     }
 
     fun isSupported(paymentMethod: StoredPaymentMethodResponse): Boolean {
         return paymentMethod.id.isNotEmpty() &&
-            PaymentMethodTypes.SUPPORTED_STORED_PAYMENT_METHODS.contains(paymentMethod.type) &&
+            PaymentMethodType(paymentMethod.type) in PaymentMethodTypeSupport.SUPPORTED_STORED_PAYMENT_METHODS &&
             paymentMethod.supportedShopperInteractions.contains(SHOPPER_INTERACTION_ECOMMERCE)
     }
 

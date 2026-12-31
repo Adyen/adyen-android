@@ -17,7 +17,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCashApp
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayByBankUSPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPayToPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsupportedPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.internal.ui.UiText
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -29,7 +29,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is scheme, then icon is brand`() {
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -49,7 +49,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is not scheme, then icon is type`() {
         val storedPaymentMethod = StoredACHDirectDebitPaymentMethodResponse(
-            type = PaymentMethodTypes.ACH,
+            type = PaymentMethodType.ACH.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -58,13 +58,13 @@ internal class StoredPaymentMethodFormatterTest {
 
         val result = StoredPaymentMethodFormatter.getIcon(storedPaymentMethod)
 
-        assertEquals(PaymentMethodTypes.ACH, result)
+        assertEquals(PaymentMethodType.ACH.value, result)
     }
 
     @Test
     fun `when type is cash app pay, then title is cashtag`() {
         val storedPaymentMethod = StoredCashAppPayPaymentMethodResponse(
-            type = PaymentMethodTypes.CASH_APP_PAY,
+            type = PaymentMethodType.CASH_APP_PAY.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -79,7 +79,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is pay by bank us, then title is label`() {
         val storedPaymentMethod = StoredPayByBankUSPaymentMethodResponse(
-            type = PaymentMethodTypes.PAY_BY_BANK_US,
+            type = PaymentMethodType.PAY_BY_BANK_US.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -94,7 +94,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is pay to, then title is label`() {
         val storedPaymentMethod = StoredPayToPaymentMethodResponse(
-            type = PaymentMethodTypes.PAY_TO,
+            type = PaymentMethodType.PAY_TO.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -109,7 +109,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is unsupported, then title is name`() {
         val storedPaymentMethod = StoredUnsupportedPaymentMethodResponse(
-            type = PaymentMethodTypes.PAYPAL,
+            type = PaymentMethodType.PAYPAL.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -123,7 +123,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is ach, then title shows last four digits of account number`() {
         val storedPaymentMethod = StoredACHDirectDebitPaymentMethodResponse(
-            type = PaymentMethodTypes.ACH,
+            type = PaymentMethodType.ACH.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -138,7 +138,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is scheme, then title is lastFour`() {
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -172,7 +172,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is ach, then subtitle is name`() {
         val storedPaymentMethod = StoredACHDirectDebitPaymentMethodResponse(
-            type = PaymentMethodTypes.ACH,
+            type = PaymentMethodType.ACH.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -187,7 +187,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is cash app pay, then subtitle is name`() {
         val storedPaymentMethod = StoredCashAppPayPaymentMethodResponse(
-            type = PaymentMethodTypes.CASH_APP_PAY,
+            type = PaymentMethodType.CASH_APP_PAY.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -202,7 +202,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is unsupported, then subtitle is null`() {
         val storedPaymentMethod = StoredUnsupportedPaymentMethodResponse(
-            type = PaymentMethodTypes.PAYPAL,
+            type = PaymentMethodType.PAYPAL.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -216,7 +216,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is pay by bank us, then subtitle is name`() {
         val storedPaymentMethod = StoredPayByBankUSPaymentMethodResponse(
-            type = PaymentMethodTypes.PAY_BY_BANK_US,
+            type = PaymentMethodType.PAY_BY_BANK_US.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -231,7 +231,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is pay to, then subtitle is name`() {
         val storedPaymentMethod = StoredPayToPaymentMethodResponse(
-            type = PaymentMethodTypes.PAY_TO,
+            type = PaymentMethodType.PAY_TO.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -246,7 +246,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is scheme, then subtitle is name`() {
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             name = "name",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -280,7 +280,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is scheme, then removal title is name and last four`() {
         val storedPaymentMethod = StoredCardPaymentMethodResponse(
-            type = PaymentMethodTypes.SCHEME,
+            type = PaymentMethodType.SCHEME.value,
             name = "Visa",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -300,7 +300,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is ach, then removal title is name and last four digits of account number`() {
         val storedPaymentMethod = StoredACHDirectDebitPaymentMethodResponse(
-            type = PaymentMethodTypes.ACH,
+            type = PaymentMethodType.ACH.value,
             name = "ACH",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -315,7 +315,7 @@ internal class StoredPaymentMethodFormatterTest {
     @Test
     fun `when type is cash app pay, then removal title is name`() {
         val storedPaymentMethod = StoredCashAppPayPaymentMethodResponse(
-            type = PaymentMethodTypes.CASH_APP_PAY,
+            type = PaymentMethodType.CASH_APP_PAY.value,
             name = "Cash App Pay",
             id = "id",
             supportedShopperInteractions = emptyList(),
@@ -377,7 +377,7 @@ internal class StoredPaymentMethodFormatterTest {
     }
 
     private fun createStoredCard() = StoredCardPaymentMethodResponse(
-        type = PaymentMethodTypes.SCHEME,
+        type = PaymentMethodType.SCHEME.value,
         name = "Visa",
         id = "id",
         supportedShopperInteractions = emptyList(),

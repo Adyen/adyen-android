@@ -18,7 +18,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.PaymentMethod
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredBLIKPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredPaymentMethodResponse
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.internal.analytics.StoredPaymentMethodManagementEvents
 import com.adyen.checkout.dropin.internal.data.DefaultPaymentMethodRepository
 import com.adyen.checkout.dropin.internal.data.StoredPaymentMethodRemover
@@ -331,7 +331,7 @@ internal class StoredPaymentMethodManagementViewModelTest {
     private fun StoredPaymentMethodManagementViewState.removingCardIds() = cards.filter { it.isRemoving }.map { it.id }
 
     private fun storedCard(id: String, expiryYear: String = "2030") = StoredCardPaymentMethodResponse(
-        type = PaymentMethodTypes.SCHEME,
+        type = PaymentMethodType.SCHEME.value,
         id = id,
         name = "Visa",
         supportedShopperInteractions = listOf("Ecommerce"),
@@ -344,7 +344,7 @@ internal class StoredPaymentMethodManagementViewModelTest {
     )
 
     private fun storedBlik(id: String) = StoredBLIKPaymentMethodResponse(
-        type = PaymentMethodTypes.BLIK,
+        type = PaymentMethodType.BLIK.value,
         name = "BLIK",
         id = id,
         supportedShopperInteractions = listOf("Ecommerce"),

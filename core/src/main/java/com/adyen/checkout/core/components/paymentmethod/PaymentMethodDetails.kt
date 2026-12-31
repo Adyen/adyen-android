@@ -60,10 +60,10 @@ public abstract class PaymentMethodDetails internal constructor() : ModelObject(
 //                EPSPaymentMethod.PAYMENT_METHOD_TYPE -> EPSPaymentMethod.SERIALIZER
 //                EntercashPaymentMethod.PAYMENT_METHOD_TYPE -> EntercashPaymentMethod.SERIALIZER
 //                GiftCardPaymentMethod.PAYMENT_METHOD_TYPE,
-//                PaymentMethodTypes.MEAL_VOUCHER_FR_GROUPEUP,
-//                PaymentMethodTypes.MEAL_VOUCHER_FR_NATIXIS,
-//                PaymentMethodTypes.MEAL_VOUCHER_FR_SODEXO,
-//                PaymentMethodTypes.MEAL_VOUCHER_FR -> GiftCardPaymentMethod.SERIALIZER
+//                PaymentMethodType.MEAL_VOUCHER_FR_GROUPEUP,
+//                PaymentMethodType.MEAL_VOUCHER_FR_NATIXIS,
+//                PaymentMethodType.MEAL_VOUCHER_FR_SODEXO,
+//                PaymentMethodType.MEAL_VOUCHER_FR -> GiftCardPaymentMethod.SERIALIZER
 //
 //                IdealPaymentMethod.PAYMENT_METHOD_TYPE -> IdealPaymentMethod.SERIALIZER
                     MBWayDetails.PAYMENT_METHOD_TYPE -> MBWayDetails.SERIALIZER
@@ -73,22 +73,22 @@ public abstract class PaymentMethodDetails internal constructor() : ModelObject(
 //                OnlineBankingSKPaymentMethod.PAYMENT_METHOD_TYPE -> OnlineBankingSKPaymentMethod.SERIALIZER
 //                OpenBankingPaymentMethod.PAYMENT_METHOD_TYPE -> OpenBankingPaymentMethod.SERIALIZER
 //                PayByBankPaymentMethod.PAYMENT_METHOD_TYPE -> PayByBankPaymentMethod.SERIALIZER
-//                PaymentMethodTypes.PAY_BY_BANK_US -> PayByBankUSPaymentMethod.SERIALIZER
+//                PaymentMethodType.PAY_BY_BANK_US -> PayByBankUSPaymentMethod.SERIALIZER
 //                PayEasyPaymentMethod.PAYMENT_METHOD_TYPE -> PayEasyPaymentMethod.SERIALIZER
 //                PayToPaymentMethod.PAYMENT_METHOD_TYPE -> PayToPaymentMethod.SERIALIZER
-                    PaymentMethodTypes.GOOGLE_PAY,
-                    PaymentMethodTypes.GOOGLE_PAY_LEGACY -> GooglePayDetails.SERIALIZER
+                    PaymentMethodType.GOOGLE_PAY.value,
+                    PaymentMethodType.GOOGLE_PAY_LEGACY.value -> GooglePayDetails.SERIALIZER
 //
-//                PaymentMethodTypes.MOLPAY_MALAYSIA,
-//                PaymentMethodTypes.MOLPAY_THAILAND,
-//                PaymentMethodTypes.MOLPAY_VIETNAM -> MolpayPaymentMethod.SERIALIZER
+//                PaymentMethodType.MOLPAY_MALAYSIA,
+//                PaymentMethodType.MOLPAY_THAILAND,
+//                PaymentMethodType.MOLPAY_VIETNAM -> MolpayPaymentMethod.SERIALIZER
 //
-//                PaymentMethodTypes.TWINT -> TwintPaymentMethod.SERIALIZER
+//                PaymentMethodType.TWINT -> TwintPaymentMethod.SERIALIZER
 //
-//                PaymentMethodTypes.UPI,
-//                PaymentMethodTypes.UPI_COLLECT,
-//                PaymentMethodTypes.UPI_QR,
-//                PaymentMethodTypes.UPI_INTENT -> UPIPaymentMethod.SERIALIZER
+//                PaymentMethodType.UPI,
+//                PaymentMethodType.UPI_COLLECT,
+//                PaymentMethodType.UPI_QR,
+//                PaymentMethodType.UPI_INTENT -> UPIPaymentMethod.SERIALIZER
 //
 //                SepaPaymentMethod.PAYMENT_METHOD_TYPE -> SepaPaymentMethod.SERIALIZER
 //                SevenElevenPaymentMethod.PAYMENT_METHOD_TYPE -> SevenElevenPaymentMethod.SERIALIZER

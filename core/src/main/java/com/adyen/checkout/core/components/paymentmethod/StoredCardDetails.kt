@@ -21,7 +21,7 @@ public data class StoredCardDetails(
 ) : StoredPaymentMethodDetails() {
 
     public companion object {
-        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.SCHEME
+        public val PAYMENT_METHOD_TYPE: String = PaymentMethodType.SCHEME.value
         private const val ENCRYPTED_SECURITY_CODE = "encryptedSecurityCode"
 
         @JvmField

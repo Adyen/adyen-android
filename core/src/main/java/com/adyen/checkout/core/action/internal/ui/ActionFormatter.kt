@@ -11,13 +11,13 @@ package com.adyen.checkout.core.action.internal.ui
 import androidx.annotation.RestrictTo
 import com.adyen.checkout.core.action.data.Action
 import com.adyen.checkout.core.common.internal.ui.CARD_LOGO_TX_VARIANT
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 public object ActionFormatter {
 
     public fun getIcon(action: Action): String = when (val paymentMethodType = action.paymentMethodType) {
-        PaymentMethodTypes.SCHEME -> CARD_LOGO_TX_VARIANT
+        PaymentMethodType.SCHEME.value -> CARD_LOGO_TX_VARIANT
         else -> paymentMethodType.orEmpty()
     }
 }

@@ -28,7 +28,7 @@ public data class CardDetails(
 ) : PaymentMethodDetails() {
 
     public companion object {
-        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.SCHEME
+        public val PAYMENT_METHOD_TYPE: String = PaymentMethodType.SCHEME.value
         private const val ENCRYPTED_CARD_NUMBER = "encryptedCardNumber"
         private const val ENCRYPTED_EXPIRY_MONTH = "encryptedExpiryMonth"
         private const val ENCRYPTED_EXPIRY_YEAR = "encryptedExpiryYear"

@@ -20,7 +20,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.GenericPaymen
 import com.adyen.checkout.core.components.data.model.paymentmethod.StoredCardPaymentMethodResponse
 import com.adyen.checkout.core.components.internal.AnalyticsParams
 import com.adyen.checkout.core.components.internal.AnalyticsParamsLevel
-import com.adyen.checkout.core.components.paymentmethod.PaymentMethodTypes
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.dropin.internal.data.TestPaymentMethodRepository
 import com.adyen.checkout.dropin.internal.helper.InMemoryBackStackPersister
 import com.adyen.checkout.test.LoggingExtension
@@ -75,7 +75,7 @@ internal class PaymentMethodViewModelTest {
     private val paymentMethodRepository = TestPaymentMethodRepository(
         storedMethods = listOf(
             StoredCardPaymentMethodResponse(
-                type = PaymentMethodTypes.SCHEME,
+                type = PaymentMethodType.SCHEME.value,
                 name = "Visa",
                 id = STORED_ID,
                 supportedShopperInteractions = listOf("Ecommerce"),
@@ -90,7 +90,7 @@ internal class PaymentMethodViewModelTest {
         paymentMethodResponses = listOf(
             CardPaymentMethodResponse(
                 id = "cards-id",
-                type = PaymentMethodTypes.SCHEME,
+                type = PaymentMethodType.SCHEME.value,
                 name = "Cards",
                 brands = listOf("visa"),
                 fundingSource = null,

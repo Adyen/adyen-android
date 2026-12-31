@@ -36,6 +36,7 @@ import com.adyen.checkout.core.components.data.model.paymentmethod.StoredUnsuppo
 import com.adyen.checkout.core.components.internal.data.provider.SdkDataProvider
 import com.adyen.checkout.core.components.internal.ui.PaymentComponent
 import com.adyen.checkout.core.components.internal.ui.TestPaymentComponent
+import com.adyen.checkout.core.components.paymentmethod.PaymentMethodType
 import com.adyen.checkout.core.error.CheckoutError
 import com.adyen.checkout.core.error.CheckoutException
 import com.adyen.checkout.core.error.internal.GenericError
@@ -109,7 +110,7 @@ internal class CheckoutControllerFactoryTest {
         val analyticsManager = TestAnalyticsManager()
         val receivedAnalyticsManagers = mutableListOf<AnalyticsManager>()
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             object : PaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     paymentMethod: RegularPaymentMethodResponse,
@@ -137,7 +138,7 @@ internal class CheckoutControllerFactoryTest {
     fun `when no analytics manager is given, then every controller creates its own`() {
         val receivedAnalyticsManagers = mutableListOf<AnalyticsManager>()
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             object : PaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     paymentMethod: RegularPaymentMethodResponse,
@@ -230,7 +231,7 @@ internal class CheckoutControllerFactoryTest {
     fun `when created with a stored payment method from the context, then its response creates the component`() {
         val receivedStoredPaymentMethods = mutableListOf<StoredPaymentMethodResponse>()
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             object : StoredPaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     storedPaymentMethod: StoredPaymentMethodResponse,
@@ -276,7 +277,7 @@ internal class CheckoutControllerFactoryTest {
     private fun registerCapturingFactory(): List<RegularPaymentMethodResponse> {
         val receivedPaymentMethods = mutableListOf<RegularPaymentMethodResponse>()
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             object : PaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     paymentMethod: RegularPaymentMethodResponse,
@@ -392,7 +393,7 @@ internal class CheckoutControllerFactoryTest {
 
     private fun registerThrowingFactory(throwable: Throwable) {
         PaymentMethodProvider.register(
-            TEST_PAYMENT_METHOD_TYPE,
+            PaymentMethodType(TEST_PAYMENT_METHOD_TYPE),
             object : PaymentComponentFactory<PaymentComponent> {
                 override fun create(
                     paymentMethod: RegularPaymentMethodResponse,

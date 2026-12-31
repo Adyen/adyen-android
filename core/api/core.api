@@ -2169,7 +2169,6 @@ public final class com/adyen/checkout/core/components/paymentmethod/BlikDetails 
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/paymentmethod/BlikDetails$Companion;
-	public static final field PAYMENT_METHOD_TYPE Ljava/lang/String;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -2187,13 +2186,13 @@ public final class com/adyen/checkout/core/components/paymentmethod/BlikDetails 
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/BlikDetails$Companion {
+	public final fun getPAYMENT_METHOD_TYPE ()Ljava/lang/String;
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/CardDetails : com/adyen/checkout/core/components/paymentmethod/PaymentMethodDetails {
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/paymentmethod/CardDetails$Companion;
-	public static final field PAYMENT_METHOD_TYPE Ljava/lang/String;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -2227,6 +2226,7 @@ public final class com/adyen/checkout/core/components/paymentmethod/CardDetails 
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/CardDetails$Companion {
+	public final fun getPAYMENT_METHOD_TYPE ()Ljava/lang/String;
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/CardPaymentMethod : com/adyen/checkout/core/components/paymentmethod/RegularPaymentMethod {
@@ -2323,7 +2323,6 @@ public final class com/adyen/checkout/core/components/paymentmethod/MBWayDetails
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/paymentmethod/MBWayDetails$Companion;
-	public static final field PAYMENT_METHOD_TYPE Ljava/lang/String;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -2341,6 +2340,7 @@ public final class com/adyen/checkout/core/components/paymentmethod/MBWayDetails
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/MBWayDetails$Companion {
+	public final fun getPAYMENT_METHOD_TYPE ()Ljava/lang/String;
 }
 
 public abstract class com/adyen/checkout/core/components/paymentmethod/PaymentMethod {
@@ -2461,91 +2461,6 @@ public final class com/adyen/checkout/core/components/paymentmethod/PaymentMetho
 	public final fun getWECHAT_PAY_WEB-hT_gbUk ()Ljava/lang/String;
 }
 
-public final class com/adyen/checkout/core/components/paymentmethod/PaymentMethodTypes {
-	public static final field $stable I
-	public static final field ACH Ljava/lang/String;
-	public static final field AFTER_PAY Ljava/lang/String;
-	public static final field BACS Ljava/lang/String;
-	public static final field BCMC Ljava/lang/String;
-	public static final field BCMC_QR Ljava/lang/String;
-	public static final field BLIK Ljava/lang/String;
-	public static final field BOLETOBANCARIO Ljava/lang/String;
-	public static final field BOLETOBANCARIO_BANCODOBRASIL Ljava/lang/String;
-	public static final field BOLETOBANCARIO_BRADESCO Ljava/lang/String;
-	public static final field BOLETOBANCARIO_HSBC Ljava/lang/String;
-	public static final field BOLETOBANCARIO_ITAU Ljava/lang/String;
-	public static final field BOLETOBANCARIO_SANTANDER Ljava/lang/String;
-	public static final field BOLETO_PRIMEIRO_PAY Ljava/lang/String;
-	public static final field CASH_APP_PAY Ljava/lang/String;
-	public static final field DOKU Ljava/lang/String;
-	public static final field DOKU_ALFMART Ljava/lang/String;
-	public static final field DOKU_ATM_MANDIRI_VA Ljava/lang/String;
-	public static final field DOKU_BCA_VA Ljava/lang/String;
-	public static final field DOKU_BNI_VA Ljava/lang/String;
-	public static final field DOKU_BRI_VA Ljava/lang/String;
-	public static final field DOKU_CIMB_VA Ljava/lang/String;
-	public static final field DOKU_DANAMON_VA Ljava/lang/String;
-	public static final field DOKU_INDOMARET Ljava/lang/String;
-	public static final field DOKU_MANDIRI_VA Ljava/lang/String;
-	public static final field DOKU_PERMATA_LITE_ATM Ljava/lang/String;
-	public static final field DOKU_SINARMAS_VA Ljava/lang/String;
-	public static final field DOKU_WALLET Ljava/lang/String;
-	public static final field DOTPAY Ljava/lang/String;
-	public static final field DRAGONPAY_EBANKING Ljava/lang/String;
-	public static final field DRAGONPAY_OTC_BANKING Ljava/lang/String;
-	public static final field DRAGONPAY_OTC_NON_BANKING Ljava/lang/String;
-	public static final field DRAGONPAY_OTC_PHILIPPINES Ljava/lang/String;
-	public static final field DUIT_NOW Ljava/lang/String;
-	public static final field ECONTEXT_ATM Ljava/lang/String;
-	public static final field ECONTEXT_ONLINE Ljava/lang/String;
-	public static final field ECONTEXT_SEVEN_ELEVEN Ljava/lang/String;
-	public static final field ECONTEXT_STORES Ljava/lang/String;
-	public static final field ENTERCASH Ljava/lang/String;
-	public static final field EPS Ljava/lang/String;
-	public static final field GIFTCARD Ljava/lang/String;
-	public static final field GOOGLE_PAY Ljava/lang/String;
-	public static final field GOOGLE_PAY_LEGACY Ljava/lang/String;
-	public static final field IDEAL Ljava/lang/String;
-	public static final field INSTANCE Lcom/adyen/checkout/core/components/paymentmethod/PaymentMethodTypes;
-	public static final field MB_WAY Ljava/lang/String;
-	public static final field MEAL_VOUCHER_FR Ljava/lang/String;
-	public static final field MEAL_VOUCHER_FR_GROUPEUP Ljava/lang/String;
-	public static final field MEAL_VOUCHER_FR_NATIXIS Ljava/lang/String;
-	public static final field MEAL_VOUCHER_FR_SODEXO Ljava/lang/String;
-	public static final field MOLPAY_MALAYSIA Ljava/lang/String;
-	public static final field MOLPAY_THAILAND Ljava/lang/String;
-	public static final field MOLPAY_VIETNAM Ljava/lang/String;
-	public static final field MULTIBANCO Ljava/lang/String;
-	public static final field ONLINE_BANKING_CZ Ljava/lang/String;
-	public static final field ONLINE_BANKING_PL Ljava/lang/String;
-	public static final field ONLINE_BANKING_SK Ljava/lang/String;
-	public static final field OPEN_BANKING Ljava/lang/String;
-	public static final field OXXO Ljava/lang/String;
-	public static final field PAYPAL Ljava/lang/String;
-	public static final field PAY_BY_BANK Ljava/lang/String;
-	public static final field PAY_BY_BANK_US Ljava/lang/String;
-	public static final field PAY_NOW Ljava/lang/String;
-	public static final field PAY_TO Ljava/lang/String;
-	public static final field PIX Ljava/lang/String;
-	public static final field PROMPT_PAY Ljava/lang/String;
-	public static final field SCHEME Ljava/lang/String;
-	public static final field SEPA Ljava/lang/String;
-	public static final field TWINT Ljava/lang/String;
-	public static final field UNKNOWN Ljava/lang/String;
-	public static final field UPI Ljava/lang/String;
-	public static final field UPI_COLLECT Ljava/lang/String;
-	public static final field UPI_INTENT Ljava/lang/String;
-	public static final field UPI_QR Ljava/lang/String;
-	public static final field WECHAT_PAY_MINI_PROGRAM Ljava/lang/String;
-	public static final field WECHAT_PAY_QR Ljava/lang/String;
-	public static final field WECHAT_PAY_SDK Ljava/lang/String;
-	public static final field WECHAT_PAY_WEB Ljava/lang/String;
-	public final fun getSUPPORTED_ACTION_ONLY_PAYMENT_METHODS ()Ljava/util/List;
-	public final fun getSUPPORTED_PAYMENT_METHODS ()Ljava/util/List;
-	public final fun getSUPPORTED_STORED_PAYMENT_METHODS ()Ljava/util/List;
-	public final fun getUNSUPPORTED_PAYMENT_METHODS ()Ljava/util/List;
-}
-
 public final class com/adyen/checkout/core/components/paymentmethod/PaymentMethods {
 	public static final field $stable I
 	public final fun component1 ()Ljava/util/List;
@@ -2565,7 +2480,6 @@ public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDe
 	public static final field $stable I
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public static final field Companion Lcom/adyen/checkout/core/components/paymentmethod/StoredCardDetails$Companion;
-	public static final field PAYMENT_METHOD_TYPE Ljava/lang/String;
 	public static final field SERIALIZER Lcom/adyen/checkout/core/common/internal/model/ModelObject$Serializer;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -2585,6 +2499,7 @@ public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDe
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/StoredCardDetails$Companion {
+	public final fun getPAYMENT_METHOD_TYPE ()Ljava/lang/String;
 }
 
 public final class com/adyen/checkout/core/components/paymentmethod/StoredCardPaymentMethod : com/adyen/checkout/core/components/paymentmethod/StoredPaymentMethod {

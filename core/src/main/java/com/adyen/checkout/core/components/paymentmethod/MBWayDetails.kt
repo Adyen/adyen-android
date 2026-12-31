@@ -20,7 +20,7 @@ public data class MBWayDetails(
 ) : PaymentMethodDetails() {
 
     public companion object {
-        public const val PAYMENT_METHOD_TYPE: String = PaymentMethodTypes.MB_WAY
+        public val PAYMENT_METHOD_TYPE: String = PaymentMethodType.MB_WAY.value
         private const val TELEPHONE_NUMBER = "telephoneNumber"
 
         @JvmField
